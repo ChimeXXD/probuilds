@@ -9,7 +9,7 @@ import { loadContent } from "@/lib/content/load";
 
 // The archetype page as the static export renders it (Figma 288:1031 / 290:796 / 290:1084, D-62), from the real
 // content with drafts on (the preview). Spark and Finisher have one draft build each (Finisher's is Figma's sample, D-107); Target has none yet.
-const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const views = archetypeViews(content.archetypeFile);
 const render = (id: string) => {
   const archetype = views.find((v) => v.id === id);

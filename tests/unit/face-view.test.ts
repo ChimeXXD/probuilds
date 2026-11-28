@@ -7,7 +7,7 @@ import { buildPreviewView } from "@/lib/build-preview";
 // What the face page shows around the steps (Figma 353:1410 / 427:8649 / 427:8767 and 372:1984): kind, plain title,
 // version tag (rule 4), credit line (rule 5), the sample note, the limits callout, the tutorial facade and the matching
 // build card (D-79).
-const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
 const face = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
 const always = () => true;

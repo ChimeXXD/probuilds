@@ -1,8 +1,9 @@
 // The archetype page's rules (`/builds/[archetype]`, Figma 288:1031 / 290:796 / 290:1084; D-62): its builds as
-// "stat strip" cards. Values reach the card as the build file writes them: a draft's "PLACEHOLDER" stays
-// "PLACEHOLDER" (CLAUDE.md: never invent values).
+// "stat strip" cards. Values reach the card as the loader gives them: as the build file writes them, except that a
+// draft on the preview carries demo values in place of "PLACEHOLDER" (D-126, content/demo.ts); nothing here invents one.
 import { playStylePlusIcon } from "./builds.ts";
 import { KEY_STATS } from "./content/attributes.ts";
+import { keyStatsOf } from "./content/demo.ts";
 import type { LoadedBuild, ResolvedCredit } from "./content/load.ts";
 import type { Badge, KeyStatCode, Position } from "./content/types.ts";
 import { versionWording } from "./content/version.ts";
@@ -91,7 +92,7 @@ export function buildCardView(build: LoadedBuild, currentSeason?: number): Build
     body: bodyLine(build),
     // Figma's sample has its own (D-107). TODO(Chime): how a recorded build's six key stats are worked out (A-18;
     // Sharon's PR #8 records them per build).
-    keyStats: KEY_STATS.map((code) => ({ code, value: build.sample?.keyStats[code as KeyStatCode]?.toString() ?? null })),
+    keyStats: KEY_STATS.map((code) => ({ code, value: keyStatsOf(build)?.[code as KeyStatCode]?.toString() ?? null })),
     // Signature PlayStyles are PlayStyle+ in game; a specialization's PlayStyle+ may replace one (D-87).
     playStylesPlus: plus.map((name) => ({ name, icon: playStylePlusIcon(name) })),
     versionTag: version.tag,

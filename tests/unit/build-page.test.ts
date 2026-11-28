@@ -17,7 +17,7 @@ import { loadContent, type LoadedBuild } from "@/lib/content/load";
 // The build page's rules (`/builds/[archetype]/[build]`, Figma 298:3630 / 306:794 / 306:1286; D-63), read from the
 // real content with drafts on, as the preview builds it. The draft's values are "PLACEHOLDER" and reach the page as
 // written: nothing here works out a game number the build file doesn't hold (CLAUDE.md, D-43).
-const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const draft = content.builds.find((b) => b.id === "spark-2008-winger") as LoadedBuild;
 const sources = content.archetypeFile.sources;
 const finisher = content.archetypeFile.archetypes.find((a) => a.id === "finisher");

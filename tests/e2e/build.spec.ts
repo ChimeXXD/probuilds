@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // The build page (Figma 298:3630 / 306:794 / 306:1286, D-63): one static page per build. Preview only (D-105): the
-// one build is a draft, its values "PLACEHOLDER" as written.
+// one build is a draft; its unrecorded values show as demo values (D-126).
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/builds/spark/spark-2008-winger";
@@ -18,12 +18,12 @@ test("build: the archetype page's card opens the build page, and the breadcrumb 
   await expect(page).toHaveURL(/\/builds\/spark$/);
 });
 
-test("build: the draft shows its version tag in words, its credit and every section, values as written", async ({ page }) => {
+test("build: the draft shows its version tag in words, its credit and every section, unrecorded values as demo values (D-126)", async ({ page }) => {
   await page.goto(URL);
   await expect(page.getByText("Draft", { exact: true })).toBeVisible();
   await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
   await expect(page.getByText("Made by Chime in game", { exact: true })).toBeVisible();
-  await expect(page.getByText("Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg")).toBeVisible();
+  await expect(page.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
   await expect(page.getByText("No picture yet, so it shows the ProBuilds face")).toBeVisible();
   for (const code of ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]) await expect(page.getByText(code, { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Specialization" })).toBeVisible();
@@ -32,7 +32,7 @@ test("build: the draft shows its version tag in words, its credit and every sect
   await expect(page.getByText("Trickster").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Attributes" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pace" })).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ hasText: "Acceleration" })).toContainText("PLACEHOLDER");
+  await expect(page.getByRole("listitem").filter({ hasText: "Acceleration" }).first()).toHaveText(/\d+/);
   // The face and the PlayStyle badges load (the share cards' images load lazily once the sheet opens).
   for (const img of await page.locator("main img").filter({ visible: true }).all()) expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
 });

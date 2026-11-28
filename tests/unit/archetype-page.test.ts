@@ -16,7 +16,7 @@ import { loadContent, type LoadedBuild } from "@/lib/content/load";
 
 // The archetype page's rules (Figma 288:1031 / 290:796 / 290:1084, D-62), read from the real content (drafts on, as
 // the preview builds it). The draft build's values are "PLACEHOLDER" and must reach the card as written.
-const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const draft = content.builds.find((b) => b.id === "spark-2008-winger") as LoadedBuild;
 
 /** The draft with recorded-looking values, for the wording only (test data, not content). */

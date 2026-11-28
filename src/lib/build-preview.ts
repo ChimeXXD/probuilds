@@ -5,6 +5,7 @@
 // them; no number is made up.
 import { bodyLine, creditLine, KEY_STATS } from "./archetype-page.ts";
 import { GROUPS, playStylePlusIcon } from "./builds.ts";
+import { keyStatsOf } from "./content/demo.ts";
 import type { LoadedBuild } from "./content/load.ts";
 import type { Archetype, KeyStatCode, Position } from "./content/types.ts";
 import { versionWording } from "./content/version.ts";
@@ -43,6 +44,7 @@ export const hasKeyStats = (stats: { value: string }[]): boolean => stats.some((
  */
 export function buildPreviewView(build: LoadedBuild, { sample, tag = false }: { sample: boolean; tag?: boolean }): BuildPreviewView {
   const recorded = typeof build.level === "number";
+  const stats = keyStatsOf(build);
   return {
     href: `/builds/${build.archetype.id}/${build.slug}`,
     title: build.title,
@@ -50,7 +52,7 @@ export function buildPreviewView(build: LoadedBuild, { sample, tag = false }: { 
     picture: build.picture ? { src: `/${build.picture.file}`, alt: build.picture.alt } : null,
     positions: build.positions,
     line: recorded ? bodyLine(build) : `${build.archetype.name} · not recorded yet`,
-    keyStats: build.sample ? KEY_STATS.map((code) => ({ code, value: String(build.sample?.keyStats[code as KeyStatCode] ?? NO_STAT) })) : noStats(),
+    keyStats: stats ? KEY_STATS.map((code) => ({ code, value: String(stats[code as KeyStatCode] ?? NO_STAT) })) : noStats(),
     playStylesPlus: plusOf([...build.playStyles.signature, ...build.playStyles.plus]),
     versionTag: sample ? null : versionWording(build.versionTag).tag,
     credit: sample ? null : creditLine(build.credits, Boolean(build.sample)),

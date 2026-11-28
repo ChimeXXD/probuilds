@@ -149,13 +149,17 @@ export function AttributesCard({ card, link, footer }: { card: Attributes; link:
                 </div>
                 <ul className="flex flex-col pt-1">
                   {g.attributes.map((a) => (
+                    // One line per row: a long name shortens rather than wrapping into the row below; the +2 and body
+                    // figures and the value keep their width, so the shortening never hides them.
                     <li key={a.name} className="flex h-4.5 items-center justify-between gap-1">
-                      <span className={`font-text text-[13px] leading-4.5 font-medium ${card.strongNames ? "text-text-primary" : "text-text-secondary"}`}>
-                        {a.name}
-                        {a.mastery && <span className="text-accent-text"> +2</span>}
-                        {a.body !== undefined && <span className={a.body < 0 ? "text-status-danger" : "text-accent-text"}>{` ${a.body < 0 ? "−" : "+"}${Math.abs(a.body)}`}</span>}
+                      <span className={`flex min-w-0 font-text text-[13px] leading-4.5 font-medium ${card.strongNames ? "text-text-primary" : "text-text-secondary"}`}>
+                        <span className="truncate">{a.name}</span>
+                        {a.mastery && <span className="shrink-0 whitespace-pre text-accent-text"> +2</span>}
+                        {a.body !== undefined && (
+                          <span className={`shrink-0 whitespace-pre ${a.body < 0 ? "text-status-danger" : "text-accent-text"}`}>{` ${a.body < 0 ? "−" : "+"}${Math.abs(a.body)}`}</span>
+                        )}
                       </span>
-                      <span className="font-display text-[15px] leading-4.5 font-extrabold text-text-primary">{a.value}</span>
+                      <span className="shrink-0 font-display text-[15px] leading-4.5 font-extrabold text-text-primary tabular-nums">{a.value}</span>
                     </li>
                   ))}
                 </ul>

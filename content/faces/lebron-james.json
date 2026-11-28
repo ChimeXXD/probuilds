@@ -195,6 +195,11 @@
       "version": 1,
       "date": "2026-11-28",
       "note": "The stand-in picture is now frame 01 of the turn, so the head doesn't change on the first drag (D-124 (2)); credited to JaxStash."
+    },
+    {
+      "version": 1,
+      "date": "2026-11-28",
+      "note": "Picture and 360° turn re-cut to the library's framing (D-126); the turn now starts on the video's front view (its old frame 36), and the backdrop above the head is extended because the video crops it."
     }
   ],
   "createdAt": "2026-11-26",

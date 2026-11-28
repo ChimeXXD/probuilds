@@ -5,8 +5,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { Problem } from "./check.ts";
+import { demoBuild, demoFace } from "./demo.ts";
 import { type PlayStyleInfo, playStyleInfos, PLAYSTYLES_FILE, type PlayStylesFile } from "./playstyles.ts";
-import type { Archetype, ArchetypeFile, Build, ChangelogEntry, Credit, Creator, CreatorsFile, Embed, Face, Status } from "./types.ts";
+import type { Archetype, ArchetypeFile, Build, ChangelogEntry, Credit, Creator, CreatorsFile, Embed, Face, Placeholder, Status } from "./types.ts";
 import { validateAll } from "./validate.ts";
 
 export interface ContentFile {
@@ -68,10 +69,12 @@ export function readContent(root: string): { files: ContentFile[]; problems: Pro
 export interface LoadOptions {
   /** Preview builds also show drafts (marked as drafts on the page). Withdrawn content never shows (rule 8). */
   includeDrafts?: boolean;
+  /** Drafts show demo values in place of "PLACEHOLDER" (D-126); off only to read a draft as its file has it. */
+  demoValues?: boolean;
 }
 
 /** Reads, validates and resolves everything in `root` (content/, or a test fixture folder). Throws ContentError. */
-export function loadContent(root: string, { includeDrafts = false }: LoadOptions = {}): Content {
+export function loadContent(root: string, { includeDrafts = false, demoValues = true }: LoadOptions = {}): Content {
   const { files, problems } = readContent(root);
   problems.push(...validateAll(files));
   if (problems.length > 0) throw new ContentError(problems);
@@ -135,10 +138,14 @@ export function loadContent(root: string, { includeDrafts = false }: LoadOptions
     list.map(({ item }) => item).filter((item) => shown(item.status));
 
   const loadedBuilds = new Map<string, LoadedBuild>();
-  for (const build of shownOf(builds)) {
+  const playStyleNames = new Set(playStylesFile?.playStyles.map((p) => p.name));
+  const demo = (status: Status) => demoValues && status === "draft";
+  for (const file of shownOf(builds)) {
+    const archetype = required(archetypeById, file.archetype);
+    const build = demo(file.status) ? demoBuild(file as Build<Placeholder>, archetype, playStyleNames) : file;
     loadedBuilds.set(build.id, {
       ...build,
-      archetype: required(archetypeById, build.archetype),
+      archetype,
       credits: build.credits.map((c) => ({ ...c, creator: creator(c.creatorId) })),
     });
   }
@@ -147,7 +154,8 @@ export function loadContent(root: string, { includeDrafts = false }: LoadOptions
   // validation in every mode. A draft shown on a preview build may still point at something withdrawn (or a
   // draft on the live site): that link is left out, and a draft face whose build isn't shown goes with it.
   const resolve = <T>(map: Map<string, T>, id: string, status: Status) => (status === "published" ? required(map, id) : map.get(id));
-  for (const face of shownOf(faces)) {
+  for (const file of shownOf(faces)) {
+    const face = demo(file.status) ? demoFace(file as Face<Placeholder>) : file;
     const pairedBuild = resolve(loadedBuilds, face.pairedBuild, face.status);
     if (!pairedBuild) continue;
     loadedFaces.set(face.id, {

@@ -8,7 +8,7 @@ import { loadContent, type LoadedBuild } from "@/lib/content/load";
 
 // The build page as the static export renders it (Figma 298:3630 / 306:794 / 306:1286, D-63), from the real content
 // with drafts on (the preview), plus a recorded-looking Finisher build for the parts the draft leaves empty.
-const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const sources = content.archetypeFile.sources;
 const draft = content.builds.find((b) => b.id === "spark-2008-winger") as LoadedBuild;
 const finisher = content.archetypeFile.archetypes.find((a) => a.id === "finisher");

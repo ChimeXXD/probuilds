@@ -34,7 +34,8 @@ for (const [slug, channel, videoId] of TURNS) {
     await drag(page, 80);
     // 8 px a frame: 80 px to the right is 10 frames on from the front (frame 01), so frame 11.
     await expect(img).toHaveAttribute("src", `/sample/faces/${slug}/turn/11.webp`);
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(640);
+    // Frames are cut to the picture's framing and shape, 520 × 640 (D-126).
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(520);
     const credit = page.getByTestId("credit-line").getByRole("link", { name: `360° turn from ${channel}'s video` });
     await expect(credit).toHaveAttribute("href", `https://www.youtube.com/watch?v=${videoId}`);
     await expect(credit).toHaveAttribute("target", "_blank");

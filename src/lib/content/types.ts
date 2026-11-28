@@ -257,6 +257,8 @@ export interface Build<P = never> extends Versioned {
   spend: Spend<P> | null;
   /** Figma's sample figures, on a draft only (D-107). Absent on every recorded build. */
   sample?: BuildSample;
+  /** Set by the loader on a preview draft with no sample (D-126): each group's average, as demo key stats. Never in a file. */
+  demoKeyStats?: Record<KeyStatCode, number>;
   sources: Source[];
 }
 

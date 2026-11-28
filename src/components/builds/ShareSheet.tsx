@@ -33,7 +33,9 @@ const noSubscribe = () => () => {};
 const hasShare = () => typeof navigator.share === "function";
 // On the raised sheet: the raised hover fill and the shared press (D-121 (1), interaction.ts).
 const ICON_BUTTON = `flex shrink-0 items-center justify-center rounded-sm ${iconButtonClass("raised")}`;
-const SECONDARY = buttonClass("secondary", "", "large", "raised");
+// Two across a phone (about 160 to 175 px each): one-line labels, a little less side padding there; under 360 px they
+// stack, full width (D-126).
+const SECONDARY = buttonClass("secondary", "whitespace-nowrap max-tablet:px-4", "large", "raised");
 
 export interface ShareSheetHandle {
   /** Opens the sheet; focus goes back to `from` when it closes. */
@@ -201,18 +203,18 @@ export const ShareSheet = forwardRef<
             </div>
           </div>
           <div className="flex flex-col gap-2 tablet:flex-row tablet:justify-center tablet:gap-3">
-            <div className="flex gap-2 tablet:contents">
+            <div className="flex gap-2 max-[359px]:flex-col tablet:contents">
               <button
                 ref={saveButton}
                 type="button"
                 aria-busy={save?.state === "saving" || undefined}
-                className={`${SECONDARY} flex-1 tablet:flex-none`}
+                className={`${SECONDARY} flex-1 max-[359px]:flex-none tablet:flex-none`}
                 onClick={saveImages}
               >
                 <ActionIcon icon="download" state={save?.state === "saving" ? "busy" : saved ? "done" : "idle"} busy={<Spinner />} draw />
                 Save images
               </button>
-              <button type="button" className={`${SECONDARY} flex-1 tablet:flex-none`} onClick={copyLink}>
+              <button type="button" className={`${SECONDARY} flex-1 max-[359px]:flex-none tablet:flex-none`} onClick={copyLink}>
                 <ActionIcon icon="copy" state={linkCopied ? "done" : "idle"} />
                 Copy link
               </button>

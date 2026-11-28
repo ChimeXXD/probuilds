@@ -1,12 +1,13 @@
 // The build page's rules (`/builds/[archetype]/[build]`, Figma 298:3630 / 306:794 / 306:1286; D-63). Values reach
-// the page as the build file writes them: a draft's "PLACEHOLDER" stays "PLACEHOLDER", and nothing here works out
-// a game number the file doesn't hold (CLAUDE.md). The level switch, AP, key stats and "All of it at level N" show
+// the page as the loader gives them (the file's own, or a preview draft's demo values in place of "PLACEHOLDER",
+// D-126), and nothing here works out a game number the file doesn't hold (CLAUDE.md). The level switch, AP, key stats and "All of it at level N" show
 // only Figma's sample figures (D-107): a recorded build needs each archetype's attribute prices (O-14), the level
 // engine (Sharon's PR #7) and a rule for the key stats (A-18) first.
 import { buildCardView, type BuildCardView } from "./archetype-page.ts";
 import { allOfItView, type LevelsView, levelsView, SAMPLE_FOOTNOTE, SAMPLE_LABEL } from "./build-level.ts";
 import { GROUPS, playStylePlusIcon, playStyleSlug } from "./builds.ts";
 import { ATTRIBUTE_GROUPS } from "./content/attributes.ts";
+import { keyStatsOf } from "./content/demo.ts";
 import type { LoadedBuild } from "./content/load.ts";
 import type { AcceleRate, Archetype, ArchetypeFile } from "./content/types.ts";
 import { shareCardsView, type ShareCardsView } from "./share-cards.ts";
@@ -225,7 +226,7 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
     groupLabel: GROUPS.find((g) => g.group === build.archetype.positionGroup)?.label ?? build.archetype.positionGroup,
   };
   const playStyles = build.playStyles.regular.map((name) => ({ name, icon: playStyleBadge(name) }));
-  const groups = attributeGroups(build.attributes, build.archetype.masteryAttributes?.attributes ?? [], sample?.keyStats);
+  const groups = attributeGroups(build.attributes, build.archetype.masteryAttributes?.attributes ?? [], keyStatsOf(build));
   return {
     ...card,
     archetype,

@@ -5,7 +5,7 @@ import { resultsLine, searchIndex, searchResults } from "@/lib/search";
 
 // Search results (Figma 376:2282 / 376:2393 / 376:2491; D-80 (3)): faces and builds that match what was typed. A build
 // also matches through a matching face it is paired with, so "Ronaldo" finds the 2008 Winger build (376:2319).
-const index = searchIndex(loadContent(join(process.cwd(), "content"), { includeDrafts: true }), () => true);
+const index = searchIndex(loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false }), () => true);
 
 describe("search", () => {
   it("finds 2008 Ronaldo and its matching build for “Ronaldo”, as Figma draws", () => {

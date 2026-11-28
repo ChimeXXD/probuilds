@@ -25,7 +25,7 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   await page.goto("/builds/finisher");
   await expect(page.getByText("Sample values: not real builds yet", { exact: true })).toBeVisible();
   const titles = page.locator("[data-testid^=build-card-] h2");
-  await expect(titles).toHaveText(["Meta Finisher", "Tall Finisher", "PLACEHOLDER", "Quick Finisher"]);
+  await expect(titles).toHaveText(["Meta Finisher", "Tall Finisher", "Leski's Finisher", "Quick Finisher"]);
   const tall = page.getByTestId("build-card-tall-finisher");
   await expect(tall.locator("a").first()).toHaveAttribute("href", "/builds/finisher/tall-finisher");
   await expect(tall.getByText("Recommended", { exact: true })).toBeVisible();
@@ -88,14 +88,14 @@ test("archetype on tablet: two cards a row, 24 px apart; four cards fill the row
   await expect(page.getByTestId("submit-tile")).toBeHidden();
 });
 
-test("archetype: the draft build's card shows its values as written, its version tag and credit", async ({ page }) => {
+test("archetype: the draft build's card shows demo values in place of unrecorded ones (D-126), its version tag and credit", async ({ page }) => {
   await page.goto("/builds/spark");
   await expect(page.getByText("Forward · 1 build", { exact: true })).toBeVisible();
   const card = page.getByTestId("build-card-spark-2008-winger");
   await expect(card.getByRole("link", { name: "2008 Winger" })).toHaveAttribute("href", "/builds/spark/spark-2008-winger");
   await expect(card.getByRole("heading", { level: 2 })).toHaveText("2008 Winger");
   await expect(card.getByText("Draft", { exact: true })).toBeVisible();
-  await expect(card.getByText("Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg")).toBeVisible();
+  await expect(card.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
   await expect(card.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
   await expect(card.getByText("Made by Chime in game")).toBeVisible();
   for (const code of ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]) await expect(card.getByText(code, { exact: true })).toBeVisible();
