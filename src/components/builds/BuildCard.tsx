@@ -51,9 +51,9 @@ export function BuildCard({ card, rows }: { card: BuildCardView; rows: keyof typ
             {(card.badge || draft) && (
               <div className="flex flex-wrap gap-1.5">
                 {/* Figma draws this tag 24 px tall on phone (288:1100) and 26 px, like Recommended, from tablet (290:952). */}
-                {card.badge === "Meta pick" && <span className={`type-caption rounded-full px-2.5 py-0.5 tablet:py-[3px] ${LIME}`}>Meta pick</span>}
+                {card.badge === "Meta pick" && <span className={`type-caption pill py-0.5 [--pill-h:24px] [--pill-x:10px] tablet:py-[3px] tablet:[--pill-h:26px] ${LIME}`}>Meta pick</span>}
                 {card.badge === "Recommended" && (
-                  <span className="type-caption rounded-full border border-border-strong bg-bg-raised px-2.5 py-0.5 text-text-primary">Recommended</span>
+                  <span className="type-caption pill border border-border-strong bg-bg-raised py-0.5 [--pill-h:26px] [--pill-x:10px] text-text-primary">Recommended</span>
                 )}
                 {draft && <DraftTag />}
               </div>

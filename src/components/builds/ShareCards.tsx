@@ -82,7 +82,7 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
         <img src={card.picture ?? "/art/probuilds-face.svg"} alt="" width={104} height={104} className="size-26 shrink-0 rounded-lg object-cover" />
         <div className="flex min-w-0 flex-col items-start gap-1.5">
           {card.badge === "Meta pick" && (
-            <span className={`rounded-full bg-accent-fill px-2.25 font-text text-[13px] leading-5.5 font-semibold text-accent-on-fill ${LIME_RING}`}>Meta pick</span>
+            <span className={`pill bg-accent-fill font-text [--pill-h:22px] [--pill-x:9px] text-[13px] leading-5.5 font-semibold text-accent-on-fill ${LIME_RING}`}>Meta pick</span>
           )}
           <p className={`${CONDENSED} text-[34px] leading-8 text-text-primary`}>{card.title}</p>
           <div className="flex items-center gap-1.5">

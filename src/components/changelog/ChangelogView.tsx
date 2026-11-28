@@ -213,7 +213,7 @@ export function ChangelogView({
               <div className="flex items-center gap-2.5">
                 <h2 className="type-h3 text-text-primary">Season {g.season}</h2>
                 {g.season === currentSeason && (
-                  <span className="type-caption rounded-full border border-accent-text px-2.5 py-[3px] text-accent-text">
+                  <span className="type-caption pill border border-accent-text py-[3px] [--pill-h:28px] [--pill-x:10px] text-accent-text">
                     Now
                   </span>
                 )}

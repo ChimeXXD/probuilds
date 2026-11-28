@@ -32,7 +32,7 @@ export function ReplayCard() {
         <button
           type="button"
           onClick={() => setShot((n) => n + 1)}
-          className={`tap-target flex items-center gap-1.5 rounded-full bg-bg-raised py-1 pr-2.5 pl-2 text-text-primary hover:bg-hover-fill-raised motion-reduce:hidden ${STATE_TRANSITION} ${PRESS}`}
+          className={`tap-target flex items-center pill pill-icon-start bg-bg-raised py-1 text-text-primary [--pill-h:28px] [--pill-x:10px] [--pill-icon:14px] hover:bg-hover-fill-raised motion-reduce:hidden ${STATE_TRANSITION} ${PRESS}`}
         >
           <Icon name="play" size={14} />
           <span className="type-caption">Replay</span>

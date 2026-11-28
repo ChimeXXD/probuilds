@@ -164,7 +164,7 @@ function ChipItem({ name, plus, on, onPress }: { name: string; plus: boolean; on
   return (
     <li className="flex">
       {plus ? (
-        <span data-testid="playstyle-chip" data-state="plus" className="flex h-11 items-center gap-1.5 rounded-full bg-bg-surface pr-3 pl-2">
+        <span data-testid="playstyle-chip" data-state="plus" className="flex h-11 items-center pill pill-icon-start bg-bg-surface [--pill-h:44px] [--pill-x:12px] [--pill-icon:26px]">
           <PlusArt name={name} size="size-6.5" />
           <span className="type-caption text-text-primary">{`${name}+`}</span>
         </span>
@@ -185,7 +185,7 @@ function Chip({ name, on, onPress }: { name: string; on: boolean; onPress: () =>
       data-state={on ? "on" : "off"}
       aria-pressed={on}
       onClick={onPress}
-      className={`flex h-11 items-center gap-1.5 rounded-full pr-3 pl-2 ${STATE_TRANSITION} ${PRESS} ${on ? "border-[1.5px] border-text-primary bg-bg-raised text-text-primary" : "border border-border-strong text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary"}`}
+      className={`flex h-11 items-center pill pill-icon-start [--pill-h:44px] [--pill-x:12px] [--pill-icon:26px] ${STATE_TRANSITION} ${PRESS} ${on ? "pill-icon-end [--pill-icon-end:18px] [--pill-b:1.5px] border-[1.5px] border-text-primary bg-bg-raised text-text-primary" : "[--pill-b:1px] border border-border-strong text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary"}`}
     >
       {badge ? <PlayStyleArt src={badge} className={`size-6.5 ${on ? "" : "opacity-60 light:opacity-100"}`} /> : <span aria-hidden="true" className="size-6.5" />}
       <span className="type-caption">{name}</span>

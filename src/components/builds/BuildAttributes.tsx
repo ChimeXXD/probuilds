@@ -43,7 +43,7 @@ export function BuildAttributes({ groups, mastery }: { groups: AttributeGroupVie
                   <div className="flex min-w-0 flex-wrap items-center gap-x-0.75">
                     <span className="type-caption text-text-primary">{a.name}</span>
                     {a.mastery && (
-                      <span className="type-caption rounded-full border border-border-strong bg-bg-raised px-1.75 text-text-primary">Mastery +2</span>
+                      <span className="type-caption pill border border-border-strong bg-bg-raised [--pill-h:22px] [--pill-x:7px] text-text-primary">Mastery +2</span>
                     )}
                   </div>
                   <span className={`${NUMBER_SM} -mt-px text-text-primary`}>{a.value}</span>

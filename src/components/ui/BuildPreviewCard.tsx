@@ -21,7 +21,7 @@ export function BuildPreviewCard({ build, testId, className = "" }: { build: Bui
           <img src={build.picture?.src ?? "/art/probuilds-face.svg"} alt={build.picture?.alt ?? ""} width={76} height={76} className="size-full object-cover" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-          {build.tag && <span className={`type-caption rounded-full px-2.5 py-0.5 ${LIME}`}>{build.tag}</span>}
+          {build.tag && <span className={`type-caption pill py-0.5 [--pill-h:24px] [--pill-x:10px] ${LIME}`}>{build.tag}</span>}
           <h3 id={`${testId}-title`} className="type-h3 max-w-full break-words text-text-primary uppercase">
             {build.title}
           </h3>

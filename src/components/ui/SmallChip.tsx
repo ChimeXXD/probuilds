@@ -7,7 +7,7 @@
 import type { MouseEvent } from "react";
 import { PRESS, STATE_TRANSITION } from "./interaction";
 
-const SHAPE = "type-label inline-flex h-8 shrink-0 items-center rounded-full border px-[11px] whitespace-nowrap";
+const SHAPE = "type-label inline-flex h-8 shrink-0 items-center pill border whitespace-nowrap [--pill-h:32px] [--pill-x:11px]";
 
 export function SmallChip({
   label,

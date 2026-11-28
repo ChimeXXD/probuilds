@@ -23,7 +23,8 @@ import { Icon } from "./Icon";
 // group and shown live, so the incoming page never covers it (D-125 (2); globals.css).
 const ITEM =
   "flex h-12 items-center rounded-full select-none transition-colors duration-(--dur-fast) ease-(--ease-out)";
-const PICKED_GEOMETRY = "gap-1.5 pr-[18px] pl-3.5";
+// Under 360 px the side padding is 10, not 18, so the four icons beside the pill keep their width (D-129).
+const PICKED_GEOMETRY = "pill pill-icon-start [--pill-h:48px] [--pill-x:18px] [--pill-icon:24px] max-[359px]:[--pill-x:10px]";
 
 export function BottomNav() {
   const pathname = usePathname();

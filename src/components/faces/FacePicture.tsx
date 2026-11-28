@@ -22,9 +22,9 @@ export function FacePicture({ view, variant }: { view: FacePageView; variant: "h
         )
       )}
       {view.rotate && (
-        <span className={`absolute top-4 flex items-center gap-1.5 rounded-full bg-bg-page py-1.5 pr-3 pl-2.5 text-text-primary ${hero ? "right-5" : "right-4"}`}>
+        <span className={`type-label absolute top-4 flex items-center pill pill-icon-start bg-bg-page py-1.5 text-text-primary [--pill-h:32px] [--pill-x:12px] [--pill-icon:20px] ${hero ? "right-5" : "right-4"}`}>
           <Icon name="rotate-360" size={20} />
-          <span className="type-label">360°</span>
+          <span>360°</span>
         </span>
       )}
       {hero && (

@@ -46,12 +46,13 @@ export function TopBar() {
         {/* Figma 499:11455 / 499:11705 (D-114): phone sets the chip, the theme switch and search side by side; from
             tablet the switch and search are a pair, 4 px apart, 16 px after the chip. Under 360 px (a 320 px phone) the
             row was 7 px too wide and pushed search off the screen: the gap after the logo gives 4 px and the chip's sides
-            4 px each, so the gutters still line up with the page (D-125 (2)). */}
+            4 px each, so the gutters still line up with the page (D-125 (2)). The row is full to the pixel at 390 and 744 px,
+            so with the round ends padded (D-129) the chip keeps its width: 8 + 4 px sides (4 + 4 under 360 px). */}
         <div className="ml-auto flex shrink-0 items-center tablet:ml-0 tablet:gap-4">
           <Link
             href="/changelog"
             data-testid="season-chip"
-            className={`type-caption tap-target shrink-0 rounded-full border border-border-strong px-3 py-1.5 max-[359px]:px-2 text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary ${STATE_TRANSITION} ${PRESS}`}
+            className={`type-caption tap-target shrink-0 pill border border-border-strong py-1.5 [--pill-h:34px] [--pill-x:8px] max-[359px]:[--pill-x:4px] text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary ${STATE_TRANSITION} ${PRESS}`}
           >
             <span className="max-[390px]:sr-only">{season.game} · </span>
             {season.season}

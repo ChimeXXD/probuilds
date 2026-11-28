@@ -42,7 +42,7 @@ export function BodyCard({ draft, archetypeName, onChange }: { draft: SubmitDraf
           <p className="type-label text-text-primary">What your body changes</p>
           <ul className="flex flex-wrap gap-1.5">
             {body.changes.map((c) => (
-              <li key={c.attribute} className="flex items-center gap-1.5 rounded-full border border-border-strong px-2.5 py-1.5">
+              <li key={c.attribute} className="flex items-center gap-1.5 pill border border-border-strong py-1.5 [--pill-h:34px] [--pill-x:10px]">
                 <span className="type-caption text-text-secondary">{c.attribute}</span>
                 <span className={`type-label ${c.delta < 0 ? "text-status-danger" : "text-status-success"}`}>{signed(c.delta)}</span>
               </li>

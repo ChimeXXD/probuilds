@@ -74,7 +74,7 @@ function BuildHeader({ view }: { view: View }) {
         {view.shared && (
           // Figma 439:8864: the neutral "Shared build" tag over the player line.
           <div className="flex min-h-6 flex-col items-start gap-1.5">
-            <span className="type-label rounded-full bg-bg-raised px-2.5 py-[3px] text-text-primary">{view.shared.tag}</span>
+            <span className="type-label pill bg-bg-raised py-[3px] [--pill-h:26px] [--pill-x:10px] text-text-primary">{view.shared.tag}</span>
             <p className="type-label text-text-muted">{view.shared.line}</p>
           </div>
         )}
@@ -82,9 +82,9 @@ function BuildHeader({ view }: { view: View }) {
           <div className="flex min-h-6 flex-col items-start gap-1.5">
             {(view.badge || draft) && (
               <div className="flex flex-wrap gap-1.5">
-                {view.badge === "Meta pick" && <span className={`type-label rounded-full px-2.5 py-0.75 ${LIME}`}>Meta pick</span>}
+                {view.badge === "Meta pick" && <span className={`type-label pill py-0.75 [--pill-h:26px] [--pill-x:10px] ${LIME}`}>Meta pick</span>}
                 {view.badge === "Recommended" && (
-                  <span className="type-label rounded-full border border-border-strong bg-bg-raised px-2.5 py-0.5 text-text-primary">Recommended</span>
+                  <span className="type-label pill border border-border-strong bg-bg-raised py-0.5 [--pill-h:26px] [--pill-x:10px] text-text-primary">Recommended</span>
                 )}
                 {draft && <DraftTag />}
               </div>

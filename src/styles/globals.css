@@ -3,6 +3,10 @@
 @import "./motion.css";
 @import "./platform.css";
 
+/* `pressed && !pill` in the chips reads to Tailwind as the class !pill: without this it writes a second, !important
+   copy of the pill utility that nothing uses (D-129). */
+@source not inline("!pill");
+
 /* Light mode, as the tokens decide it: only when the user's switch sets data-theme="light" on <html>; the device's
    setting is ignored (D-112). Used where a token can't switch on its own, such as the two-colour logo files:
    class="light:hidden". */
@@ -50,6 +54,48 @@
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
+}
+
+/* Pills (D-129, after the optical-alignment walk-through Chime sent, 28 Nov). A pill sets its height --pill-h and the
+   side padding Figma draws, --pill-x, as if its ends were square. A round end takes room from what sits beside it:
+   - Text against a round end gets the curve's area back, r × (1 − π/4) with r = h / 2 (about 4 px on a 40 px chip),
+     so the space beside the word looks like the padding Figma drew, not less.
+   - An icon against a round end (pill-icon-start, pill-icon-end; --pill-icon is its size) sits concentric in it: the
+     same space above, below and beside it, (h − icon) / 2 from the outside, less the border (--pill-b).
+   - The gap from that icon to the text is at least that space, and at least the side padding less the text box's
+     slack above the capitals, max(inset, x − (1lh − 1cap) / 2), so the word doesn't crowd the icon. */
+/* A pill's inputs don't inherit, so a pill inside another never picks up its parent's icon ends or border. */
+@property --pill-start { syntax: "*"; inherits: false; }
+@property --pill-end { syntax: "*"; inherits: false; }
+@property --pill-icon { syntax: "*"; inherits: false; }
+@property --pill-icon-end { syntax: "*"; inherits: false; }
+@property --pill-b { syntax: "*"; inherits: false; }
+@utility pill {
+  border-radius: calc(infinity * 1px);
+  /* h / 2 × (1 − π/4) = h × 0.1073. Without round() (Chrome before 125) the padding would be dropped altogether, so
+     the unrounded value comes first; where round() works it is a whole pixel, keeping edges on the pixel grid. */
+  --pill-edge: calc(var(--pill-h) * 0.1073);
+  --pill-text: calc(var(--pill-x) + var(--pill-edge));
+  --pill-inset: calc((var(--pill-h) - var(--pill-icon, 0px)) / 2);
+  /* Without the cap unit (Safari before 17.2) the gap would fall to 0, so it falls back to the icon's inset. */
+  --pill-icon-gap: var(--pill-inset);
+  padding-inline-start: var(--pill-start, var(--pill-text));
+  padding-inline-end: var(--pill-end, var(--pill-text));
+  @supports (width: round(1.5px, 1px)) {
+    --pill-edge: round(calc(var(--pill-h) * 0.1073), 1px);
+  }
+  @supports (width: calc(1lh - 1cap)) {
+    --pill-icon-gap: max(var(--pill-inset), var(--pill-x) - (1lh - 1cap) / 2);
+  }
+}
+@utility pill-icon-start {
+  --pill-start: calc(var(--pill-inset) - var(--pill-b, 0px));
+  gap: var(--pill-icon-gap);
+}
+/* --pill-icon-end sizes an end icon that differs from the start one (Submit's PlayStyle chip: 26 px art, 18 px tick). */
+@utility pill-icon-end {
+  --pill-end: calc((var(--pill-h) - var(--pill-icon-end, var(--pill-icon, 0px))) / 2 - var(--pill-b, 0px));
+  gap: var(--pill-icon-gap);
 }
 
 /* Makes a small control's tap area at least the touch-target token (44 px on touch screens) without moving

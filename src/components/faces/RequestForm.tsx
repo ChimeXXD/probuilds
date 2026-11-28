@@ -99,7 +99,7 @@ export function RequestForm({
                 aria-pressed={voted}
                 aria-label={`Vote for ${match.name}`}
                 onClick={() => onVote(match)}
-                className={`type-button-md flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-accent-fill pr-3.5 pl-3 text-accent-on-fill hover:bg-accent-fill-hover light:ring-1 light:ring-accent-on-fill light:ring-inset ${STATE_TRANSITION} ${PRESS}`}
+                className={`type-button-md flex h-11 shrink-0 items-center pill pill-icon-start bg-accent-fill text-accent-on-fill [--pill-h:44px] [--pill-x:14px] [--pill-icon:18px] hover:bg-accent-fill-hover light:ring-1 light:ring-accent-on-fill light:ring-inset ${STATE_TRANSITION} ${PRESS}`}
               >
                 <Icon name="chevron-up" size={18} />
                 Vote

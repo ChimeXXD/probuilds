@@ -6,7 +6,7 @@ import { PRESS, STATE_TRANSITION } from "./interaction";
 // in Label/Caption: muted when off, on-fill when selected. In a PillRow the row's sliding pill draws the selected
 // look (`pill`), and FilterChipGhost is the chip as the pill shows it. Picked and unpicked chips are the same size
 // (a transparent border on the picked one), as Figma's inside strokes are, so the pill's copy lines up.
-const SHAPE = "type-label inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border px-4 whitespace-nowrap";
+const SHAPE = "type-label inline-flex h-10 shrink-0 items-center justify-center gap-2 pill border whitespace-nowrap [--pill-h:40px] [--pill-x:16px]";
 const CHIP = `${SHAPE} tap-target touch-manipulation select-none [-webkit-tap-highlight-color:transparent] ${STATE_TRANSITION} ${PRESS}`;
 const CHIP_ON = "border-transparent bg-accent-fill text-accent-on-fill light:ring-1 light:ring-accent-on-fill light:ring-inset";
 // Hover (D-121 (1)): the surface's faint fill and the hovered border. Under the pill, the picked chip draws unpicked;
