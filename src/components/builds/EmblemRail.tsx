@@ -9,8 +9,9 @@ import { RubberDock } from "./RubberDock";
 
 // Figma "Emblem rail" (241:573 / 279:1538 / 276:1078): the 13 archetypes grouped Keeper, Defender, Midfielder,
 // Forward (D-57), each group over a hairline label. Phone: 56 px emblems 10 px apart, groups 28 px apart, the row
-// scrolls sideways and keeps the picked one centred, as Figma's phone frame shows Finisher (half a row of padding
-// at each end lets the first and last centre too). Tablet (48 px, 6 apart) and desktop (64 px, 24 apart) show all
+// scrolls sideways and keeps the picked one centred, as Figma's phone frame shows Finisher. The row's ends sit on the
+// page's 20 px gutter, so near either end the scroll stops there and the first emblem lines up with the heading
+// (Chime, 28 Nov: half a row of padding left Keeper floating mid-screen). Tablet (48 px, 6 apart) and desktop (64 px, 24 apart) show all
 // 13 across the content width, the groups sharing the rest (D-59). The picked emblem is raised with a 2.5 px lime
 // ring (plus a thin dark ring in light mode, D-37), and its group's label turns primary. The ring is the Rubber
 // dock (RubberDock.tsx): one shape that stretches from the old emblem to the new one; the button draws its own ring
@@ -39,7 +40,7 @@ export function EmblemRail({
   const row = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
-  // Keep the picked emblem centred in the phone's scrolling row (a no-op when all 13 fit).
+  // Keep the picked emblem centred in the phone's scrolling row, as far as the row's ends allow (a no-op when all 13 fit).
   useEffect(() => {
     const row = rail.current;
     const button = row?.querySelector<HTMLElement>(`[data-testid="emblem-${selectedId}"]`);
@@ -56,7 +57,7 @@ export function EmblemRail({
       ref={rail}
       className="relative overflow-x-auto pt-2 pb-2.5 rail tablet:overflow-visible tablet:px-10 tablet:pb-4 desktop:mx-auto desktop:max-w-(--layout-content-max) desktop:px-0"
     >
-      <div ref={row} className="group/rail relative flex w-max gap-7 px-[calc(50%-28px)] tablet:w-full tablet:justify-between tablet:gap-0 tablet:px-0">
+      <div ref={row} className="group/rail relative flex w-max gap-7 px-5 tablet:w-full tablet:justify-between tablet:gap-0 tablet:px-0">
         <RubberDock rail={row} selector={`[data-testid="emblem-${selectedId}"]`} still={still} />
         {/* The archetype's name over the emblem under a mouse (Morph tooltip, #24). */}
         <MorphTooltip container={row} />

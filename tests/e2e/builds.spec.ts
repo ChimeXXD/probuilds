@@ -35,12 +35,21 @@ test("builds: a link with #target opens on Target, and the rail scrolls it into 
   await expect(page.getByRole("link", { name: "See Target builds" })).toBeVisible();
 });
 
-test("builds: on Figma's 393 px phone the picked emblem sits where 241:556 draws it, and every archetype has its specializations", async ({ page }) => {
+test("builds: on a 393 px phone a picked emblem mid-row is centred and the row's ends sit on the gutter, and every archetype has its specializations", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto("/builds#maestro");
+  await expect(page.getByTestId("emblem-maestro")).toHaveAttribute("aria-pressed", "true");
+  // Centred: half of 393 less half of 56 is 168.5, and the scroll rounds down to a whole pixel, so it sits at 169 as
+  // Figma 241:556 draws its picked emblem.
+  await expect.poll(async () => (await page.getByTestId("emblem-maestro").boundingBox())?.x).toBe(169);
+  // Near the ends the scroll stops at the 20 px gutter: the first emblem lines up with the heading, the last with the
+  // right margin (Chime, 28 Nov: Keeper used to float mid-screen).
+  await page.goto("/builds#shot-stopper");
+  const heading = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+  await expect.poll(async () => (await page.getByTestId("emblem-shot-stopper").boundingBox())?.x).toBe(heading.x);
+  await page.goto("/builds#target");
+  await expect.poll(async () => { const b = (await page.getByTestId("emblem-target").boundingBox())!; return b.x + b.width; }).toBe(393 - 20);
   await page.goto("/builds#finisher");
-  await expect(page.getByTestId("emblem-finisher")).toHaveAttribute("aria-pressed", "true");
-  // The centred box sits at 168.5 (half of 393 less half of 56); Chrome paints it from 169 at 1x, as Figma draws it.
-  await expect.poll(async () => (await page.getByTestId("emblem-finisher").boundingBox())?.x).toBe(168.5);
   await page.getByTestId("emblem-spark").click();
   await expect(page.getByTestId("specialization").filter({ visible: true }).first()).toContainText("Spark+");
 });
