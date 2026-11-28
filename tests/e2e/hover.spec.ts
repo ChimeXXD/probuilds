@@ -92,7 +92,7 @@ test.describe("preview: cards and tiles", () => {
     await hoverChanges(page, page.getByTestId("search-field"), "border-color");
     // The arrow in "Request a face" nudges towards where it goes.
     const button = page.getByTestId("request-face-link");
-    await hoverChanges(page, button.locator("span:has(> .icon-mask)"), "translate", button);
+    await hoverChanges(page, button.locator("span:has(> .icon)"), "translate", button);
   });
 });
 

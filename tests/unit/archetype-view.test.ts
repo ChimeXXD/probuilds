@@ -37,7 +37,7 @@ describe("ArchetypeBuildsView", () => {
 
   it("shows the archetype's emblem, named by the archetype (D-106)", () => {
     expect(spark).toMatch(/data-testid="archetype-emblem"[^>]*role="img"[^>]*aria-label="Spark"|role="img"[^>]*aria-label="Spark"[^>]*data-testid="archetype-emblem"/);
-    expect(spark).toContain("/art/archetypes/spark.svg");
+    expect(spark).toContain("/art/archetypes/sprite.svg#spark");
   });
 
   it("shows the draft build as a card linking to its page, values as written", () => {

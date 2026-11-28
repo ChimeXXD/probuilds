@@ -55,7 +55,7 @@ test.describe("on a computer with a mouse", () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto("/builds#finisher");
     const see = page.getByTestId("see-builds").filter({ visible: true });
-    const arrow = see.locator("span[aria-hidden]").first();
+    const arrow = see.locator("svg[aria-hidden]").first();
     const x = async () => (await arrow.boundingBox())!.x;
     const rest = await x();
     await see.hover();

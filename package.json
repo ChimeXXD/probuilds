@@ -17,7 +17,8 @@
     "test:e2e:preview": "PROBUILDS_DRAFTS=1 playwright test",
     "validate:content": "node scripts/validate-content.mjs",
     "budget": "node scripts/check-budget.mjs",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "sprites": "node scripts/build-sprites.mjs"
   },
   "dependencies": {
     "html-to-image": "1.11.13",

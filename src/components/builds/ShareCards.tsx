@@ -86,7 +86,7 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
           )}
           <p className={`${CONDENSED} text-[34px] leading-8 text-text-primary`}>{card.title}</p>
           <div className="flex items-center gap-1.5">
-            <Emblem id={card.archetype.id} className="size-4.5" />
+            <Emblem id={card.archetype.id} className="size-4.5" mask />
             <span className="font-text text-[14px] leading-5 font-medium text-text-secondary">{card.archetypeLine}</span>
           </div>
         </div>

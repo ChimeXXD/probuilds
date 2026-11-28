@@ -24,7 +24,7 @@ describe("BuildsView", () => {
     expect(html).toMatch(/aria-label="Finisher"[^>]*aria-pressed="true"|aria-pressed="true"[^>]*aria-label="Finisher"/);
     // Every slot shows its archetype's emblem (D-106): 13 in the rail, plus the selected Stance card's plate.
     for (const { id } of views) {
-      expect(html).toContain(`/art/archetypes/${id}.svg`);
+      expect(html).toContain(`/art/archetypes/sprite.svg#${id}`);
       expect(existsSync(join(process.cwd(), "public", "art", "archetypes", `${id}.svg`))).toBe(true);
     }
   });
@@ -60,7 +60,7 @@ describe("BuildsView", () => {
     expect(see).toContain('href="/builds/finisher"');
     expect(see).toContain("See Finisher builds");
     expect(see).toContain("bg-accent-fill");
-    expect(see).toContain("/icons/arrow-right.svg");
+    expect(see).toContain("/icons/sprite.svg#arrow-right");
     expect(html).toContain("Pro Clubs HQ");
   });
 
