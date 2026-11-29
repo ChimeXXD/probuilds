@@ -248,7 +248,7 @@
   ],
   "turn": {
     "folder": "faces/cristiano-ronaldo-2008/turn",
-    "frames": 72,
+    "frames": 60,
     "by": "Chime"
   },
   "embeds": [
@@ -307,6 +307,11 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Chime's own 360° turn from their console: 72 frames spaced by how far the head moved, framed like the library (D-126), the game's level bar and Customize button taken out. The picture is now frame 01 of that turn, Chime's capture, in place of the Figma stand-in (D-124 (2), D-131)."
+    },
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Turn re-cut (D-132): 60 frames at even 6° steps between the front, the two exact profiles and the straight back, the head kept centred through the turn, and turning the same way as the other faces."
     }
   ],
   "createdAt": "2026-11-19",

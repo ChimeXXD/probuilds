@@ -50,15 +50,15 @@ test("LeBron: the tutorial stays CodeName Max's while the turn is JaxStash's, ea
   await expect(credit).toHaveText(/^Tutorial by CodeName Max\s*360° turn from JaxStash.s video$/);
 });
 
-// Chime's own turns (D-131): 72 frames, a full turn still a 288 px drag (4 px a frame), and no video to credit.
+// Chime's own turns (D-131, D-132): 60 frames, a full turn still a 288 px drag (4.8 px a frame), and no video to credit.
 for (const slug of ["cristiano-ronaldo-2008", "michael-jackson"]) {
-  test(`${slug}: Chime's own 72-frame turn, credited to no video`, async ({ page }) => {
+  test(`${slug}: Chime's own 60-frame turn, credited to no video`, async ({ page }) => {
     await page.goto(`/faces/${slug}`);
     const img = page.getByTestId("face-picture-hero").locator("img");
     await expect(img).toHaveAttribute("src", `/faces/${slug}-1.webp`);
     await drag(page, 80);
-    // 80 px is 20 frames of 4 px on from the front (frame 01): frame 21 once the head settles.
-    await expect(img).toHaveAttribute("src", `/faces/${slug}/turn/21.webp`);
+    // 80 px is 16.7 frames of 4.8 px on from the front (frame 01): it settles on the nearest, 17 on, frame 18.
+    await expect(img).toHaveAttribute("src", `/faces/${slug}/turn/18.webp`);
     await expect(page.getByTestId("turn-credit")).toHaveCount(0);
   });
 }
@@ -73,7 +73,7 @@ test("smooth: once decoded the frames draw on a canvas, blending between frames 
   const y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width / 2, y);
   await page.mouse.down();
-  // Half a frame (2 px of 4): the canvas changes although no whole frame was reached, and the <img> keeps frame 01.
+  // Half a frame (2 px of 4.8): the canvas changes although no whole frame was reached, and the <img> keeps frame 01.
   const before = await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
   await page.mouse.move(box.x + box.width / 2 + 2, y);
   await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).not.toBe(before);
