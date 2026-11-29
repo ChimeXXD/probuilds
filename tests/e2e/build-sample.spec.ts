@@ -99,11 +99,13 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
   // Sets its own viewports, so one project is enough.
   test.skip(testInfo.project.name !== "phone-390", "viewport-independent of the project");
   // Figma's target rows are 20.3 px and its PlayStyles+ list 36 px on phone and tablet (36.8 on desktop); rounding
-  // them moved everything below by up to a pixel. Tablet and desktop keep Figma's place for the heading. On phone the
-  // header no longer matches Figma's frame by design (D-115 left out the sample's credit, D-134 (5) its "Played for one
-  // match" line and moved Share under the build), and what sits above the heading wraps differently on Linux (CI) and
-  // macOS, so there the check is Figma's spacing: 48 px under the PlayStyles list (40 from tablet).
-  for (const [width, y, gap] of [[393, null, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
+  // them moved everything below by up to a pixel. Phone is 24 px above Figma's place since D-134 (5) (no "Played for
+  // one match" line under an unchecked build). The places are macOS text metrics, as Figma's and Safari's are: Linux
+  // (CI, which runs this preview suite since D-134 (4)) sets the same text a few pixels taller, 4 px at 834 and 24 at
+  // 393. So the places are checked on macOS, and Figma's spacing everywhere: 48 px under the PlayStyles list on phone,
+  // 40 from tablet.
+  const mac = process.platform === "darwin";
+  for (const [width, y, gap] of [[393, 1674.13, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
     await page.addStyleTag({ content: "[data-testid=preview-bar]{display:none!important}" });
@@ -117,6 +119,6 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
       return [el.getBoundingClientRect().top + scrollY, block!.previousElementSibling!.getBoundingClientRect().bottom + scrollY];
     });
     expect(Math.abs(top - above - gap), `${width}: gap ${top - above}`).toBeLessThan(0.5);
-    if (y !== null) expect(Math.abs(top - y), `${width}: ${top}`).toBeLessThan(0.5);
+    if (mac) expect(Math.abs(top - y), `${width}: ${top}`).toBeLessThan(0.5);
   }
 });
