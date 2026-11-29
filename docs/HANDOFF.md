@@ -1,5 +1,29 @@
 # Handoff: read this first when you pick the project back up
 
+## Latest: Sat 28 – Sun 29 Nov 2026. Demo values, iPhone blink, pills, seven skill reviews, smooth 360 turns (D-124 to D-133)
+
+Nothing is running. `main` = `preview` = 59699b4; the preview is deployed. Details per commit in PROGRESS.
+
+**Done, in order:**
+- **D-126** (7418e02): drafts on the preview show demo values, never "PLACEHOLDER" (`src/lib/content/demo.ts`; files keep PLACEHOLDER); share card back rows on one line; turn faces share one framing.
+- **D-127** (2ff5482): Builds emblem rail starts and ends on the 20 px gutter on a phone.
+- **D-128** (9e0b039): icons and emblems are inline SVG from two sprites (`npm run sprites`, `scripts/build-sprites.mjs`), not CSS masks, which blanked on iPhones during page changes. Share card emblem and the spinner/404 art stay masks.
+- **D-129** (b28d685): pills optically padded at their round ends (`pill`, `pill-icon-start`, `pill-icon-end` in globals.css), from a video Chime sent. Rectangular buttons unchanged; the season chip and Submit's small chips keep Figma's widths.
+- **Seven design skills installed** in `~/.claude/skills/` (thinkui-anti-slop, anti-ui-slop, design-taste-frontend, web-design-guidelines, impeccable, make-interfaces-feel-better; emil-design-eng was already there). Each audited the product read-only; clear fixes went in at 3982f0e (Submit chips back on one line, keyboard opens sheets/flip/search without motion per D-120 (2), star keys, turning chevrons, Draft tags on Home's changes, styled live Home placeholder, heading text-wrap, nav scroll padding). ThinkUI's and UIZZE's paid reference servers were not connected.
+- **D-130** (5b255e5): the Faces library's "Missing a face?" tile is gone; "Who should we make next?" is the way to ask.
+- **D-131** (5fcfcad): smooth turntable (decoded frames drawn on a canvas, blending the two frames either side; 288 px per full turn; frames load when the picture is on screen, at first touch under Save-Data); share card flip hides the turned-away side by opacity at the midpoint (iOS mirrored flash); 2008 Ronaldo and Michael Jackson turn with **Chime's own console clips** under `public/faces/<slug>/turn/` (pictures `faces/<slug>-1.webp`), credited to Chime; demo note now credits CodeName Max and JaxStash.
+- **D-132, D-133** (396c99f, 59699b4): both turns re-cut at 60 even 6° steps between hand-checked front/profile/back frames, head centred through the turn; Ronaldo from his clip's first turn, starting at the measured straight-on frame (eyes' midpoint within 3 px of ear-to-ear middle), centred on eyes and ears, the backdrop's dark left wall recoloured. Method and frame numbers in `docs/turn-sources.md`; scratch scripts were in the session scratchpad (cut10.py with anchors), not in the repo.
+
+**Budget:** Home is at **234.995 KB of 235**. Anything added to the shared CSS or the live Home fails the gate. Asked Chime whether to raise it (240?); no answer yet.
+
+**Open for Chime:**
+1. Raise Home's page budget, or keep trimming.
+2. From the skill reviews (would change Figma, need wording, or reopen a decision): lime buttons have no edge in light mode (O-23); dark-mode input border 2.66:1 (under 3:1); PlayStyle+ badges faint in light mode; light-mode surface and raised both white; "Meta pick" on Home's Maestro/Boss archetype cards with no build (D-34); card titles the same size as section headings; skip link wording; empty/error states (Changelog "Site" filter, archetype with no builds, search no results, Request load failure); one Season 3 notice wording; share card 11 px footer; off-scale radii.
+3. Check on the iPhone (L-01): the share card flip (no mirrored flash), the 360 turns (smoothness, ~96 MB of decoded frames per face page), icons not blinking on page changes.
+4. Figma still shows the old pill padding, the Missing a face tile and the stand-in pictures for Ronaldo and Michael Jackson.
+
+**Next:** Chime's answers above; the iPhone pass; then whatever Chime picks from the review list. Memory: Chime closes Dia/Brave when the proof gate refuses a build for memory.
+
 ## Latest: Sat 28 Nov 2026 (later). Chime's review fixes merged (D-121, D-122)
 
 Everything from Chime's video review is on main and the preview (see PROGRESS). Budget is tight: Home is 233.8 of 235 KB; check `npm run budget` before adding anything to every page.

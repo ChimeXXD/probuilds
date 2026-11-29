@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Demo values, iPhone fixes, pills, skill reviews, smooth turns (Sat 28 – Sun 29 Nov 2026)
+
+- **Chime:** stop showing PLACEHOLDER (demo values) and fix the share card's back; align the archetype rail; the screen blinks between pages; apply an optical-alignment video to buttons and pills; install seven anti-slop skills and use each on the product; remove the Missing a face tile; fix the share card flip glitch, add Ronaldo's and Michael Jackson's 360 from their own clips, make turns smooth; then Ronaldo "buggy and not aligned", "still not centered… looking towards the right".
+- **Commits:** 7418e02 (D-126), 2ff5482 (D-127), 9e0b039 (D-128), b28d685 (D-129), 3982f0e (skill-review fixes), 5b255e5 (D-130), 5fcfcad (D-131), 396c99f (D-132), 59699b4 (D-133). Each passed the full gate; each pushed to main and preview.
+- **Checks:** 497 unit; 651 preview e2e at the last full run (5fcfcad), then the face, Faces, Home and turn specs after the re-cuts. Every changed screen screenshotted; both turns dragged through a full turn on the built site at every 30°; Ronaldo's front measured straight (eyes and ear-to-ear middle both at 264 of 520).
+- **Tests changed (flagged to Chime):** six view tests load content without demo values; icon tests point at the sprites; Home tests expect the Draft tag; Faces tests expect no tile and Chime's own pictures for two faces; turn tests expect 60 frames.
+- **Mistakes caught late:** D-129 wrapped Submit's group chips (found by two skill reviews, fixed in 3982f0e); Ronaldo's first cut was uneven, drifted and turned the wrong way (shown before checking every frame; memory note updated).
+- **Not verified:** Chime's iPhone (flip, turns, blink), and decoded-frame memory on iOS. **Next:** see HANDOFF "Open for Chime".
+
 ## Chime's review fixes (D-121, D-122), Sat 28 Nov 2026
 
 - **Chime (video review):** no hover states anywhere; a white line on the emblem rail; arrows and rail should move the cards like a drag; tapping the card should open the builds; drop the Mastery and AP cost tiles; the See builds button looked off; every PlayStyle should explain itself (like FUT.GG); nothing instant; Submit should hold Request a face too; height in feet first.
