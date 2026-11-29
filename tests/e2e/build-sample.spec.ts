@@ -30,7 +30,8 @@ test("sample build: every drawn section shows its values, none as a dash", async
   await expect(page.getByTestId("all-of-it")).toHaveText("All of it at level 55Every step of the build fits, with 126 AP to spare.");
   await expect(main.getByText(/^Targets Ball Control, Composure, Reactions: one at 92, two at 90\./)).toBeVisible();
   await expect(main.getByText("Reached at level 55")).toBeVisible();
-  await expect(main.getByText("Reached from level 50 on the level guide. Counts raw values only.")).toBeVisible();
+  // The guide reaches the specialization's targets first (D-137 (1)).
+  await expect(main.getByText("Reached from level 20 on the level guide. Counts raw values only.")).toBeVisible();
   await expect(main.getByText("Controlled Explosive")).toBeVisible();
   await expect(main.getByRole("listitem").filter({ hasText: "Finishing" })).toContainText("94");
   await expect(main.getByText(/^Draft only: PlayStyle icons are EA's art/)).toBeVisible();
@@ -46,7 +47,8 @@ test("sample build: at level 32 the guide spends all 724 AP, says what's short, 
   await page.getByRole("slider", { name: "Your level" }).fill("32");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
   await expect(level.getByText("AP at level 32: 724 · spent 724 · left 0")).toBeVisible();
-  await expect(page.getByTestId("level-short")).toHaveText("At level 32 you're 569 AP short of this build. Its specialization needs level 50.");
+  // Past level 20 the specialization is unlocked, so the callout says only what's short.
+  await expect(page.getByTestId("level-short")).toHaveText("At level 32 you're 569 AP short of this build.");
   await expect.poll(async () => Number((await finishing.locator(":scope > span").first().textContent())?.match(/\d+/)?.[0])).toBeLessThan(94);
   await level.getByRole("button", { name: "Level up" }).click();
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("33");

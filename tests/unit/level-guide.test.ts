@@ -48,4 +48,16 @@ describe("level guide", () => {
     expect(full.values).toEqual({ Acceleration: 90, Finishing: 80, "Weak Foot": 5, Volleys: 70 });
     expect(full.ap).toBeGreaterThanOrEqual(guide.total);
   });
+
+  // D-137 (1): the specialization's targets first, so it unlocks as early as the AP allows.
+  it("reaches the `first` targets before anything else, saving AP for them, and still never lowers a value", () => {
+    const first = levelGuide(prices, targets, apAtLevel, 55, { Finishing: 70 });
+    const even = levelGuide(prices, targets, apAtLevel, 55);
+    const at = (g: typeof first) => g.steps.find((s) => s.values.Finishing! >= 70)!.level;
+    expect(at(first)).toBeLessThanOrEqual(at(even));
+    // Level 1's 100 AP: all of it toward Finishing 70 (20 points at 3 AP, 60 AP), then the rest climbs together.
+    expect(first.steps[0]!.values.Finishing).toBe(70);
+    for (let i = 1; i < first.steps.length; i++) for (const n of Object.keys(targets)) expect(first.steps[i]!.values[n]).toBeGreaterThanOrEqual(first.steps[i - 1]!.values[n]!);
+    expect(first.total).toBe(even.total);
+  });
 });

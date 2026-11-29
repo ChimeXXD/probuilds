@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Chime: "Do your recommendation, not the decisions" (Sun 29 Nov 2026, late, D-137)
+
+- **Settled by recommendation (D-137):** the level guide reaches the specialization's targets first, then climbs evenly (Meta Finisher now unlocks at level 20, was 50); key stats keep scaling (A-18 open); keepers' Long Shots and Volleys stay unpriced and the credit line says so; shared builds get the guide with D-99's storage; held builds stay held; titles stay.
+- **Flaky Request test fixed at the cause:** typing swapped "Ask for … as a new face" and "Request" by reusing one button, so its colours faded for 150 ms (CI caught it mid-fade). The two buttons are keyed apart; checked: the match flips during the test and nothing animates.
+- **Review:** /code-review found 5, fixed 3 (a test that could never fail, the duplicated picker, list wording via Intl.ListFormat); 2 skipped (test order fragility; held AP is D-137 (1) by design).
+- **Checks:** lint, typecheck, unit 513, preview build, affected preview e2e 74 passed; screenshots of a keeper's credit line and Meta Finisher at level 20 (390). **Not verified:** Chime's iPhone.
+
 ## Chime's builds review: level guide 1–55, build names, archetype arrows (Sun 29 Nov 2026, evening, D-136)
 
 - **Chime (video):** Faces "rubbish" (redesigned in Chime's other session; untouched here); arrows to the next archetype; build names from the videos, not the creator ("CM Maestro build", "Ibrahimović Target Man build"); the AP section on every build, every level 1–55, attributes moving with the level, animated; read prices from Pro Clubs HQ ("break the rule"; D-136 supersedes rule 9 for prices).

@@ -77,7 +77,7 @@ const knobX = (page: Page) =>
     return (r.left + r.width / 2 - track.left) / track.width;
   });
 
-test("exposure slider: a tick for every level and a taller one at the specialization (level 50)", async ({ page }) => {
+test("exposure slider: a tick for every level and a taller one at the specialization (level 20)", async ({ page }) => {
   await page.goto(URL);
   // The moving knob never widens the page (a transformed box counts towards the scroll area).
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
@@ -92,8 +92,8 @@ test("exposure slider: a tick for every level and a taller one at the specializa
   expect(ticks).toHaveLength(55);
   ticks.forEach((tick, i) => expect(tick.x).toBeCloseTo((i + 1) / 55, 3));
   expect(ticks.every((tick) => tick.w === 1)).toBe(true);
-  // Only the specialization's tick (level 50) is taller.
-  expect(ticks.filter((tick) => tick.special).map((tick) => [ticks.indexOf(tick) + 1, tick.h])).toEqual([[50, 8]]);
+  // Only the specialization's tick is taller: level 20, where the guide reaches its targets first (D-137 (1)).
+  expect(ticks.filter((tick) => tick.special).map((tick) => [ticks.indexOf(tick) + 1, tick.h])).toEqual([[20, 8]]);
   expect(ticks.filter((tick) => !tick.special).every((tick) => tick.h === 4)).toBe(true);
 });
 

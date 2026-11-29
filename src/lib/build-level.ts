@@ -41,6 +41,8 @@ export interface LevelsView {
   values: { names: string[]; byLevel: number[][] } | null;
   /** Where the prices come from, credited under the switch; null for the sample's figures. */
   pricesFrom: { name: string; url: string } | null;
+  /** Attributes with no confirmed price (keepers' Long Shots and Volleys): shown at the build's value, not counted. */
+  unpriced: string[];
 }
 
 const count = (n: number) => n.toLocaleString("en-US");
@@ -84,7 +86,7 @@ export function levelsView(build: LoadedBuild): LevelsView | null {
           ? null
           : `At level ${l.level} you're ${count(l.apShort)} AP short of this build.${reachedFrom ? ` Its specialization needs level ${reachedFrom}.` : ""}`,
     }));
-  return { states, initial: build.level, max: LEVEL_MAX, specializationAt: reachedFrom ?? null, values: null, pricesFrom: null };
+  return { states, initial: build.level, max: LEVEL_MAX, specializationAt: reachedFrom ?? null, values: null, pricesFrom: null, unpriced: [] };
 }
 
 /**
@@ -108,7 +110,9 @@ export function guideLevelsView(
   }
   if (typeof build.skillMoves === "number") targets["Skill Moves"] = build.skillMoves;
   if (typeof build.weakFoot === "number") targets["Weak Foot"] = build.weakFoot;
-  const guide = levelGuide(table, targets, apAtLevel, LEVEL_MAX);
+  // The specialization's targets first (D-137 (1)), where the page knows them.
+  const first = Object.fromEntries(goal.flatMap((t) => (t.target === null ? [] : [[t.attribute, t.target]])));
+  const guide = levelGuide(table, targets, apAtLevel, LEVEL_MAX, first);
   // A value past the archetype's cap (or a star with no price) can't be bought at any level: no guide, not "∞ AP short".
   if (!Number.isFinite(guide.total)) return null;
   const names = Object.keys(guide.steps[0]?.values ?? {});
@@ -135,6 +139,7 @@ export function guideLevelsView(
     specializationAt: unlockAt,
     values: { names, byLevel: guide.steps.map((s) => names.map((n) => s.values[n]!)) },
     pricesFrom: { name: prices.source.name, url: prices.source.url },
+    unpriced: guide.unpriced,
   };
 }
 

@@ -3,8 +3,8 @@
 // Every attribute climbs towards the build together: each point the AP buys goes to whatever is furthest behind, as a
 // share of its own way from the archetype's starting value to the build's value, so the whole build grows as the
 // level does. Each level spends only what it adds, on top of the level below, so no value ever drops as the level
-// rises (a Pro can't un-spend). Star ratings (skill moves, weak foot) are bought the same way. TODO(Chime): D-43 spends in "the order the build was made"; no
-// creator's video gives that order, so this even climb stands in until one is chosen.
+// rises (a Pro can't un-spend). Star ratings (skill moves, weak foot) are bought the same way. The specialization's
+// unlock targets come first (`first`, D-137 (1)); D-43's "order the build was made" has no source in any video.
 
 export interface PriceBand {
   /** Each point raised to a value from `from` to `to` (the value after the point) costs `ap`. */
@@ -75,8 +75,17 @@ export interface Guide {
 /**
  * The guide for a build: `targets` are its raw values (attributes, plus "Skill Moves" and "Weak Foot" stars), `apAt`
  * the AP a level gives. Values never fall below the starting value or rise above the build's.
+ * `first`: values to reach before anything else, the specialization's unlock targets (D-137 (1)): its PlayStyle+ is
+ * the biggest single gain on the way, so the guide unlocks it as early as the AP allows. Until they're met, a level
+ * whose AP can't buy the next of those points keeps it (left over) rather than spending it elsewhere.
  */
-export function levelGuide(prices: ArchetypePrices, targets: Record<string, number>, apAt: (level: number) => number, levels = 55): Guide {
+export function levelGuide(
+  prices: ArchetypePrices,
+  targets: Record<string, number>,
+  apAt: (level: number) => number,
+  levels = 55,
+  first: Record<string, number> = {},
+): Guide {
   const items: Item[] = [];
   const unpriced: string[] = [];
   for (const [name, target] of Object.entries(targets)) {
@@ -95,23 +104,33 @@ export function levelGuide(prices: ArchetypePrices, targets: Record<string, numb
   }
   const total = items.reduce((sum, it) => sum + costBetween(it.price, it.start, it.target), 0);
   const now = items.map((it) => it.start);
+  const tops = items.map((it) => it.target);
+  const goals = items.map((it) => Math.min(first[it.name] ?? -Infinity, it.target));
   let spent = 0;
+  let ap = 0;
+  /** The item furthest behind on its way from its start to `to`, whose next point fits in the AP left; -1 if none. */
+  const furthestBehind = (to: number[]) => {
+    let pick = -1;
+    let behind = Infinity;
+    items.forEach((it, i) => {
+      const value = now[i]!;
+      if (value >= to[i]! || spent + it.price(value + 1) > ap) return;
+      const share = (value - it.start) / Math.max(to[i]! - it.start, 1);
+      if (share < behind) {
+        behind = share;
+        pick = i;
+      }
+    });
+    return pick;
+  };
   const steps: GuideStep[] = [];
   for (let level = 1; level <= levels; level++) {
-    const ap = apAt(level);
-    // Single points, furthest-behind first, while one still fits in this level's AP.
+    ap = apAt(level);
+    // Single points, furthest-behind first, while one still fits in this level's AP; the `first` targets before the rest.
     for (;;) {
-      let pick = -1;
-      let behind = Infinity;
-      items.forEach((it, i) => {
-        const value = now[i]!;
-        if (value >= it.target || spent + it.price(value + 1) > ap) return;
-        const share = (value - it.start) / (it.target - it.start);
-        if (share < behind) {
-          behind = share;
-          pick = i;
-        }
-      });
+      // The first targets still unmet, furthest from theirs first; if the next of those doesn't fit, the AP waits for it.
+      const waiting = items.some((_, i) => now[i]! < goals[i]!);
+      const pick = furthestBehind(waiting ? goals : tops);
       if (pick === -1) break;
       spent += items[pick]!.price(now[pick]! + 1);
       now[pick]! += 1;

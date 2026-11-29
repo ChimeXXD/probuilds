@@ -128,7 +128,9 @@ export function RequestForm({
               </button>
             </div>
           </div>
-          <button type="submit" className={buttonClass("secondary", "w-full", "large", "surface")}>
+          {/* Keyed apart from "Request" below: typing swaps one for the other, so it must swap at once, not fade
+              between the two buttons' colours (keyboard changes don't animate, D-120 (2)). */}
+          <button key="ask" type="submit" className={buttonClass("secondary", "w-full", "large", "surface")}>
             {`Ask for “${typed}” as a new face`}
           </button>
         </>
@@ -145,6 +147,7 @@ export function RequestForm({
             <p className="type-caption text-text-muted">If someone asked already, you&apos;ll see it here and can vote instead.</p>
           )}
           <button
+            key="request"
             type="submit"
             aria-busy={state.kind === "sending" || undefined}
             disabled={state.kind === "sending"}

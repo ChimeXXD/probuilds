@@ -160,6 +160,8 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
             {`${levels.pricesFrom.name}'s prices`}
           </a>
           {" · raw values"}
+          {/* Not counted in the AP figures, so said (D-137 (3)): a price that isn't confirmed isn't guessed. */}
+          {levels.unpriced.length > 0 && ` · ${new Intl.ListFormat("en", { type: "conjunction" }).format(levels.unpriced)} not priced yet, so not counted`}
         </p>
       )}
       {state.callout && (
