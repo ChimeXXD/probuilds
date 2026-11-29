@@ -49,10 +49,8 @@ export default function AboutPage() {
               className={`type-label group/q -mx-3 flex cursor-pointer list-none items-center gap-3 rounded-sm px-3 py-4 text-text-primary hover:bg-hover-fill-page [&::-webkit-details-marker]:hidden ${STATE_TRANSITION}`}
             >
               <span className="flex-1">{q}</span>
-              <span className={`hidden text-text-secondary group-open:inline-flex group-hover/q:text-text-primary ${STATE_TRANSITION}`}>
-                <Icon name="chevron-up" size={22} />
-              </span>
-              <span className={`inline-flex text-text-secondary group-open:hidden group-hover/q:text-text-primary ${STATE_TRANSITION}`}>
+              {/* One chevron that turns up as the answer opens (DESIGN.md), not two icons swapped. */}
+              <span className="inline-flex text-text-secondary group-hover/q:text-text-primary transition-[color,rotate] duration-(--dur-fast) ease-(--ease-out) group-open:rotate-180 motion-reduce:transition-[color]">
                 <Icon name="chevron-down" size={22} />
               </span>
             </summary>

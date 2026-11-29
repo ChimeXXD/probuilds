@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FaceCard } from "@/components/faces/FaceCard";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { BuildPreviewCard } from "@/components/ui/BuildPreviewCard";
+import { DraftTag } from "@/components/ui/DraftTag";
 import { PRESS, PRESS_CARD, STATE_TRANSITION, TEXT_LINK } from "@/components/ui/interaction";
 import { NEXT_SEASON } from "@/lib/changelog";
 import type { HomeView as View } from "@/lib/home";
@@ -39,7 +40,7 @@ export function HomeView({ view }: { view: View }) {
         </ul>
         <ul className="hidden grid-cols-4 gap-6 tablet:grid">
           {view.faces.map((face, i) => (
-            <FaceCard key={face.id} card={face} place={i + 1} />
+            <FaceCard key={face.id} card={face} place={i + 1} heading="h3" />
           ))}
         </ul>
       </Section>
@@ -92,7 +93,10 @@ export function HomeView({ view }: { view: View }) {
         <ul className="flex flex-col rounded-lg bg-bg-surface">
           {view.changes.map((c) => (
             <li key={c.id} className="flex flex-col gap-0.5 border-b border-system-divider px-4 py-3 last:border-b-0">
-              <span className="type-caption text-text-muted">{c.line}</span>
+              <span className="flex items-center gap-2">
+                <span className="type-caption text-text-muted">{c.line}</span>
+                {c.draft && <DraftTag />}
+              </span>
               <span className="type-label text-text-primary">{c.title}</span>
             </li>
           ))}

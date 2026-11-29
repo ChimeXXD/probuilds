@@ -64,12 +64,8 @@
      same space above, below and beside it, (h − icon) / 2 from the outside, less the border (--pill-b).
    - The gap from that icon to the text is at least that space, and at least the side padding less the text box's
      slack above the capitals, max(inset, x − (1lh − 1cap) / 2), so the word doesn't crowd the icon. */
-/* A pill's inputs don't inherit, so a pill inside another never picks up its parent's icon ends or border. */
-@property --pill-start { syntax: "*"; inherits: false; }
-@property --pill-end { syntax: "*"; inherits: false; }
-@property --pill-icon { syntax: "*"; inherits: false; }
-@property --pill-icon-end { syntax: "*"; inherits: false; }
-@property --pill-b { syntax: "*"; inherits: false; }
+/* No pill sits inside another: the pill inputs inherit, so nesting one would need them registered as non-inheriting
+   (@property), left out to keep Home under its 235 KB budget. */
 @utility pill {
   border-radius: calc(infinity * 1px);
   /* h / 2 × (1 − π/4) = h × 0.1073. Without round() (Chrome before 125) the padding would be dropped altogether, so
@@ -260,13 +256,25 @@
 
 @layer base {
   /* Greyscale smoothing, as Figma draws text: macOS subpixel smoothing thickens light text on dark pages. */
+  /* scroll-padding-bottom: on a phone the bottom nav covers the foot of the screen, so a control reached by Tab or
+     VoiceOver scrolls clear of it. Set at every width (no media query, for the page budget): wider, it only keeps focus
+     off the bottom edge. */
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-padding-bottom: var(--spacing-nav-clear);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
+
+  /* Headings break into even lines (the skills review, 29 Nov). */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
 }

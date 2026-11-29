@@ -13,7 +13,7 @@ const STEPS = [
   { title: "It goes live, credited to you", text: "Listed under its archetype with your name on the card" },
 ];
 
-export function SentForListing({ onShare, onAnother }: { onShare: (from: HTMLElement) => void; onAnother: () => void }) {
+export function SentForListing({ onShare, onAnother }: { onShare: (from: HTMLElement, byKey: boolean) => void; onAnother: () => void }) {
   return (
     <div data-testid="sent-for-listing" className="flex flex-col tablet:flex-row tablet:items-start tablet:gap-8 desktop:gap-24">
       <div className="contents tablet:flex tablet:w-90.5 tablet:shrink-0 tablet:flex-col desktop:w-146">
@@ -25,7 +25,7 @@ export function SentForListing({ onShare, onAnother }: { onShare: (from: HTMLEle
         </h1>
         <p className="type-body-lg pt-2 text-text-secondary">Chime plays your build in game before it&apos;s listed. Your card stays yours to share, marked “Not yet checked in game”.</p>
         <div className="order-last flex flex-col gap-3 pt-6 tablet:order-none tablet:flex-row tablet:pt-7">
-          <button type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full tablet:min-w-0 tablet:flex-1 tablet:px-0")} onClick={(e) => onShare(e.currentTarget)}>
+          <button type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full tablet:min-w-0 tablet:flex-1 tablet:px-0")} onClick={(e) => onShare(e.currentTarget, e.detail === 0)}>
             <ButtonLabel icon="share" iconSide="left">
               Share card
             </ButtonLabel>

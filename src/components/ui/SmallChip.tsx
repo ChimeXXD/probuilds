@@ -3,11 +3,12 @@
 // In a PillRow the row's sliding pill draws the selected look (`pill`) and SmallChipGhost is the chip as the pill
 // shows it. Picked and unpicked chips are the same size (a transparent border on the picked one), as in Figma. The
 // 1 px border sits inside the 12 px side, as Figma's inside stroke does (11 px padding + 1 px border), so a chip is
-// its label + 24 px and Submit's four group chips fit one line at 390 px, as Figma 400:3219 draws them.
+// its label + 24 px and Submit's four group chips fit one line at 390 px, as Figma 400:3219 draws them. With the
+// round ends padded (D-129) the flat side is 8 px, so 8 + the 3 px curve keeps that 11 px and the one line.
 import type { MouseEvent } from "react";
 import { PRESS, STATE_TRANSITION } from "./interaction";
 
-const SHAPE = "type-label inline-flex h-8 shrink-0 items-center pill border whitespace-nowrap [--pill-h:32px] [--pill-x:11px]";
+const SHAPE = "type-label inline-flex h-8 shrink-0 items-center pill border whitespace-nowrap [--pill-h:32px] [--pill-x:8px]";
 
 export function SmallChip({
   label,

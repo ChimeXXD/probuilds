@@ -73,10 +73,11 @@ export function TopSearch() {
   const showPanel = open && groups !== null && query.trim() !== "";
   const listed = showPanel && items.length > 0;
 
-  const openIt = () => {
+  const openIt = (byKey: boolean) => {
     // Render it open and focus it inside the tap: iOS and iPadOS raise the keyboard only for a focus made there.
+    // Opened from the keyboard (a click with detail 0) it widens at once (D-120 (2)).
     flushSync(() => {
-      setInstant(false);
+      setInstant(byKey);
       setOpen(true);
     });
     input.current?.focus();
@@ -129,7 +130,7 @@ export function TopSearch() {
           aria-label="Search"
           aria-expanded={open}
           aria-controls="top-search"
-          onClick={openIt}
+          onClick={(e) => openIt(e.detail === 0)}
           className={`flex size-11 shrink-0 items-center justify-center rounded-sm text-text-primary ${iconButtonClass("page")}`}
         >
           <Icon name="search" size={20} />

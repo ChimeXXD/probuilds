@@ -39,7 +39,8 @@ const SECONDARY = buttonClass("secondary", "whitespace-nowrap max-tablet:px-4", 
 
 export interface ShareSheetHandle {
   /** Opens the sheet; focus goes back to `from` when it closes. */
-  open: (from: HTMLElement | null) => void;
+  /** `byKey`: opened from the keyboard, so the sheet appears at once (D-120 (2)). */
+  open: (from: HTMLElement | null, byKey?: boolean) => void;
 }
 
 /** The page's own address, without a fragment or query: the Build page's link. */
@@ -67,10 +68,15 @@ export const ShareSheet = forwardRef<
   const canShare = useSyncExternalStore(noSubscribe, hasShare, () => false);
 
   useImperativeHandle(ref, () => ({
-    open: (from) => {
+    open: (from, byKey = false) => {
       opener.current = from;
       setCard(0);
-      dialog.current?.showModal();
+      const d = dialog.current;
+      if (d) {
+        if (byKey) d.dataset.instant = "";
+        else delete d.dataset.instant;
+      }
+      d?.showModal();
       setOpen(true);
     },
   }));
@@ -169,7 +175,7 @@ export const ShareSheet = forwardRef<
         }}
         // A click on the backdrop lands on the dialog itself (its content fills it); that closes it.
         onClick={(e) => e.target === dialog.current && close()}
-        className="mt-auto mb-0 w-full max-w-none rounded-t-xl border-0 bg-bg-raised p-0 text-text-primary shadow-elevation-3 transition-[translate,scale,opacity] duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] backdrop:bg-system-backdrop starting:open:translate-y-full tablet:m-auto tablet:w-[616px] tablet:max-w-[calc(100%-48px)] tablet:rounded-xl tablet:ease-out tablet:starting:open:translate-y-0 tablet:starting:open:scale-[0.96] tablet:starting:open:opacity-0 motion-reduce:starting:open:translate-y-0 motion-reduce:starting:open:scale-100 motion-reduce:starting:open:opacity-0"
+        className="mt-auto mb-0 w-full max-w-none rounded-t-xl border-0 bg-bg-raised p-0 text-text-primary shadow-elevation-3 transition-[translate,scale,opacity] duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] backdrop:bg-system-backdrop starting:open:translate-y-full tablet:m-auto tablet:w-[616px] tablet:max-w-[calc(100%-48px)] tablet:rounded-xl tablet:ease-out tablet:starting:open:translate-y-0 tablet:starting:open:scale-[0.96] tablet:starting:open:opacity-0 motion-reduce:starting:open:translate-y-0 motion-reduce:starting:open:scale-100 motion-reduce:starting:open:opacity-0 data-instant:transition-none overscroll-contain"
       >
         <div className="flex flex-col gap-4 px-5 pt-3.5 pb-[calc(46px+env(safe-area-inset-bottom))] tablet:gap-5 tablet:px-7 tablet:pt-6 tablet:pb-7">
           <span aria-hidden="true" className="mx-auto h-1 w-10 rounded-[2px] bg-text-muted tablet:hidden" />

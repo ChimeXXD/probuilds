@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type MouseEvent, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 import { Icon } from "@/components/shell/Icon";
 import { PRESS, STATE_TRANSITION } from "@/components/ui/interaction";
 import { popFrames, starDelays } from "@/lib/submit/motion";
@@ -14,7 +14,8 @@ import { reducedMotion } from "@/lib/motion";
 //   two icons, off and lit, and only the lit one's opacity changes (--dur-fast, ease-out), never its colour.
 // - On a computer (hover and a fine pointer only), hovering a star previews that count: the stars it would light show at
 //   half strength, the lit ones it would turn off dim to half. No preview on touch (a tap would leave it stuck).
-// From the keyboard (Enter or Space on a star) the stars change at once, with no pop. Reduced motion: no pop and no
+// From the keyboard the stars change at once, with no pop. The group is one Tab stop, as a radio group is: the arrow
+// keys move the count (right and up add a star, left and down take one away) and focus follows. Reduced motion: no pop and no
 // wave; the stars fade together.
 const POP = popFrames().map((s) => ({ scale: String(s) }));
 const POP_MS = Math.round(((POP.length - 1) / 120) * 1000);
@@ -26,8 +27,9 @@ export function Stars({ label, value, onChange }: { label: string; value: number
   const [preview, setPreview] = useState<number | null>(null);
   const icons = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const pick = (n: number, e: MouseEvent<HTMLButtonElement>) => {
-    const key = e.detail === 0;
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const pick = (n: number, key: boolean) => {
     const calm = key || reducedMotion();
     setPicked({ value: n, delays: calm ? [null, null, null, null, null] : starDelays(n, value), key });
     setPreview(null);
@@ -55,7 +57,17 @@ export function Stars({ label, value, onChange }: { label: string; value: number
             role="radio"
             aria-checked={n === value}
             aria-label={`${n} ${n === 1 ? "star" : "stars"}`}
-            onClick={(e) => pick(n, e)}
+            ref={(el) => void (buttons.current[n - 1] = el)}
+            tabIndex={n === Math.max(1, value) ? 0 : -1}
+            onClick={(e) => pick(n, e.detail === 0)}
+            onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {
+              const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+              if (!step) return;
+              e.preventDefault();
+              const next = Math.min(5, Math.max(1, n + step));
+              pick(next, true);
+              buttons.current[next - 1]?.focus();
+            }}
             onPointerEnter={(e) => e.pointerType === "mouse" && hover(n)}
             className={`tap-target flex size-6 ${STATE_TRANSITION} ${PRESS}`}
           >

@@ -21,7 +21,7 @@ export function ActionIcon({ icon, state, busy, draw = false }: { icon: IconName
       <span className={`${LAYER} ${state === "idle" ? "" : "scale-90 opacity-0 motion-reduce:scale-100"}`}>
         <Icon name={icon} size={20} />
       </span>
-      {state === "busy" && busy && <span className="col-start-1 row-start-1 flex transition-opacity duration-(--dur-fast) starting:opacity-0">{busy}</span>}
+      {state === "busy" && busy && <span className="col-start-1 row-start-1 flex transition-opacity duration-(--dur-fast) ease-(--ease-out) starting:opacity-0">{busy}</span>}
       {draw ? (
         <span
           className={`col-start-1 row-start-1 flex transition-opacity duration-(--dur-fast) ease-(--ease-out) ${state === "done" ? "animate-[check-in_var(--dur-base)_var(--ease-out)_both] motion-reduce:animate-[fade-in_var(--dur-fast)_linear_both]" : "opacity-0"}`}

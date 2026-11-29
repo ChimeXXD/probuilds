@@ -46,8 +46,11 @@ export function AllSteps({ recipe, step, onPick }: { recipe: Recipe; step: numbe
         onClick={(e) => {
           const d = dialog.current;
           if (!d) return;
+          // From the keyboard the sheet appears at once, as nothing animates there (D-120 (2)).
+          if (e.detail === 0) d.dataset.instant = "";
+          else delete d.dataset.instant;
           d.showModal();
-          if (trigger.current) growFromTrigger(d, trigger.current);
+          if (trigger.current && e.detail > 0) growFromTrigger(d, trigger.current);
           // Opened by a tap or click (detail 0 is a key press, where nothing animates): the rows come in.
           if (e.detail > 0) staggerIn(d);
         }}
@@ -60,7 +63,7 @@ export function AllSteps({ recipe, step, onPick }: { recipe: Recipe; step: numbe
         aria-labelledby="all-steps-title"
         onClose={() => trigger.current?.focus()}
         onClick={(e) => e.target === dialog.current && close()}
-        className="mt-auto mb-0 max-h-[85dvh] w-full max-w-none overscroll-contain rounded-t-xl border-0 bg-bg-raised p-0 text-text-primary shadow-elevation-3 transition-[translate,scale,opacity] duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] backdrop:bg-system-backdrop starting:open:translate-y-full tablet:m-auto tablet:w-[480px] tablet:max-w-[calc(100%-48px)] tablet:rounded-xl tablet:duration-(--dur-base) tablet:ease-(--ease-out) tablet:starting:open:translate-y-0 tablet:starting:open:scale-95 tablet:starting:open:opacity-0 motion-reduce:starting:open:translate-y-0 motion-reduce:starting:open:scale-100 motion-reduce:starting:open:opacity-0"
+        className="mt-auto mb-0 max-h-[85dvh] w-full max-w-none overscroll-contain rounded-t-xl border-0 bg-bg-raised p-0 text-text-primary shadow-elevation-3 transition-[translate,scale,opacity] duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] backdrop:bg-system-backdrop starting:open:translate-y-full tablet:m-auto tablet:w-[480px] tablet:max-w-[calc(100%-48px)] tablet:rounded-xl tablet:duration-(--dur-base) tablet:ease-(--ease-out) tablet:starting:open:translate-y-0 tablet:starting:open:scale-95 tablet:starting:open:opacity-0 motion-reduce:starting:open:translate-y-0 motion-reduce:starting:open:scale-100 motion-reduce:starting:open:opacity-0 data-instant:transition-none"
       >
         <div className="flex flex-col gap-4 px-5 pt-5 pb-[calc(20px+env(safe-area-inset-bottom))] tablet:pb-5">
           <span aria-hidden="true" className="mx-auto h-1 w-10 rounded-[2px] bg-text-muted tablet:hidden" />

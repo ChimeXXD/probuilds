@@ -11,7 +11,8 @@ import type { FaceCardView } from "@/lib/faces";
 // a sample: Figma draws none, the library's demo note marks it instead (D-113).
 // Hover (D-121 (1)): the picture's outline steps to border/strong and the picture eases 3 % larger inside its frame
 // (transform, --dur-base), so the card reads as something to open without moving on the page; press 0.98.
-export function FaceCard({ card, place }: { card: FaceCardView; place: number }) {
+// `heading`: the title's level in the page outline: h2 in the Faces library, h3 under a section heading (Home, Search).
+export function FaceCard({ card, place, heading: Title = "h2" }: { card: FaceCardView; place: number; heading?: "h2" | "h3" }) {
   return (
     <li data-flip={card.id}>
       <Link href={card.href} data-testid={`face-card-${place}`} className="group flex flex-col gap-2.5">
@@ -43,7 +44,7 @@ export function FaceCard({ card, place }: { card: FaceCardView; place: number })
         </div>
         <div className="flex flex-col gap-0.5">
           <span className="type-caption text-text-muted">{card.kindLabel}</span>
-          <h2 className="type-label break-words text-text-primary">{card.title}</h2>
+          <Title className="type-label break-words text-text-primary">{card.title}</Title>
         </div>
       </Link>
     </li>

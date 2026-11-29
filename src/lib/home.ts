@@ -23,7 +23,8 @@ export interface HomeView {
   week: { href: string; title: string; line: string; picture: { src: string; alt: string } | null };
   builds: BuildPreviewView[];
   sampleNote: string | null;
-  changes: { id: string; line: string; title: string }[];
+  /** `draft`: a draft entry keeps its Draft tag here as on the Changelog (D-113). */
+  changes: { id: string; line: string; title: string; draft: boolean }[];
 }
 
 export function homeView(content: Content, pictureExists: (file: string) => boolean): HomeView | null {
@@ -40,7 +41,7 @@ export function homeView(content: Content, pictureExists: (file: string) => bool
     const build = own.find((b) => b.badge === "meta") ?? own.find((b) => b.badge === "recommended");
     return [build ? buildPreviewView(build, { sample: Boolean(build.sample), tag: true }) : archetypePreviewView(archetype)];
   });
-  const changes = content.changelog.slice(0, CHANGES_SHOWN).map((e) => ({ id: e.id, line: `${formatDay(e.date)} · ${CHANGE_KIND[e.kind]}`, title: e.title }));
+  const changes = content.changelog.slice(0, CHANGES_SHOWN).map((e) => ({ id: e.id, line: `${formatDay(e.date)} · ${CHANGE_KIND[e.kind]}`, title: e.title, draft: e.status === "draft" }));
   if (!weekFace || faces.length < FACES_SHOWN || builds.length < TEAM_LINES.length || changes.length === 0) return null;
   const week = cards.find((c) => c.id === weekFace.id);
   return {

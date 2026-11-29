@@ -46,7 +46,7 @@ export function SearchView({ index }: { index: SearchIndex }) {
         <Group id="search-faces" title="Faces" count={results.faces.length}>
           <ul className="grid grid-cols-2 gap-6 tablet:grid-cols-3 desktop:grid-cols-6">
             {results.faces.map((face, i) => (
-              <FaceCard key={face.id} card={face} place={i + 1} />
+              <FaceCard key={face.id} card={face} place={i + 1} heading="h3" />
             ))}
           </ul>
         </Group>

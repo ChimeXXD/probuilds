@@ -47,7 +47,7 @@ export function StepNameShare({
   failed: boolean;
   onChange: (next: Partial<SubmitDraft>) => void;
   onPicture: (file: File | null) => void;
-  onShare: (from: HTMLElement) => void;
+  onShare: (from: HTMLElement, byKey: boolean) => void;
   /** Your card was tapped: open the sheet from `button`, lifting `card` into it (Fan cards, #2). */
   onLift: (button: HTMLElement, card: HTMLElement, e: MouseEvent) => void;
   /** Resolves true when the link is on the clipboard. */
@@ -80,6 +80,9 @@ export function StepNameShare({
           <span className="relative flex">
             <input
               id="build-name"
+              name="title"
+              autoComplete="off"
+              spellCheck={false}
               className={`${FIELD} pr-14 focus:pr-[55px]`}
               placeholder="Name your build"
               maxLength={NAME_MAX}
@@ -96,6 +99,8 @@ export function StepNameShare({
           </label>
           <input
             id="build-credit"
+            name="credit"
+            spellCheck={false}
             className={FIELD}
             placeholder="As you want it shown"
             maxLength={40}
@@ -115,7 +120,7 @@ export function StepNameShare({
         {/* The sheet gives focus back to Share card, the keyboard's way to the same sheet. */}
         <YourCard card={cards.overview} onOpen={(button, card, e) => onLift(shareButton.current ?? button, card, e)} />
         <div className="flex flex-col gap-3 pt-7">
-          <button ref={shareButton} type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full")} onClick={(e) => onShare(e.currentTarget)}>
+          <button ref={shareButton} type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full")} onClick={(e) => onShare(e.currentTarget, e.detail === 0)}>
             <ButtonLabel icon="share" iconSide="left">
               Share card
             </ButtonLabel>

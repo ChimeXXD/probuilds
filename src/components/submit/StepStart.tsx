@@ -126,7 +126,7 @@ export function StepStart({
                 ticks
               />
               <div data-testid="submit-ap" className="flex flex-col gap-0.5 rounded-md bg-bg-raised px-3.5 py-3" data-ap={apAtLevel(draft.level)}>
-                <p className="type-label text-text-primary">{line.spend}</p>
+                <p className="type-label text-text-primary tabular-nums">{line.spend}</p>
                 {line.next && <p className="type-caption text-text-secondary">{line.next}</p>}
               </div>
             </div>

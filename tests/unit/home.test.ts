@@ -44,11 +44,11 @@ describe("homeView", () => {
     expect(view?.sampleNote).toBe(SAMPLE_BUILDS_NOTE);
   });
 
-  it("lists the three latest changes, newest first, as date · kind and title", () => {
+  it("lists the three latest changes, newest first, as date · kind and title, a draft marked so (D-113)", () => {
     expect(view?.changes).toEqual([
-      { id: "2026-11-10-title-update-1-2-0", line: "10 Nov 2026 · Title update", title: "Title Update 1.2.0" },
-      { id: "2026-10-22-archetype-update", line: "22 Oct 2026 · Archetype update", title: "Archetype costs re-priced, every build reset" },
-      { id: "2026-09-25-launch", line: "25 Sep 2026 · Season", title: "FC 27 launches; Clubs moves into The Grounds" },
+      { id: "2026-11-10-title-update-1-2-0", line: "10 Nov 2026 · Title update", title: "Title Update 1.2.0", draft: true },
+      { id: "2026-10-22-archetype-update", line: "22 Oct 2026 · Archetype update", title: "Archetype costs re-priced, every build reset", draft: true },
+      { id: "2026-09-25-launch", line: "25 Sep 2026 · Season", title: "FC 27 launches; Clubs moves into The Grounds", draft: true },
     ]);
   });
 });

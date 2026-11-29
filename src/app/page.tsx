@@ -24,9 +24,11 @@ export default function Home() {
     );
   }
   return (
-    <main>
-      <h1>{SITE_NAME}</h1>
-      <p>Work in progress</p>
+    // The live placeholder, on the page's gutters in the type styles (it showed unstyled; skills review, 29 Nov). Kept
+    // to a few classes: Home sits at its 235 KB budget.
+    <main className="px-5 pt-14 tablet:px-10 desktop:mx-auto desktop:max-w-(--layout-content-max) desktop:px-0">
+      <h1 className="type-h1">{SITE_NAME}</h1>
+      <p className="type-body">Work in progress</p>
     </main>
   );
 }

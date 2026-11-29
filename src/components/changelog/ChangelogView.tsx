@@ -35,7 +35,8 @@ const isServer = () => false;
 // (a mouse or trackpad only, as the hover variant in globals.css); the source link underlines and its arrow nudges
 // towards the corner it opens to.
 const HOVER_ENTRY = `${COLOR_TRANSITION} can-hover:has-[>summary:hover]:bg-hover-fill`;
-const CHEVRON = `${COLOR_TRANSITION} can-hover:group-has-[>summary:hover]:text-text-primary`;
+// One chevron that turns up as the entry opens (DESIGN.md), not two icons swapped.
+const CHEVRON = `transition-[color,rotate] duration-(--dur-fast) ease-(--ease-out) group-open:rotate-180 motion-reduce:transition-[color] can-hover:group-has-[>summary:hover]:text-text-primary`;
 const EXPAND =
   "[&::details-content]:grid [&::details-content]:grid-rows-[0fr] [&::details-content]:transition-[grid-template-rows,content-visibility] [&::details-content]:transition-discrete [&::details-content]:duration-(--dur-fast) [&::details-content]:ease-(--ease-out) open:[&::details-content]:grid-rows-[1fr] open:[&::details-content]:duration-(--dur-base) motion-reduce:[&::details-content]:transition-none";
 
@@ -57,12 +58,13 @@ function Entry({
       className={`group rounded-lg bg-bg-surface p-4 tablet:px-5 tablet:py-[18px] ${HOVER_ENTRY} ${EXPAND}`}
     >
       <summary className="flex cursor-pointer list-none items-center gap-3.5 tablet:gap-4 [&::-webkit-details-marker]:hidden">
-        <span className="flex w-11 shrink-0 flex-col items-center tablet:w-12">
+        {/* A <time>, so the day and month read as a date with its year. */}
+        <time dateTime={item.date} className="flex w-11 shrink-0 flex-col items-center tablet:w-12">
           <span className="type-number-lg text-text-primary group-open:text-accent-text">
             {day}
           </span>
           <span className="type-caption text-text-muted">{month}</span>
-        </span>
+        </time>
         <span className="flex flex-1 flex-col gap-1">
           <span className="flex items-center gap-2">
             <span className="type-caption text-text-muted">
@@ -74,10 +76,7 @@ function Entry({
             {item.title}
           </span>
         </span>
-        <span className={`hidden text-text-secondary group-open:inline-flex ${CHEVRON}`}>
-          <Icon name="chevron-up" size={24} />
-        </span>
-        <span className={`inline-flex text-text-secondary group-open:hidden ${CHEVRON}`}>
+        <span className={`inline-flex text-text-secondary ${CHEVRON}`}>
           <Icon name="chevron-down" size={24} />
         </span>
       </summary>

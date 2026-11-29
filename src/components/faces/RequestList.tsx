@@ -85,10 +85,10 @@ export function RequestList({
             {byKind(requests ?? [], kind).map((r) => {
               const on = voted.has(r.id);
               return (
-                <li key={r.id} data-flip={r.id} data-testid="face-request" className="flex h-[85px] items-center gap-3.5 border-b border-system-divider">
+                <li key={r.id} data-flip={r.id} data-testid="face-request" className="flex min-h-[85px] items-center gap-3.5 border-b border-system-divider py-3">
                   <span className={`type-number-md w-5.5 shrink-0 ${r.beingMade ? "text-status-success" : "text-text-secondary"}`}>{r.rank}</span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <p className="type-label text-text-primary">{r.name}</p>
+                    <p className="type-label break-words text-text-primary">{r.name}</p>
                     <p className={`type-caption ${r.beingMade ? "text-status-success" : "text-text-muted"}`}>{requestLine(r)}</p>
                   </div>
                   <button
@@ -101,7 +101,7 @@ export function RequestList({
                       setByKey(e.detail === 0 ? r.id : null);
                       onVote(r);
                     }}
-                    className={`type-label relative flex size-14 shrink-0 touch-manipulation flex-col items-center justify-center rounded-[14px] select-none [-webkit-tap-highlight-color:transparent] ${STATE_TRANSITION} ${PRESS} ${on ? "bg-accent-fill text-accent-on-fill hover:bg-accent-fill-hover light:ring-1 light:ring-accent-on-fill light:ring-inset" : "bg-bg-surface text-text-primary hover:bg-hover-fill"}`}
+                    className={`type-label relative flex size-14 tabular-nums shrink-0 touch-manipulation flex-col items-center justify-center rounded-[14px] select-none [-webkit-tap-highlight-color:transparent] ${STATE_TRANSITION} ${PRESS} ${on ? "bg-accent-fill text-accent-on-fill hover:bg-accent-fill-hover light:ring-1 light:ring-accent-on-fill light:ring-inset" : "bg-bg-surface text-text-primary hover:bg-hover-fill"}`}
                   >
                     <span data-vote-arrow className="flex">
                       <Icon name="chevron-up" size={20} />

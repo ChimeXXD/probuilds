@@ -66,14 +66,14 @@ test.describe("preview home", () => {
     expect(scrollWidth).toBe(clientWidth);
   });
 
-  test("what changed: the three latest entries, newest first, and the season card", async ({ page }) => {
+  test("what changed: the three latest entries, newest first, each draft tagged (D-113), and the season card", async ({ page }) => {
     await page.goto("/");
     const changes = page.getByTestId("home-changes");
     await expect(changes.getByRole("link", { name: "Changelog" })).toHaveAttribute("href", "/changelog");
     await expect(changes.locator("li")).toHaveText([
-      "10 Nov 2026 · Title updateTitle Update 1.2.0",
-      "22 Oct 2026 · Archetype updateArchetype costs re-priced, every build reset",
-      "25 Sep 2026 · SeasonFC 27 launches; Clubs moves into The Grounds",
+      "10 Nov 2026 · Title updateDraftTitle Update 1.2.0",
+      "22 Oct 2026 · Archetype updateDraftArchetype costs re-priced, every build reset",
+      "25 Sep 2026 · SeasonDraftFC 27 launches; Clubs moves into The Grounds",
     ]);
     await expect(page.getByTestId("home-season")).toContainText("Season 3 starts Thu 3 Dec");
     await expect(page.getByTestId("home-season")).toContainText("Every face and build gets re-checked in game, and older ones say so.");

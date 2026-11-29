@@ -140,14 +140,15 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   };
   // The link starts being made as the sheet opens; a failure shows only when the sheet asks for it (its own toast,
   // since a page toast sits under the open sheet).
-  const share = (from: HTMLElement | null) => {
-    sheet.current?.open(from);
+  // From the keyboard (a click with detail 0) the sheet appears at once (D-120 (2)).
+  const share = (from: HTMLElement | null, byKey = false) => {
+    sheet.current?.open(from, byKey);
     makeLink().catch((error) => console.warn("Share link wasn't made", error));
   };
   // Fan cards (#2): Your card opens the sheet like Share card, and a pointer's tap lifts the card into it.
   // The sheet's reset to the card's front (setCard(0)) is committed first, so the lift measures and copies that card.
   const lift = (button: HTMLElement, card: HTMLElement, e: MouseEvent) => {
-    flushSync(() => share(button));
+    flushSync(() => share(button, e.detail === 0));
     if (e.detail !== 0 && !reducedMotion()) liftIntoSheet(card);
   };
   const copy = async (): Promise<boolean> => {

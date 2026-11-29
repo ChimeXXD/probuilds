@@ -14,7 +14,7 @@ export function ShareBuild({ title, share }: { title: string; share: ShareCardsV
   const { level } = useChosenLevel();
   return (
     <>
-      <button ref={trigger} type="button" aria-haspopup="dialog" className={buttonClass("primary", "w-full")} onClick={() => sheet.current?.open(trigger.current)}>
+      <button ref={trigger} type="button" aria-haspopup="dialog" className={buttonClass("primary", "w-full")} onClick={(e) => sheet.current?.open(trigger.current, e.detail === 0)}>
         Share build
       </button>
       <ShareSheet ref={sheet} title={title} share={shareCardsAtLevel(share, level)} />
