@@ -99,11 +99,11 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
   // Sets its own viewports, so one project is enough.
   test.skip(testInfo.project.name !== "phone-390", "viewport-independent of the project");
   // Figma's target rows are 20.3 px and its PlayStyles+ list 36 px on phone and tablet (36.8 on desktop); rounding
-  // them moved everything below by up to a pixel. Phone is one 20 px line above Figma's 1718.31 since D-115 left out
-  // the sample's two-line "Made by — (sample) · …" credit (to be mirrored into Figma), and 24 px more (its one-line credit,
-  // 4 + 20) since "Played for one match" waits until a build is checked in game (audit #12, D-134 (5)); tablet and
-  // desktop keep the credit in the summary column, beside the Attributes, so they don't move.
-  for (const [width, y] of [[393, 1674.13], [834, 1244.31], [1440, 1093.69]] as const) {
+  // them moved everything below by up to a pixel. Tablet and desktop keep Figma's place for the heading. On phone the
+  // header no longer matches Figma's frame by design (D-115 left out the sample's credit, D-134 (5) its "Played for one
+  // match" line and moved Share under the build), and what sits above the heading wraps differently on Linux (CI) and
+  // macOS, so there the check is Figma's spacing: 48 px under the PlayStyles list (40 from tablet).
+  for (const [width, y, gap] of [[393, null, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
     await page.addStyleTag({ content: "[data-testid=preview-bar]{display:none!important}" });
@@ -111,7 +111,12 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
     await page.evaluate(() => document.fonts.ready);
     const rows = page.getByRole("list", { name: "Unlock targets" }).getByRole("listitem");
     expect((await rows.first().boundingBox())?.height).toBeCloseTo(20.3, 1);
-    const top = await page.getByRole("heading", { level: 2, name: "Attributes" }).evaluate((el) => el.getBoundingClientRect().top + scrollY);
-    expect(Math.abs(top - y), `${width}: ${top}`).toBeLessThan(0.5);
+    const [top, above] = await page.getByRole("heading", { level: 2, name: "Attributes" }).evaluate((el) => {
+      let block: Element | null = el;
+      while (block && !block.previousElementSibling) block = block.parentElement;
+      return [el.getBoundingClientRect().top + scrollY, block!.previousElementSibling!.getBoundingClientRect().bottom + scrollY];
+    });
+    expect(Math.abs(top - above - gap), `${width}: gap ${top - above}`).toBeLessThan(0.5);
+    if (y !== null) expect(Math.abs(top - y), `${width}: ${top}`).toBeLessThan(0.5);
   }
 });
