@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-astuteexxy-valverde",
+  "slug": "creator-astuteexxy-valverde",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (6:50) and again at 10:10 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (5:05). The boosted screen at 10:16 (Dribbling 85, Composure 85) is not used; his spoken values at 8:00 are the boosted ones. Level 55 (archetype card at 4:35, 'Level 55 Sniper Creator build based on Federico Valverde'). Body (5:05) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (5:28): Incisive Pass+ and Power Shot+; caption: Power Shot+ comes from the Sniper specialization (90 Finishing, 92 Shot Power, 90 Long Shots), which swaps Inventive for Power Shot+, so Power Shot is under plus. PlayStyles (6:12): Quick Step, Rapid, Tiki Taka, Long Ball Pass (caption names First Touch and Low Driven Shot as options). Skill Moves 2, Weak Foot 5. Positions: he says (6:03) it plays 'as a pseudo striker' that can 'drop into midfield, make passes, play cam'; CAM and ST recorded, to check. Video by AstuteExxy, uploaded 2026-10-31. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Federico Valverde Sniper Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CAM",
+    "ST"
+  ],
+  "summary": "A shooting Creator based on Federico Valverde, with the Sniper specialization, made to score from long range.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 90
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 79
+    },
+    {
+      "name": "Agility",
+      "value": 82
+    },
+    {
+      "name": "Balance",
+      "value": 65
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 83
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass"
+    ],
+    "plus": [
+      "Power Shot"
+    ],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Tiki Taka",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "Sniper",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=2E0-qQELfdo&t=410s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=2E0-qQELfdo&t=410s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Creator Build (Federico Valverde) in FC 27 The Grounds (Pro Clubs)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=2E0-qQELfdo",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

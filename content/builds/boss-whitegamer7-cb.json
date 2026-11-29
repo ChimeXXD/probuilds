@@ -4,12 +4,12 @@
   "slug": "boss-whitegamer7-cb",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, before he presses Confirm at a total cost of 1418 AP) read by Claude from WhiteGamer7's video of 2026-11-08; level MAX (55). His webcam covers part of the screen, so values were joined from 4:10 (all but Agility) and 0:45 (Agility 85, which he also says at 0:38); they agree where both show. Body tab (0:16) shows 6'5\", 176 lbs; the game's cm and kg text is covered by his caption '195cm'; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check. He mentions 6'2\" as the choice for leagues with a height cap. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (5:52 and said at 4:42-5:47): Signature Aerial Fortress+ and Bruiser+; regular Precision Header, Pinged Pass, Quick Step, Anticipate; the Club Facilities PlayStyle is his club's. No specialization (0:24; he says the specialization for Block+ costs about 500 AP, too much for now). Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "WhiteGamer7's Boss",
+  "title": "Division Rivals CB Boss build",
   "archetype": "boss",
   "positions": [
     "CB"
   ],
-  "summary": "The Boss centre back WhiteGamer7 says he uses in Division Rivals, at 6'5\" with no specialization.",
+  "summary": "The Boss centre back the creator says he uses in Division Rivals, at 6'5\" with no specialization.",
   "badge": "recommended",
   "level": 55,
   "picture": null,

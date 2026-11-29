@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-astuteexxy-de-bruyne",
+  "slug": "maestro-astuteexxy-de-bruyne",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (3:33) and again at 6:14 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (2:25). Level 55 (archetype card at 2:05, 'Level 55 Maestro build based on Kevin De Bruyne'). Body (2:25) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (2:40): Pinged Pass+ and Long Ball Pass+; caption: no specialization recommended. PlayStyles (3:10): Low Driven Shot, Quick Step, Rapid, Tiki Taka (caption: change only Low Driven Shot, for First Touch or another). Skill Moves 2, Weak Foot 5. Positions CAM and CM from the description ('the best cam or CM passing build') and his words at 2:02 ('play cam or midfield'). Video by AstuteExxy, uploaded 2026-11-17. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Kevin De Bruyne Passing Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM",
+    "CM"
+  ],
+  "summary": "A passing Maestro based on Kevin De Bruyne, for CAM or central midfield, at 6'2\", with no specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 81
+    },
+    {
+      "name": "Shot Power",
+      "value": 81
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 88
+    },
+    {
+      "name": "Crossing",
+      "value": 79
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 84
+    },
+    {
+      "name": "Long Passing",
+      "value": 84
+    },
+    {
+      "name": "Curve",
+      "value": 79
+    },
+    {
+      "name": "Agility",
+      "value": 87
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 83
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 83
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 83
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Low Driven Shot",
+      "Quick Step",
+      "Rapid",
+      "Tiki Taka"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=gQTAArCUXRM&t=213s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=gQTAArCUXRM&t=213s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Maestro Build (Kevin De Bruyne) in FC 27 The Grounds (Pro Clubs)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=gQTAArCUXRM",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

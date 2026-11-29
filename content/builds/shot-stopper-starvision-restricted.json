@@ -4,7 +4,7 @@
   "slug": "shot-stopper-starvision-restricted",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The second of two builds in this video, the 'Restricted Build' for leagues like VPG or tournaments with height and PlayStyle bans (2:20-3:00); the first is recorded as shot-stopper-starvision-spider. Raw values (Attribute Totals: OFF, 2:54) read by Claude from StarVision's video of 2026-10-31; level MAX (55); 1 AP unspent. He says he moved points from Curve and GK Positioning into GK Kicking for Far Throw (2:38). The Defending column is never shown: PLACEHOLDER. Body (2:21) shows 6'4\", 176 lbs; he says 6'4\" or 192 cm (2:20), while AddictzAnt's on-screen conversion gives 193 cm; 193 is used, to check; 80 kg is what the game prints for 176 lbs in Leski's videos. A keeper's AcceleRATE is not shown: null. PlayStyles tab (2:30): Signature 1v1 Close Down+ and Deflector+ (Spider here takes 1v1 Close Down+ in place of the banned Far Reach, so 1v1 Close Down is under plus); regular Cross Claimer, Footwork, Long Ball Pass, Far Throw; the Club Facilities PlayStyle is his club's. Specialization Spider (his description and caption). Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "StarVision's Restricted Shot Stopper",
+  "title": "Restricted Shot Stopper build",
   "archetype": "shot-stopper",
   "positions": [
     "GK"

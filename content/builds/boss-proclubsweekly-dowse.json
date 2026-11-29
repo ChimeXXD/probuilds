@@ -4,7 +4,7 @@
   "slug": "boss-proclubsweekly-dowse",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Dowse (Exito, centre back, Boss), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-07; level MAX (55). Body tab (0:17) shows 6'2\", 220 lbs; the channel's caption reads '187cm 100kg', used here, to check; the video's note says to go up to 6'5\" without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Slide Tackle+ and Aerial Fortress+ (Boss+ swaps Bruiser for Slide Tackle+, so Slide Tackle is under plus; the video's caption says to use Bruiser+ instead where it is not banned); regular Anticipate, Jockey, Quick Step, Tiki Taka. Specialization Boss+ (equipped, 0:50). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Dowse.",
-  "title": "Pro Clubs Weekly's Boss",
+  "title": "Baller Centre Back Boss build",
   "archetype": "boss",
   "positions": [
     "CB"

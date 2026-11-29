@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "marauder-astuteexxy-osimhen",
+  "slug": "marauder-astuteexxy-osimhen",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the 'Attributes a Final Time' screen (9:21); they match the base values on the Height and Weight panel (4:20). The Attribute Overview at 6:14 is captioned 'Attributes WITH H&W effect/boosts' and is not used. Level 55 (archetype card at 3:55, 'Level 55 Marauder Striker build based on Victor Osimhen'); uploaded 26 Oct 2026, early in the level 55 cap, to check. Body (4:20) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE lengthy is his caption (4:20, 'lowest height you can go to be lengthy is 6'1, strength must be 4 or more higher than agility') and words (4:14), not the game's text. PlayStyle+ (4:45): Quick Step+ and Rapid+; caption: unlocked via specialization (90 Dribbling, 90 Acceleration, 92 Sprint Speed); the archetype card at 3:55 reads SPEEDSTER; Speedster swaps Whipped Pass for Rapid+, so Rapid is under plus. PlayStyles (5:35): First Touch, Low Driven Shot, Precision Header, Enforcer. Skill Moves 2, Weak Foot 5. Position ST from the title ('Marauder Striker Build') and his words (4:06); a Marauder is usually a full back, so this is an unusual use of the archetype. Video by AstuteExxy, uploaded 2026-10-26. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Victor Osimhen Striker Marauder build",
+  "archetype": "marauder",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A Marauder played as a tall, lengthy striker, based on Victor Osimhen, at 6'2\", with the Speedster specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 93
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 65
+    },
+    {
+      "name": "Finishing",
+      "value": 81
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 60
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Short Passing",
+      "value": 65
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 70
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 79
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 70
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 70
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 70
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 84
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Quick Step"
+    ],
+    "plus": [
+      "Rapid"
+    ],
+    "regular": [
+      "First Touch",
+      "Low Driven Shot",
+      "Precision Header",
+      "Enforcer"
+    ]
+  },
+  "specialization": "Speedster",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=zirhXxgDwmY&t=561s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=zirhXxgDwmY&t=561s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Marauder Striker Build (Victor Osimhen) in FC 27 The Grounds (Pro Clubs)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=zirhXxgDwmY",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

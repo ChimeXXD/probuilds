@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-astuteexxy-mbappe",
+  "slug": "spark-astuteexxy-mbappe",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (4:53) and again at 7:33 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (3:50). Level 55 (archetype card at 3:25, 'Level 55 Spark build based on Kylian Mbappe'). Body (3:50) shows 6'0\", 132 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER; he says (3:39) slightly above six foot. AcceleRATE controlled is his words (3:58), not the game's text. PlayStyle+ (4:12): Rapid+ and Quick Step+; caption: the specialization needs 92 Agility, 90 Acceleration, 90 Sprint Speed; Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus. PlayStyles (4:30): Low Driven Shot, First Touch, Gamechanger, Finesse Shot (caption names Enforcer, Tiki Taka, Technical as options). Skill Moves 3, Weak Foot 5. Positions from his words (3:31, 'at either winger or striker'); wings recorded as LW and RW. Uploaded the day it was read. Video by AstuteExxy, uploaded 2026-11-29. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Kylian Mbappé Spark build",
+  "archetype": "spark",
+  "positions": [
+    "ST",
+    "LW",
+    "RW"
+  ],
+  "summary": "A fast, strong Spark based on Kylian Mbappé, for the wing or up front, at 6'0\", with the Spark+ specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 93
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 84
+    },
+    {
+      "name": "Shot Power",
+      "value": 81
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 86
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Low Driven Shot",
+      "First Touch",
+      "Gamechanger",
+      "Finesse Shot"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 3,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=4DAB66tOcvY&t=293s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=4DAB66tOcvY&t=293s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Spark Build (Kylian Mbappe) in FC 27 Pro Clubs (The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=4DAB66tOcvY",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

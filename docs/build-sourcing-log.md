@@ -2,30 +2,119 @@
 
 Builds read by hand from creators' FC 27 Clubs videos (D-66, D-123), by Claude in Chrome on 29 Nov 2026. Each video was watched in the browser: paused frames and YouTube's own transcript panel and storyboard. Nothing was downloaded. Every file is `draft`, `verifiedOn: null`, and its `_example` says what is uncertain.
 
-Sources, in order: Leski and WhiteGamer7 (Chime's main two, badge `recommended`), then StarVision, Pro Clubs Weekly, SamTapTap, Bonfire5th, AddictzAnt, ImBones and JCrowe98 (badge `null`).
+Sources, in order: Leski and WhiteGamer7 (Chime's main two, badge `recommended`), then StarVision, Pro Clubs Weekly, SamTapTap, Bonfire5th, AddictzAnt, ImBones, JCrowe98 and AstuteExxy (badge `null`).
 
 ## Counts
 
-Counted by script from `content/builds/*.json` on 29 Nov 2026 (each file's `archetype`). "From videos" is the builds read from a creator's video; "Figma samples" is the sample builds drawn in Figma (meta-finisher, quick-finisher, tall-finisher, spark-2008-winger), which have no video.
+Counted by script from `content/builds/*.json` on 29 Nov 2026, after the player-inspired builds below (each file's `archetype`). "From videos" is the builds read from a creator's video; "Figma samples" is the sample builds drawn in Figma (meta-finisher, quick-finisher, tall-finisher, spark-2008-winger), which have no video.
 
 | Archetype | Files | From videos | Figma samples | Target (videos) |
 | --- | --- | --- | --- | --- |
 | shot-stopper | 3 | 3 | 0 | 3 |
 | sweeper-keeper | 3 | 3 | 0 | 3 |
 | progressor | 5 | 5 | 0 | 5 |
-| boss | 5 | 5 | 0 | 5 |
-| marauder | 5 | 5 | 0 | 5 |
+| boss | 6 | 6 | 0 | 5 |
+| marauder | 6 | 6 | 0 | 5 |
 | disruptor | 5 | 5 | 0 | 5 |
 | recycler | 5 | 5 | 0 | 5 |
-| maestro | 7 | 7 | 0 | 5 |
-| creator | 5 | 5 | 0 | 5 |
-| spark | 6 | 5 | 1 | 5 |
-| magician | 5 | 5 | 0 | 5 |
-| finisher | 8 | 5 | 3 | 5 |
-| target | 5 | 5 | 0 | 5 |
-| total | 67 | 63 | 4 | 61 |
+| maestro | 8 | 8 | 0 | 5 |
+| creator | 6 | 6 | 0 | 5 |
+| spark | 7 | 6 | 1 | 5 |
+| magician | 6 | 6 | 0 | 5 |
+| finisher | 9 | 6 | 3 | 5 |
+| target | 6 | 6 | 0 | 5 |
+| total | 75 | 71 | 4 | 61 |
 
-The two earlier Leski files (finisher-leski, maestro-leski) are counted; 61 video files are new. Two fill-ins are level 40 builds (marauder-whitegamer7-level40, progressor-bonfire5th-level40), marked Season 1, because no fifth level 55 video was found.
+The two earlier Leski files (finisher-leski, maestro-leski) are counted; 61 video files came first, then the 8 player-inspired AstuteExxy files.
+
+## Titles, 29 Nov (renamed)
+
+Chime, 29 Nov: titles like "Pro Clubs Weekly's Maestro" were too long and generic. Every build read from a video was renamed "<role, position or style> <Archetype> build", from the video's own title or words, never the creator's name (the credit line names the creator). Where two would clash, a word grounded in that video was added: its title ("Brick Wall", "Bully Ball", "Cheat Code", "VPG Ready", "Baller" for Pro Clubs Weekly's 'Baller Builds' episodes), what it says ("Dog in the Middle", SamTapTap's description and words; "Interception Beast", "Box-to-Box", Leski's words and description; "Finesse", WhiteGamer7 keeps Finesse Shot+ 'for those low driven finesses', 9:35; "Pinged Pass", WhiteGamer7's Recycler+ for Pinged Pass+, 6:14; "Playmaker", AddictzAnt's 'the ultimate playmaker'; "Pure Defensive" shortened to "Defensive", SamTapTap's 'pure defensive center back build'), or what the video shows (height, a specialization such as Octopus, Hotshot, Athlete). No renamed video names a footballer as the model for its build (checked for 16 of the videos through their transcripts; SamTapTap's Disruptor says 'running around like N'Golo Kanté' as a comparison, Leski's Boss mentions the Capitano specialization 'inspired by Maldini'; neither is used). Four summaries that named the creator were reworded without the name (boss-whitegamer7-cb, maestro-leski-cam, maestro-leski-cdm, marauder-whitegamer7-level40); no claim changed. finisher-leski and maestro-leski had title "PLACEHOLDER" and now have titles; their summaries are still "PLACEHOLDER".
+
+| File | Old title | New title |
+| --- | --- | --- |
+| `boss-addictzant-cb` | AddictzAnt's Boss | CB Boss build |
+| `boss-leski-cb` | Leski's Boss | Brick Wall CB Boss build |
+| `boss-proclubsweekly-dowse` | Pro Clubs Weekly's Boss | Baller Centre Back Boss build |
+| `boss-samtaptap-cb` | SamTapTap's Boss | Defensive CB Boss build |
+| `boss-whitegamer7-cb` | WhiteGamer7's Boss | Division Rivals CB Boss build |
+| `creator-addictzant-cam` | AddictzAnt's Creator | Playmaker CAM Creator build |
+| `creator-leski-cam` | Leski's Creator | Get Creative CAM Creator build |
+| `creator-proclubsweekly-benny` | Pro Clubs Weekly's Creator | Baller CAM Creator build |
+| `creator-samtaptap-cam` | SamTapTap's Creator | Behind the Striker Creator build |
+| `creator-whitegamer7-cam` | WhiteGamer7's Creator | CAM Creator build |
+| `disruptor-imbones-cm` | ImBones's Disruptor | CM/CDM Disruptor build |
+| `disruptor-jcrowe98-cdm` | JCrowe98's Disruptor | Midfielder Disruptor build |
+| `disruptor-leski-cdm` | Leski's Disruptor | Interception Beast Disruptor build |
+| `disruptor-samtaptap-cdm` | SamTapTap's Disruptor | Dog in the Middle Disruptor build |
+| `disruptor-whitegamer7-cdm` | WhiteGamer7's Disruptor | CDM Disruptor build |
+| `finisher-leski` | PLACEHOLDER | Goated Striker Finisher build |
+| `finisher-proclubsweekly-oshay` | Pro Clubs Weekly's Tall Finisher | Baller Striker Finisher build |
+| `finisher-proclubsweekly-svvd` | Pro Clubs Weekly's Winger Finisher | Winger Finisher build |
+| `finisher-proclubsweekly-zion` | Pro Clubs Weekly's Short Finisher | Short Striker Finisher build |
+| `finisher-whitegamer7-striker` | WhiteGamer7's Finisher | Striker Finisher build |
+| `maestro-leski-cam` | Leski's CAM Maestro | CAM Maestro build |
+| `maestro-leski-cdm` | Leski's Deep-Lying Maestro | Deep-Lying Playmaker Maestro build |
+| `maestro-leski` | PLACEHOLDER | Box-to-Box CM Maestro build |
+| `maestro-proclubsweekly-honch` | Pro Clubs Weekly's Maestro | Baller CDM Maestro build |
+| `maestro-proclubsweekly-ronski` | Pro Clubs Weekly's CAM Maestro | Baller CAM Maestro build |
+| `maestro-whitegamer7-cdm` | WhiteGamer7's CDM Maestro | CDM Maestro build |
+| `maestro-whitegamer7-cm` | WhiteGamer7's CM Maestro | CM Maestro build |
+| `magician-bonfire5th-winger` | Bonfire5th's Winger Magician | Winger Magician build |
+| `magician-jcrowe98` | JCrowe98's Magician | Hotshot Magician build |
+| `magician-proclubsweekly-koko` | Pro Clubs Weekly's Magician | Striker Magician build |
+| `magician-whitegamer7-cam` | WhiteGamer7's Magician | CAM Magician build |
+| `magician-whitegamer7-striker` | WhiteGamer7's Striker Magician | Finesse Striker Magician build |
+| `marauder-bonfire5th-fullback` | Bonfire5th's Marauder | Fullback Marauder build |
+| `marauder-leski-fullback` | Leski's Marauder | Bully Ball Fullback Marauder build |
+| `marauder-samtaptap-fullback` | SamTapTap's Marauder | Wide Mid Marauder build |
+| `marauder-whitegamer7-fullback` | WhiteGamer7's Marauder | Athlete Fullback Marauder build |
+| `marauder-whitegamer7-level40` | WhiteGamer7's Level 40 Marauder | Level 40 Fullback Marauder build |
+| `progressor-bonfire5th-level40` | Bonfire5th's Level 40 Progressor | Level 40 CB Progressor build |
+| `progressor-leski-cb` | Leski's CB Progressor | Meta CB Progressor build |
+| `progressor-leski-cdm` | Leski's CDM Progressor | CDM Progressor build |
+| `progressor-proclubsweekly-madbadharki` | Pro Clubs Weekly's Progressor | Centre Back Progressor build |
+| `progressor-samtaptap-cdm` | SamTapTap's Progressor | CDM and CB Progressor build |
+| `recycler-bonfire5th-cdm` | Bonfire5th's Recycler | CDM Recycler build |
+| `recycler-leski-cdm` | Leski's Recycler | Defensive Beast CDM Recycler build |
+| `recycler-proclubsweekly-turin` | Pro Clubs Weekly's Recycler | Baller CDM Recycler build |
+| `recycler-samtaptap-cdm` | SamTapTap's Recycler | Holding Midfielder Recycler build |
+| `recycler-whitegamer7-cdm` | WhiteGamer7's Recycler | Pinged Pass CDM Recycler build |
+| `shot-stopper-proclubsweekly-jarradt23` | Pro Clubs Weekly's Shot Stopper | Octopus Shot Stopper build |
+| `shot-stopper-starvision-restricted` | StarVision's Restricted Shot Stopper | Restricted Shot Stopper build |
+| `shot-stopper-starvision-spider` | StarVision's Shot Stopper | All-Round Shot Stopper build |
+| `spark-leski-striker` | Leski's Striker Spark | Cheat Code Striker Spark build |
+| `spark-leski-winger` | Leski's Winger Spark | Meta Winger Spark build |
+| `spark-samtaptap` | SamTapTap's Spark | Short Winger Spark build |
+| `spark-whitegamer7-striker` | WhiteGamer7's Striker Spark | Striker Spark build |
+| `spark-whitegamer7-winger` | WhiteGamer7's Spark | Winger Spark build |
+| `sweeper-keeper-proclubsweekly-timmi` | Pro Clubs Weekly's Sweeper Keeper | Tall Sweeper Keeper build |
+| `sweeper-keeper-starvision-allround` | StarVision's Sweeper Keeper | No Restrictions Sweeper Keeper build |
+| `sweeper-keeper-starvision-restricted` | StarVision's Restricted Sweeper Keeper | VPG Ready Sweeper Keeper build |
+| `target-leski-striker` | Leski's Target | Most Broken Target Striker build |
+| `target-proclubsweekly-lawbawz` | Pro Clubs Weekly's Target | Baller Target Striker build |
+| `target-proclubsweekly-marumbo` | Pro Clubs Weekly's Wide Target | Wide Midfielder Target build |
+| `target-whitegamer7-tall` | WhiteGamer7's Tall Target | Tall Target Striker build |
+| `target-whitegamer7-winger` | WhiteGamer7's Winger Target | Winger Target build |
+
+## Player-inspired builds, 29 Nov
+
+Builds a video models on a named footballer. Found by search (YouTube and the web, 29 Nov). One creator, AstuteExxy (https://www.youtube.com/@AstuteExxy), has a level 55 series "Level 55 <Archetype> Build (<Footballer>) … In Depth!" for 8 archetypes, each with chapters for height and weight, PlayStyle+, PlayStyles and a raw attribute screen captioned 'Attributes without H&W effect/boosts', shown again as 'Attributes a Final Time'. Each was read by Claude in Chrome (paused frames, the chapter list, YouTube's transcript panel); nothing was downloaded. cm and kg are never shown in his videos, so `heightCm` and `weightKg` are PLACEHOLDER (not converted). Titles are "<Footballer> <role, if he names one> <Archetype> build".
+
+| Archetype | Footballer | Video | Date | Result |
+| --- | --- | --- | --- | --- |
+| boss | Virgil van Dijk | https://www.youtube.com/watch?v=ixBVnQAy9pY | 2026-11-21 | Used: `boss-astuteexxy-van-dijk`. Attributes 6:55 and 10:06; the Height and Weight panel lists Acceleration, Jumping and Sprint Speed one higher than the attribute screen, to check |
+| maestro | Kevin De Bruyne | https://www.youtube.com/watch?v=gQTAArCUXRM | 2026-11-17 | Used: `maestro-astuteexxy-de-bruyne`. Attributes 3:33 and 6:14 |
+| creator | Federico Valverde | https://www.youtube.com/watch?v=2E0-qQELfdo | 2026-10-31 | Used: `creator-astuteexxy-valverde` (Sniper). Attributes 6:50 and 10:10; positions CAM and ST from his 'pseudo striker … play cam', to check |
+| finisher | Cristiano Ronaldo | https://www.youtube.com/watch?v=a449Z6SyfJk | 2026-11-13 | Used: `finisher-astuteexxy-ronaldo`. Attributes 7:15 and 10:16 |
+| target | Erling Haaland | https://www.youtube.com/watch?v=Yf-jvqpt5Mo | 2026-11-08 | Used: `target-astuteexxy-haaland` (Runner). Attributes 5:58. Position never said or shown: ST from the archetype and Haaland, to check |
+| magician | Dominik Szoboszlai | https://www.youtube.com/watch?v=_2_8uSGl8Os | 2026-11-25 | Used: `magician-astuteexxy-szoboszlai` (Hotshot). Attributes 5:29 and 8:03; Height and Weight panel Acceleration 93 vs 89 on the attribute screens, to check. Position never said or shown: CAM is a placeholder pick, to check |
+| spark | Kylian Mbappé | https://www.youtube.com/watch?v=4DAB66tOcvY | 2026-11-29 | Used: `spark-astuteexxy-mbappe` (Spark+). Attributes 4:53 and 7:33; 'either winger or striker' (3:31) |
+| marauder | Victor Osimhen | https://www.youtube.com/watch?v=zirhXxgDwmY | 2026-10-26 | Used: `marauder-astuteexxy-osimhen` (Speedster), a Marauder played at ST. Raw attributes 9:21 (the 6:14 overview is boosted and not used) |
+| boss | ANIMAL (a player's gamertag) | https://www.youtube.com/watch?v=RFAilZw37SE (Virtual Pro Gaming) | 2026-11-05 | Not used: names a club player, not a footballer |
+| shot-stopper, sweeper-keeper, progressor, disruptor, recycler | (none) | YouTube and web searches for Buffon, Neuer, Courtois, Alisson, Ederson, Casillas, Kanté, Rodri, Busquets, Vieira, Pirlo, Kroos, Makélélé, Van Dijk, Maldini, Ramos, Cafu, Roberto Carlos and others with 'fc 27 clubs build' | 29 Nov 2026 | No level 55 FC 27 video names a footballer for these. Bonfire5th's level 40 Disruptor short 'Roy Keane Inspired' (pOc319lFWNY) links to a full video that does not name him. AstuteExxy's Courtois Shot Stopper is FC 26 |
+| (several) | Ronaldinho, Henry, Lamine Yamal, Roberto Carlos, Kroos, Mbappé | Sumo Gang FC, Zeuzz and AstuteExxy's level 30/40 videos | Sep-Nov 2026 | Not used: level 30 or 40, very short, or no attribute screen; AstuteExxy's level 55 videos are used instead where they exist |
+| (do not use) | many | Pro Clubs HQ Meta (https://www.youtube.com/@proclubs_hq) 'Play Like X at Level 55' shorts | Nov 2026 | Not used: the competitor site's own builds (CLAUDE.md rule 9), summary text rather than an attribute screen | Two fill-ins are level 40 builds (marauder-whitegamer7-level40, progressor-bonfire5th-level40), marked Season 1, because no fifth level 55 video was found.
 
 Held, not used (`docs/build-drafts-held/`, not counted above): `magician-samtaptap` (its video never names a position). `disruptor-jcrowe98-cdm` was held earlier on 29 Nov and moved back to `content/builds/` after a second look at its video (see the disruptor table).
 
@@ -201,6 +290,7 @@ Held, not used (`docs/build-drafts-held/`, not counted above): `magician-samtapt
 - AddictzAnt, https://www.youtube.com/@AddictzAnt/videos: 7 level 55 videos; CAM and CB used.
 - ImBones, https://www.youtube.com/@imbones/videos: 4 level 55 videos; CM/CDM used.
 - JCrowe98, https://www.youtube.com/@JCrowe98/videos: 10 level 55 videos; the midfielder video's Disruptor section and the Magician breakdown (mW8NIukb9Jg) used.
+- AstuteExxy, https://www.youtube.com/@AstuteExxy: 8 level 55 player-inspired videos (Van Dijk, De Bruyne, Valverde, Ronaldo, Haaland, Szoboszlai, Mbappé, Osimhen), all used; level 40 and FC 26 videos skipped.
 - StarVision, https://www.youtube.com/@StarVisionGK: 2 level 55 GK videos, both used (two builds each).
 
 ## Spot check, 29 Nov

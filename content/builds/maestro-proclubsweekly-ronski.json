@@ -4,7 +4,7 @@
   "slug": "maestro-proclubsweekly-ronski",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Ronski (MBK eSports, CAM, Maestro), presented by Pro Clubs Weekly. Values read by Claude from the attribute screen at 0:34 of Pro Clubs Weekly's video of 2026-11-20; level MAX (55); 3 AP unspent. That screen says Attribute Totals: OFF but marks four attributes with a club-facility icon (Agility 92, Vision 95, Short Passing 90, Dribbling 87), and the Maestro+ unlock criteria at 0:51 give the raw Vision 90 and Dribbling 85, so the marked values include a facility boost. Vision 90 and Dribbling 85 are from the unlock criteria; Agility and Short Passing raw values are not shown: PLACEHOLDER. Body tab (0:17) shows 5'10\", 143 lbs; the channel's caption reads '177cm 65kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:46): Signature Pinged Pass+ and Long Ball Pass+; regular Incisive Pass, Dead Ball, Press Proven, Technical (the video's caption says to swap Dead Ball if you don't take set pieces); the Club Facilities PlayStyle is his club's. No specialization: Maestro+ and the others are locked (0:51). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Ronski.",
-  "title": "Pro Clubs Weekly's CAM Maestro",
+  "title": "Baller CAM Maestro build",
   "archetype": "maestro",
   "positions": [
     "CAM"

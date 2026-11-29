@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-astuteexxy-szoboszlai",
+  "slug": "magician-astuteexxy-szoboszlai",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (5:29) and again at 8:03 ('Attributes a Final Time'). Note: the Height and Weight panel (4:14) lists base Acceleration 93, the attribute screens 89; 89 is used, to check (the other five panel values match). Level 55 (archetype card at 3:50, 'Level 55 Hotshot Magician build based on Dominik Szoboszlai'). Body (4:14) shows 6'0\", 132 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER; he says (4:08) he recommends '6'1 132', slightly above six foot, so the build is controlled. AcceleRATE controlled is his words (4:15), not the game's text. PlayStyle+ (4:38): Finesse Shot+ and Power Shot+; caption: Hotshot specialization (90 Finishing, 92 Shot Power, 90 Long Shots), which swaps Technical for Power Shot+, so Power Shot is under plus. PlayStyles (5:10): Quick Step, Rapid, Low Driven Shot, Acrobatic (caption names Tiki Taka, First Touch, Gamechanger as options). Skill Moves 3, Weak Foot 5. POSITION NOT SAID OR SHOWN in the video, its description or transcript; CAM is a placeholder pick from Szoboszlai's own position, to check before publishing. Video by AstuteExxy, uploaded 2026-11-25. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Dominik Szoboszlai Hotshot Magician build",
+  "archetype": "magician",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A shooting Magician based on Dominik Szoboszlai, with the Hotshot specialization, Finesse Shot+ and Power Shot+.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 91
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 95
+    },
+    {
+      "name": "Volleys",
+      "value": 85
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 81
+    },
+    {
+      "name": "Balance",
+      "value": 83
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 78
+    },
+    {
+      "name": "Dribbling",
+      "value": 83
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot"
+    ],
+    "plus": [
+      "Power Shot"
+    ],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Low Driven Shot",
+      "Acrobatic"
+    ]
+  },
+  "specialization": "Hotshot",
+  "skillMoves": 3,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=_2_8uSGl8Os&t=329s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=_2_8uSGl8Os&t=329s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Magician Build (Dominik Szoboszlai) on FC 27 Pro Clubs ( The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=_2_8uSGl8Os",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

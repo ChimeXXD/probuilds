@@ -4,7 +4,7 @@
   "slug": "shot-stopper-proclubsweekly-jarradt23",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Jarradt23 (Sha eSports, goalkeeper), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:23 and the scrolled view at 0:33 for Defending) read by Claude from Pro Clubs Weekly's video of 2026-11-19; level MAX (55). Skill Moves 1 star, Weak Foot 2 stars. Body tab (0:17) shows 6'4\", 176 lbs; the channel's caption reads '192cm 80kg', used here, to check; the video's note says to go to maximum height without height caps. A keeper's AcceleRATE is not shown: null. PlayStyles tab (0:47): Signature Footwork+ and Far Reach+ (Octopus swaps Deflector for Footwork+, so Footwork is under plus); regular Cross Claimer, 1v1 Close Down, Deflector, and the fourth slot is empty on screen. Specialization Octopus (equipped, 0:54). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Jarradt23.",
-  "title": "Pro Clubs Weekly's Shot Stopper",
+  "title": "Octopus Shot Stopper build",
   "archetype": "shot-stopper",
   "positions": [
     "GK"

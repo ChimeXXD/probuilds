@@ -4,7 +4,7 @@
   "slug": "sweeper-keeper-starvision-restricted",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The second of two builds in this short video, 'Build 2: Restricted Build' for competitive leagues such as VPG (0:41-0:58); the first is recorded as sweeper-keeper-starvision-allround. Raw values (Attribute Totals: OFF, 0:55) read by Claude from StarVision's video of 2026-11-05; level MAX (55); 2 AP unspent. The attribute screen matches Build 1's in every value shown; the builds differ in height and one PlayStyle. The video has no narration about the build, only screens and captions. The Defending column is never shown: PLACEHOLDER. Skill Moves 1 star with Totals OFF. Body (0:42) shows 6'4\", 176 lbs with no cm or kg; 193 cm is AddictzAnt's on-screen conversion of 6'4\" and 80 kg what the game prints for 176 lbs in Leski's videos, to check. A keeper's AcceleRATE is not shown: null. PlayStyles tab (0:46): Signature Footwork+ and Cross Claimer+; regular 1v1 Close Down, Deflector, Long Ball Pass, Far Throw; the video's caption says to replace 1v1 Close Down where it is banned (VPG Premier). Specialization not shown: PLACEHOLDER. Summary paraphrases the video's caption. Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "StarVision's Restricted Sweeper Keeper",
+  "title": "VPG Ready Sweeper Keeper build",
   "archetype": "sweeper-keeper",
   "positions": [
     "GK"

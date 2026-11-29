@@ -3,8 +3,8 @@
   "id": "maestro-leski",
   "slug": "maestro-leski",
   "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from Leski's video of 2026-10-29. Before publishing: Chime or Sharon checks every value (D-66), and the height (the game shows 6'0\"; Leski's caption says 180-183 cm; 183 is the conversion) and AcceleRATE (Leski's caption, not the game's text). Title and summary still needed.",
-  "title": "PLACEHOLDER",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from Leski's video of 2026-10-29. Before publishing: Chime or Sharon checks every value (D-66), and the height (the game shows 6'0\"; Leski's caption says 180-183 cm; 183 is the conversion) and AcceleRATE (Leski's caption, not the game's text). Summary still needed.",
+  "title": "Box-to-Box CM Maestro build",
   "archetype": "maestro",
   "positions": [
     "CM"

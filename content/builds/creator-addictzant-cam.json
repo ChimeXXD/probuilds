@@ -4,7 +4,7 @@
   "slug": "creator-addictzant-cam",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the Customise screen at 3:56 (total cost 1419 AP, before Confirm; the Totals label is covered by his channel banner) of AddictzAnt's video of 2026-10-31; level MAX (55). The values match what he says (Agility 84, Dribbling 88, Ball Control 85, Sprint Speed 85, 2:48-3:40). Body: he recommends 5'7\" and 143 lbs (0:13; 5'8\" or 5'9\" also fine); the screen at 0:22 shows 5'9\" while he sets it, and his on-screen note gives 5'7\" = 170 cm and 143 lbs = 65 kg, used here. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles: Signature Incisive Pass+ and Inventive+ (4:10); regular Pinged Pass, Long Ball Pass, Tiki Taka (4:01-4:15) and First Touch (his own pick for the open slot at 4:37; he names Rapid or Technical as options). Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary paraphrases his words at 4:08. Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "AddictzAnt's Creator",
+  "title": "Playmaker CAM Creator build",
   "archetype": "creator",
   "positions": [
     "CAM"

@@ -4,7 +4,7 @@
   "slug": "progressor-bonfire5th-level40",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. LEVEL 40, NOT 55: this build is for the old level 40 cap (video of 2026-10-07, Season 1; archetype card at 0:06 shows level 40). It is here only because no fifth level 55 Progressor video was found; Chime decides whether to keep it. Raw values (Attribute Totals: OFF, 2:28, 0 AP left) read by Claude from Bonfire5th's video. Body tab (0:40) shows 6'5\", 165 lbs with no cm or kg; 196 cm and 75 kg are what the game prints for 6'5\" and 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (1:02): one Signature slot, Long Ball Pass+; regular Jockey, Quick Step, Aerial Fortress; Tiki Taka comes from his club's facility. No specialization: he says he stayed with the default (0:15). Position CB: he says it rates highest at centre back (2:35). Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "Bonfire5th's Level 40 Progressor",
+  "title": "Level 40 CB Progressor build",
   "archetype": "progressor",
   "positions": [
     "CB"

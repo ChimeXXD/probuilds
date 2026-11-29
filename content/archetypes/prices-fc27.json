@@ -1,0 +1,5783 @@
+{
+  "schemaVersion": 1,
+  "game": "FC 27",
+  "season": 2,
+  "pricesFrom": "2026-10-22",
+  "source": {
+    "name": "Pro Clubs HQ",
+    "url": "https://proclubshq.com/blog/pro-clubs-attribute-upgrade-costs/",
+    "retrieved": "2026-11-29",
+    "note": "Read from the data Pro Clubs HQ's builder loads (https://proclubshq.com/api/rules/progression?year=27 for each attribute's price tier, the four tiers' per-point prices and star prices; https://proclubshq.com/api/archetypes?year=27 for starting values, caps and star ranges). Its blog says the builder charges the retail game's prices. Each attribute's cost bands are Pro Clubs HQ's tier bands for that attribute's tier, clipped to start+1..max; nothing was interpolated. Checked against the AP-to-cap tables on all 13 archetype pages, the five stats pages and RESEARCH §10.2 (docs/prices-sourcing.md)."
+  },
+  "archetypes": {
+    "shot-stopper": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 55,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Att. Position": {
+          "start": 50,
+          "max": 85,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 85, "ap": 8 }
+          ]
+        },
+        "Finishing": {
+          "start": 40,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Shot Power": {
+          "start": 50,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Penalties": {
+          "start": 40,
+          "max": 70,
+          "tier": 1,
+          "cost": [
+            { "from": 41, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 70, "ap": 3 }
+          ]
+        },
+        "Vision": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 40,
+          "max": 82,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 82, "ap": 7 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 40,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 41, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Short Passing": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Passing": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 40,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 41, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Agility": {
+          "start": 50,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 96,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 }
+          ]
+        },
+        "Ball Control": {
+          "start": 65,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Dribbling": {
+          "start": 45,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Composure": {
+          "start": 55,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Interceptions": {
+          "start": 65,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 40,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 50,
+          "max": 70,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 70, "ap": 4 }
+          ]
+        },
+        "Jumping": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Aggression": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "GK Diving": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "GK Handling": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "GK Kicking": {
+          "start": 65,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "GK Positioning": {
+          "start": 75,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "GK Reflexes": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 1,
+        "max": 2,
+        "cost": [
+          { "star": 2, "ap": 5 }
+        ]
+      },
+      "weakFoot": {
+        "start": 1,
+        "max": 3,
+        "cost": [
+          { "star": 2, "ap": 10 },
+          { "star": 3, "ap": 20 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-shot-stopper-build/"
+    },
+    "sweeper-keeper": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 65,
+          "max": 88,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 88, "ap": 15 }
+          ]
+        },
+        "Att. Position": {
+          "start": 50,
+          "max": 85,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 85, "ap": 8 }
+          ]
+        },
+        "Finishing": {
+          "start": 40,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Shot Power": {
+          "start": 50,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Penalties": {
+          "start": 55,
+          "max": 80,
+          "tier": 1,
+          "cost": [
+            { "from": 56, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 80, "ap": 5 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Crossing": {
+          "start": 40,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 40,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 41, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Short Passing": {
+          "start": 50,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Long Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Curve": {
+          "start": 40,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 41, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Agility": {
+          "start": 65,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 70,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Ball Control": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Dribbling": {
+          "start": 65,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Composure": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 50,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Jumping": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Stamina": {
+          "start": 75,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Aggression": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "GK Diving": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "GK Handling": {
+          "start": 65,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "GK Kicking": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "GK Positioning": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "GK Reflexes": {
+          "start": 75,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 1,
+        "max": 3,
+        "cost": [
+          { "star": 2, "ap": 5 },
+          { "star": 3, "ap": 10 }
+        ]
+      },
+      "weakFoot": {
+        "start": 1,
+        "max": 4,
+        "cost": [
+          { "star": 2, "ap": 8 },
+          { "star": 3, "ap": 15 },
+          { "star": 4, "ap": 25 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-sweeper-keeper-build/"
+    },
+    "progressor": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 72,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 70,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Finishing": {
+          "start": 50,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Shot Power": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Shots": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Volleys": {
+          "start": 50,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Penalties": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 50,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 45,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 46, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Curve": {
+          "start": 50,
+          "max": 85,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 85, "ap": 8 }
+          ]
+        },
+        "Agility": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 70,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Dribbling": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Composure": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 75,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Jumping": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Aggression": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 4,
+        "cost": [
+          { "star": 3, "ap": 10 },
+          { "star": 4, "ap": 20 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 4,
+        "cost": [
+          { "star": 4, "ap": 25 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-progressor-build/"
+    },
+    "boss": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 75,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Finishing": {
+          "start": 45,
+          "max": 82,
+          "tier": 3,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 82, "ap": 10 }
+          ]
+        },
+        "Shot Power": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Shots": {
+          "start": 60,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Volleys": {
+          "start": 60,
+          "max": 80,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 80, "ap": 5 }
+          ]
+        },
+        "Penalties": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Vision": {
+          "start": 55,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 45,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 50,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Short Passing": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Long Passing": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 50,
+          "max": 75,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 75, "ap": 4 }
+          ]
+        },
+        "Agility": {
+          "start": 65,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 60,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Dribbling": {
+          "start": 60,
+          "max": 88,
+          "tier": 3,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 88, "ap": 15 }
+          ]
+        },
+        "Composure": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Jumping": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Stamina": {
+          "start": 70,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Aggression": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 3,
+        "cost": [
+          { "star": 3, "ap": 10 }
+        ]
+      },
+      "weakFoot": {
+        "start": 2,
+        "max": 4,
+        "cost": [
+          { "star": 3, "ap": 20 },
+          { "star": 4, "ap": 35 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-boss-build/"
+    },
+    "marauder": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 95,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 75,
+          "max": 95,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 }
+          ]
+        },
+        "Att. Position": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Finishing": {
+          "start": 55,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Shot Power": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Shots": {
+          "start": 60,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Volleys": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Vision": {
+          "start": 60,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 60,
+          "max": 95,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 }
+          ]
+        },
+        "Short Passing": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Long Passing": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Agility": {
+          "start": 70,
+          "max": 95,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 }
+          ]
+        },
+        "Balance": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 70,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Dribbling": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Composure": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Interceptions": {
+          "start": 70,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 70,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Jumping": {
+          "start": 60,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 75,
+          "max": 96,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 }
+          ]
+        },
+        "Strength": {
+          "start": 60,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 5,
+        "cost": [
+          { "star": 3, "ap": 10 },
+          { "star": 4, "ap": 20 },
+          { "star": 5, "ap": 35 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-marauder-build/"
+    },
+    "disruptor": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 70,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Finishing": {
+          "start": 50,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Shot Power": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Shots": {
+          "start": 65,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Volleys": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Penalties": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Vision": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 50,
+          "max": 95,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Agility": {
+          "start": 68,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 69, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Reactions": {
+          "start": 70,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Dribbling": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Composure": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Jumping": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Strength": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Aggression": {
+          "start": 70,
+          "max": 96,
+          "tier": 0,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 2 },
+            { "from": 75, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 4,
+        "cost": [
+          { "star": 3, "ap": 10 },
+          { "star": 4, "ap": 20 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 35 },
+          { "star": 5, "ap": 50 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/fc27-disruptor-build/"
+    },
+    "recycler": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 70,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Finishing": {
+          "start": 55,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Shot Power": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Shots": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Volleys": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Penalties": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Crossing": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 50,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Curve": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Agility": {
+          "start": 68,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 69, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Reactions": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Dribbling": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Composure": {
+          "start": 72,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 60,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Jumping": {
+          "start": 65,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Strength": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Aggression": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 4,
+        "cost": [
+          { "star": 3, "ap": 8 },
+          { "star": 4, "ap": 15 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-recycler-build/"
+    },
+    "maestro": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 65,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Finishing": {
+          "start": 65,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Shot Power": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Shots": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Volleys": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 70,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Crossing": {
+          "start": 75,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Curve": {
+          "start": 70,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Agility": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Balance": {
+          "start": 70,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Reactions": {
+          "start": 65,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 1 },
+            { "from": 70, "to": 74, "ap": 2 },
+            { "from": 75, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Ball Control": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Dribbling": {
+          "start": 65,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Composure": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Interceptions": {
+          "start": 75,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 72,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 50,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Jumping": {
+          "start": 60,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 5,
+        "cost": [
+          { "star": 3, "ap": 10 },
+          { "star": 4, "ap": 20 },
+          { "star": 5, "ap": 35 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-maestro-build/"
+    },
+    "creator": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Finishing": {
+          "start": 65,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Shot Power": {
+          "start": 72,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Shots": {
+          "start": 72,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Volleys": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Crossing": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Curve": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Agility": {
+          "start": 72,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Balance": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Dribbling": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Composure": {
+          "start": 72,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Interceptions": {
+          "start": 55,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 65,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 50,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Jumping": {
+          "start": 60,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 55,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 56, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 5,
+        "cost": [
+          { "star": 3, "ap": 10 },
+          { "star": 4, "ap": 20 },
+          { "star": 5, "ap": 35 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-creator-build/"
+    },
+    "spark": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 75,
+          "max": 95,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Finishing": {
+          "start": 65,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Shot Power": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Shots": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Volleys": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Crossing": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Agility": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Dribbling": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Composure": {
+          "start": 72,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Interceptions": {
+          "start": 55,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 50,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 55,
+          "max": 80,
+          "tier": 3,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 80, "ap": 10 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 45,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Jumping": {
+          "start": 55,
+          "max": 85,
+          "tier": 1,
+          "cost": [
+            { "from": 56, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 85, "ap": 8 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 50,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 51, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 15 },
+          { "star": 5, "ap": 25 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-spark-build/"
+    },
+    "magician": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 95,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 70,
+          "max": 95,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Finishing": {
+          "start": 75,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Shot Power": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Long Shots": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Volleys": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Crossing": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Long Passing": {
+          "start": 50,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Agility": {
+          "start": 72,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 75,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Dribbling": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Composure": {
+          "start": 72,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Interceptions": {
+          "start": 50,
+          "max": 82,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 82, "ap": 10 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 65,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 45,
+          "max": 82,
+          "tier": 2,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 82, "ap": 7 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 40,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Jumping": {
+          "start": 60,
+          "max": 85,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 85, "ap": 8 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 65,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 55,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 56, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 20 },
+          { "star": 5, "ap": 35 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 25 },
+          { "star": 5, "ap": 40 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-magician-build/"
+    },
+    "finisher": {
+      "attributes": {
+        "Acceleration": {
+          "start": 75,
+          "max": 95,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 70,
+          "max": 95,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Finishing": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Shot Power": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Long Shots": {
+          "start": 60,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Volleys": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Penalties": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 55,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Long Passing": {
+          "start": 50,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 70,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Agility": {
+          "start": 72,
+          "max": 99,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 },
+            { "from": 97, "to": 97, "ap": 40 },
+            { "from": 98, "to": 98, "ap": 45 },
+            { "from": 99, "to": 99, "ap": 50 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 99,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 },
+            { "from": 97, "to": 97, "ap": 25 },
+            { "from": 98, "to": 98, "ap": 30 },
+            { "from": 99, "to": 99, "ap": 35 }
+          ]
+        },
+        "Ball Control": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Dribbling": {
+          "start": 70,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Composure": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Interceptions": {
+          "start": 60,
+          "max": 85,
+          "tier": 3,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 85, "ap": 15 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 75,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 55,
+          "max": 85,
+          "tier": 2,
+          "cost": [
+            { "from": 56, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 85, "ap": 11 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 50,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Jumping": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Stamina": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Aggression": {
+          "start": 65,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 15 },
+          { "star": 5, "ap": 25 }
+        ]
+      },
+      "weakFoot": {
+        "start": 3,
+        "max": 5,
+        "cost": [
+          { "star": 4, "ap": 35 },
+          { "star": 5, "ap": 50 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-finisher-build/"
+    },
+    "target": {
+      "attributes": {
+        "Acceleration": {
+          "start": 70,
+          "max": 90,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 90, "ap": 20 }
+          ]
+        },
+        "Sprint Speed": {
+          "start": 65,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 66, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Att. Position": {
+          "start": 80,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 81, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Finishing": {
+          "start": 72,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Shot Power": {
+          "start": 75,
+          "max": 99,
+          "tier": 2,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 },
+            { "from": 97, "to": 97, "ap": 35 },
+            { "from": 98, "to": 98, "ap": 40 },
+            { "from": 99, "to": 99, "ap": 45 }
+          ]
+        },
+        "Long Shots": {
+          "start": 65,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Volleys": {
+          "start": 72,
+          "max": 96,
+          "tier": 1,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 }
+          ]
+        },
+        "Penalties": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Vision": {
+          "start": 65,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Crossing": {
+          "start": 50,
+          "max": 90,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 90, "ap": 15 }
+          ]
+        },
+        "FK Accuracy": {
+          "start": 65,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Short Passing": {
+          "start": 75,
+          "max": 96,
+          "tier": 3,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 },
+            { "from": 93, "to": 94, "ap": 25 },
+            { "from": 95, "to": 95, "ap": 30 },
+            { "from": 96, "to": 96, "ap": 35 }
+          ]
+        },
+        "Long Passing": {
+          "start": 50,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Curve": {
+          "start": 55,
+          "max": 90,
+          "tier": 1,
+          "cost": [
+            { "from": 56, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 90, "ap": 11 }
+          ]
+        },
+        "Agility": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Balance": {
+          "start": 75,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Reactions": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Ball Control": {
+          "start": 70,
+          "max": 92,
+          "tier": 2,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 }
+          ]
+        },
+        "Dribbling": {
+          "start": 70,
+          "max": 92,
+          "tier": 3,
+          "cost": [
+            { "from": 71, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 84, "ap": 10 },
+            { "from": 85, "to": 89, "ap": 15 },
+            { "from": 90, "to": 92, "ap": 20 }
+          ]
+        },
+        "Composure": {
+          "start": 72,
+          "max": 96,
+          "tier": 2,
+          "cost": [
+            { "from": 73, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 84, "ap": 7 },
+            { "from": 85, "to": 89, "ap": 11 },
+            { "from": 90, "to": 92, "ap": 15 },
+            { "from": 93, "to": 94, "ap": 20 },
+            { "from": 95, "to": 95, "ap": 25 },
+            { "from": 96, "to": 96, "ap": 30 }
+          ]
+        },
+        "Interceptions": {
+          "start": 50,
+          "max": 82,
+          "tier": 3,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 79, "ap": 8 },
+            { "from": 80, "to": 82, "ap": 10 }
+          ]
+        },
+        "Heading Accuracy": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Def. Awareness": {
+          "start": 50,
+          "max": 82,
+          "tier": 2,
+          "cost": [
+            { "from": 51, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 79, "ap": 6 },
+            { "from": 80, "to": 82, "ap": 7 }
+          ]
+        },
+        "Standing Tackle": {
+          "start": 45,
+          "max": 75,
+          "tier": 3,
+          "cost": [
+            { "from": 46, "to": 60, "ap": 2 },
+            { "from": 61, "to": 63, "ap": 3 },
+            { "from": 64, "to": 66, "ap": 4 },
+            { "from": 67, "to": 69, "ap": 5 },
+            { "from": 70, "to": 74, "ap": 6 },
+            { "from": 75, "to": 75, "ap": 8 }
+          ]
+        },
+        "Sliding Tackle": {
+          "start": 40,
+          "max": 75,
+          "tier": 2,
+          "cost": [
+            { "from": 41, "to": 60, "ap": 1 },
+            { "from": 61, "to": 63, "ap": 2 },
+            { "from": 64, "to": 69, "ap": 3 },
+            { "from": 70, "to": 74, "ap": 4 },
+            { "from": 75, "to": 75, "ap": 6 }
+          ]
+        },
+        "Jumping": {
+          "start": 75,
+          "max": 96,
+          "tier": 0,
+          "cost": [
+            { "from": 76, "to": 84, "ap": 3 },
+            { "from": 85, "to": 89, "ap": 6 },
+            { "from": 90, "to": 92, "ap": 8 },
+            { "from": 93, "to": 94, "ap": 10 },
+            { "from": 95, "to": 95, "ap": 15 },
+            { "from": 96, "to": 96, "ap": 20 }
+          ]
+        },
+        "Stamina": {
+          "start": 60,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 61, "to": 63, "ap": 1 },
+            { "from": 64, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        },
+        "Strength": {
+          "start": 75,
+          "max": 99,
+          "tier": 1,
+          "cost": [
+            { "from": 76, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 },
+            { "from": 93, "to": 94, "ap": 15 },
+            { "from": 95, "to": 95, "ap": 20 },
+            { "from": 96, "to": 96, "ap": 25 },
+            { "from": 97, "to": 97, "ap": 30 },
+            { "from": 98, "to": 98, "ap": 35 },
+            { "from": 99, "to": 99, "ap": 40 }
+          ]
+        },
+        "Aggression": {
+          "start": 65,
+          "max": 92,
+          "tier": 1,
+          "cost": [
+            { "from": 66, "to": 69, "ap": 2 },
+            { "from": 70, "to": 74, "ap": 3 },
+            { "from": 75, "to": 79, "ap": 4 },
+            { "from": 80, "to": 84, "ap": 5 },
+            { "from": 85, "to": 89, "ap": 8 },
+            { "from": 90, "to": 92, "ap": 11 }
+          ]
+        }
+      },
+      "skillMoves": {
+        "start": 2,
+        "max": 5,
+        "cost": [
+          { "star": 3, "ap": 8 },
+          { "star": 4, "ap": 15 },
+          { "star": 5, "ap": 25 }
+        ]
+      },
+      "weakFoot": {
+        "start": 2,
+        "max": 5,
+        "cost": [
+          { "star": 3, "ap": 20 },
+          { "star": 4, "ap": 35 },
+          { "star": 5, "ap": 50 }
+        ]
+      },
+      "sourceUrl": "https://proclubshq.com/blog/pro-clubs-target-build/"
+    }
+  },
+  "missing": [
+    {
+      "archetype": "shot-stopper",
+      "attribute": "Long Shots",
+      "reason": "Pro Clubs HQ says the keepers' Long Shots and Volleys prices are not confirmed (costs page and head-to-head page), though its builder data still lists a tier"
+    },
+    {
+      "archetype": "shot-stopper",
+      "attribute": "Volleys",
+      "reason": "Pro Clubs HQ says the keepers' Long Shots and Volleys prices are not confirmed (costs page and head-to-head page), though its builder data still lists a tier"
+    },
+    {
+      "archetype": "sweeper-keeper",
+      "attribute": "Long Shots",
+      "reason": "Pro Clubs HQ says the keepers' Long Shots and Volleys prices are not confirmed (costs page and head-to-head page), though its builder data still lists a tier"
+    },
+    {
+      "archetype": "sweeper-keeper",
+      "attribute": "Volleys",
+      "reason": "Pro Clubs HQ says the keepers' Long Shots and Volleys prices are not confirmed (costs page and head-to-head page), though its builder data still lists a tier"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "slug": "recycler-samtaptap-cdm",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:25) read by Claude from SamTapTap's video of 2026-11-03; level 55 (MAX). Body tab (0:45) shows 6'0\", 165 lbs with no cm or kg (he calls it the default); 182 cm is what the game prints for 6'0\" in Leski's videos and 75 kg what it prints for 165 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:28): Signature Intercept+ and Press Proven+ (the archetype's own pair); regular Pinged Pass, Anticipate, Bruiser, Long Ball Pass. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Position CDM from his words (0:09). Summary paraphrases his words. Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "SamTapTap's Recycler",
+  "title": "Holding Midfielder Recycler build",
   "archetype": "recycler",
   "positions": [
     "CDM"

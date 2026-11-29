@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-astuteexxy-van-dijk",
+  "slug": "boss-astuteexxy-van-dijk",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (6:55, the Attribute Overview chapter) and the same screen again at 10:06 ('Attributes a Final Time'); the Attribute Totals label is cropped out of the edited frame. Level 55 (title and the archetype card at 5:12, 'Level 55 Boss build loosely based on Virgil van Dijk'). Note: the Height and Weight panel at 5:45 lists base Acceleration 90, Jumping 93, Sprint Speed 90, one more than the attribute screens (89, 92, 89); the attribute screens are used, to check. Body (5:30) shows 6'5\", 176 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (6:02): Aerial Fortress+ and Bruiser+; caption: he would not recommend any specialization. PlayStyles (6:35): Quick Step, Jockey, Intercept, Anticipate (caption names Tiki Taka as another option). Skill Moves 2, Weak Foot 4 (9:58), though he says to always max weak foot. Position CB from his words (9:50, 'You're a center back'). His own facility boosts (club level 3, 7:10) are not in these values. Video by AstuteExxy, uploaded 2026-11-21. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Virgil van Dijk CB Boss build",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A tall, fast and physical Boss centre back loosely based on Virgil van Dijk, at 6'5\", with no specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 79
+    },
+    {
+      "name": "Long Passing",
+      "value": 79
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 75
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 84
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 68
+    },
+    {
+      "name": "Composure",
+      "value": 76
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 84
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 83
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 92
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 92
+    },
+    {
+      "name": "Aggression",
+      "value": 92
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Jockey",
+      "Intercept",
+      "Anticipate"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=ixBVnQAy9pY&t=413s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=ixBVnQAy9pY&t=413s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 55 Boss Build (Virgil Van Dijk) in FC 27 Pro Clubs (The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=ixBVnQAy9pY",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AstuteExxy's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

@@ -4,7 +4,7 @@
   "slug": "recycler-bonfire5th-cdm",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 2:10, 0 AP left) read by Claude from Bonfire5th's video of 2026-11-10; level MAX (55). Body tab (0:26) shows 6'0\", 165 lbs with no cm or kg; 182 cm and 75 kg are what the game prints for 6'0\" and 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:50): Signature Intercept+ and Press Proven+; regular Jockey, Quick Step, Anticipate, Pinged Pass; the Club Facilities PlayStyle is his club's. No specialization: he says he left it on the default (0:30), and the Specializations tab shows all three locked. Position CDM from his words (2:22). Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "Bonfire5th's Recycler",
+  "title": "CDM Recycler build",
   "archetype": "recycler",
   "positions": [
     "CDM"

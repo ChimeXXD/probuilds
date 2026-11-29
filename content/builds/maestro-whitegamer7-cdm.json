@@ -4,7 +4,7 @@
   "slug": "maestro-whitegamer7-cdm",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. First of three CDM builds in this video (0:00-5:55). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-12; level MAX (55). His webcam covers part of the screen, so values were joined from 4:10 (confirmed, all but Agility) and 0:55 (Agility 85, which he also says at 0:38); they agree where both show. Body tab (0:16) shows 6'0\", 160 lbs; the game's cm text is covered by his caption '182cm' and no kg is shown; 73 kg is the conversion of 160 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (4:40-5:50): Signature Pinged Pass+ and Long Ball Pass+; regular Quick Step, Bruiser, Press Proven, Anticipate (the ticks on the PlayStyles grid at 5:52 agree). No specialization (0:30; he names Tech+ as an option). Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "WhiteGamer7's CDM Maestro",
+  "title": "CDM Maestro build",
   "archetype": "maestro",
   "positions": [
     "CDM"

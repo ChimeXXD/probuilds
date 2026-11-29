@@ -108,6 +108,15 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "FC 27 Clubs channel (about 23K subscribers, checked 29 Nov 2026) with level 55 build and gameplay videos. Builds read from his videos by hand under D-66 and D-123; some of his videos show only boosted (Totals ON) attribute screens, which are not used."
+    },
+    {
+      "id": "astuteexxy",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/@AstuteExxy",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Clubs channel (186 subscribers, checked 29 Nov 2026) with an in-depth series of level 55 builds each based on a named footballer (\"Level 55 <Archetype> Build (<Footballer>)\"), with chapters for height and weight, PlayStyles and a raw attribute screen captioned \"without H&W effect/boosts\". Eight builds read from his videos by hand under D-66 and D-123."
     }
   ]
 }

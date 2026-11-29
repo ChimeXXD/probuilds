@@ -4,7 +4,7 @@
   "slug": "magician-jcrowe98",
   "status": "draft",
   "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, Tags: Key Attributes, 2:57-3:00; he says at 2:50 these are the base values without facilities or Attribute Totals) read by Claude from JCrowe98's video of 2026-11-16; level MAX (55), 0 AP left. Positions: he says (0:50) he uses it across the front four, \"striker, CAM and the wings\", and the description says \"Striker, CAM, Winger\"; the wings are recorded as LW and RW (as in magician-bonfire5th-winger), to check. Body tab (1:10) shows 5'5\", 138 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. Specializations tab (1:38): Hotshot equipped (Power Shot+). PlayStyles tab (2:52): Signature Finesse Shot+ and Power Shot+ (Hotshot gives Power Shot+, so Power Shot is under plus); regular Tiki Taka, Inventive, Incisive Pass, Quick Step; no Club Facilities PlayStyle. Skill Moves 4, Weak Foot 5. Before publishing: Chime or Sharon checks every value (D-66).",
-  "title": "JCrowe98's Magician",
+  "title": "Hotshot Magician build",
   "archetype": "magician",
   "positions": [
     "ST",

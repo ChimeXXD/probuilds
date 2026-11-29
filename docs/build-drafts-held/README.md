@@ -12,3 +12,5 @@ To publish one: Chime or Sharon sets the real values from the video or in game, 
 Moved back on 29 Nov: `disruptor-jcrowe98-cdm.json`. A second look at its video found the position said aloud (CDM,
 16:02) and the specialization shown by the Intercept+ signature slot and said in his words (15:54); its guessed cm and kg
 were replaced with `PLACEHOLDER`.
+- `target-astuteexxy-haaland.json`: the video never says or shows the position; ST was filled in from the archetype.
+- `magician-astuteexxy-szoboszlai.json`: the video never says or shows the position; CAM was filled in as a stand-in.
