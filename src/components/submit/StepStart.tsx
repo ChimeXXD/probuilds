@@ -11,6 +11,7 @@ import { SmallChip } from "@/components/ui/SmallChip";
 import { RoundButton, SectionTitle, StepLine, useRollGate } from "./controls";
 import { GroupChips } from "./GroupChips";
 import { Slider } from "./Slider";
+import { usePressVerb } from "@/components/ui/usePressVerb";
 
 // Segmented control (motion-bookmarks.pdf #7): when the group changes, its archetype tiles fade and rise 8 px into
 // place one after another, the first at once, then 45, 80 and 105 ms (gaps that shrink, so the row lands as one wave,
@@ -37,6 +38,8 @@ export function StepStart({
   onGroup: (group: PositionGroup) => void;
   onChange: (next: Partial<SubmitDraft> | ((d: SubmitDraft) => SubmitDraft)) => void;
 }) {
+  // "Tap", or "Click" with a mouse (audit #23).
+  const verb = usePressVerb();
   const archetype = file.archetypes.find((a) => a.id === draft.archetype);
   // The group a pointer last picked: its tiles enter. Any other change of group (the keyboard, a reset) doesn't.
   const [enterGroup, setEnterGroup] = useState<PositionGroup | null>(null);
@@ -89,7 +92,7 @@ export function StepStart({
             </div>
           </section>
           <section aria-labelledby="submit-positions" className="flex flex-col pt-7">
-            <SectionTitle id="submit-positions" aside="Tap all you play">
+            <SectionTitle id="submit-positions" aside={`${verb} all you play`}>
               Positions
             </SectionTitle>
             <div className="flex flex-wrap gap-x-1.5 gap-y-2">

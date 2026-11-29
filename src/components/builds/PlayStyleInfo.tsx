@@ -266,7 +266,8 @@ export function PlayStyleButton({
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={`${name}${tier === "plus" ? "+" : ""}: what it does`}
+      // Starts with the name as shown (no "+": the badge shows the tier), so speech input finds it (audit #26).
+      aria-label={tier === "plus" ? `${name}, PlayStyle+: what it does` : `${name}: what it does`}
       data-testid="playstyle-button"
       onClick={(e) => open(name, tier, e.currentTarget, e.detail === 0)}
       className={`cursor-pointer rounded-md text-left ${STATE} ${HOVER[on]} ${className}`}

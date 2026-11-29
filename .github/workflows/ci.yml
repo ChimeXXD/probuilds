@@ -19,7 +19,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30  # two e2e passes: live, then preview (audit #2)
     steps:
       - uses: actions/checkout@v4
 
@@ -59,6 +59,19 @@ jobs:
         run: npm run test:e2e
         env:
           E2E_PREBUILT: "1"   # serve the out/ built above instead of building again
+
+      # The preview build (drafts, every page; D-104): the preview-only pages and the frame's full nav and search. The
+      # live build above links only to the pages it has (audit #2, D-134), so these run against this build instead.
+      - name: Build (preview)
+        run: npm run build
+        env:
+          PROBUILDS_DRAFTS: "1"
+
+      - name: E2E tests (preview)
+        run: npm run test:e2e
+        env:
+          E2E_PREBUILT: "1"
+          PROBUILDS_DRAFTS: "1"
 
       - name: Keep the Playwright report
         if: failure()

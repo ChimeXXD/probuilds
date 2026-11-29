@@ -38,6 +38,9 @@ const card = (over: Partial<FaceCardView>): FaceCardView => ({
   draft: false,
   sample: false,
   picture: null,
+  steps: 18,
+  turns: false,
+  archetype: { id: "spark", name: "Spark" },
   ...over,
 });
 const cards = [
@@ -66,6 +69,10 @@ describe("faces library data", () => {
       draft: true,
       sample: true,
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view" },
+      // The richer cards' facts (D-135): the recipe's screens, the 360° turn, and the paired build's archetype.
+      steps: 18,
+      turns: true,
+      archetype: { id: "spark", name: "Spark" },
     });
     expect(faceCardView(withoutSample(draft), inPublic).sample).toBe(false);
   });

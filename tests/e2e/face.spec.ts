@@ -18,7 +18,7 @@ test("not started: title, version tag, credit, sample note, step 1 (preset) and 
   const credit = page.getByTestId("credit-line");
   await expect(credit).toContainText("Made by Chime in game");
   await expect(credit.getByRole("link", { name: "Tutorial by Xaiiros" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=SHmX5Z8BxFs");
-  await expect(page.getByText("Sample recipe: values are placeholders until Chime records this face.")).toBeVisible();
+  await expect(page.getByText("Sample recipe: values are placeholders until Chime records this recipe.")).toBeVisible();
   await expect(page.getByTestId("face-progress")).toContainText("Step 1 of 18 · Preset");
   await expect(page.getByTestId("section-bar").locator("[data-fill]")).toHaveCount(7);
   await expect(card(page)).toContainText("In the game");
@@ -127,6 +127,9 @@ test("the tutorial loads only on tap, from youtube-nocookie.com (rule 5)", async
   const facade = page.getByTestId("embed-facade");
   await expect(facade).toContainText("How to create CRISTIANO RONALDO in EA FC27");
   await expect(facade).toContainText("Xaiiros · Tap to play");
+  // D-135: the poster is the video's own thumbnail, from i.ytimg.com; the player still waits for the tap.
+  const thumb = page.getByTestId("embed-thumbnail");
+  await expect(thumb).toHaveAttribute("src", "https://i.ytimg.com/vi/SHmX5Z8BxFs/hqdefault.jpg");
   expect(youtube).toEqual([]);
   await facade.click();
   await expect(page.locator("iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/SHmX5Z8BxFs\?/);

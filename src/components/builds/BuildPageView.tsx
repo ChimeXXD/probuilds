@@ -13,6 +13,8 @@ import { KeyStats } from "./KeyStats";
 import { LevelSwitch } from "./LevelSwitch";
 import { ShareBuild } from "./ShareBuild";
 import { StickyColumn } from "@/components/ui/StickyColumn";
+import { buttonClass } from "@/components/ui/Button";
+import { Icon } from "@/components/shell/Icon";
 
 // Figma "Build · Meta Finisher" (phone 298:3630, tablet 306:794, desktop 306:1286; D-63) and its states: level 32
 // (371:1697), not yet checked (371:2208), older season (371:2719). Phone is one column: the tag, name, version tag,
@@ -20,6 +22,9 @@ import { StickyColumn } from "@/components/ui/StickyColumn";
 // at level N", the specialization, body and skills, PlayStyles+, PlayStyles, attributes and the sample's footnote.
 // Tablet splits into a 300 px summary column (title to stats) and the details, 40 px apart, 24 px between blocks;
 // desktop's summary is 400 px, 64 px from the details.
+// Share build comes after the face block and key stats, not under the title (audit #12, D-134; Figma draws it under the
+// credit): it was the loudest thing on the page before the build was seen. A shared build keeps Figma's order
+// (439:8862), where sharing on and making your own are the point.
 export function BuildPageView({ view }: { view: View }) {
   const raw = <p className="type-caption pt-2 text-text-secondary">{RAW_VALUES_NOTE}</p>;
   return (
@@ -50,6 +55,12 @@ export function BuildPageView({ view }: { view: View }) {
             {view.levels && <LevelSwitch levels={view.levels} />}
             <div className="tablet:hidden">{raw}</div>
             <BuildHero view={view} />
+            {!view.shared && (
+              // 20 px above it on phone, the gap it had under the credit, so everything below stays where Figma puts it.
+              <div className="pt-5 tablet:pt-0">
+                <ShareBuild title={view.title} share={view.share} />
+              </div>
+            )}
           </StickyColumn>
           <div className="flex min-w-0 flex-1 flex-col tablet:gap-6">
             <div className="hidden tablet:block">{raw}</div>
@@ -63,7 +74,7 @@ export function BuildPageView({ view }: { view: View }) {
   );
 }
 
-/** The tag, name, version tag (rule 4), credit (rule 5) and Share build (Figma 298:3653). */
+/** The tag, name, version tag (rule 4) and credit (rule 5) (Figma 298:3653); a shared build's Share and Make your own. */
 function BuildHeader({ view }: { view: View }) {
   const tagTone = view.checked && !view.olderSeason ? "text-text-secondary" : "text-status-warning";
   // The sample's own line stands in for the Draft tag (D-107): Figma draws it under the badge.
@@ -106,17 +117,26 @@ function BuildHeader({ view }: { view: View }) {
         {view.credit && <p className="type-caption pt-1 text-text-secondary">{view.credit}</p>}
         {view.reference && (
           // Figma 371:2208 draws the sample's reference as "a creator"; a real one names the streamer (rule 5, D-66).
-          <p className="type-caption pt-1 text-text-secondary">
-            {`Read from ${view.reference.name}'s video`}
+          // The video is the build's source, so its link is a button you can see without hovering (Chime, 29 Nov: "users
+          // can easily miss it, we need to credit the creator well"; D-135): the play icon, the creator's name and the
+          // external-link icon, outlined, under the line.
+          <div className="flex flex-col items-start gap-2.5 pt-1">
+            <p className="type-caption text-text-secondary">{`Read from ${view.reference.name}'s video`}</p>
             {view.reference.url && (
-              <>
-                {" · "}
-                <a href={view.reference.url} target="_blank" rel="noopener noreferrer" className="tap-target underline-offset-4 hover:underline">
-                  Watch the video
-                </a>
-              </>
+              <a
+                href={view.reference.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="watch-video"
+                className={buttonClass("secondary", "", "small")}
+              >
+                <Icon name="play" size={16} />
+                {`Watch ${view.reference.name}'s video`}
+                <Icon name="external" size={16} />
+                <span className="sr-only">(opens YouTube)</span>
+              </a>
             )}
-          </p>
+          </div>
         )}
       </div>
       {view.shared ? (
@@ -132,10 +152,7 @@ function BuildHeader({ view }: { view: View }) {
           </Link>
         </>
       ) : (
-        <>
-          <ShareBuild title={view.title} share={view.share} />
-          {view.uncheckedNote && <Callout testId="unchecked-note">{view.uncheckedNote}</Callout>}
-        </>
+        view.uncheckedNote && <Callout testId="unchecked-note">{view.uncheckedNote}</Callout>
       )}
     </section>
   );

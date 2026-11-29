@@ -77,10 +77,12 @@ describe("FacesView", () => {
     expect(own).not.toContain("<img");
   });
 
-  it("shows a face's own picture, with its alt, when there is one", () => {
+  // Audit #27 (29 Nov): the link read the picture's description before the face's name; the title names it now.
+  it("shows a face's own picture, when there is one, as decoration in the titled link", () => {
     const withPicture = render([{ ...(cards[0] as FaceCardView), picture: { src: "/faces/x-1.webp", alt: "Chime's Pro in FC 27, front view" } }]);
     expect(withPicture).toMatch(/<img[^>]*src="\/faces\/x-1.webp"/);
-    expect(withPicture).toMatch(/<img[^>]*alt="Chime&#x27;s Pro in FC 27, front view"/);
+    expect(withPicture).toMatch(/<img[^>]*alt=""/);
+    expect(withPicture).not.toContain("front view");
     expect(withPicture).not.toContain("In-game screenshot");
   });
 

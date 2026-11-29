@@ -151,13 +151,14 @@ test("faces on tablet: three columns, 24 px apart, chips and a 300 px search on 
   expect(search && chips && Math.abs(search.y + search.height / 2 - (chips.y + chips.height / 2))).toBeLessThan(1);
 });
 
-test("faces on desktop: six columns in the 1200 px column, a 360 px search beside the chips", async ({ page }) => {
+// Four across on desktop since Chime's review (29 Nov, D-135; was six).
+test("faces on desktop: four columns in the 1200 px column, a 360 px search beside the chips", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/faces");
-  expect(await columns(page)).toBe(6);
+  expect(await columns(page)).toBe(4);
   const card = await page.getByTestId("face-card-1").boundingBox();
   expect(card?.x).toBe(120);
-  expect(card?.width).toBe(180);
+  expect(card?.width).toBe(282);
   const search = await page.getByTestId("search-field").boundingBox();
   expect(search?.width).toBe(360);
   expect(search && search.x + search.width).toBe(1320);

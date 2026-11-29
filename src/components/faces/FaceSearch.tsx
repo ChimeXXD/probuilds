@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Icon } from "@/components/shell/Icon";
+import { QUERY_MAX } from "@/lib/search";
 
 // Figma Search field (200:410): a 48 px box, input/bg fill, 1 px input/border, 8 px corners, a 20 px muted search
 // icon, Body/Default text with a muted placeholder. Filled, it gains the 18 px Clear (200:391) on the right, inside a
@@ -41,6 +42,7 @@ export function FaceSearch({
         enterKeyHint="search"
         autoComplete="off"
         spellCheck={false}
+        maxLength={QUERY_MAX}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="type-body h-full min-w-0 flex-1 bg-transparent text-text-primary placeholder:text-text-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"

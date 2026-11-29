@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { iconButtonClass } from "@/components/ui/interaction";
-import { type SearchIndex, searchResults } from "@/lib/search";
+import { QUERY_MAX, type SearchIndex, searchResults } from "@/lib/search";
 import { Icon } from "./Icon";
 import { panelItems, SearchPanel } from "./SearchPanel";
 
@@ -39,6 +39,7 @@ export function TopSearch() {
   const [instant, setInstant] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [failed, setFailed] = useState(false);
   const [active, setActive] = useState({ at: 0, glide: false });
   const [page, setPage] = useState(pathname);
   const box = useRef<HTMLDivElement>(null);
@@ -87,11 +88,18 @@ export function TopSearch() {
   useEffect(() => {
     if (!open || !desktop || loading.current) return;
     loading.current = true;
+    setFailed(false);
     fetch("/search-index.json")
-      .then((r) => (r.ok ? (r.json() as Promise<SearchIndex>) : null))
-      .then((data) => data && setIndex(data))
+      .then((r) => {
+        if (!r.ok) throw new Error(`search-index.json: ${r.status}`);
+        return r.json() as Promise<SearchIndex>;
+      })
+      .then(setIndex)
       .catch(() => {
-        // No index (the live site has no Search page yet): Enter still goes to the Search page.
+        // Offline or a failed deploy (audit #9): say so under the field, and try again the next time it opens. Enter
+        // still goes to the Search page, which carries its own index.
+        setFailed(true);
+        loading.current = false;
       });
   }, [open, desktop]);
 
@@ -161,6 +169,7 @@ export function TopSearch() {
               enterKeyHint="search"
               autoComplete="off"
               spellCheck={false}
+              maxLength={QUERY_MAX}
               role={desktop ? "combobox" : undefined}
               aria-expanded={desktop ? listed : undefined}
               aria-controls={listed ? "top-search-results" : undefined}
@@ -177,6 +186,15 @@ export function TopSearch() {
             </span>
           </div>
         </form>
+        {open && desktop && failed && query.trim() !== "" && (
+          <p
+            role="status"
+            data-testid="top-search-failed"
+            className="type-caption absolute top-[calc(100%+10px)] right-0 z-20 w-[360px] rounded-md border border-border-subtle bg-bg-raised px-5 py-3 text-text-secondary shadow-elevation-3"
+          >
+            Search isn&apos;t available right now. Press Enter to open the Search page.
+          </p>
+        )}
         {showPanel && groups && (
           <SearchPanel
             query={query}

@@ -6,13 +6,14 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/builds/finisher/meta-finisher";
 
-test("sample build: the header says it is a sample, with Figma's credit, and no Draft tag", async ({ page }) => {
+test("sample build: the header says it is a sample, and no Draft tag", async ({ page }) => {
   await page.goto(URL);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meta Finisher");
   await expect(page.getByText("Sample build · values and prices not checked in game")).toBeVisible();
   await expect(page.getByText("Draft", { exact: true })).toHaveCount(0);
   await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
-  await expect(page.getByText("Played for one match before it's called meta")).toBeVisible();
+  // Not until it is checked in game (audit #12, D-134).
+  await expect(page.getByText("Played for one match before it's called meta")).toHaveCount(0);
 });
 
 test("sample build: every drawn section shows its values, none as a dash", async ({ page }) => {
@@ -99,8 +100,10 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
   test.skip(testInfo.project.name !== "phone-390", "viewport-independent of the project");
   // Figma's target rows are 20.3 px and its PlayStyles+ list 36 px on phone and tablet (36.8 on desktop); rounding
   // them moved everything below by up to a pixel. Phone is one 20 px line above Figma's 1718.31 since D-115 left out
-  // the sample's two-line "Made by — (sample) · …" credit (to be mirrored into Figma).
-  for (const [width, y] of [[393, 1698.13], [834, 1244.31], [1440, 1093.69]] as const) {
+  // the sample's two-line "Made by — (sample) · …" credit (to be mirrored into Figma), and 24 px more (its one-line credit,
+  // 4 + 20) since "Played for one match" waits until a build is checked in game (audit #12, D-134 (5)); tablet and
+  // desktop keep the credit in the summary column, beside the Attributes, so they don't move.
+  for (const [width, y] of [[393, 1674.13], [834, 1244.31], [1440, 1093.69]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
     await page.addStyleTag({ content: "[data-testid=preview-bar]{display:none!important}" });

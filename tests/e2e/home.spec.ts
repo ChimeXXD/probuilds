@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { homeLines } from "./content-builds";
 
 const NOTICE = "Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.";
 
@@ -42,28 +43,39 @@ test.describe("preview home", () => {
     await expect(week.getByRole("link", { name: "Start" })).toHaveAttribute("href", "/faces/neymar-jr-mohawk");
   });
 
-  test("meta builds: one per line of the team, each opening its page, with Figma's sample note (D-75)", async ({ page }) => {
+  test("meta builds: each line's Meta pick, opening its page, with the sample line (D-75, audit #13)", async ({ page }) => {
     await page.goto("/");
     const builds = page.getByTestId("home-builds");
     await expect(builds.getByRole("link", { name: "View all builds" }).first()).toHaveAttribute("href", "/builds");
     const cards = builds.locator('[data-testid^="build-preview-"]');
-    await expect(cards).toHaveCount(3);
+    // One card per team line that has a Meta pick or Recommended build (D-134 (6)); since D-135 Leski's and
+    // WhiteGamer7's builds are Recommended, so Maestro and Boss have theirs.
+    const lines = homeLines();
+    await expect(cards).toHaveCount(lines.length);
+    for (const [i, b] of lines.entries()) await expect(cards.nth(i).locator("a").first()).toHaveAttribute("href", `/builds/${b.archetype}/${b.slug}`);
     await expect(cards.nth(0)).toContainText("Meta Finisher");
     await expect(cards.nth(0)).toContainText("Level 55 · 185 cm · 80 kg");
+    await expect(cards.nth(0)).toContainText("Meta pick");
     await expect(cards.nth(0).locator("a").first()).toHaveAttribute("href", "/builds/finisher/meta-finisher");
-    // Maestro's only build is Leski's untitled draft, which Home doesn't show (D-124): the archetype card stays.
-    await expect(cards.nth(1)).toContainText("Meta Maestro");
-    await expect(cards.nth(1)).toContainText("Midfielder · not recorded yet");
-    await expect(cards.nth(1)).toContainText("Pinged Pass");
-    await expect(cards.nth(1).locator("a").first()).toHaveAttribute("href", "/builds/maestro");
-    await expect(cards.nth(2)).toContainText("Meta Boss");
-    await expect(cards.nth(2)).toContainText("Defender · not recorded yet");
-    await expect(cards.nth(2).locator("a").first()).toHaveAttribute("href", "/builds/boss");
-    for (const i of [0, 1, 2]) await expect(cards.nth(i)).toContainText("Meta pick");
-    await expect(builds).toContainText("Sample builds. Maestro and Boss values come when they are recorded in game. Tap a card to open its build.");
+    await expect(builds).toContainText("Sample build · values and prices not checked in game");
     // Phone: the cards swipe sideways inside the rail; the page itself never scrolls sideways.
     const [scrollWidth, clientWidth] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     expect(scrollWidth).toBe(clientWidth);
+  });
+
+  // Audit #3 (29 Nov, D-134): the page opened on a row of faces with no word of what the site is.
+  // The audit asked for about 120 px; two lines of heading and two of body make 132 from 360 px up (D-134).
+  test("intro: the line as the visible heading and what the site is, above the faces, 132 px at most on a phone", async ({ page }) => {
+    await page.goto("/");
+    const intro = page.getByTestId("home-intro");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Look like a legend. Play like one.");
+    await expect(intro).toContainText("Lookalike faces and meta builds for EA SPORTS FC 27 Pro Clubs. Always free.");
+    expect((await intro.boundingBox())?.height).toBeLessThanOrEqual(132);
+    const faces = await page.getByTestId("home-faces").boundingBox();
+    expect((await intro.boundingBox())!.y).toBeLessThan(faces!.y);
+    await page.setViewportSize({ width: 834, height: 1194 });
+    await expect(intro.getByRole("link", { name: "Browse faces" })).toHaveAttribute("href", "/faces");
+    await expect(intro.getByRole("link", { name: "Browse builds" })).toHaveAttribute("href", "/builds");
   });
 
   test("what changed: the three latest entries, newest first, each draft tagged (D-113), and the season card", async ({ page }) => {
@@ -79,17 +91,16 @@ test.describe("preview home", () => {
     await expect(page.getByTestId("home-season")).toContainText("Every face and build gets re-checked in game, and older ones say so.");
   });
 
-  test("tablet: poster cards, the week beside the changes, two build columns and the View all builds tile (D-76, D-78)", async ({ page }) => {
+  test("tablet: poster cards, the week beside the changes, two build columns, no dashed tile (D-76, D-78, D-135)", async ({ page }) => {
     await page.setViewportSize({ width: 834, height: 1194 });
     await page.goto("/");
     const week = await page.getByTestId("face-of-the-week").boundingBox();
     const changes = await page.getByTestId("home-changes").boundingBox();
     expect(week).toMatchObject({ x: 40, width: 379 });
     expect(changes).toMatchObject({ x: 443, width: 351 });
-    await expect(page.getByTestId("view-all-builds-tile")).toBeVisible();
-    await expect(page.getByTestId("view-all-builds-tile")).toHaveAttribute("href", "/builds");
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(page.getByTestId("view-all-builds-tile")).toBeHidden();
+    // Chime asked for no dashed tiles (D-135): the section's own link is the way to every build.
+    await expect(page.getByTestId("view-all-builds-tile")).toHaveCount(0);
+    await expect(page.getByTestId("home-builds").getByRole("link", { name: "View all builds" })).toHaveAttribute("href", "/builds");
   });
 
   test("every link and button on home is at least 44 px to touch", async ({ page }) => {

@@ -6,6 +6,7 @@ import { ArchetypeBuildsView } from "@/components/builds/ArchetypeBuildsView";
 import { archetypeBuilds, buildCardView } from "@/lib/archetype-page";
 import { archetypeViews } from "@/lib/builds";
 import { loadContent } from "@/lib/content/load";
+import { sampleOnly } from "./sample-builds";
 
 // The archetype page as the static export renders it (Figma 288:1031 / 290:796 / 290:1084, D-62), from the real
 // content with drafts on (the preview). Spark and Finisher have one draft build each (Finisher's is Figma's sample, D-107); Target has none yet.
@@ -14,7 +15,7 @@ const views = archetypeViews(content.archetypeFile);
 const render = (id: string) => {
   const archetype = views.find((v) => v.id === id);
   if (!archetype) throw new Error(id);
-  const cards = archetypeBuilds(content.builds, id).map((b) => buildCardView(b));
+  const cards = archetypeBuilds(sampleOnly(content).builds, id).map((b) => buildCardView(b));
   return renderToStaticMarkup(createElement(ArchetypeBuildsView, { archetype, cards }));
 };
 const spark = render("spark");
@@ -80,17 +81,19 @@ describe("ArchetypeBuildsView", () => {
       expect(card).not.toContain("Not yet checked in game");
       expect(card).not.toContain("Made by");
     }
-    // Leski's draft card has a footer (version tag and credit), so every card takes four rows and the tile matches them;
-    // four cards fill the tablet's two columns, so the tile shows on desktop only.
-    expect(finisher).toMatch(/<li class="row-span-4 hidden tablet:hidden desktop:flex desktop:col-span-2">/);
+    // Every card takes four rows (its version tag, audit #22); no tile fills a row's gap any more (D-135).
+    expect(finisher).not.toContain("submit-tile");
     expect(spark).not.toContain("Sample values");
   });
 
-  it("fills the last row's gap with Submit a build on tablet and desktop, never on phone", () => {
-    // One build: the tile shows beside it on tablet and across the two empty cells on desktop.
-    expect(spark).toMatch(/<li class="row-span-4 hidden tablet:flex desktop:flex desktop:col-span-2"><a [^>]*data-testid="submit-tile"/);
-    expect(spark).toMatch(/<a [^>]*href="\/submit"[^>]*data-testid="submit-tile"|<a [^>]*data-testid="submit-tile"[^>]*href="\/submit"/);
-    expect(spark).toContain("Submit a build");
-    expect(target).not.toContain("submit-tile");
+  // D-135 (Chime, 29 Nov): no dashed "Submit a build" tile anywhere; every archetype page asks with one panel under
+  // its builds, at every width.
+  it("asks for a build with the panel under the list, and no dashed tile", () => {
+    for (const html of [spark, target]) {
+      expect(html).not.toContain("submit-tile");
+      expect(html).not.toContain("border-dashed");
+      expect(html).toMatch(/<a [^>]*href="\/submit"[^>]*data-testid="submit-build-link"|<a [^>]*data-testid="submit-build-link"[^>]*href="\/submit"/);
+      expect(html).toContain("Got a build that works?");
+    }
   });
 });

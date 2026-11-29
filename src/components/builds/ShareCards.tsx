@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Logo } from "@/components/shell/Logo";
+import { CardLogo } from "@/components/shell/CardLogo";
 import type { ShareCardsView } from "@/lib/share-cards";
 import { Emblem } from "./Emblem";
 import { PlayStyleArt } from "./PlayStyleArt";
@@ -21,7 +21,7 @@ function Card({ page, children }: { page: string | null; children: ReactNode }) 
     // data-share-card: the node "Save images" turns into a PNG (saveShareImages.ts), at its own 360 × 640.
     <div data-share-card className="flex h-160 w-90 flex-col bg-bg-page px-6 pt-5.5 pb-5 text-left">
       <div className={`flex items-center justify-between ${page ? "h-4.5" : "h-3.5"}`}>
-        <Logo size="card" />
+        <CardLogo />
         <span className="font-text text-[13px] leading-4.5 font-semibold text-text-muted">{page}</span>
       </div>
       {children}
@@ -84,7 +84,15 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
           {card.badge === "Meta pick" && (
             <span className={`pill bg-accent-fill font-text [--pill-h:22px] [--pill-x:9px] text-[13px] leading-5.5 font-semibold text-accent-on-fill ${LIME_RING}`}>Meta pick</span>
           )}
-          <p className={`${CONDENSED} text-[34px] leading-8 text-text-primary`}>{card.title}</p>
+          {/* A long name (Submit takes 40 letters) steps down a size past 18 and stops at two lines, breaking a long word,
+              so it never runs off the card or pushes the rows below it out (audit #29). */}
+          <p
+            className={`${CONDENSED} line-clamp-2 max-w-full [overflow-wrap:anywhere] text-text-primary ${
+              card.title.length > 18 ? "text-[26px] leading-6.5" : "text-[34px] leading-8"
+            }`}
+          >
+            {card.title}
+          </p>
           <div className="flex items-center gap-1.5">
             <Emblem id={card.archetype.id} className="size-4.5" mask />
             <span className="font-text text-[14px] leading-5 font-medium text-text-secondary">{card.archetypeLine}</span>

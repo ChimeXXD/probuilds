@@ -231,6 +231,29 @@
   animation: none;
   opacity: 0;
 }
+/* Theme switch (ThemeSwitch.tsx, D-135): the whole screen is one picture for this change (no named group, so the
+   bottom nav and the page don't keep their own timing), and the new theme spreads over the old as a circle from the
+   switch. Reduced motion: the new theme fades in over the old. */
+:root[data-theme-motion] * {
+  view-transition-name: none !important;
+}
+:root[data-theme-motion]::view-transition-old(root) {
+  animation: none;
+}
+:root[data-theme-motion="reveal"]::view-transition-new(root) {
+  animation: theme-reveal var(--dur-reveal) var(--ease-out) both;
+}
+:root[data-theme-motion="calm"]::view-transition-new(root) {
+  animation: fade-in var(--dur-page) var(--ease-out) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-at));
+  }
+  to {
+    clip-path: circle(var(--reveal-r) at var(--reveal-at));
+  }
+}
 @keyframes page-from-right {
   from {
     opacity: 0;

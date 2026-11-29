@@ -31,6 +31,8 @@ const near = (a: { left: number; right: number }, b: { x: number; width: number 
   !!b && Math.abs(a.left - b.x) < 1.5 && Math.abs(a.right - (b.x + b.width)) < 1.5;
 
 test.describe("bottom bar", () => {
+  // The slide pushes the icons between Home and the tab; the live build's nav has only Home and Changelog (audit #2).
+  test.skip(process.env.PROBUILDS_DRAFTS !== "1", "the full nav is on the preview build");
   test("the lime pill slides to the tapped tab by clip-path, the icons beside it slide by transform, the label fades in", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByTestId("bottom-nav");

@@ -9,6 +9,7 @@ import { playStyleBadge } from "@/lib/build-page";
 import type { Archetype } from "@/lib/content/types";
 import { PLAYSTYLE_CATEGORIES, pickPlus, plusOptions, regularOf, stepLine, type SubmitDraft } from "@/lib/submit/editor";
 import { StepLine } from "./controls";
+import { usePressVerb } from "@/components/ui/usePressVerb";
 
 // Step 3 of 4, PlayStyles (Figma 406:3024 / 418:5876 / 418:6127; D-87, D-88). Two PlayStyle+ slots: tapping one
 // lists only the archetype's PlayStyle+ (its two signatures and its specializations'), so picking one picks the
@@ -34,6 +35,8 @@ export function StepPlayStyles({
   onOpen: (slot: 0 | 1 | null) => void;
   onChange: (next: Partial<SubmitDraft> | ((d: SubmitDraft) => SubmitDraft)) => void;
 }) {
+  // "Tap", or "Click" with a mouse (audit #23).
+  const verb = usePressVerb();
   const options = plusOptions(archetype);
   const regular = regularOf(draft);
   const toggle = (name: string) =>
@@ -55,7 +58,7 @@ export function StepPlayStyles({
       <h2 id="submit-plus" className="type-h3 text-text-primary">
         PlayStyle+
       </h2>
-      <p className="type-caption pt-1 text-text-muted">{`Two slots, from ${archetype.name} only. Tap a slot to swap in a specialization.`}</p>
+      <p className="type-caption pt-1 text-text-muted">{`Two slots, from ${archetype.name} only. ${verb} a slot to swap in a specialization.`}</p>
       <div className="flex items-start gap-2.5 pt-3">
         {([0, 1] as const).map((slot) => {
           const name = draft.plus[slot];
@@ -118,7 +121,7 @@ export function StepPlayStyles({
       <h2 id="submit-playstyles" className="type-h3 text-text-primary">
         PlayStyles
       </h2>
-      <p className="type-caption pt-1 text-text-muted">Tap to add or remove</p>
+      <p className="type-caption pt-1 text-text-muted">{`${verb} to add or remove`}</p>
       {PLAYSTYLE_CATEGORIES.map((c) => (
         <div key={c.name} className="flex flex-col gap-2 pt-4">
           {/* Each category's one "What these do" opens its PlayStyles in EA's words (D-122 (5)). */}

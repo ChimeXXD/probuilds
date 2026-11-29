@@ -20,6 +20,8 @@ const sample: LoadedBuild = {
   status: "published",
   title: "Meta Finisher",
   badge: "meta",
+  // A published Meta pick has been checked in game (validate.ts, D-30).
+  versionTag: { ...draft.versionTag, verifiedOn: "2026-11-19" },
   archetype: finisher,
   positions: ["ST", "CF"],
   level: 55,
@@ -122,9 +124,11 @@ describe("BuildPageView", () => {
     const video = render({
       ...sample,
       badge: null,
+      versionTag: draft.versionTag,
       credits: [{ role: "reference", name: "Leski", url: "https://www.youtube.com/watch?v=x", creatorId: null, creator: null }],
     });
-    expect(video).toMatch(/<a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*>Watch the video<\/a>/);
+    // D-135: the video link is an outlined button naming the creator.
+    expect(video).toMatch(/<a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*data-testid="watch-video"[^>]*>.*Watch Leski&#x27;s video/);
     expect(video).toContain("Not yet checked in game: we read this build from the creator&#x27;s video.");
   });
 });

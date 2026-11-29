@@ -6,7 +6,7 @@ import { archetypeBuilds, buildCardView } from "@/lib/archetype-page";
 import { archetypeViews } from "@/lib/builds";
 import { infosFor, plusUses } from "@/lib/content/playstyles";
 import { siteContent } from "@/lib/content/site-content";
-import { SITE_NAME } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 
 // One page per archetype, its builds as stat strip cards (Figma 288:1031 / 290:796 / 290:1084; D-62). Preview only
 // (D-105) until builds are published (its emblems ship since D-106): rename this file to page.tsx to put
@@ -23,7 +23,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const archetype = archetypeOf((await params).archetype);
-  return { title: `${archetype?.name ?? "Builds"} builds · ${SITE_NAME}` };
+  const name = archetype?.name ?? "Archetype";
+  return pageMeta(`${name} builds`, `${name} builds for FC 27 Pro Clubs: one card per build, each with its season and source.`);
 }
 
 export default async function ArchetypePage({ params }: Props) {

@@ -87,3 +87,18 @@ test("phone: the field is 16 px or more and every vote box is a 56 px target", a
   const box = await page.getByRole("button", { name: /^Vote for Usain Bolt/ }).boundingBox();
   expect(box && [box.width, box.height]).toEqual([56, 56]);
 });
+
+// Audit #10 (29 Nov): Request with nothing typed did nothing at all.
+test("Request with no name says what's missing, marks the field and puts the caret in it", async ({ page }) => {
+  await page.goto("/submit/request");
+  const field = page.locator("#request-name");
+  await field.fill("   ");
+  await page.getByRole("button", { name: "Request", exact: true }).click();
+  await expect(page.getByTestId("request-name-error")).toHaveText("Type a name to request.");
+  await expect(field).toHaveAttribute("aria-invalid", "true");
+  await expect(field).toHaveAttribute("aria-describedby", "request-name-error");
+  await expect(field).toBeFocused();
+  await field.fill("Zidane");
+  await expect(page.getByTestId("request-name-error")).toHaveCount(0);
+  await expect(field).not.toHaveAttribute("aria-invalid", "true");
+});

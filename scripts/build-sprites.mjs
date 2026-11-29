@@ -10,12 +10,23 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(import.meta.dirname, "..", "public");
 export const SPRITES = [join(ROOT, "icons"), join(ROOT, "art", "archetypes")];
 
-/** One Figma export as a <symbol>: its viewBox, its shapes with ids, styles and colours stripped. */
+// Figma writes coordinates to 15 decimal places; two are a hundredth of a unit, under 0.03 px on the largest emblem,
+// and the icon sprite drops from 29.6 to about a third of that (audit #7: icons stayed blank on Slow 3G).
+// A number written straight against another ("1.2345.678", "1.0001.5") gets a space on that side, since its rounded form
+// may lose its "." ("1") and run into its neighbour.
+const round = (shapes) =>
+  shapes.replace(/-?\d*\.\d{3,}/g, (n, at, all) => {
+    const before = /[\d.]/.test(all[at - 1] ?? "") ? " " : "";
+    const after = all[at + n.length] === "." ? " " : "";
+    return `${before}${Math.round(Number(n) * 100) / 100}${after}`;
+  });
+
+/** One Figma export as a <symbol>: its viewBox, its shapes with ids, styles and colours stripped, numbers rounded. */
 function symbol(name, svg) {
   const viewBox = svg.match(/<svg[^>]*\sviewBox="([^"]+)"/)?.[1];
   const body = svg.match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1];
   if (!viewBox || body === undefined) throw new Error(`${name}.svg: no viewBox or body`);
-  const shapes = body
+  const shapes = round(body)
     .replace(/\s(id|style)="[^"]*"/g, "")
     .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"')
     .replace(/>\s+</g, "><")

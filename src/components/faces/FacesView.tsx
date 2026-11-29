@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFlip } from "@/components/ui/useFlip";
 import { useSmoothTab } from "@/components/ui/useSmoothTab";
 import { Icon } from "@/components/shell/Icon";
@@ -16,11 +16,13 @@ import {
   REQUEST_FACE_HREF,
   visibleFaces,
 } from "@/lib/faces";
-import { FaceCard } from "./FaceCard";
+import { CollectibleCard, FACE_LOOKS, type FaceLook, PosterCard, SpotlightCard } from "./FaceLooks";
 import { FaceSearch } from "./FaceSearch";
+import { PromptPanel } from "@/components/ui/PromptPanel";
 
 // Figma "Faces library" (phone 333:1139, tablet 345:1310, desktop 345:1391; D-70 option A, the poster grid): the
-// header, search and kind chips (D-68), the faces two / three / six across, then "Who should we make next?" (D-97 (5)),
+// header, search and kind chips (D-68), the faces two / three / four across (four on desktop, was six: Chime, 29 Nov,
+// D-135), drawn in one of three looks while Chime picks (FaceLooks.tsx, ?look=a|b|c), then "Who should we make next?" (D-97 (5)),
 // the one way to ask for a face (the dashed "Missing a face?" tile that ended the grid is gone, D-130). Phone stacks search over chips (the chips scroll sideways to
 // the screen's edge); tablet and desktop put the chips left and the search right on one row. Nothing matching shows
 // the no-results card instead of the grid and panel (372:1853 / 427:9875 / 427:9960). While Figma's sample faces are
@@ -33,6 +35,19 @@ const DEMO_NOTE =
 export function FacesView({ cards }: { cards: FaceCardView[] }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
   const [query, setQuery] = useState("");
+  const [look, setLook] = useState<FaceLook>("a");
+  // The look in the address, so each can be shared (?look=b); a static page reads it once in the browser.
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("look");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (asked === "a" || asked === "b" || asked === "c") setLook(asked);
+  }, []);
+  const choose = (next: FaceLook) => {
+    setLook(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("look", next);
+    window.history.replaceState(null, "", url);
+  };
   const counts = filterCounts(cards, query);
   const shown = visibleFaces(cards, filter, query);
   // 1-based place in the full list, so a test ID names the same face under every filter.
@@ -100,10 +115,21 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
           {/* The old grid fades out in the layer over the new one (Smooth tab, useSmoothTab). */}
           <div className="relative">
             <div ref={leave} aria-hidden="true" inert className="pointer-events-none absolute inset-x-0 top-0 z-1" />
-            <ul ref={grid} data-testid="face-grid" className="grid grid-cols-2 gap-x-3 gap-y-4 tablet:grid-cols-3 tablet:gap-x-6 tablet:gap-y-8 desktop:grid-cols-6">
-              {shown.map((card) => (
-                <FaceCard key={card.id} card={card} place={place.get(card.id) ?? 0} />
-              ))}
+            <ul
+              ref={grid}
+              data-testid="face-grid"
+              data-look={look}
+              className="grid grid-cols-2 gap-x-3 gap-y-4 tablet:grid-cols-3 tablet:gap-x-6 tablet:gap-y-8 desktop:grid-cols-4"
+            >
+              {shown.map((card, i) => {
+                const at = place.get(card.id) ?? 0;
+                const eager = i === 0 ? "first" : i < 2;
+                if (look === "a") return <PosterCard key={card.id} card={card} place={at} eager={eager} />;
+                if (look === "c") return <CollectibleCard key={card.id} card={card} place={at} eager={eager} />;
+                // The spotlight goes to the first face of the whole library, not of a filtered or searched list.
+                const featured = i === 0 && filter === "all" && query.trim() === "";
+                return <SpotlightCard key={card.id} card={card} place={at} eager={eager} featured={featured} />;
+              })}
             </ul>
           </div>
           <RequestPanel />
@@ -111,6 +137,7 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
       ) : (
         <NoFaces enter={query !== ""} />
       )}
+      <LookPicker look={look} onPick={choose} />
       {/* Cards a search drops fade out in this layer (useFlip); outside the grid, so they still fade when a search
           leaves nothing and the grid gives way to the no-results card. */}
       <div ref={flipLayer} aria-hidden="true" inert className="pointer-events-none absolute inset-0 z-1" />
@@ -118,20 +145,40 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
   );
 }
 
+/** Preview only, until Chime picks one (D-135): the three looks, fixed at the foot of the screen above the nav. */
+function LookPicker({ look, onPick }: { look: FaceLook; onPick: (look: FaceLook) => void }) {
+  return (
+    <div
+      role="group"
+      aria-label="Faces look, for review"
+      className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 gap-1 rounded-full border border-border-strong bg-bg-raised p-1 shadow-elevation-3 tablet:bottom-6"
+    >
+      {FACE_LOOKS.map((l) => (
+        <button
+          key={l.look}
+          type="button"
+          aria-pressed={look === l.look}
+          onClick={() => onPick(l.look)}
+          className={`type-caption h-9 rounded-full px-3 whitespace-nowrap ${look === l.look ? "bg-accent-fill text-accent-on-fill" : "text-text-secondary hover:text-text-primary"}`}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** Figma "Request a face panel" (427:10078): stacked on phone; text and a 240 px button in one row from tablet up. */
 function RequestPanel() {
   return (
-    <section data-flip="request-panel" aria-labelledby="request-face-title" className="flex flex-col gap-3.5 rounded-lg bg-bg-surface p-5 tablet:flex-row tablet:items-center tablet:gap-6">
-      <div className="flex flex-col gap-1 tablet:min-w-0 tablet:flex-1">
-        <h2 id="request-face-title" className="type-h4 text-text-primary">
-          Who should we make next?
-        </h2>
-        <p className="type-body text-text-secondary">Ask for a face, or vote for one someone already asked for</p>
-      </div>
-      <Link href={REQUEST_FACE_HREF} data-testid="request-face-link" className={buttonClass("secondary", "w-full shrink-0 tablet:w-60", "large", "surface")}>
-        <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
-      </Link>
-    </section>
+    <PromptPanel
+      id="request-face"
+      title="Who should we make next?"
+      line="Ask for a face, or vote for one someone already asked for"
+      href={REQUEST_FACE_HREF}
+      action="Request a face"
+      testId="request-face-link"
+    />
   );
 }
 

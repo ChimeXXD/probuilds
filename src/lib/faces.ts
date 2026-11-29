@@ -2,6 +2,7 @@
 // face with its kind and plain title, chips by kind with counts, and a search by name. The chips count what the
 // search leaves, so a name we don't have puts every chip at 0 (Figma 372:1853).
 import type { LoadedFace } from "./content/load.ts";
+import { faceRecipe } from "./face-page.ts";
 import type { SubjectKind } from "./content/types.ts";
 
 /** Footballers, Athletes, Musicians (D-68). */
@@ -37,6 +38,12 @@ export interface FaceCardView {
   sample: boolean;
   /** Chime's own in-game capture (D-10), a sample's stand-in (D-108), or null for the empty slot. */
   picture: { src: string; alt: string } | null;
+  /** How many screens the recipe walks (the face page's "Step 1 of N"). */
+  steps: number;
+  /** The face turns 360° on its page (D-131). */
+  turns: boolean;
+  /** The archetype of the build it is paired with (D-79), for the card's line. */
+  archetype: { id: string; name: string };
 }
 
 /**
@@ -55,6 +62,10 @@ export function faceCardView(face: LoadedFace, pictureExists: (file: string) => 
     draft: face.status === "draft",
     sample: face.sample !== undefined,
     picture: shot && pictureExists(shot.file) ? { src: `/${shot.file}`, alt: shot.alt } : null,
+    steps: faceRecipe(face).total,
+    // As the face page decides (face-view.ts): samples draw the badge.
+    turns: face.sample !== undefined || faceTurn(face, pictureExists) !== null,
+    archetype: { id: face.pairedBuild.archetype.id, name: face.pairedBuild.archetype.name },
   };
 }
 
@@ -72,10 +83,39 @@ export const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu,
 /** The words typed, folded; blank words dropped. */
 export const searchWords = (query: string) => fold(query).split(/\s+/).filter(Boolean);
 
+/** True when `a` and `b` differ by at most one slip: a letter wrong, extra or missing, or two side by side swapped. */
+function oneSlip(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+  if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+  return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+/**
+ * The face's turntable when it can turn: it draws over the front picture, so it needs that picture and its own first
+ * frame. Shared by the library's "360°" chip and the face page.
+ */
+export function faceTurn(face: LoadedFace, pictureExists: (file: string) => boolean): LoadedFace["turn"] | null {
+  const shot = face.screenshots[0];
+  return face.turn && shot && pictureExists(shot.file) && pictureExists(`${face.turn.folder}/01.webp`) ? face.turn : null;
+}
+
+/**
+ * True when a folded word typed is in the folded `text`, anywhere in a word ("ronal" finds Ronaldo), or, from five
+ * letters, one slip from one of its words ("ronaldoo", "ronalod"; audit #9). Short words must match exactly: one slip
+ * in "st" or "cm" would find half the positions.
+ */
+export function wordIn(word: string, text: string): boolean {
+  if (text.includes(word)) return true;
+  return word.length >= 5 && text.split(/[^\p{L}\p{N}]+/u).some((w) => oneSlip(word, w));
+}
+
 /** True when every word typed is in the face's title or name. An empty search matches everything. */
 export function matchesSearch(card: FaceCardView, query: string): boolean {
   const haystack = fold(`${card.title} ${card.name}`);
-  return searchWords(query).every((word) => haystack.includes(word));
+  return searchWords(query).every((word) => wordIn(word, haystack));
 }
 
 /** Each chip's count: the faces of that kind the search leaves. */

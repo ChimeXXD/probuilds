@@ -144,7 +144,8 @@ test("exposure slider: dragging across a detent gives a light haptic tick where 
   const box = (await slider.boundingBox())!;
   await page.mouse.move(box.x + box.width - 16, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height / 2, { steps: 6 });
+  // The slider spans the drawn levels, 32 to 55 (audit #11): its left end is level 32.
+  await page.mouse.move(box.x + 16, box.y + box.height / 2, { steps: 6 });
   await page.mouse.up();
   await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("32");
   expect(await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations)).toEqual([5]);
@@ -189,4 +190,26 @@ test("storage meter: spent from the left and left over from the right, by scaleX
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   expect((await meter(page)).map((m) => m.transition)).toEqual(["none", "none"]);
+});
+
+// Audit #11 (29 Nov): − jumped 55 → 32 and then did nothing, and the slider offered levels 1 to 31 it couldn't reach.
+test("level: − and + stop at the drawn levels, and the slider's range is those levels", async ({ page }) => {
+  await page.goto(URL);
+  const level = page.getByTestId("level-switch");
+  const down = level.getByRole("button", { name: "Level down" });
+  const up = level.getByRole("button", { name: "Level up" });
+  const slider = page.getByRole("slider", { name: "Your level" });
+  await expect(up).toHaveAttribute("aria-disabled", "true");
+  await expect(down).not.toHaveAttribute("aria-disabled");
+  await expect(slider).toHaveAttribute("min", "32");
+  await expect(slider).toHaveAttribute("max", "55");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Level 55 of 55");
+  await down.focus();
+  await page.keyboard.press("Enter");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(down).toHaveAttribute("aria-disabled", "true");
+  await expect(down).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Level 32 of 55");
 });

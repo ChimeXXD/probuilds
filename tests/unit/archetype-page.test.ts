@@ -9,10 +9,10 @@ import {
   creditLine,
   KEY_STATS,
   SAMPLE_CARDS_NOTE,
-  submitTile,
 } from "@/lib/archetype-page";
 import { playStylePlusIcon } from "@/lib/builds";
 import { loadContent, type LoadedBuild } from "@/lib/content/load";
+import { sampleOnly } from "./sample-builds";
 
 // The archetype page's rules (Figma 288:1031 / 290:796 / 290:1084, D-62), read from the real content (drafts on, as
 // the preview builds it). The draft build's values are "PLACEHOLDER" and must reach the card as written.
@@ -31,12 +31,21 @@ const recorded = (over: Partial<LoadedBuild> = {}): LoadedBuild => ({
 
 describe("archetype page data", () => {
   it("keeps an archetype's builds only, Meta pick first, then Recommended, then the rest", () => {
-    expect(archetypeBuilds(content.builds, "spark").map((b) => b.id)).toEqual(["spark-2008-winger"]);
+    const samples = sampleOnly(content).builds;
+    expect(archetypeBuilds(samples, "spark").map((b) => b.id)).toEqual(["spark-2008-winger"]);
     // Figma's three sample builds, in the order the Archetype frames draw them (288:1031): Meta pick, Recommended, none;
     // Leski's draft (D-123 (2)), with no badge, sits among the rest in content order.
-    expect(archetypeBuilds(content.builds, "finisher").map((b) => b.id)).toEqual(["meta-finisher", "tall-finisher", "finisher-leski", "quick-finisher"]);
-    expect(archetypeBuilds(content.builds, "maestro").map((b) => b.id)).toEqual(["maestro-leski"]);
-    expect(archetypeBuilds(content.builds, "target")).toEqual([]);
+    // Leski's builds are Recommended since D-135, so Leski's Finisher sits with Tall Finisher, in content order.
+    expect(archetypeBuilds(samples, "finisher").map((b) => b.id)).toEqual(["meta-finisher", "finisher-leski", "tall-finisher", "quick-finisher"]);
+    expect(archetypeBuilds(samples, "maestro").map((b) => b.id)).toEqual(["maestro-leski"]);
+    expect(archetypeBuilds(samples, "target")).toEqual([]);
+    // Over all the content: every archetype lists only its own builds, Meta picks, then Recommended, then the rest.
+    const rank = (b: LoadedBuild) => (b.badge === "meta" ? 0 : b.badge === "recommended" ? 1 : 2);
+    for (const { id } of content.archetypeFile.archetypes) {
+      const list = archetypeBuilds(content.builds, id);
+      expect(list.every((b) => b.archetype.id === id)).toBe(true);
+      expect(list.map(rank)).toEqual([...list.map(rank)].sort((x, y) => x - y));
+    }
     const a = recorded({ id: "a", badge: null });
     const b = recorded({ id: "b", badge: "recommended" });
     const c = recorded({ id: "c", badge: "meta" });
@@ -139,12 +148,4 @@ describe("archetype page data", () => {
     expect(old.olderSeason).toBe("Made for Season 1. Values may have changed since.");
   });
 
-  it("fills the last row's gap with the Submit tile: tablet two across, desktop three (D-62)", () => {
-    expect(submitTile(0)).toEqual({ tablet: false, desktopSpan: 0 });
-    expect(submitTile(1)).toEqual({ tablet: true, desktopSpan: 2 });
-    expect(submitTile(2)).toEqual({ tablet: false, desktopSpan: 1 });
-    expect(submitTile(3)).toEqual({ tablet: true, desktopSpan: 0 });
-    expect(submitTile(4)).toEqual({ tablet: false, desktopSpan: 2 });
-    expect(submitTile(6)).toEqual({ tablet: false, desktopSpan: 0 });
-  });
 });

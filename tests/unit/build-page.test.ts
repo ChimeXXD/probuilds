@@ -13,6 +13,7 @@ import {
   weightLine,
 } from "@/lib/build-page";
 import { loadContent, type LoadedBuild } from "@/lib/content/load";
+import { sampleOnly } from "./sample-builds";
 
 // The build page's rules (`/builds/[archetype]/[build]`, Figma 298:3630 / 306:794 / 306:1286; D-63), read from the
 // real content with drafts on, as the preview builds it. The draft's values are "PLACEHOLDER" and reach the page as
@@ -50,7 +51,7 @@ const recorded = (over: Partial<LoadedBuild> = {}): LoadedBuild => ({
 
 describe("build page data", () => {
   it("gives every shown build its page under its archetype", () => {
-    expect(pageBuilds(content.builds)).toEqual([
+    expect(pageBuilds(sampleOnly(content).builds)).toEqual([
       { archetype: "finisher", build: "finisher-leski" },
       { archetype: "maestro", build: "maestro-leski" },
       { archetype: "finisher", build: "meta-finisher" },
@@ -58,6 +59,10 @@ describe("build page data", () => {
       { archetype: "spark", build: "spark-2008-winger" },
       { archetype: "finisher", build: "tall-finisher" },
     ]);
+    // Over all the content: one page per build, under its own archetype.
+    const all = pageBuilds(content.builds);
+    expect(all).toHaveLength(content.builds.length);
+    for (const b of content.builds) expect(all).toContainEqual({ archetype: b.archetype.id, build: b.slug });
   });
 
   it("has a badge file for every regular PlayStyle in the Figma PlayStyle set (D-39)", () => {
@@ -186,8 +191,14 @@ describe("build page data", () => {
     expect(view.keyStats.map((s) => s.code)).toEqual(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
   });
 
+  // Audit #12 (29 Nov): beside "Not yet checked in game" the line contradicted the version tag.
+  it("says a Meta pick was played for one match only once it is checked in game", () => {
+    expect(buildPageView(recorded({ badge: "meta", status: "draft" }), sources).credit).toBe("Made by Chime in game");
+  });
+
   it("words a recorded Meta pick as the design does", () => {
-    const view = buildPageView(recorded({ badge: "meta" }), sources);
+    // A published Meta pick has been checked in game (validate.ts, D-30).
+    const view = buildPageView(recorded({ badge: "meta", versionTag: { ...draft.versionTag, verifiedOn: "2026-11-19" } }), sources);
     expect(view.badge).toBe("Meta pick");
     expect(view.credit).toBe("Made by Chime in game · Played for one match before it's called meta");
     expect(view.facts.slice(0, 4)).toEqual([

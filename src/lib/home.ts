@@ -3,6 +3,7 @@
 // Maestro, defence: Boss), the latest changes and the season card. Home appears only when content fills every section
 // (D-107: no empty sections). Only a sample face can be the face of the week until the rule for real faces is set, so
 // the live site, which never shows samples, keeps its placeholder until then.
+import { SAMPLE_LABEL } from "./build-level.ts";
 import { archetypePreviewView, type BuildPreviewView, buildPreviewView } from "./build-preview.ts";
 import { KIND_LABEL as CHANGE_KIND } from "./changelog.ts";
 import type { Content } from "./content/load.ts";
@@ -10,9 +11,11 @@ import { formatDay } from "./content/version.ts";
 import { faceRecipe } from "./face-page.ts";
 import { type FaceCardView, faceCards, KIND_LABEL } from "./faces.ts";
 
-/** Figma 364:2339, under the builds while any of them is a sample or not recorded yet. */
-// TODO(Chime): Figma's wording names Maestro and Boss; it fits only while those two are the unrecorded ones.
-export const SAMPLE_BUILDS_NOTE = "Sample builds. Maestro and Boss values come when they are recorded in game. Tap a card to open its build.";
+/**
+ * Under the builds while any is a sample: the Build page's own sample line. Figma 364:2339's note named the unrecorded
+ * Maestro and Boss and said "Tap", which read as internal and as touch-only (audit #13, #23, D-134).
+ */
+export const SAMPLE_BUILDS_NOTE = SAMPLE_LABEL;
 /** The three lines of the team Home previews, in order (D-75 (2)). */
 export const TEAM_LINES = ["finisher", "maestro", "boss"] as const;
 const FACES_SHOWN = 4;
@@ -32,17 +35,24 @@ export function homeView(content: Content, pictureExists: (file: string) => bool
   // TODO(Chime): the rule that picks the face of the week (HANDOFF); today it is the one Figma draws.
   const weekFace = content.faces.find((f) => f.sample?.faceOfTheWeek);
   const faces = cards.filter((c) => c.id !== weekFace?.id).slice(0, FACES_SHOWN);
-  const builds = TEAM_LINES.flatMap((id) => {
-    const archetype = content.archetypeFile.archetypes.find((a) => a.id === id);
-    if (!archetype) return [];
-    // The line's Meta pick, else its Recommended build, else the archetype itself (D-124, amending D-75 (4)): Home
-    // never shows an unbadged build, so an untitled draft can't stand in for a line.
+  // Each line's Meta pick, else its Recommended build (D-124): Home never shows an unbadged build, so an untitled draft
+  // can't stand in for a line. A line with neither is left out rather than shown as an empty "not recorded yet" card,
+  // which made the row read unfinished (audit #13, D-134, amending D-75 (4)); only with no build at all do the three
+  // archetypes stand in, so the section is never empty (D-107).
+  const badged = TEAM_LINES.flatMap((id) => {
     const own = content.builds.filter((b) => b.archetype.id === id);
     const build = own.find((b) => b.badge === "meta") ?? own.find((b) => b.badge === "recommended");
-    return [build ? buildPreviewView(build, { sample: Boolean(build.sample), tag: true }) : archetypePreviewView(archetype)];
+    return build ? [buildPreviewView(build, { sample: Boolean(build.sample), tag: true })] : [];
   });
+  const builds =
+    badged.length > 0
+      ? badged
+      : TEAM_LINES.flatMap((id) => {
+          const archetype = content.archetypeFile.archetypes.find((a) => a.id === id);
+          return archetype ? [archetypePreviewView(archetype)] : [];
+        });
   const changes = content.changelog.slice(0, CHANGES_SHOWN).map((e) => ({ id: e.id, line: `${formatDay(e.date)} · ${CHANGE_KIND[e.kind]}`, title: e.title, draft: e.status === "draft" }));
-  if (!weekFace || faces.length < FACES_SHOWN || builds.length < TEAM_LINES.length || changes.length === 0) return null;
+  if (!weekFace || faces.length < FACES_SHOWN || builds.length === 0 || changes.length === 0) return null;
   const week = cards.find((c) => c.id === weekFace.id);
   return {
     faces,

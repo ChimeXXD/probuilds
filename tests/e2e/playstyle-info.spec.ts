@@ -35,7 +35,7 @@ test("a signature PlayStyle on the Builds page opens a bottom sheet on phone wit
 test("a specialization's PlayStyle+ badge opens a centred dialog on desktop, saying PlayStyle+", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/builds#finisher");
-  await page.getByRole("button", { name: "Gamechanger+: what it does" }).filter({ visible: true }).click();
+  await page.getByRole("button", { name: "Gamechanger, PlayStyle+: what it does" }).filter({ visible: true }).click();
   const dialog = sheet(page);
   await expect(dialog.getByRole("heading", { name: "Gamechanger" })).toBeVisible();
   await expect(dialog).toContainText("PlayStyle+");

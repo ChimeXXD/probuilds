@@ -3,9 +3,10 @@ import { Icon } from "@/components/shell/Icon";
 import { STATE_TRANSITION } from "@/components/ui/interaction";
 import { PageContent } from "@/components/ui/PageContent";
 import { SHOW_DRAFTS } from "@/lib/drafts";
-import { NOTICE, SITE_NAME } from "@/lib/site";
+import { NOTICE } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: `About · ${SITE_NAME}` };
+export const metadata: Metadata = pageMeta("About", "What ProBuilds is, who makes it, and where its faces and builds come from.");
 
 // Figma About, option C (D-91): questions that open in place. The copy is the design's, word for word.
 // TODO(Chime): six questions in the design have no answer yet (O-22 (3)). Figma draws them closed (416:3589), so the

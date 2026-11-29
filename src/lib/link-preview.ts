@@ -43,6 +43,19 @@ export const SHARED_PREVIEW: LinkPreview = {
   versionTag: null,
 };
 
+/**
+ * The site's own image, for every page without one of its own (audit #4, 29 Nov; Figma draws none yet, so this is
+ * 319:885's layout with the site's line, D-134). Built on probuilds.club too (src/app/og/site.png/route.tsx).
+ */
+export const SITE_PREVIEW: LinkPreview = {
+  badge: null,
+  title: "Look like a legend.",
+  lines: ["Play like one.", "Pro Clubs faces and builds"],
+  domain: SITE_DOMAIN,
+  versionTag: null,
+};
+export const sitePreviewPath = "/og/site.png";
+
 /** "/og/build-finisher-meta-finisher.png": one file per build page. */
 export const buildPreviewPath = (build: LoadedBuild) => `/og/build-${build.archetype.id}-${build.slug}.png`;
 export const sharedPreviewPath = "/og/shared-build.png";

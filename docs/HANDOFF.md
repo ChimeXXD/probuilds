@@ -1,5 +1,24 @@
 # Handoff: read this first when you pick the project back up
 
+## Latest: Sun 29 Nov 2026 (later). Chime's video review, D-135
+
+Nothing is running. See PROGRESS and D-135.
+**Open for Chime:** (1) pick a Faces look (A posters, B spotlight, C cards; /faces?look=a|b|c on the preview), then the other two and the picker go; (2) check the 61 creator builds' values (docs/build-sourcing-log.md lists what is uncertain: AcceleRATE and summaries left PLACEHOLDER on most, keeper GK Defending columns not shown, WhiteGamer7's webcam-covered values joined from two frames, positions from speech); (3) the two held builds (docs/build-drafts-held/README.md) and the two level 40 builds (keep or drop); (4) Pro Clubs Weekly's "Baller Builds": name the league player too?; (5) wording: "Got a build that works?…" panel, Search states and the D-134 list; (6) #14 nav labels and #20 face previews (sharp) from the audit; (7) iPhone pass.
+
+## Latest: Sun 29 Nov 2026. Chime's site audit (ISSUES.md) fixed, D-134
+
+Nothing is running. Details in PROGRESS; decisions in D-134.
+
+**Done:** 32 of the audit's 35 issues (list in PROGRESS). CI now runs e2e twice: the live build, then a preview build (`PROBUILDS_DRAFTS=1`); job timeout 30 min. Home's budget is 240 KB. The live site links only to Home, Changelog, About and Takedown until the preview-only pages launch: when Faces, Builds or Submit go live (rename `page.preview.tsx`), drop `preview: true` from that item in `src/lib/nav.ts`, the 404's live buttons in `src/app/not-found.tsx`, the sitemap's list in `src/app/sitemap.ts`, and `{drafts && <TopSearch />}` in `TopBar.tsx` when Search goes live.
+
+**Open for Chime:**
+1. **#14 bottom nav labels:** at the smallest type style (caption 14 px) "Changelog" is about 60 px wide against the 48 px item, so labels under every icon don't fit the 344 px pill. Options: a smaller nav-label type token (11–12 px, off today's scale), a taller nav with stacked icon and label (like iOS tab bars), or keep icon-only with the active label (today).
+2. **#20 face link previews (430–680 KB):** JPEG at about 82 % would be about 100 KB but needs `sharp` (already installed by Next, not a direct dependency). OK to add it, pinned?
+3. **Wording to approve (D-134):** page descriptions and the site preview line, Search's empty and nothing-found states, "Type a name to request.", "N characters left", "Search isn't available right now…", "Skip to content", Click/Tap to flip and play, "until Chime records this recipe", Home's line under the heading.
+4. **Figma to mirror:** Home intro; Search's states; the build page's Share place and status lines; Home's one-build row and its tile on desktop; version tags on sample cards; Request's error; the level control's disabled ends; the 744 px and 390 px chip ("Season 2"); the 320 px mark-only logo; the bottom nav hidden on Submit on short phones; the request list's loading rows.
+5. **#12, one status line:** the sample build page still has two "not checked" lines (the sample label, Figma-drawn, and the version tag, rule 4). Merge them, and in what words?
+6. Earlier items still open (below): page budget is settled; the iPhone pass (L-01) and the skill-review list remain.
+
 ## Latest: Sat 28 – Sun 29 Nov 2026. Demo values, iPhone blink, pills, seven skill reviews, smooth 360 turns (D-124 to D-133)
 
 Nothing is running. `main` = `preview` = 59699b4; the preview is deployed. Details per commit in PROGRESS.

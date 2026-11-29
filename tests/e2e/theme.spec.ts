@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PREVIEW } from "./mode";
 
 // The theme switch, option A (Figma 499:11271 / 499:11505 / 499:11728 dark, 499:11948 / 499:12246 / 499:12545 light;
 // component "Theme switch" 497:976; D-112, D-114 (1)): a sun/moon button beside search in the top bar on every page.
@@ -50,12 +51,13 @@ test("phone: season, switch and search sit side by side at the right, 44 px each
   const bar = page.getByTestId("top-bar");
   const season = await page.getByTestId("season-chip").boundingBox();
   const theme = await bar.getByRole("button", { name: "Switch to light mode" }).boundingBox();
-  const search = await bar.getByRole("link", { name: "Search" }).boundingBox();
   expect(theme).toMatchObject({ width: 44, height: 44 });
   expect(Math.round((season?.x ?? 0) + (season?.width ?? 0))).toBe(Math.round(theme?.x ?? 0));
-  expect(Math.round((theme?.x ?? 0) + 44)).toBe(Math.round(search?.x ?? 0));
+  // The live build has no search yet (audit #2): the switch ends the row.
+  const last = PREVIEW ? await bar.getByRole("link", { name: "Search" }).boundingBox() : theme;
+  if (PREVIEW) expect(Math.round((theme?.x ?? 0) + 44)).toBe(Math.round(last?.x ?? 0));
   const width = page.viewportSize()?.width ?? 0;
-  expect(Math.round(width - ((search?.x ?? 0) + 44))).toBe(20);
+  expect(Math.round(width - ((last?.x ?? 0) + 44))).toBe(20);
 });
 
 test("tablet: the switch is 16 px after the season chip and 4 px before search (499:11705)", async ({ page }) => {
@@ -64,8 +66,74 @@ test("tablet: the switch is 16 px after the season chip and 4 px before search (
   const bar = page.getByTestId("top-bar");
   const season = await page.getByTestId("season-chip").boundingBox();
   const theme = await bar.getByRole("button", { name: "Switch to light mode" }).boundingBox();
-  const search = await bar.getByRole("button", { name: "Search" }).boundingBox(); // the Command button (#25)
   expect(Math.round((theme?.x ?? 0) - ((season?.x ?? 0) + (season?.width ?? 0)))).toBe(16);
-  expect(Math.round((search?.x ?? 0) - ((theme?.x ?? 0) + 44))).toBe(4);
-  expect(Math.round(834 - ((search?.x ?? 0) + 44))).toBe(40);
+  // The live build has no search yet (audit #2): the switch ends the row.
+  const last = PREVIEW ? await bar.getByRole("button", { name: "Search" }).boundingBox() : theme; // the Command button (#25)
+  if (PREVIEW) expect(Math.round((last?.x ?? 0) - ((theme?.x ?? 0) + 44))).toBe(4);
+  expect(Math.round(834 - ((last?.x ?? 0) + 44))).toBe(40);
+});
+
+// D-135 (Chime, 29 Nov: "the light mode and dark mode animation is instant… make it more dynamic"): a tap spreads the
+// new theme as a circle from the switch and turns the sun into the moon; a key press changes at once (D-120 (2)).
+test("a tap reveals the new theme in a circle from the switch, and the icon turns", async ({ page }) => {
+  await page.goto("/");
+  test.skip(!(await page.evaluate(() => "startViewTransition" in document)), "no View Transitions");
+  const button = page.getByTestId("top-bar").getByRole("button", { name: "Switch to light mode" });
+  const box = (await button.boundingBox())!;
+  // Read the transition from inside the page, the moment it starts.
+  const seen = page.evaluate(
+    () =>
+      new Promise<{ motion: string | undefined; names: string[]; at: string }>((resolve) => {
+        const root = document.documentElement;
+        new MutationObserver((_, obs) => {
+          if (root.dataset.theme !== "light") return;
+          obs.disconnect();
+          requestAnimationFrame(() =>
+            resolve({
+              motion: root.dataset.themeMotion,
+              names: document.getAnimations().map((a) => (a as CSSAnimation).animationName ?? ""),
+              at: root.style.getPropertyValue("--reveal-at"),
+            }),
+          );
+        }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+      }),
+  );
+  await button.click();
+  const { motion, names, at } = await seen;
+  expect(motion).toBe("reveal");
+  expect(names).toContain("theme-reveal");
+  const [x, y] = at.split(" ").map(parseFloat);
+  expect(Math.abs(x! - (box.x + box.width / 2))).toBeLessThan(1);
+  expect(Math.abs(y! - (box.y + box.height / 2))).toBeLessThan(1);
+  // The moon turns in by rotate, scale and opacity only.
+  const moon = page.getByTestId("top-bar").locator("button svg use[href$='moon']").locator("xpath=ancestor::span[1]");
+  expect(await moon.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("opacity, rotate, scale");
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme-motion");
+});
+
+test("from the keyboard the theme changes at once, with no reveal", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("top-bar").getByRole("button", { name: "Switch to light mode" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => document.getAnimations().some((a) => (a as CSSAnimation).animationName === "theme-reveal"))).toBe(false);
+});
+
+test("reduced motion: the new theme fades in over the old, no circle", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  test.skip(!(await page.evaluate(() => "startViewTransition" in document)), "no View Transitions");
+  const seen = page.evaluate(
+    () =>
+      new Promise<string | undefined>((resolve) => {
+        const root = document.documentElement;
+        new MutationObserver((_, obs) => {
+          if (root.dataset.theme !== "light") return;
+          obs.disconnect();
+          resolve(root.dataset.themeMotion);
+        }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+      }),
+  );
+  await page.getByTestId("top-bar").getByRole("button", { name: "Switch to light mode" }).click();
+  expect(await seen).toBe("calm");
 });

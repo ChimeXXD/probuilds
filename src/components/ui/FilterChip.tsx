@@ -35,10 +35,17 @@ export function FilterChip({
 }) {
   const on = pressed && !pill;
   return (
-    <button type="button" data-testid={testId} aria-pressed={pressed} onClick={onPress} className={`${CHIP} ${on ? CHIP_ON : CHIP_OFF}`}>
+    // With a count the name is "Footballers, 5": read as two words, where a hidden ", " beside the flex gap was heard as
+    // "Footballers , 5" (audit #35).
+    <button
+      type="button"
+      data-testid={testId}
+      aria-pressed={pressed}
+      aria-label={count !== undefined ? `${label}, ${count}` : undefined}
+      onClick={onPress}
+      className={`${CHIP} ${on ? CHIP_ON : CHIP_OFF}`}
+    >
       {label}
-      {/* The separator keeps a screen reader from reading "Footballers1" as one word; it is out of the flex flow. */}
-      {count !== undefined && <span className="sr-only">, </span>}
       {count !== undefined && <span className={`type-caption ${on ? "" : "text-text-muted"}`}>{count}</span>}
     </button>
   );

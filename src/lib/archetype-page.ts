@@ -25,7 +25,7 @@ export interface BuildCardView {
   href: string;
   title: string;
   draft: boolean;
-  /** Figma's sample build (D-107): its card is drawn with no Draft tag, version tag or credit; the page's note marks it. */
+  /** Figma's sample build (D-107): its card has no Draft tag or credit, but keeps its version tag (D-134 (7)); the page's note marks it. */
   sample: boolean;
   badge: (typeof BADGE_LABEL)[Badge] | null;
   picture: { src: string; alt: string } | null;
@@ -99,13 +99,4 @@ export function buildCardView(build: LoadedBuild, currentSeason?: number): Build
     olderSeason: version.olderSeason,
     credit: creditLine(build.credits, Boolean(build.sample)),
   };
-}
-
-/**
- * The "Submit a build" tile fills a gap in the last row (D-62): on tablet (two across) when the count is odd, on
- * desktop (three across) across the one or two empty cells. Phone is one column, so it never has a gap.
- */
-export function submitTile(count: number): { tablet: boolean; desktopSpan: 0 | 1 | 2 } {
-  if (count === 0) return { tablet: false, desktopSpan: 0 };
-  return { tablet: count % 2 === 1, desktopSpan: ((3 - (count % 3)) % 3) as 0 | 1 | 2 };
 }

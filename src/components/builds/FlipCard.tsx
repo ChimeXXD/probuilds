@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
+import { usePressVerb } from "@/components/ui/usePressVerb";
 import { reducedMotion } from "@/lib/motion";
 import { useTilt } from "./useTilt";
 
@@ -14,6 +15,8 @@ import { useTilt } from "./useTilt";
 // adds to whichever side is showing and the flip's own 180° turn is untouched.
 export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back: ReactNode; side: 0 | 1; onFlip: () => void }) {
   const flipped = side === 1;
+  // "Tap to flip", or "Click to flip" with a mouse (audit #23).
+  const verb = usePressVerb();
   const { tilt, layer, sheen, handlers } = useTilt();
   // How the last turn went: from the keyboard (a click with detail 0) it doesn't animate; under reduced motion the
   // sides crossfade instead of turning.
@@ -44,7 +47,7 @@ export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back
       <button
         type="button"
         aria-pressed={flipped}
-        aria-label={`Card ${side + 1} of 2. Tap to flip`}
+        aria-label={`Card ${side + 1} of 2. ${verb} to flip`}
         onClick={(e) => {
           setHow(e.detail === 0 ? "key" : reducedMotion() ? "calm" : "turn");
           onFlip();

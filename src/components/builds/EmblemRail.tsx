@@ -16,6 +16,9 @@ import { RubberDock } from "./RubberDock";
 // ring (plus a thin dark ring in light mode, D-37), and its group's label turns primary. The ring is the Rubber
 // dock (RubberDock.tsx): one shape that stretches from the old emblem to the new one; the button draws its own ring
 // only until the dock has measured the rail.
+// Each emblem is a link to its archetype's page (audit #19), so crawlers reach all 13 and a long press or a middle click
+// opens it in a new tab; a plain click or tap picks it here, as before. It keeps the toggle's role and pressed state,
+// and Space picks it as a button's would.
 const EMBLEM =
   "flex size-14 shrink-0 items-center justify-center rounded-full transition-[background-color,border-color] duration-150 ease-out tablet:size-12 desktop:size-16";
 const ON =
@@ -69,18 +72,28 @@ export function EmblemRail({
                 {g.items.map((a) => {
                   const on = a.id === selectedId;
                   return (
-                    <button
+                    <a
                       key={a.id}
-                      type="button"
+                      href={`/builds/${a.id}`}
+                      role="button"
                       data-testid={`emblem-${a.id}`}
                       aria-label={a.name}
                       data-tip={a.name}
                       aria-pressed={on}
-                      onClick={(e) => onSelect(a.id, e.detail === 0)}
+                      onClick={(e) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        onSelect(a.id, e.detail === 0);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key !== " ") return;
+                        e.preventDefault();
+                        onSelect(a.id, true);
+                      }}
                       className={`${EMBLEM} ${on ? ON : OFF}`}
                     >
                       <Emblem id={a.id} className="size-8 tablet:size-[27.4px] desktop:size-9" />
-                    </button>
+                    </a>
                   );
                 })}
               </div>

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { FOOTER, NAV, PREVIEW } from "./mode";
 
 // The frame on every page, from Figma: Top bar (205:407), Bottom nav (282:521, phone only) and Footer notice
 // (205:434). Sizes are the design's: top bar 60 px on phone and 72 px from tablet; bottom nav 344 px wide,
@@ -12,10 +13,23 @@ test("phone: top bar with the logo, the season chip and search", async ({ page }
   const chip = page.getByTestId("season-chip");
   await expect(chip).toHaveText("FC 27 · Season 2");
   await expect(chip).toHaveAttribute("href", "/changelog");
+  // Search is on the preview build only, like the Search page (audit #2).
   const search = bar.getByRole("link", { name: "Search" });
-  await expect(search).toHaveAttribute("href", "/search");
-  expect(await search.boundingBox()).toMatchObject({ width: 44, height: 44 });
+  if (PREVIEW) {
+    await expect(search).toHaveAttribute("href", "/search");
+    expect(await search.boundingBox()).toMatchObject({ width: 44, height: 44 });
+  } else await expect(search).toHaveCount(0);
   await expect(bar.getByRole("navigation", { name: "Sections" })).toBeHidden();
+});
+
+// Audit #2 (29 Nov): probuilds.club linked to Faces, Builds, Submit and Search, which it doesn't build (404s).
+test("every link in the frame leads to a page this build has", async ({ page, request }) => {
+  for (const [width, height] of [[390, 844], [834, 1194]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const hrefs = await page.locator("header a, footer a, [data-testid=bottom-nav] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const href of new Set(hrefs)) expect((await request.get(href!)).status(), href!).toBe(200);
+  }
 });
 
 test("phone: the bottom nav floats 24 px above the bottom with Home as the current pill", async ({ page }) => {
@@ -27,8 +41,8 @@ test("phone: the bottom nav floats 24 px above the bottom with Home as the curre
   expect(box?.width).toBe(344);
   expect(Math.round((viewport?.height ?? 0) - ((box?.y ?? 0) + (box?.height ?? 0)))).toBe(24);
   const links = nav.getByRole("link");
-  await expect(links).toHaveCount(5);
-  for (const [i, label] of ["Home", "Faces", "Builds", "Changelog", "Submit"].entries()) {
+  await expect(links).toHaveCount(NAV.length);
+  for (const [i, label] of NAV.entries()) {
     await expect(links.nth(i)).toHaveAccessibleName(label);
     expect((await links.nth(i).boundingBox())?.height).toBe(48);
   }
@@ -40,9 +54,7 @@ test("phone: the bottom nav floats 24 px above the bottom with Home as the curre
 test("phone: the footer has its links and the notice (CLAUDE.md rule 3)", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  for (const label of ["About", "Changelog", "Submit", "Takedown"]) {
-    await expect(footer.getByRole("link", { name: label, exact: true })).toBeVisible();
-  }
+  await expect(footer.getByRole("navigation", { name: "Site" }).getByRole("link")).toHaveText(FOOTER);
   await expect(page.getByTestId("site-notice")).toHaveText(
     "Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.",
   );
@@ -55,7 +67,7 @@ test("tablet and desktop: sections move into the top bar and the bottom nav goes
     const bar = page.getByTestId("top-bar");
     expect((await bar.boundingBox())?.height).toBe(72);
     const sections = bar.getByRole("navigation", { name: "Sections" });
-    await expect(sections.getByRole("link")).toHaveText(["Faces", "Builds", "Changelog", "Submit"]);
+    await expect(sections.getByRole("link")).toHaveText(NAV.slice(1));
     await expect(page.getByTestId("bottom-nav")).toBeHidden();
   }
 });
@@ -115,9 +127,16 @@ test("light mode, once picked: the current pill gets a thin dark ring, since lim
 test("iPad mini (744 px): the tablet top bar keeps its 40 px side padding", async ({ page }) => {
   await page.setViewportSize({ width: 744, height: 1133 });
   await page.goto("/");
-  // From tablet, search is the button that widens into a field (Command button, motion-bookmarks #25).
-  const search = await page.getByTestId("top-bar").getByRole("button", { name: "Search" }).boundingBox();
-  expect(744 - ((search?.x ?? 0) + (search?.width ?? 0))).toBe(40);
+  // From tablet, search is the button that widens into a field (Command button, motion-bookmarks #25); the live build
+  // has no search, so the theme switch ends the row (audit #2).
+  const bar = page.getByTestId("top-bar");
+  const last = PREVIEW ? bar.getByRole("button", { name: "Search" }) : bar.getByRole("button", { name: /mode/ });
+  const box = await last.boundingBox();
+  expect(744 - ((box?.x ?? 0) + (box?.width ?? 0))).toBe(40);
+  // Audit #1: the logo and the first section had 4 px between them, the sections' text 18; now there is room.
+  const logo = await bar.getByRole("link", { name: "ProBuilds home" }).boundingBox();
+  const first = await bar.getByRole("navigation", { name: "Sections" }).getByRole("link").first().boundingBox();
+  expect((first?.x ?? 0) - ((logo?.x ?? 0) + (logo?.width ?? 0))).toBeGreaterThanOrEqual(12);
 });
 
 test("every link in the frame is at least 44 × 44 px to touch (CLAUDE.md)", async ({ page }) => {

@@ -4,7 +4,12 @@
 // "Ronaldo"). Every word typed must match; case and accents don't count.
 import { type BuildPreviewView, buildPreviewView } from "./build-preview.ts";
 import type { Content } from "./content/load.ts";
-import { type FaceCardView, faceCards, fold, matchesSearch, searchWords } from "./faces.ts";
+import { type FaceCardView, faceCards, fold, matchesSearch, searchWords, wordIn } from "./faces.ts";
+
+/** The most a search field takes (audit #8): longer than any name, archetype and position typed together. */
+export const QUERY_MAX = 80;
+/** How much of the query the count line repeats before "…", so a long one can't widen the page (audit #8). */
+const ECHO_MAX = 40;
 
 export interface SearchBuild extends BuildPreviewView {
   /** Name and archetype, folded, for matching. */
@@ -18,6 +23,8 @@ export interface SearchBuild extends BuildPreviewView {
 export interface SearchIndex {
   faces: FaceCardView[];
   builds: SearchBuild[];
+  /** What an empty search offers to try (audit #9): the first three faces' names and archetypes. */
+  suggestions: string[];
 }
 
 export function searchIndex(content: Content, pictureExists: (file: string) => boolean): SearchIndex {
@@ -29,6 +36,7 @@ export function searchIndex(content: Content, pictureExists: (file: string) => b
       positionWords: build.positions.map(fold),
       faceIds: content.faces.filter((f) => f.pairedBuild.id === build.id).map((f) => f.id),
     })),
+    suggestions: [...content.faces.slice(0, 3).map((f) => f.title), ...content.archetypeFile.archetypes.slice(0, 3).map((a) => a.name)],
   };
 }
 
@@ -38,13 +46,17 @@ export function searchResults(index: SearchIndex, query: string): { faces: FaceC
   const faces = index.faces.filter((f) => matchesSearch(f, query));
   const found = new Set(faces.map((f) => f.id));
   // Positions are whole words ("ST" must not find "Finisher"); names and archetypes match anywhere in a word.
-  const matches = (b: SearchBuild) => typed.every((w) => b.text.includes(w) || b.positionWords.includes(w));
+  const matches = (b: SearchBuild) => typed.every((w) => wordIn(w, b.text) || b.positionWords.includes(w));
   const builds = index.builds.filter((b) => matches(b) || b.faceIds.some((id) => found.has(id)));
   return { faces, builds };
 }
 
-/** "2 results for “Ronaldo”" (Figma 376:2303). */
+/** "2 results for “Ronaldo”" (Figma 376:2303); a query over 40 letters is cut there with "…". */
 export function resultsLine(results: { faces: unknown[]; builds: unknown[] }, query: string): string {
   const n = results.faces.length + results.builds.length;
-  return `${n} ${n === 1 ? "result" : "results"} for “${query.trim()}”`;
+  const typed = query.trim();
+  // By code point, so an emoji at the cut isn't split into half a character.
+  const chars = Array.from(typed);
+  const echo = chars.length > ECHO_MAX ? `${chars.slice(0, ECHO_MAX).join("").trimEnd()}…` : typed;
+  return `${n} ${n === 1 ? "result" : "results"} for “${echo}”`;
 }

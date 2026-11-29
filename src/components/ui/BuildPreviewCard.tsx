@@ -14,7 +14,8 @@ import { hasKeyStats, type BuildPreviewView } from "@/lib/build-preview";
 export function BuildPreviewCard({ build, testId, className = "" }: { build: BuildPreviewView; testId: string; className?: string }) {
   return (
     <div data-testid={testId} className={`relative flex flex-col gap-3.5 rounded-lg border border-border-subtle bg-bg-surface p-4 ${CARD_STATE} ${className}`}>
-      <Link href={build.href} aria-labelledby={`${testId}-title`} className="absolute inset-0 z-1 rounded-lg" />
+      {/* Fetches its page on tap, not on sight: Home and Search show several (audit #18). */}
+      <Link href={build.href} prefetch={false} aria-labelledby={`${testId}-title`} className="absolute inset-0 z-1 rounded-lg" />
       <div className="flex items-center gap-3.5">
         <div className="size-19 shrink-0 overflow-hidden rounded-md">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export; an SVG or a sized WebP */}

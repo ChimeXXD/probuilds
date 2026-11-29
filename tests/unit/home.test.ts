@@ -2,10 +2,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent } from "@/lib/content/load";
 import { homeView, SAMPLE_BUILDS_NOTE } from "@/lib/home";
+import { sampleOnly } from "./sample-builds";
 
 // Home's rules (Figma 364:2118 / 367:1629 / 367:1836; D-75 to D-78), read from the real content with drafts on, as
 // the preview builds it: Figma's sample faces, its sample build and the changelog's draft entries (D-107).
-const preview = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const full = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const preview = sampleOnly(full);
 const live = loadContent(join(process.cwd(), "content"));
 const always = () => true;
 
@@ -29,19 +31,24 @@ describe("homeView", () => {
     });
   });
 
-  it("shows one meta build per line of the team: the recorded Meta Finisher, then Maestro and Boss from their archetypes (D-75 (4))", () => {
+  // Audit #13 (29 Nov, D-134): the unrecorded Maestro and Boss cards made the row read unfinished. A line shows its Meta
+  // pick or Recommended build, else nothing; Maestro's only build is Leski's untitled draft (D-124), Boss has none.
+  it("shows each line's Meta pick or Recommended build, and leaves out a line with neither (D-75 (4), D-124)", () => {
     expect(view?.builds.map((b) => [b.title, b.tag, b.line, b.href])).toEqual([
       ["Meta Finisher", "Meta pick", "Level 55 · 185 cm · 80 kg", "/builds/finisher/meta-finisher"],
-      // Maestro's only build is Leski's untitled draft: Home shows only a Meta pick or Recommended build, else the
-      // archetype (D-124), so the line keeps its archetype card.
-      ["Meta Maestro", "Meta pick", "Midfielder · not recorded yet", "/builds/maestro"],
-      ["Meta Boss", "Meta pick", "Defender · not recorded yet", "/builds/boss"],
+      // Leski's builds are Recommended since D-135, so Maestro's line has one.
+      ["Leski's Maestro", "Recommended", "Level 55 · 183 cm · 65 kg", "/builds/maestro/maestro-leski"],
     ]);
     expect(view?.builds[0]?.keyStats.map((s) => s.value)).toEqual(["88", "80", "58", "84", "38", "66"]);
-    expect(view?.builds[1]?.keyStats.every((s) => s.value === "—")).toBe(true);
-    expect(view?.builds[1]?.playStylesPlus.map((p) => p.name)).toEqual(["Pinged Pass", "Long Ball Pass"]);
-    expect(view?.builds[2]?.playStylesPlus.map((p) => p.name)).toEqual(["Bruiser", "Aerial Fortress"]);
     expect(view?.sampleNote).toBe(SAMPLE_BUILDS_NOTE);
+    expect(SAMPLE_BUILDS_NOTE).toBe("Sample build · values and prices not checked in game");
+    // Over all the content: each line shows its Meta pick, else its Recommended build, in the team's order.
+    const lines = ["finisher", "maestro", "boss"].flatMap((id) => {
+      const own = full.builds.filter((b) => b.archetype.id === id);
+      const pick = own.find((b) => b.badge === "meta") ?? own.find((b) => b.badge === "recommended");
+      return pick ? [String(pick.title)] : [];
+    });
+    expect(homeView(full, always)?.builds.map((b) => b.title)).toEqual(lines);
   });
 
   it("lists the three latest changes, newest first, as date · kind and title, a draft marked so (D-113)", () => {

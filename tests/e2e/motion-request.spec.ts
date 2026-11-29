@@ -99,7 +99,9 @@ test("letter limit: past half of the 80 the ring shows; in the last 10 it turns 
   ]);
   expect(warn).toBeTruthy();
   expect(colour).not.toBe(await page.getByTestId("request-form").locator("p.text-text-muted").first().evaluate((el) => getComputedStyle(el).color));
-  await expect(limit).toHaveAttribute("aria-hidden", "true"); // no screen-reader wording decided yet
+  await expect(limit).toHaveAttribute("aria-hidden", "true"); // drawn for the eye; screen readers get the words below
+  // Audit #10: in the last 10 a screen reader hears what's left.
+  await expect(page.getByTestId("name-left")).toHaveText("0 characters left");
   // Each key changes it at once: nothing in the field animates.
   expect(await animations(page.getByTestId("request-form"))).toEqual([]);
 });

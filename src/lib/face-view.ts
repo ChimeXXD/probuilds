@@ -5,11 +5,15 @@ import { isSampleMaker } from "./archetype-page.ts";
 import type { LoadedFace } from "./content/load.ts";
 import { versionWording } from "./content/version.ts";
 import { type Recipe, faceRecipe } from "./face-page.ts";
-import { KIND_LABEL } from "./faces.ts";
+import { faceTurn, KIND_LABEL } from "./faces.ts";
 import { type BuildPreviewView, buildPreviewView } from "./build-preview.ts";
 
-/** Figma 353:1442: the sample's marker in place of the Draft tag (D-113). */
-export const SAMPLE_NOTE = "Sample recipe: values are placeholders until Chime records this face.";
+/**
+ * Figma 353:1442: the sample's marker in place of the Draft tag (D-113). Figma's "until Chime records this face" read as
+ * contradicting "Made by Chime in game" on a face Chime made but hasn't written up (audit #33, D-134): it is the recipe
+ * that waits.
+ */
+export const SAMPLE_NOTE = "Sample recipe: values are placeholders until Chime records this recipe.";
 /** UI-BRIEF §5, as the Limits callout draws it. */
 export const LIMIT_PREFIX = "The game can't do this exactly: ";
 
@@ -32,7 +36,7 @@ export interface FacePageView {
   tutorial: { label: string; url: string | null } | null;
   sampleNote: string | null;
   limits: string[];
-  embed: { videoId: string; title: string; channelLine: string } | null;
+  embed: { videoId: string; title: string; channel: string } | null;
   recipe: Recipe;
   paired: BuildPreviewView;
   storage: { id: string; version: number };
@@ -50,7 +54,7 @@ export function facePageView(face: LoadedFace, pictureExists: (file: string) => 
   const picture = shot && pictureExists(shot.file) ? { src: `/${shot.file}`, alt: shot.alt } : null;
   // The turntable draws over the front picture, so with no picture or no first frame nothing turns: no turn, no turn
   // credit and no badge claiming one.
-  const turn = picture && face.turn && pictureExists(`${face.turn.folder}/01.webp`) ? face.turn : null;
+  const turn = faceTurn(face, pictureExists);
   return {
     slug: face.slug,
     title: face.title,
@@ -66,7 +70,7 @@ export function facePageView(face: LoadedFace, pictureExists: (file: string) => 
     tutorial: tutorial ? { label: `Tutorial by ${tutorial.name}`, url: tutorial.url } : null,
     sampleNote: face.sample?.recipe ? SAMPLE_NOTE : null,
     limits: face.limits.map((limit) => `${LIMIT_PREFIX}${limit}`),
-    embed: embed ? { videoId: embed.videoId, title: embed.title, channelLine: `${embed.channel} · Tap to play` } : null,
+    embed: embed ? { videoId: embed.videoId, title: embed.title, channel: embed.channel } : null,
     recipe: faceRecipe(face),
     paired: buildPreviewView(face.pairedBuild, { sample }),
     storage: { id: face.id, version: face.version },

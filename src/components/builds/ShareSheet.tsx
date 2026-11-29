@@ -10,6 +10,7 @@ import type { ShareCardsView } from "@/lib/share-cards";
 import { SAVE_TOAST, type SaveState, saveState } from "@/lib/share-images";
 import { FlipCard } from "./FlipCard";
 import { AttributesCard, OverviewCard } from "./ShareCards";
+import { usePressVerb } from "@/components/ui/usePressVerb";
 
 // The "Share build" sheet (D-64, D-65): a bottom sheet on phone (Figma 319:904) and a centred dialog on tablet and
 // desktop (319:2234 / 319:2952), opened by the Build page's Share build and by Submit a build's Share card (413:3113
@@ -66,6 +67,8 @@ export const ShareSheet = forwardRef<
   // Whether the sheet is open: a Save images result that ends after it was closed shows as a page toast instead.
   const [open, setOpen] = useState(false);
   const canShare = useSyncExternalStore(noSubscribe, hasShare, () => false);
+  // "Tap to flip", or "Click to flip" with a mouse (audit #23).
+  const verb = usePressVerb();
 
   useImperativeHandle(ref, () => ({
     open: (from, byKey = false) => {
@@ -205,7 +208,7 @@ export const ShareSheet = forwardRef<
               {[0, 1].map((i) => (
                 <span key={i} className={`rounded-full ${i === card ? "size-2 bg-text-primary" : "size-1.5 bg-text-muted"}`} />
               ))}
-              <span className="type-caption text-text-secondary">Tap to flip</span>
+              <span className="type-caption text-text-secondary">{`${verb} to flip`}</span>
             </div>
           </div>
           <div className="flex flex-col gap-2 tablet:flex-row tablet:justify-center tablet:gap-3">

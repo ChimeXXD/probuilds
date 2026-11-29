@@ -7,22 +7,29 @@ export interface Section {
   href: string;
   label: string;
   icon: IconName;
+  /** Built on the preview only for now (a page.preview.tsx): probuilds.club leaves the link out (audit #2). */
+  preview?: true;
 }
 
 export const SECTIONS: readonly Section[] = [
   { href: "/", label: "Home", icon: "home" },
-  { href: "/faces", label: "Faces", icon: "faces" },
-  { href: "/builds", label: "Builds", icon: "builds" },
+  { href: "/faces", label: "Faces", icon: "faces", preview: true },
+  { href: "/builds", label: "Builds", icon: "builds", preview: true },
   { href: "/changelog", label: "Changelog", icon: "changelog" },
-  { href: "/submit", label: "Submit", icon: "submit" },
+  { href: "/submit", label: "Submit", icon: "submit", preview: true },
 ];
 
-export const FOOTER_LINKS: readonly { href: string; label: string }[] = [
+export const FOOTER_LINKS: readonly { href: string; label: string; preview?: true }[] = [
   { href: "/about", label: "About" },
   { href: "/changelog", label: "Changelog" },
-  { href: "/submit", label: "Submit" },
+  { href: "/submit", label: "Submit", preview: true },
   { href: "/takedown", label: "Takedown" },
 ];
+
+// What a build links to: the preview (drafts) has every page; probuilds.club only the ones it builds, so no link there
+// leads to a 404 until the preview-only pages launch (audit #2, 29 Nov). Search is preview-only too (TopBar).
+export const navSections = (drafts: boolean) => SECTIONS.filter((s) => drafts || !s.preview);
+export const footerLinks = (drafts: boolean) => FOOTER_LINKS.filter((l) => drafts || !l.preview);
 
 /** True when `pathname` is the section at `href` or a page under it. Home matches the home page only. */
 export function isCurrent(href: string, pathname: string): boolean {

@@ -35,6 +35,8 @@ async function diff(page: Page, a: Buffer, b: Buffer): Promise<number> {
 const inTransition = (page: Page) => page.evaluate(() => !!(document as Document & { activeViewTransition?: unknown }).activeViewTransition);
 
 async function sampleNav(page: Page, from: string, tab: string, how: "tap" | "click" = "tap") {
+  // Submit, the icon compared, is on the preview build only (audit #2).
+  test.skip(process.env.PROBUILDS_DRAFTS !== "1", "the full nav is on the preview build");
   await page.goto(from);
   // The samples are taken while a View Transition runs, which only a browser that names it can say.
   test.skip(!(await page.evaluate(() => "activeViewTransition" in document)), "no document.activeViewTransition");

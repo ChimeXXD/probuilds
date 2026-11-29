@@ -81,7 +81,23 @@ export function RequestList({
               ))}
             />
           </div>
-          <ol ref={list} className="flex flex-col pt-2">
+          {requests === null && (
+            // While the list loads, five rows' room with quiet bars, so it doesn't push the page down as it arrives
+            // (audit #21: CLS 0.06). Not drawn in Figma: the Request row's height and divider, empty.
+            <ul aria-hidden="true" data-testid="requests-loading" className="flex flex-col pt-2">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <li key={i} className="flex min-h-[85px] items-center gap-3.5 border-b border-system-divider py-3">
+                  <span className="w-5.5 shrink-0" />
+                  <span className="flex min-w-0 flex-1 flex-col gap-2">
+                    <span className="h-3.5 w-32 rounded-xs bg-bg-surface" />
+                    <span className="h-3 w-20 rounded-xs bg-bg-surface" />
+                  </span>
+                  <span className="size-14 shrink-0 rounded-[14px] bg-bg-surface" />
+                </li>
+              ))}
+            </ul>
+          )}
+          <ol ref={list} className={`flex flex-col pt-2 ${requests === null ? "hidden" : ""}`}>
             {byKind(requests ?? [], kind).map((r) => {
               const on = voted.has(r.id);
               return (

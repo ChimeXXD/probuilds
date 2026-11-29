@@ -19,6 +19,7 @@
   --dur-fast: 150ms; /* presses, hovers, small state changes */
   --dur-base: 220ms; /* things that enter: tooltips, rows, toasts */
   --dur-page: 300ms; /* panels, sheets, page changes */
+  --dur-reveal: 560ms; /* the whole screen changing theme, a circle from the switch (rare; the size needs the time) */
   --stagger: 45ms; /* between items entering one after another */
 }
 

@@ -31,6 +31,7 @@ async function point(page: Page, card: Locator, fx: number, fy: number) {
   await page.mouse.move(b.x + b.width * fx, b.y + b.height * fy, { steps: 4 });
 }
 
+// With a mouse the card says "Click to flip" (audit #23).
 test.describe("computer", () => {
   test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false });
   test.beforeEach(({ page }, testInfo) => {
@@ -60,7 +61,7 @@ test.describe("computer", () => {
 
   test("a click still flips the card while it is tilted, and the tilt carries on over the back", async ({ page }) => {
     const card = await openSheet(page);
-    const flip = card.getByRole("button", { name: /Tap to flip/ });
+    const flip = card.getByRole("button", { name: /Click to flip/ });
     await point(page, card, 0.9, 0.2);
     await expect.poll(async () => (await turn(card))?.ry ?? 0).toBeGreaterThan(5);
     await page.mouse.down();
@@ -87,7 +88,7 @@ test.describe("computer", () => {
     expect(await inline(card, "sheen", "opacity")).toBe("");
     await page.mouse.down();
     await page.mouse.up();
-    await expect(card.getByRole("button", { name: /Tap to flip/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(card.getByRole("button", { name: /Click to flip/ })).toHaveAttribute("aria-pressed", "true");
     expect(await inline(card, "tilt")).toBe("");
   });
 

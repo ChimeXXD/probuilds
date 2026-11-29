@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shell/Icon";
 import { shake } from "@/components/ui/ActionIcon";
 import { Spinner } from "@/components/builds/ShareSheet";
@@ -20,6 +20,8 @@ import { RequestNameField } from "./RequestNameField";
 // button 4 px twice as the red row appears (ActionIcon's shake, shared with Save images; feedback for an error).
 // Reduced motion: the check fades in, no shake. The button has no icon in Figma, so ActionIcon's icon slot isn't used:
 // the success check lives in the "Request sent" card that replaces the form.
+// Request with no name (audit #10, D-134; not drawn in Figma yet): the field is marked, the line under it says what's
+// missing in status/danger, and the caret goes back in. Typing clears it.
 
 export type FormState = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; name: string } | { kind: "failed" };
 
@@ -44,6 +46,7 @@ export function RequestForm({
 }) {
   // The shake plays when sending turns into a failure (not when a page opens on the failed state).
   const submit = useRef<HTMLButtonElement>(null);
+  const [empty, setEmpty] = useState(false);
   const was = useRef(state.kind);
   useEffect(() => {
     if (was.current === "sending" && state.kind === "failed") shake(submit);
@@ -72,6 +75,7 @@ export function RequestForm({
 
   const typed = value.trim();
   const showMatch = match !== null && state.kind !== "failed";
+  const missing = empty && !typed;
   return (
     <form
       data-testid="request-form"
@@ -79,12 +83,30 @@ export function RequestForm({
       onSubmit={(e) => {
         e.preventDefault();
         if (typed) onRequest();
+        else {
+          setEmpty(true);
+          document.getElementById("request-name")?.focus();
+        }
       }}
     >
       <label htmlFor="request-name" className="type-label text-text-primary">
         Who do you want?
       </label>
-      <RequestNameField value={value} suggestion={showMatch ? match.name : null} onChange={onChange} />
+      <RequestNameField
+        value={value}
+        suggestion={showMatch ? match.name : null}
+        error={missing ? "request-name-error" : null}
+        onChange={(v) => {
+          setEmpty(false);
+          onChange(v);
+        }}
+      />
+      {missing && (
+        <p id="request-name-error" data-testid="request-name-error" className="type-caption flex items-center gap-2 text-status-danger">
+          <Icon name="error" size={16} />
+          Type a name to request.
+        </p>
+      )}
       {showMatch ? (
         <>
           <div data-testid="already-asked" className="flex flex-col rounded-md bg-bg-raised px-3 pt-2.5 pb-1">

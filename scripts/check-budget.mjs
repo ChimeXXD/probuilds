@@ -17,9 +17,11 @@ const BUDGET = {
   // 20 Nov 2026 (Next.js and React alone). The allowance covers our components, step ticks, motion,
   // fonts and a long recipe's HTML; Sinima held a richer app to about the same numbers. Total raised 220 → 235 on
   // 28 Nov 2026 for the animation layer (D-119, Chime's call): the full app measured 219.6 KB before motion, most of
-  // it the four Barlow files (62 KB) and Next/React. The JS limit is unchanged.
+  // it the four Barlow files (62 KB) and Next/React. The JS limit is unchanged. Raised 235 → 240 on 29 Nov 2026 for
+  // the audit's fixes on every page (D-134, Chime's call): descriptions and link previews, icons, the inline logo and
+  // shell icons, the skip link.
   jsKb: 165,
-  totalKb: 235,
+  totalKb: 240,
 };
 
 const gz = (path) => gzipSync(readFileSync(path), { level: 9 }).length;

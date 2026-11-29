@@ -12,16 +12,18 @@ import { PlayStyleButton } from "./PlayStyleInfo";
 // Not drawn in Figma yet: to be mirrored there.
 // TODO(Chime): the heading "Specializations" is the game's word (RESEARCH §10.4), not a Figma label.
 
+// The phone's heading is an h2: on phone it comes before the archetype's own h2, so an h3 skipped a level (audit #25).
 export function Specializations({ items, heading }: { items: SpecializationView[]; heading: "phone" | "wide" }) {
   if (items.length === 0) return null;
+  const Heading = heading === "phone" ? "h2" : "h3";
   return (
     <section aria-labelledby={`specializations-${heading}`} className={`flex w-full flex-col gap-3 ${heading === "phone" ? "items-stretch" : ""}`}>
-      <h3
+      <Heading
         id={`specializations-${heading}`}
         className={heading === "phone" ? "type-caption text-center text-text-muted" : "type-label text-text-secondary"}
       >
         Specializations
-      </h3>
+      </Heading>
       <ul data-testid="specializations" className="flex flex-col gap-3 desktop:grid desktop:grid-cols-3 desktop:gap-x-4 desktop:gap-y-3">
         {items.map((s) => (
           <li

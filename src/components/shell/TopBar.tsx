@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { seasonParts } from "@/lib/content/version";
 import { PRESS, QUIET_LINK, STATE_TRANSITION } from "@/components/ui/interaction";
-import { isCurrent, SECTIONS } from "@/lib/nav";
+import { isCurrent, navSections } from "@/lib/nav";
 import { Logo } from "./Logo";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { TopSearch } from "./TopSearch";
@@ -12,13 +12,16 @@ import { TopSearch } from "./TopSearch";
 // Figma Top bar (205:407) with the theme switch (option A, 499:11455, D-114). Phone: logo, season, theme, search,
 // 60 px tall. Tablet and desktop: the four sections join, 72 px tall, border included as in Figma; the content is
 // 1200 px wide on desktop. The season chip links to the changelog.
-// Figma's frames are 393 and 834 wide. Narrower screens lack room for everything at full size, so: under 390 px the
-// chip shows "Season 2" (the game's name stays for screen readers), and from 744 to 833 px (iPad mini) the gaps
-// tighten (nav 18 px, bar 12 px), keeping every control at 44 px.
+// Figma's frames are 393 and 834 wide. Narrower screens lack room for everything at full size, so the chip shows
+// "Season 2" (the game's name stays for screen readers) under 400 px and from 744 to 833 px (iPad mini), and there the
+// gaps tighten (nav 24 px, bar 12 px), keeping every control at 44 px. With the full chip those rows were full to the
+// pixel, and Linux's wider text pushed search 1 px (390) and 7 px (744) into the side padding (audit #1, 29 Nov).
 // Hover (D-121 (1)): a section link turns text/primary over the page's faint fill (8 px each side, taken back by a
 // negative margin so nothing moves); the season chip's border, fill and text step up; the logo dims a little.
+// `drafts`: this build has the preview-only pages. probuilds.club links only to the sections it has, and has no search
+// yet (audit #2).
 const season = seasonParts();
-export function TopBar() {
+export function TopBar({ drafts }: { drafts: boolean }) {
   const pathname = usePathname();
   return (
     <header data-testid="top-bar" className="h-[60px] border-b border-system-divider bg-bg-page tablet:h-[72px]">
@@ -28,8 +31,8 @@ export function TopBar() {
         </Link>
         {/* No spacer elements: each would add two gaps, which 360 px phones and the 744 px iPad mini lack. The nav
             centres itself (mx-auto) and the actions push right on phone (ml-auto). */}
-        <nav aria-label="Sections" className="hidden gap-[18px] tablet:mx-auto tablet:flex min-[834px]:gap-8">
-          {SECTIONS.filter((s) => s.href !== "/").map((s) => {
+        <nav aria-label="Sections" className="hidden gap-6 tablet:mx-auto tablet:flex min-[834px]:gap-8">
+          {navSections(drafts).filter((s) => s.href !== "/").map((s) => {
             const current = isCurrent(s.href, pathname);
             return (
               <Link
@@ -54,12 +57,12 @@ export function TopBar() {
             data-testid="season-chip"
             className={`type-caption tap-target shrink-0 pill border border-border-strong py-1.5 [--pill-h:34px] [--pill-x:8px] max-[359px]:[--pill-x:4px] text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary ${STATE_TRANSITION} ${PRESS}`}
           >
-            <span className="max-[390px]:sr-only">{season.game} · </span>
+            <span className="max-[399px]:sr-only tablet:max-[833px]:sr-only">{season.game} · </span>
             {season.season}
           </Link>
           <div className="flex items-center tablet:gap-1">
             <ThemeSwitch />
-            <TopSearch />
+            {drafts && <TopSearch />}
           </div>
         </div>
       </div>

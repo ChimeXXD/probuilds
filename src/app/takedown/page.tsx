@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { CopyEmailButton } from "@/components/takedown/CopyEmailButton";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { PageContent } from "@/components/ui/PageContent";
-import { SITE_NAME, TAKEDOWN_EMAIL } from "@/lib/site";
+import { TAKEDOWN_EMAIL } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: `Takedown · ${SITE_NAME}` };
+export const metadata: Metadata = pageMeta("Takedown", "How to ask for a face, a name or a credit to come off ProBuilds. A person reads every request, and it's gone within 72 hours.");
 
 // Figma Takedown, option C (D-91): the 72-hour promise (D-10), what happens, and the address. Copy is the design's.
 const STEPS = [

@@ -8,9 +8,9 @@ import { PlayStyleButton } from "./PlayStyleInfo";
 // Figma "Build · Meta Finisher" (288:1096, D-62 option B, the "stat strip" card): the build's in-game face, or the
 // ProBuilds mannequin when it has none (D-89, D-98); a Meta pick or Recommended tag; the name; position chips with
 // level, height and weight; the six key stats in one ruled row; the PlayStyles+. Under them, the version tag and
-// credit line every recorded build carries (D-05, D-08; not drawn on the Figma card, whose builds are samples: a
-// sample card has no Draft tag, version tag or credit, and the page's note marks it, D-107, D-113). The card is a
-// subgrid of three rows, or four with the footer, so headers in a row share one height and the stat rows line up (D-62).
+// credit line every recorded build carries (D-05, D-08; not drawn on the Figma card, whose builds are samples). A
+// sample card has no Draft tag or credit (the page's note marks it, D-107, D-113) but keeps its version tag: rule 4,
+// and the cards beside it read alike (audit #22, D-134). The card is a subgrid of four rows, so headers in a row share one height and the stat rows line up (D-62).
 // Expand card (motion-bookmarks.pdf #22): the picture and the name are shared with the build page's (BuildPageView), so
 // opening a card carries them across in a View Transition where the browser has one; elsewhere the page just opens.
 // The whole card opens the build: a link laid over it, named by the build's title, under the PlayStyle+ badges, which
@@ -22,17 +22,17 @@ export const LIME = "bg-accent-fill text-accent-on-fill light:ring-1 light:ring-
 // Position chips are neutral: lime is kept for the badge, the main action and the selection (DESIGN.md "one accent", D-115).
 export const POSITION = "bg-bg-raised text-text-primary ring-1 ring-border-subtle ring-inset";
 
-/** The card's rows: three when no card on the page has a footer (every card a sample), else four. */
-export const CARD_ROWS = { 3: "row-span-3", 4: "row-span-4" } as const;
-
-export function BuildCard({ card, rows }: { card: BuildCardView; rows: keyof typeof CARD_ROWS }) {
+// Four subgrid rows: header, chips, stats, and the version tag's footer, which every card has (audit #22).
+export function BuildCard({ card }: { card: BuildCardView }) {
   const draft = card.draft && !card.sample;
   return (
-    <li className={`${CARD_ROWS[rows]} grid grid-rows-subgrid`}>
+    <li className="row-span-4 grid grid-rows-subgrid">
       <div
         data-testid={`build-card-${card.id}`}
-        className={`relative ${CARD_ROWS[rows]} grid grid-rows-subgrid gap-y-3.5 rounded-lg border border-border-subtle bg-bg-surface p-4 ${CARD_STATE}`}
+        className={`relative row-span-4 grid grid-rows-subgrid gap-y-3.5 rounded-lg border border-border-subtle bg-bg-surface p-4 ${CARD_STATE}`}
       >
+        {/* Keeps Next's prefetch, unlike Home's and Search's cards (audit #18): an archetype page holds a few cards, and
+            the Expand card transition (#22) starts at once only when the build page is already fetched. */}
         <Link href={card.href} aria-labelledby={`build-card-title-${card.id}`} className="absolute inset-0 z-1 rounded-lg" />
         <div className="flex items-center gap-3.5">
           <ViewTransition name={`build-${card.id}-picture`} share="build-expand" default="none">
@@ -92,16 +92,11 @@ export function BuildCard({ card, rows }: { card: BuildCardView; rows: keyof typ
             ))}
           </ul>
         </div>
-        {rows === 4 &&
-          (card.sample ? (
-            <div />
-          ) : (
-            <div className="flex flex-col">
-              <p className="type-caption text-text-muted">{card.versionTag}</p>
-              {card.olderSeason && <p className="type-caption text-status-warning">{card.olderSeason}</p>}
-              {card.credit && <p className="type-caption text-text-muted">{card.credit}</p>}
-            </div>
-          ))}
+        <div className="flex flex-col">
+          <p className="type-caption text-text-muted">{card.versionTag}</p>
+          {card.olderSeason && <p className="type-caption text-status-warning">{card.olderSeason}</p>}
+          {!card.sample && card.credit && <p className="type-caption text-text-muted">{card.credit}</p>}
+        </div>
       </div>
     </li>
   );

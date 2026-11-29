@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { FacesView } from "@/components/faces/FacesView";
 import { siteContent } from "@/lib/content/site-content";
 import { faceCards } from "@/lib/faces";
-import { SITE_NAME } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: `Faces · ${SITE_NAME}` };
+export const metadata: Metadata = pageMeta("Faces", "Lookalike and era faces for FC 27 Pro Clubs, each a step-by-step recipe with a build to match.");
 
 // The Faces library (Figma 333:1139 / 345:1310 / 345:1391; D-70). Preview only (D-105) until faces are published:
 // rename this file to page.tsx to put it on probuilds.club. A face's picture shows only when its file is in public/;

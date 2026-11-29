@@ -24,12 +24,13 @@ test.describe("computer", () => {
 test.describe("narrow computer window", () => {
   test.use({ viewport: { width: 400, height: 800 }, isMobile: false, hasTouch: false });
 
-  test("Home's builds rail scrolls sideways with no bar under it", async ({ page }) => {
-    // Every rail is on the preview (Home's builds, Faces and Changelog chips, the Builds emblems).
+  test("the Builds emblem rail scrolls sideways with no bar under it", async ({ page }) => {
+    // Every rail is on the preview (Home's builds, Faces and Changelog chips, the Builds emblems). Home's builds row has
+    // one build since audit #13, so it no longer scrolls; the 13 emblems always do at this width.
     test.skip(process.env.PROBUILDS_DRAFTS !== "1", "the rails show drafts");
-    await tall(page, "/");
+    await tall(page, "/builds");
     expect(await page.evaluate(gutter)).toBe(10);
-    const rail = page.locator("ul.rail").first();
+    const rail = page.locator(".rail").first();
     const sizes = await rail.evaluate((el: HTMLElement) => ({ scroll: el.scrollWidth, width: el.clientWidth, bar: el.offsetHeight - el.clientHeight }));
     expect(sizes.scroll).toBeGreaterThan(sizes.width);
     expect(sizes.bar).toBe(0);

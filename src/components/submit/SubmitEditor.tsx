@@ -20,7 +20,8 @@ import { StepPlayStyles } from "./StepPlayStyles";
 import { StepStart } from "./StepStart";
 
 // Submit a build (D-85 to D-90, D-99, D-100): four steps and "Sent for listing", all on /submit. On a phone the bottom
-// nav stays on every step; steps 1 to 3 dock their actions bar just above it (D-125 (2), ActionsBar). On the preview,
+// nav stays on every step (except on phones 700 px tall or less, D-134 (9)); steps 1 to 3 dock their actions bar just
+// above it (D-125 (2), ActionsBar). On the preview,
 // ?state= opens each state Figma draws (start, attributes, attributes-error, playstyles, name, share, sent,
 // send-failed), and ?send=fail / ?share=fail make the stand-in fail (src/lib/submit/send.ts).
 type Step = 1 | 2 | 3 | 4 | "sent";
@@ -211,6 +212,15 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   };
 
   const wide = step === 2 || step === 3;
+  // On a short phone the bottom nav steps aside while a step has Back (2 and 3; BottomNav, audit #16).
+  useEffect(() => {
+    const root = document.documentElement;
+    if (wide) root.dataset.navAside = "";
+    else delete root.dataset.navAside;
+    return () => {
+      delete root.dataset.navAside;
+    };
+  }, [wide]);
   return (
     <main ref={main} data-testid="submit" data-step={step} className="flex flex-col">
       <div

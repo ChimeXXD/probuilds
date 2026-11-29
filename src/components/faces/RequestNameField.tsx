@@ -20,7 +20,18 @@ const WARN_AT = NAME_MAX - 10;
 const R = 8;
 const C = 2 * Math.PI * R;
 
-export function RequestNameField({ value, suggestion, onChange }: { value: string; suggestion: string | null; onChange: (value: string) => void }) {
+// `error`: the id of the line saying what's wrong with it (audit #10), or null.
+export function RequestNameField({
+  value,
+  suggestion,
+  error,
+  onChange,
+}: {
+  value: string;
+  suggestion: string | null;
+  error: string | null;
+  onChange: (value: string) => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const ghost = useRef<HTMLSpanElement>(null);
   const rest = suggestion && value && suggestion.toLowerCase().startsWith(value.toLowerCase()) ? suggestion.slice(value.length) : "";
@@ -43,7 +54,9 @@ export function RequestNameField({ value, suggestion, onChange }: { value: strin
     <div
       onMouseDown={(e) => e.target !== input.current && document.activeElement === input.current && e.preventDefault()}
       onClick={(e) => e.target !== input.current && input.current?.focus()}
-      className="relative flex h-13 cursor-text items-center gap-2.5 rounded-md border border-input-border bg-input-bg px-4 hover:border-input-border-hovered focus-within:border-2 focus-within:border-input-border-focused focus-within:px-[15px]">
+      className={`relative flex h-13 cursor-text items-center gap-2.5 rounded-md border bg-input-bg px-4 focus-within:border-2 focus-within:px-[15px] ${
+        error ? "border-status-danger" : "border-input-border hover:border-input-border-hovered focus-within:border-input-border-focused"
+      }`}>
       <span className="flex shrink-0 text-text-muted">
         <Icon name="search" size={20} />
       </span>
@@ -55,6 +68,8 @@ export function RequestNameField({ value, suggestion, onChange }: { value: strin
           autoComplete="off"
           enterKeyHint="send"
           maxLength={NAME_MAX}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ?? undefined}
           placeholder={PLACEHOLDER}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -81,9 +96,12 @@ export function RequestNameField({ value, suggestion, onChange }: { value: strin
           {PLACEHOLDER}
         </span>
       )}
+      {/* The ring is drawn for the eye; in the last 10 a screen reader hears "N characters left" (audit #10; wording for
+          Chime's OK), so reaching the limit isn't silent. Always in the page, so the announcement isn't lost. */}
+      <span aria-live="polite" data-testid="name-left" className="sr-only">
+        {warn ? `${left} ${left === 1 ? "character" : "characters"} left` : ""}
+      </span>
       {length > RING_FROM && (
-        // TODO(Chime): no wording for screen readers ("N characters left"?) is decided, so the ring and count are
-        // hidden from them; the field's maxLength still stops at the limit.
         <span data-testid="name-limit" aria-hidden="true" className={`flex shrink-0 items-center gap-1.5 ${warn ? "text-status-warning" : "text-text-muted"}`}>
           {warn && <span className="type-caption">{left}</span>}
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" className="-rotate-90">

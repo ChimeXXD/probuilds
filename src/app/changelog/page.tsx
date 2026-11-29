@@ -3,9 +3,10 @@ import { ChangelogView } from "@/components/changelog/ChangelogView";
 import { PageContent } from "@/components/ui/PageContent";
 import type { ChangelogItem } from "@/lib/changelog";
 import { siteContent } from "@/lib/content/site-content";
-import { CURRENT_SEASON, SITE_NAME } from "@/lib/site";
+import { CURRENT_SEASON } from "@/lib/site";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = { title: `Changelog · ${SITE_NAME}` };
+export const metadata: Metadata = pageMeta("Changelog", "Every change to the FC 27 Pro Clubs meta and to our builds and faces, with the source for each.");
 
 // Published entries, newest first; the preview site adds drafts, marked. Withdrawn never shows (D-06, rule 8).
 export default function ChangelogPage() {

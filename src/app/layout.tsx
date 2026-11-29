@@ -3,16 +3,27 @@ import { type ReactNode, ViewTransition } from "react";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { PageMotion } from "@/components/shell/PageMotion";
 import { PreviewBar } from "@/components/shell/PreviewBar";
+import { ShellSymbols } from "@/components/shell/ShellSymbols";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { TopBar } from "@/components/shell/TopBar";
 import { SHOW_DRAFTS } from "@/lib/drafts";
-import { SITE_NAME } from "@/lib/site";
+import { siteOrigin } from "@/lib/link-preview";
+import { tokenColour } from "@/lib/og/tokens";
+import { pageMeta, SITE_DESCRIPTION } from "@/lib/page-meta";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { barlow, barlowCondensed } from "./fonts";
 import "@/styles/globals.css";
 
+// Every page has a description and a link preview (audit #4); a page sets its own with pageMeta. metadataBase makes
+// the images' addresses absolute, which chat apps need. The tab and home screen icons are drawn at build time
+// (app/icon.png, app/apple-icon.png; audit #5).
 export const metadata: Metadata = {
-  title: SITE_NAME,
+  metadataBase: new URL(siteOrigin(process.env)),
+  ...pageMeta(null, SITE_DESCRIPTION),
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "64x64" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   // The preview site (drafts) stays out of search results.
   ...(SHOW_DRAFTS ? { robots: { index: false, follow: false } } : {}),
 };
@@ -22,6 +33,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The browser's bar matches the page, dark by default (D-112).
+  themeColor: tokenColour("bg-page"),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -34,17 +47,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg-page text-text-primary">
-        <TopBar />
+        <ShellSymbols />
+        {/* Skip link (audit #28): the first tab stop, shown when focused, past the top bar's eight to the page. */}
+        <a
+          href="#content"
+          className="type-label sr-only z-50 rounded-sm bg-bg-raised px-4 py-3 text-text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
+        <TopBar drafts={SHOW_DRAFTS} />
         <PreviewBar />
         {/* Each page is one View Transition group, so a page change eases in (PageMotion, globals.css). */}
         <ViewTransition name="page">
-          <div data-testid="page" className="flex-1">
+          <div id="content" tabIndex={-1} data-testid="page" className="flex-1 outline-none">
             {children}
           </div>
         </ViewTransition>
         <PageMotion />
-        <SiteFooter />
-        <BottomNav />
+        <SiteFooter drafts={SHOW_DRAFTS} />
+        <BottomNav drafts={SHOW_DRAFTS} />
       </body>
     </html>
   );

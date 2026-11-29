@@ -10,7 +10,10 @@ import { useChosenLevel } from "./ChosenLevel";
 // number, the AP line, and a slider whose knob sits at level ÷ 55 along the track. A level short of the build adds
 // the warning under the section. TODO(Chime): only the levels the sample draws (55 and 32) have figures, so the
 // slider and − / + move between those; every other level needs the archetype's attribute prices (O-14) and the AP
-// each level gives (the level engine, Sharon's PR #7).
+// each level gives (the level engine, Sharon's PR #7). Until then the control says so (audit #11): − and + are disabled
+// at the lowest and highest drawn levels, and the slider's range is those levels, its invisible input laid over just
+// that stretch of the track so a drag still lands where the knob is drawn. aria-disabled, not disabled: a key press
+// that reaches the end keeps focus on the button.
 // TODO(Chime): "Your level", the stepper's glyphs and number and the AP line are drawn without a text style; built
 // as drawn (Barlow Condensed 20, Barlow Bold 22, Barlow Condensed 24, Barlow 14 / 18.85). The AP line's two colours
 // aren't tokens (Figma ab9b80 and efe6d4): text/muted and text/primary here. The knob's 3 px ring (Figma 0c0906) is
@@ -22,7 +25,8 @@ import { useChosenLevel } from "./ChosenLevel";
 // while a mouse is over the slider (gated like every hover, by hand, as it is an arbitrary peer variant).
 const STEP =
   "flex size-11 items-center justify-center rounded-sm font-text text-[22px] leading-[22px] font-bold text-text-primary " +
-  "transition-[background-color,scale] duration-(--dur-fast) ease-(--ease-out) hover:bg-hover-fill-page active:scale-[0.97] motion-reduce:active:scale-100";
+  "transition-[background-color,scale] duration-(--dur-fast) ease-(--ease-out) not-aria-disabled:hover:bg-hover-fill-page " +
+  "not-aria-disabled:active:scale-[0.97] motion-reduce:active:scale-100 aria-disabled:cursor-default aria-disabled:text-action-disabled";
 
 export function LevelSwitch({ levels }: { levels: LevelsView }) {
   const [{ level, still }, setOwn] = useState({ level: levels.initial, still: false });
@@ -34,6 +38,8 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
   // Whether a pointer is pressing the slider: a change without one (arrow keys, VoiceOver) is set at once.
   const held = useRef(false);
   const drawn = levels.states.map((s) => s.level);
+  const lowest = Math.min(...drawn);
+  const highest = Math.max(...drawn);
   const state = levels.states.find((s) => s.level === level) ?? levels.states[0];
   if (!state) return null;
   const setLevel = (next: number, at: number, byKey: boolean) => {
@@ -44,6 +50,8 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
   };
   // A click from Enter or Space has no pointer behind it (detail 0).
   const step = (e: MouseEvent<HTMLButtonElement>, dir: -1 | 1) => setLevel(stepLevel(drawn, state.level, dir), e.timeStamp, e.detail === 0);
+  const atLowest = state.level <= lowest;
+  const atHighest = state.level >= highest;
   const p = state.level / levels.max;
   // Snap to the nearest drawn level; a small move without a pointer (an arrow key, Page Up/Down, VoiceOver) that would
   // snap straight back steps to the next drawn level that way instead, so the slider works from the keyboard. A drag
@@ -79,13 +87,13 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
           <div className="flex items-center gap-3">
             <h2 id="your-level" className="font-display text-[20px] leading-5 font-extrabold text-text-primary uppercase">Your level</h2>
             <div className="flex items-center rounded-sm border border-border-subtle bg-bg-page">
-              <button type="button" aria-label="Level down" className={STEP} onClick={(e) => step(e, -1)}>
+              <button type="button" aria-label="Level down" aria-disabled={atLowest || undefined} className={STEP} onClick={(e) => !atLowest && step(e, -1)}>
                 −
               </button>
               <output aria-label="Level" className="flex h-11 w-13 items-center justify-center font-display text-[24px] leading-6 font-extrabold text-text-primary tabular-nums">
                 <RollingNumber value={String(state.level)} still={still} />
               </output>
-              <button type="button" aria-label="Level up" className={STEP} onClick={(e) => step(e, 1)}>
+              <button type="button" aria-label="Level up" aria-disabled={atHighest || undefined} className={STEP} onClick={(e) => !atHighest && step(e, 1)}>
                 +
               </button>
             </div>
@@ -111,17 +119,20 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
         </div>
         <div className="px-3.5 pt-0.5">
           <div className="relative h-11 [container-type:inline-size]">
-            {/* The real control, invisible over the drawing; the knob shows its focus. */}
+            {/* The real control, invisible over the drawn levels' stretch of the track (14 px past each end, the knob's
+                half); the knob shows its focus. */}
             <input
               type="range"
               aria-label="Your level"
-              min={1}
-              max={levels.max}
+              aria-valuetext={`Level ${state.level} of ${levels.max}`}
+              min={lowest}
+              max={highest}
               value={state.level}
               onChange={onSlide}
               onPointerDown={press}
               onKeyDown={() => (held.current = false)}
-              className="peer absolute inset-y-0 -left-3.5 z-10 h-full w-[calc(100%+28px)] cursor-pointer opacity-0"
+              style={{ left: `calc(${lowest / levels.max} * 100% - 14px)`, width: `calc(${(highest - lowest) / levels.max} * 100% + 28px)` }}
+              className="peer absolute inset-y-0 z-10 h-full cursor-pointer opacity-0"
             />
             <span aria-hidden="true" className="absolute top-4.75 -right-3.5 -left-3.5 h-1.5 overflow-hidden rounded-[3px] bg-bg-surface light:bg-border-subtle">
               {/* 14 px wider than the track, slid left so its end sits under the knob's centre (100cqw is the knob's

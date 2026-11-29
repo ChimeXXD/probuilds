@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { PILL_FILL, PILL_RING, usePill } from "@/components/ui/usePill";
 import { ms, reducedMotion, token } from "@/lib/motion";
-import { isCurrent, SECTIONS } from "@/lib/nav";
+import { isCurrent, navSections } from "@/lib/nav";
 import { Icon } from "./Icon";
 
 // Figma Bottom nav (282:521), phone only: a floating pill 344 px wide, 24 px above the bottom (and the home
@@ -21,12 +21,17 @@ import { Icon } from "./Icon";
 // An icon turns text/primary on hover (a narrow window on a computer; D-121 (1)), over --dur-fast.
 // Through a page change (a View Transition, D-121 (2)) the nav is its own group, bottom-nav, painted above the page
 // group and shown live, so the incoming page never covers it (D-125 (2); globals.css).
+// On a short phone (700 px or less: an iPhone SE) the nav steps aside while Submit a build shows a step with a Back
+// button (steps 2 and 3; SubmitEditor sets data-nav-aside on <html>), where its actions bar and the nav took 28 % of the
+// screen (audit #16, D-134). Step 1 and "Sent for listing" have no Back, so the nav stays there.
 const ITEM =
   "flex h-12 items-center rounded-full select-none transition-colors duration-(--dur-fast) ease-(--ease-out)";
 // Under 360 px the side padding is 10, not 18, so the four icons beside the pill keep their width (D-129).
 const PICKED_GEOMETRY = "pill pill-icon-start [--pill-h:48px] [--pill-x:18px] [--pill-icon:24px] max-[359px]:[--pill-x:10px]";
 
-export function BottomNav() {
+// `drafts`: this build has the preview-only pages; probuilds.club shows only the sections it has (audit #2).
+export function BottomNav({ drafts }: { drafts: boolean }) {
+  const SECTIONS = navSections(drafts);
   const pathname = usePathname();
   // The tab just tapped, until its page arrives (or the tap turns out to go nowhere new).
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
@@ -76,7 +81,7 @@ export function BottomNav() {
       ref={nav}
       aria-label="Sections"
       data-testid="bottom-nav"
-      className="fixed inset-x-0 bottom-[calc(24px+env(safe-area-inset-bottom))] z-10 [view-transition-name:bottom-nav] mx-auto flex w-[344px] max-w-[calc(100%-16px)] items-center justify-between rounded-full border border-border-strong bg-bg-page p-[5px] shadow-bottom-nav tablet:hidden"
+      className={`fixed inset-x-0 bottom-[calc(24px+env(safe-area-inset-bottom))] z-10 [view-transition-name:bottom-nav] mx-auto flex w-[344px] max-w-[calc(100%-16px)] items-center justify-between rounded-full border border-border-strong bg-bg-page p-[5px] shadow-bottom-nav tablet:hidden [@media(max-height:700px)]:[:root[data-nav-aside]_&]:hidden`}
     >
       {SECTIONS.map((s, i) => {
         const picked = i === current;

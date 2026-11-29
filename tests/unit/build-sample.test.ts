@@ -26,8 +26,10 @@ describe("the sample build's page (D-107)", () => {
     expect(page).not.toContain(">Draft<");
   });
 
-  it("credits the sample's maker without claiming it was made in game", () => {
-    expect(view.credit).toBe("Played for one match before it's called meta");
+  // Figma draws "Played for one match before it's called meta" here; beside "Not yet checked in game" it contradicted the
+  // version tag, so it waits until a build is checked (audit #12, D-134).
+  it("credits the sample's maker without claiming it was made or played in game", () => {
+    expect(view.credit).toBeNull();
     expect(view.versionTag).toBe("FC 27 · Season 2 · Not yet checked in game");
   });
 
@@ -133,7 +135,9 @@ describe("the sample build's page (D-107)", () => {
     };
     const video = render(read);
     expect(buildPageView(read, sources).credit).toBeNull();
-    expect(video).toMatch(/Read from a creator&#x27;s video · <a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*>Watch the video<\/a>/);
+    // D-135: the video link is an outlined button naming the creator, under the line.
+    expect(video).toContain("Read from a creator&#x27;s video");
+    expect(video).toMatch(/<a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*>.*Watch a creator&#x27;s video/);
     expect(video).toContain("Not yet checked in game: we read this build from the creator&#x27;s video.");
   });
 

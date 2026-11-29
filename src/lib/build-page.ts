@@ -217,8 +217,10 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
   const reference = build.credits.find((c) => c.role === "reference");
   const sample = build.sample ?? null;
   const maker = card.credit;
-  // A build read from a video shows that line in place of the maker's (Figma 371:2208).
-  const credit = reference ? null : [maker, build.badge === "meta" ? PLAYED_NOTE : null].filter(Boolean).join(" · ") || null;
+  // A build read from a video shows that line in place of the maker's (Figma 371:2208). "Played for one match" only
+  // once it has been checked in game: beside "Not yet checked in game" it contradicted the version tag (audit #12, D-134).
+  const played = build.badge === "meta" && build.versionTag.verifiedOn !== null;
+  const credit = reference ? null : [maker, played ? PLAYED_NOTE : null].filter(Boolean).join(" · ") || null;
   const signature = new Set(build.playStyles.signature);
   const archetype = {
     id: build.archetype.id,

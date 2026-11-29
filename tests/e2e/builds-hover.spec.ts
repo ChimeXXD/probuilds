@@ -40,12 +40,13 @@ test("Build page: the level steppers press and the knob turns on hover", async (
   expect(await style(up, "transition-property")).toContain("scale");
 });
 
-test("archetype page: the breadcrumb and the Submit tile answer the mouse", async ({ page }) => {
+// The dashed Submit tile became the panel's Submit a build button (D-135).
+test("archetype page: the breadcrumb and Submit a build answer the mouse", async ({ page }) => {
   await page.goto("/builds/spark");
   const crumb = page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Builds" });
   await changesOnHover(crumb, crumb, "color");
-  const tile = page.getByTestId("submit-tile");
-  await changesOnHover(tile, tile, "border-top-color");
+  const submit = page.getByTestId("submit-build-link");
+  await changesOnHover(submit, submit, "border-top-color");
 });
 
 test("on a phone nothing sticks: a tap leaves no hover state behind", async ({ browser, baseURL }) => {

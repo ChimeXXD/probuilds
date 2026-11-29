@@ -20,12 +20,12 @@ describe("facePageView", () => {
       kindLabel: "Footballer",
       madeBy: "Made by Chime in game",
       tutorial: { label: "Tutorial by Xaiiros", url: "https://www.youtube.com/watch?v=SHmX5Z8BxFs" },
-      sampleNote: "Sample recipe: values are placeholders until Chime records this face.",
+      sampleNote: "Sample recipe: values are placeholders until Chime records this recipe.",
       versionTag: "FC 27 · Season 2 · Not yet checked in game",
       checked: false,
       olderSeason: null,
       limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
-      embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channelLine: "Xaiiros · Tap to play" },
+      embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
       rotate: true,
       storage: { id: "cristiano-ronaldo-2008", version: 1 },
@@ -95,7 +95,7 @@ describe("facePageView turntables (D-123)", () => {
     ]) {
       const view = facePageView(face(id), always);
       expect(view).toMatchObject({ title, kindLabel: "Footballer", madeBy: null, picture: { src: `/sample/faces/${id}.webp` } });
-      expect(view.sampleNote).toBe("Sample recipe: values are placeholders until Chime records this face.");
+      expect(view.sampleNote).toBe("Sample recipe: values are placeholders until Chime records this recipe.");
     }
   });
 

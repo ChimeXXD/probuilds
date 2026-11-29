@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { NAV, PREVIEW } from "./mode";
 
 // D-121 (1): every clickable thing says so on hover, with a mouse or trackpad only (DESIGN.md: hover inside
 // (hover: hover) and (pointer: fine)); presses scale. These run as a computer (no touch, a fine pointer).
@@ -21,12 +22,12 @@ test.describe("computer: hover and press", () => {
   test("top bar: section links, the season chip (to the Changelog), theme and search", async ({ page }) => {
     await page.goto("/about");
     const bar = page.getByTestId("top-bar");
-    await hoverChanges(page, bar.getByRole("link", { name: "Faces" }), "color");
+    await hoverChanges(page, bar.getByRole("link", { name: NAV[1] }), "color");
     const chip = page.getByTestId("season-chip");
     await expect(chip).toHaveAttribute("href", "/changelog");
     await hoverChanges(page, chip, "border-color");
     await hoverChanges(page, bar.getByRole("button", { name: /mode/i }), "background-color");
-    await hoverChanges(page, bar.getByRole("button", { name: "Search" }), "background-color");
+    if (PREVIEW) await hoverChanges(page, bar.getByRole("button", { name: "Search" }), "background-color");
     await chip.click();
     await expect(page).toHaveURL(/\/changelog\/?$/);
   });
@@ -44,7 +45,7 @@ test.describe("computer: hover and press", () => {
     await hoverChanges(page, copy, "background-color");
     await hoverChanges(page, copy, "border-color");
     await page.goto("/not-found-page");
-    await hoverChanges(page, page.locator("main").getByRole("link", { name: "Faces" }), "background-color");
+    await hoverChanges(page, page.locator("main").getByRole("link", { name: PREVIEW ? "Faces" : "Home" }), "background-color");
   });
 
   test("a press scales a button to 0.97", async ({ page }) => {
