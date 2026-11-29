@@ -17,7 +17,7 @@ describe("faceOgView", () => {
       facts: "Footballer · 18 steps · matching build",
       domain: "probuilds.club",
       versionTag: "FC 27 · Season 2 · Not yet checked in game",
-      picture: "sample/faces/cristiano-ronaldo-2008.jpg",
+      picture: "faces/cristiano-ronaldo-2008-1.jpg",
       alt: "2008 Ronaldo: Footballer · 18 steps · matching build",
     });
   });

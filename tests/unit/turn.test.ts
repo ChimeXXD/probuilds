@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { VelocityTracker } from "@/lib/motion";
-import { flingAt, flingTarget, PX_PER_FRAME } from "@/lib/turn";
+import { flingAt, flingTarget, PX_PER_FRAME, pxPerFrame, TURN_PX, turnAt } from "@/lib/turn";
 
 // The turntable's flick (Scrubber, motion-bookmarks #18): the drag tracks 1:1; let go moving and the head keeps
 // turning, slowing as a scroll does, and stops on a whole frame. The finger's speed is the shared VelocityTracker's.
@@ -49,5 +49,27 @@ describe("flingAt", () => {
     expect(early).toBeGreaterThan(152 / 3); // fast at first: the finger's own speed carries on
     expect(later - early).toBeLessThan(early); // then slower
     expect(flingAt(0, 152, 2000)).toBe(152);
+  });
+});
+
+// Smooth turn (Chime, 29 Nov): the head's place is fractional, so the picture blends the frames either side; a full
+// turn is the same 288 px drag whatever the frame count.
+describe("turnAt", () => {
+  it("is fractional between frames and wraps both ways", () => {
+    expect(turnAt(0, 4, 36)).toBe(0.5);
+    expect(turnAt(0, -4, 36)).toBe(35.5);
+    expect(turnAt(35, 16, 36)).toBe(1);
+  });
+
+  it("turns once round per 288 px for 36 frames and for 72", () => {
+    expect(TURN_PX).toBe(288);
+    expect(turnAt(0, 144, 36)).toBe(18);
+    expect(turnAt(0, 144, 72)).toBe(36);
+    expect(turnAt(10, 288, 72)).toBe(10);
+  });
+
+  it("lands a flick on a whole frame of the turn it is on (4 px a frame for 72)", () => {
+    expect(flingTarget(3, 1500, 72) % pxPerFrame(72)).toBe(0);
+    expect(flingTarget(3, 1500, 72)).toBe(152);
   });
 });

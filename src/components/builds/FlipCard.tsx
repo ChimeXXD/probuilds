@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
+import { reducedMotion } from "@/lib/motion";
 import { useTilt } from "./useTilt";
 
 // The Share build card that turns over (D-117, D-118; Figma "Build · share card flips", front 549:11147 / 549:11841 /
@@ -14,8 +15,10 @@ import { useTilt } from "./useTilt";
 export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back: ReactNode; side: 0 | 1; onFlip: () => void }) {
   const flipped = side === 1;
   const { tilt, layer, sheen, handlers } = useTilt();
-  // The last turn came from the keyboard (a click with detail 0): it doesn't animate.
-  const [still, setStill] = useState(false);
+  // How the last turn went: from the keyboard (a click with detail 0) it doesn't animate; under reduced motion the
+  // sides crossfade instead of turning.
+  const [how, setHow] = useState<Turn>("turn");
+  const still = how === "key";
   return (
     // The faces are figures screen readers read in full; a transparent button over them turns the card (a button's own
     // contents aren't read out, so it can't hold the cards).
@@ -30,10 +33,10 @@ export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back
             flipped ? "[transform:rotateY(180deg)]" : ""
           }`}
         >
-          <Face label="Share card 1 of 2" shown={!flipped} layer={layer(0)} sheen={sheen(0)}>
+          <Face label="Share card 1 of 2" shown={!flipped} how={how} layer={layer(0)} sheen={sheen(0)}>
             {front}
           </Face>
-          <Face label="Share card 2 of 2" shown={flipped} back layer={layer(1)} sheen={sheen(1)}>
+          <Face label="Share card 2 of 2" shown={flipped} how={how} back layer={layer(1)} sheen={sheen(1)}>
             {back}
           </Face>
         </div>
@@ -43,7 +46,7 @@ export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back
         aria-pressed={flipped}
         aria-label={`Card ${side + 1} of 2. Tap to flip`}
         onClick={(e) => {
-          setStill(e.detail === 0);
+          setHow(e.detail === 0 ? "key" : reducedMotion() ? "calm" : "turn");
           onFlip();
         }}
         className="absolute inset-0 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring"
@@ -53,15 +56,25 @@ export function FlipCard({ front, back, side, onFlip }: { front: ReactNode; back
 }
 
 type Ref = (el: HTMLElement | null) => void;
+type Turn = "turn" | "key" | "calm";
+// The hidden side's opacity change: at the turn's halfway point, at once from the keyboard, a 200 ms crossfade under
+// reduced motion. An inline style, not classes: Home's page budget (235 KB) counts every class in the shared CSS.
+const FADE: Record<Turn, string> = { turn: "opacity 0s linear 200ms", key: "none", calm: "opacity 200ms" };
 
-function Face({ label, shown, back = false, layer, sheen, children }: { label: string; shown: boolean; back?: boolean; layer: Ref; sheen: Ref; children: ReactNode }) {
+// The side turned away is hidden by its opacity as well as backface-visibility: iOS Safari dropped the backface
+// hiding for a few frames as a turn ended and showed the front mirrored over the back (Chime's recording, 29 Nov). The
+// opacity switches at the turn's halfway point (200 of 400 ms), when the card is edge-on, so the swap can't be seen
+// (FADE). Opacity, not visibility: Save images copies each card's computed styles, and an inherited visibility: hidden
+// would blank the saved picture.
+function Face({ label, shown, how, back = false, layer, sheen, children }: { label: string; shown: boolean; how: Turn; back?: boolean; layer: Ref; sheen: Ref; children: ReactNode }) {
   return (
     // The page colour behind the contents, so their few pixels of depth never open a gap at the card's edge.
     <figure
       aria-label={label}
-      className={`absolute inset-0 m-0 overflow-hidden rounded-md bg-bg-page shadow-[0_8px_24px_0_var(--color-system-backdrop)] [backface-visibility:hidden] motion-reduce:transition-opacity motion-reduce:duration-200 ${
+      style={{ opacity: shown ? 1 : 0, transition: FADE[how] }}
+      className={`absolute inset-0 m-0 overflow-hidden rounded-md bg-bg-page shadow-[0_8px_24px_0_var(--color-system-backdrop)] [backface-visibility:hidden] ${
         back ? "[transform:rotateY(180deg)] motion-reduce:transform-none" : ""
-      } ${shown ? "" : "motion-reduce:opacity-0"}`}
+      }`}
     >
       <div ref={layer} className="absolute top-0 left-0 origin-top-left [transform:scale(var(--s))]">
         {children}

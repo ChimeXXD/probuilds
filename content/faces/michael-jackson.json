@@ -3,7 +3,7 @@
   "id": "michael-jackson",
   "slug": "michael-jackson",
   "status": "draft",
-  "_example": "Figma's sample face (D-107, D-108): title, kind, place and stand-in picture copied from the Faces library frames (333:1139). The picture is a frame from the credited creator's YouTube tutorial, shown on the preview only. Nothing of the recipe is recorded: every PLACEHOLDER is unknown, and no value here may be published.",
+  "_example": "Figma's sample face (D-107, D-108): title, kind and place copied from the Faces library frames (333:1139). The picture is frame 01 of Chime's own 360° turn, recorded on their console (D-131). Nothing of the recipe is recorded: every PLACEHOLDER is unknown, and no value here may be published.",
   "sample": {
     "place": 5,
     "recipe": {
@@ -129,12 +129,16 @@
   "pairedBuild": "meta-finisher",
   "screenshots": [
     {
-      "file": "sample/faces/michael-jackson.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Michael Jackson, front view",
-      "by": "CodeName Max"
+      "file": "faces/michael-jackson-1.webp",
+      "alt": "Chime's Pro in FC 27, front view",
+      "by": "Chime"
     }
   ],
-  "turn": null,
+  "turn": {
+    "folder": "faces/michael-jackson/turn",
+    "frames": 72,
+    "by": "Chime"
+  },
   "embeds": [
     {
       "provider": "youtube",
@@ -176,6 +180,11 @@
       "version": 1,
       "date": "2026-11-27",
       "note": "Figma's sample recipe, limit and tutorial from the face page frames (353:1410, 353:1524, 353:1648; D-107). The video title is YouTube's own."
+    },
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Chime's own 360° turn from their console: 72 frames spaced by how far the head moved, framed like the library (D-126), the game's level bar and Customize button taken out. The picture is now frame 01 of that turn, Chime's capture, in place of the Figma stand-in (D-124 (2), D-131)."
     }
   ],
   "createdAt": "2026-11-26",

@@ -12,7 +12,7 @@ import { faceCards, type FaceCardView } from "@/lib/faces";
 // stand-in pictures (D-107, D-108), then Zidane and Olise, sample faces added for their creators' turns (D-123).
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const cards = faceCards(content.faces, (file) => existsSync(join(process.cwd(), "public", file)));
-const DEMO_NOTE = "Demo: stand-in faces from Xaiiros&#x27;s and CodeName Max&#x27;s YouTube tutorials. Each real card shows our own in-game recreation.";
+const DEMO_NOTE = "Demo: stand-in faces from CodeName Max&#x27;s and JaxStash&#x27;s YouTube tutorials. Each real card shows our own in-game recreation.";
 /** A draft that isn't one of Figma's samples: Chime's own face before it is published. */
 const ownDraft: FaceCardView = { ...(cards[0] as FaceCardView), id: "own", href: "/faces/own", sample: false, picture: null };
 const render = (list: FaceCardView[]) => renderToStaticMarkup(createElement(FacesView, { cards: list }));
@@ -46,7 +46,7 @@ describe("FacesView", () => {
     expect(html).toMatch(chip(4, "Musicians", 1, false));
   });
 
-  it("shows the seven sample faces in their order: kind, plain title, page, stand-in picture, no Draft tag", () => {
+  it("shows the seven sample faces in their order: kind, plain title, page, picture, no Draft tag", () => {
     const drawn = [
       ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
       ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
@@ -59,7 +59,9 @@ describe("FacesView", () => {
     drawn.forEach(([slug, kind, title], i) => {
       const card = html.match(new RegExp(`<a[^>]*data-testid="face-card-${i + 1}"[^>]*>.*?</a>`))?.[0] ?? "";
       expect(card).toContain(`href="/faces/${slug}"`);
-      expect(card).toMatch(new RegExp(`<img[^>]*src="/sample/faces/${slug}.webp"`));
+      // Chime's own captures for the two faces Chime turned (D-131), Figma's stand-ins for the rest.
+      const src = slug === "cristiano-ronaldo-2008" || slug === "michael-jackson" ? `/faces/${slug}-1.webp` : `/sample/faces/${slug}.webp`;
+      expect(card).toMatch(new RegExp(`<img[^>]*src="${src}"`));
       expect(card).toContain(`>${kind}<`);
       expect(card).toContain(`>${title}<`);
     });

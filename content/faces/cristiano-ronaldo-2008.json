@@ -241,12 +241,16 @@
   "pairedBuild": "spark-2008-winger",
   "screenshots": [
     {
-      "file": "sample/faces/cristiano-ronaldo-2008.webp",
-      "alt": "Stand-in from Xaiiros's YouTube tutorial: 2008 Ronaldo, front view",
-      "by": "Xaiiros"
+      "file": "faces/cristiano-ronaldo-2008-1.webp",
+      "alt": "Chime's Pro in FC 27, front view",
+      "by": "Chime"
     }
   ],
-  "turn": null,
+  "turn": {
+    "folder": "faces/cristiano-ronaldo-2008/turn",
+    "frames": 72,
+    "by": "Chime"
+  },
   "embeds": [
     {
       "provider": "youtube",
@@ -298,6 +302,11 @@
       "version": 1,
       "date": "2026-11-27",
       "note": "Figma's sample recipe, limit and tutorial from the face page frames (353:1410, 353:1524, 353:1648; D-107). The video title is YouTube's own."
+    },
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Chime's own 360° turn from their console: 72 frames spaced by how far the head moved, framed like the library (D-126), the game's level bar and Customize button taken out. The picture is now frame 01 of that turn, Chime's capture, in place of the Figma stand-in (D-124 (2), D-131)."
     }
   ],
   "createdAt": "2026-11-19",

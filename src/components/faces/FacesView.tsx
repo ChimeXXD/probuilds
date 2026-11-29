@@ -28,7 +28,7 @@ import { FaceSearch } from "./FaceSearch";
 // of the Draft tag (D-113). It is page-level, so it stays when a search leaves nothing (as 427:9875 and 427:9960 draw it).
 // Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on tablet and desktop.
 const DEMO_NOTE =
-  "Demo: stand-in faces from Xaiiros's and CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
+  "Demo: stand-in faces from CodeName Max's and JaxStash's YouTube tutorials. Each real card shows our own in-game recreation.";
 
 export function FacesView({ cards }: { cards: FaceCardView[] }) {
   const [filter, setFilter] = useState<FaceFilter>("all");

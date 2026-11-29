@@ -26,7 +26,7 @@ describe("facePageView", () => {
       olderSeason: null,
       limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
       embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channelLine: "Xaiiros · Tap to play" },
-      picture: { src: "/sample/faces/cristiano-ronaldo-2008.webp" },
+      picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
       rotate: true,
       storage: { id: "cristiano-ronaldo-2008", version: 1 },
     });
@@ -100,9 +100,9 @@ describe("facePageView turntables (D-123)", () => {
   });
 
   it("has no turn and no turn credit where there are no frames, or where the frames are missing", () => {
-    for (const id of ["cristiano-ronaldo-2008", "michael-jackson"]) {
-      expect(facePageView(face(id), always)).toMatchObject({ turn: null, turnCredit: null });
-    }
+    // Every sample face turns now (Chime's own turns for 2008 Ronaldo and Michael Jackson, D-131): a face file with no
+    // turn stands in for the case.
+    expect(facePageView({ ...face("michael-jackson"), turn: null }, always)).toMatchObject({ turn: null, turnCredit: null });
     const missing = facePageView(face("neymar-jr-mohawk"), (file) => !file.includes("/turn/"));
     expect(missing).toMatchObject({ turn: null, turnCredit: null, picture: { src: "/sample/faces/neymar-jr-mohawk.webp" } });
     const noPicture = facePageView(face("neymar-jr-mohawk"), (file) => file.includes("/turn/"));

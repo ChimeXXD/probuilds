@@ -65,7 +65,7 @@ describe("faces library data", () => {
       kindLabel: "Footballer",
       draft: true,
       sample: true,
-      picture: { src: "/sample/faces/cristiano-ronaldo-2008.webp", alt: "Stand-in from Xaiiros's YouTube tutorial: 2008 Ronaldo, front view" },
+      picture: { src: "/faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view" },
     });
     expect(faceCardView(withoutSample(draft), inPublic).sample).toBe(false);
   });
@@ -81,7 +81,11 @@ describe("faces library data", () => {
       ["Zinedine Zidane", "Footballer"],
       ["Michael Olise", "Footballer"],
     ]);
-    expect(list.every((c) => c.sample && c.draft && c.picture?.src.startsWith("/sample/faces/"))).toBe(true);
+    // Every one has a picture: Figma's stand-ins under /sample/faces/, and Chime's own captures for 2008 Ronaldo and
+    // Michael Jackson, whose turns Chime recorded (D-131).
+    expect(list.every((c) => c.sample && c.draft && c.picture !== null)).toBe(true);
+    const own = new Set(["cristiano-ronaldo-2008", "michael-jackson"]);
+    for (const c of list) expect(c.picture?.src.startsWith(own.has(c.id) ? `/faces/${c.id}-1.` : "/sample/faces/")).toBe(true);
     expect(filterCounts(list, "")).toEqual({ all: 7, footballer: 5, athlete: 1, musician: 1 });
   });
 

@@ -50,9 +50,35 @@ test("LeBron: the tutorial stays CodeName Max's while the turn is JaxStash's, ea
   await expect(credit).toHaveText(/^Tutorial by CodeName Max\s*360° turn from JaxStash.s video$/);
 });
 
-test("a face with no turn frames has no turn credit", async ({ page }) => {
+// Chime's own turns (D-131): 72 frames, a full turn still a 288 px drag (4 px a frame), and no video to credit.
+for (const slug of ["cristiano-ronaldo-2008", "michael-jackson"]) {
+  test(`${slug}: Chime's own 72-frame turn, credited to no video`, async ({ page }) => {
+    await page.goto(`/faces/${slug}`);
+    const img = page.getByTestId("face-picture-hero").locator("img");
+    await expect(img).toHaveAttribute("src", `/faces/${slug}-1.webp`);
+    await drag(page, 80);
+    // 80 px is 20 frames of 4 px on from the front (frame 01): frame 21 once the head settles.
+    await expect(img).toHaveAttribute("src", `/faces/${slug}/turn/21.webp`);
+    await expect(page.getByTestId("turn-credit")).toHaveCount(0);
+  });
+}
+
+test("smooth: once decoded the frames draw on a canvas, blending between frames mid-drag (D-131)", async ({ page }) => {
   await page.goto("/faces/michael-jackson");
-  await expect(page.getByTestId("turn-credit")).toHaveCount(0);
+  const hero = page.getByTestId("face-picture-hero");
+  const canvas = hero.locator("canvas");
+  // The frames load once the picture is on screen and the browser is idle; the canvas shows when they are drawn.
+  await expect.poll(() => canvas.evaluate((el) => getComputedStyle(el).opacity), { timeout: 10_000 }).toBe("1");
+  const box = (await hero.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.down();
+  // Half a frame (2 px of 4): the canvas changes although no whole frame was reached, and the <img> keeps frame 01.
+  const before = await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+  await page.mouse.move(box.x + box.width / 2 + 2, y);
+  await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).not.toBe(before);
+  await expect(hero.locator("img")).toHaveAttribute("src", "/faces/michael-jackson-1.webp");
+  await page.mouse.up();
 });
 
 test("Donald Trump's frames are kept but his face is not on the site (D-123)", async ({ page }) => {

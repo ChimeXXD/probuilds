@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 // instead of the Draft tag.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
-const DEMO_NOTE = "Demo: stand-in faces from Xaiiros's and CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
+const DEMO_NOTE = "Demo: stand-in faces from CodeName Max's and JaxStash's YouTube tutorials. Each real card shows our own in-game recreation.";
 /** The seven sample faces, in the order the library draws them: slug, kind, title. */
 const DRAWN = [
   ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
@@ -23,7 +23,7 @@ const counts = async (page: Page) => Promise.all([1, 2, 3, 4].map((n) => chip(pa
 const columns = (page: Page) =>
   page.getByTestId("face-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
 
-test("faces: the seven sample faces, each with its kind, name, page and stand-in picture; Faces is the current section", async ({ page }) => {
+test("faces: the seven sample faces, each with its kind, name, page and picture; Faces is the current section", async ({ page }) => {
   await page.goto("/faces");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Faces");
   await expect(page.getByText(DEMO_NOTE)).toBeVisible();
@@ -34,10 +34,12 @@ test("faces: the seven sample faces, each with its kind, name, page and stand-in
     await expect(card).toHaveAttribute("href", `/faces/${slug}`);
     await expect(card.getByText(kind, { exact: true })).toBeVisible();
     await expect(card.getByText(title, { exact: true })).toBeVisible();
-    // The stand-in loads and fills the 4:5 slot; the demo note marks the samples, so no Draft tag (D-107).
+    // The picture loads and fills the 4:5 slot: Chime's own capture for the two faces Chime turned (D-131), Figma's
+    // stand-in for the rest. The demo note marks the samples, so no Draft tag (D-107).
     const img = card.locator("img");
     await img.scrollIntoViewIfNeeded();
-    await expect(img).toHaveAttribute("src", `/sample/faces/${slug}.webp`);
+    const own = slug === "cristiano-ronaldo-2008" || slug === "michael-jackson";
+    await expect(img).toHaveAttribute("src", own ? `/faces/${slug}-1.webp` : `/sample/faces/${slug}.webp`);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(468);
     const slot = await card.getByTestId("face-picture").boundingBox();
     expect(slot && Math.abs(slot.height - (slot.width * 5) / 4)).toBeLessThan(1);
