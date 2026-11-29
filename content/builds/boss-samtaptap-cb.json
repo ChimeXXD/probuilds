@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-samtaptap-cb",
+  "slug": "boss-samtaptap-cb",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:55) read by Claude from SamTapTap's video of 2026-11-13; level 55 (MAX). Body tab (0:55) shows 6'5\", 176 lbs with no cm or kg; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check; he suggests about 6'2\" for competitive play with height caps (1:22). AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:15): Signature Aerial Fortress+ and Bruiser+ (the archetype's own pair); regular Intercept, Anticipate, Jockey, Block; the Club Facilities PlayStyle is his club's. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary paraphrases his words at 2:17. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "SamTapTap's Boss",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A purely defensive Boss centre back at the tallest outfield height, 6'5\".",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 75
+    },
+    {
+      "name": "Curve",
+      "value": 52
+    },
+    {
+      "name": "Agility",
+      "value": 80
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 86
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 85
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 86
+    },
+    {
+      "name": "Stamina",
+      "value": 70
+    },
+    {
+      "name": "Strength",
+      "value": 86
+    },
+    {
+      "name": "Aggression",
+      "value": 86
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Intercept",
+      "Anticipate",
+      "Jockey",
+      "Block"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=SG_KzdqSVcE&t=355s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=SG_KzdqSVcE&t=355s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 55* Boss Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=SG_KzdqSVcE",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from SamTapTap's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

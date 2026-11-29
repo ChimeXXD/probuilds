@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "shot-stopper-starvision-spider",
+  "slug": "shot-stopper-starvision-spider",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The first of two builds in this video, the one without league restrictions (the second, for leagues that cap height and ban Far Reach, is 6'4\" with Far Throw in place of Far Reach+ and is not recorded here). Raw values (Attribute Totals: OFF, 1:56 and 2:09) read by Claude from StarVision's video of 2026-10-31; level MAX (55). The Defending column (Interceptions, Heading Accuracy, Def. Awareness, Standing Tackle, Sliding Tackle) is never shown for this build: PLACEHOLDER. Skill Moves shows 1 star with Totals OFF (2 with Totals ON). Body tab (0:02) shows 6'5\", 176 lbs with no cm or kg; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check. A keeper's AcceleRATE is not shown: null. PlayStyles tab (1:00): Signature 1v1 Close Down+ and Far Reach+ (Spider swaps Deflector for 1v1 Close Down+, so 1v1 Close Down is under plus); regular Cross Claimer, Footwork, Long Ball Pass, Deflector; the Club Facilities PlayStyle is his club's. Specialization Spider (his description). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "StarVision's Shot Stopper",
+  "archetype": "shot-stopper",
+  "positions": [
+    "GK"
+  ],
+  "summary": "An all-round Shot Stopper at 6'5\" with the Spider specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": null
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 56
+    },
+    {
+      "name": "Att. Position",
+      "value": 50
+    },
+    {
+      "name": "Finishing",
+      "value": 40
+    },
+    {
+      "name": "Shot Power",
+      "value": 50
+    },
+    {
+      "name": "Long Shots",
+      "value": 40
+    },
+    {
+      "name": "Volleys",
+      "value": 40
+    },
+    {
+      "name": "Penalties",
+      "value": 40
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 40
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 40
+    },
+    {
+      "name": "Short Passing",
+      "value": 65
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 89
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 45
+    },
+    {
+      "name": "Composure",
+      "value": 55
+    },
+    {
+      "name": "Interceptions",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Def. Awareness",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Standing Tackle",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 65
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    },
+    {
+      "name": "GK Diving",
+      "value": 92
+    },
+    {
+      "name": "GK Handling",
+      "value": 83
+    },
+    {
+      "name": "GK Kicking",
+      "value": 65
+    },
+    {
+      "name": "GK Positioning",
+      "value": 88
+    },
+    {
+      "name": "GK Reflexes",
+      "value": 92
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Far Reach"
+    ],
+    "plus": [
+      "1v1 Close Down"
+    ],
+    "regular": [
+      "Cross Claimer",
+      "Footwork",
+      "Long Ball Pass",
+      "Deflector"
+    ]
+  },
+  "specialization": "Spider",
+  "skillMoves": 1,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "StarVision",
+      "url": "https://www.youtube.com/watch?v=z_bTu7cqEqI&t=116s",
+      "creatorId": "starvision"
+    },
+    {
+      "role": "reference",
+      "name": "StarVision",
+      "url": "https://www.youtube.com/watch?v=z_bTu7cqEqI&t=116s",
+      "creatorId": "starvision"
+    }
+  ],
+  "sources": [
+    {
+      "title": "StarVision, Best All-Round Level 55 GK Shot Stopper Build | FC27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=z_bTu7cqEqI",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from StarVision's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

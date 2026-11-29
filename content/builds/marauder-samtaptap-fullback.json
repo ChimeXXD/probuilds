@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "marauder-samtaptap-fullback",
+  "slug": "marauder-samtaptap-fullback",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:55) read by Claude from SamTapTap's video of 2026-11-18; level 55 (archetype card, 0:51); 1 AP unspent. Body tab (1:20) shows 5'10\", 165 lbs with no cm or kg (he calls it the archetype's default height and weight); 178 cm is the conversion of 5'10\" (Pro Clubs Weekly's caption shows 177 for 5'10\") and 75 kg is what the game prints for 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:35): Signature Quick Step+ and Whipped Pass+ (the archetype's own pair); regular Tiki Taka, Rapid, Intercept, Bruiser. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Positions LB, RB, LM, RM from his words (1:18: 'like a fullback, it's a wide mid'), not a game screen. Summary paraphrases his description line. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "SamTapTap's Marauder",
+  "archetype": "marauder",
+  "positions": [
+    "LB",
+    "RB",
+    "LM",
+    "RM"
+  ],
+  "summary": "A Marauder for the flank, at the default 5'10\" and 165 lbs, made to run up and down the wing.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 178,
+    "weightKg": 75,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 65
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 75
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 82
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 86
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 82
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 80
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 80
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 82
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Quick Step",
+      "Whipped Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Tiki Taka",
+      "Rapid",
+      "Intercept",
+      "Bruiser"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 3,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=yxVWOOV9_jc&t=355s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=yxVWOOV9_jc&t=355s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 55* Marauder Archetype Build Video! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=yxVWOOV9_jc",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from SamTapTap's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

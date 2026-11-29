@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-proclubsweekly-benny",
+  "slug": "creator-proclubsweekly-benny",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Benny (Fenix, CAM, Creator), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:34, no facility icons) read by Claude from Pro Clubs Weekly's video of 2026-11-11; level MAX (55). Body tab (0:17) shows 5'6\", 143 lbs; the channel's caption reads '167cm 65kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:46): Signature Incisive Pass+ and Inventive+; regular Long Ball Pass, Technical, Quick Step, First Touch. The Specializations tab is not shown: PLACEHOLDER (the signature pair is the archetype's own, which suggests none). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Benny.",
+  "title": "Pro Clubs Weekly's Creator",
+  "archetype": "creator",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 167,
+    "weightKg": 65,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 76
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 80
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 83
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 76
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 84
+    },
+    {
+      "name": "Agility",
+      "value": 86
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 92
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 82
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass",
+      "Inventive"
+    ],
+    "plus": [],
+    "regular": [
+      "Long Ball Pass",
+      "Technical",
+      "Quick Step",
+      "First Touch"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=oDZC7051svA&t=34s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=oDZC7051svA&t=34s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST CAM BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=oDZC7051svA",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

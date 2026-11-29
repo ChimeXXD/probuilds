@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-leski-cdm",
+  "slug": "progressor-leski-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:31) read by Claude from Leski's video of 2026-11-24; level MAX (55). Body tab (1:50) shows 6'1\" (182-185 cm), 165 lbs (75 kg), Acceleration Type: Controlled; 185 cm is the conversion of 6'1\". PlayStyles are the setup he says he runs (3:20: Quick Step, Jockey, Pinged Pass, Press Proven); at 4:51 he shows an all-passing alternative (Incisive Pass, Tiki Taka in place of Jockey and Press Proven). No specialization (he says so at 0:08). Positions CDM and CM from his description. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Leski's CDM Progressor",
+  "archetype": "progressor",
+  "positions": [
+    "CDM",
+    "CM"
+  ],
+  "summary": "A Progressor for midfield, at CDM or CM, with no specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 185,
+    "weightKg": 75,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 87
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 84
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 80
+    },
+    {
+      "name": "Balance",
+      "value": 82
+    },
+    {
+      "name": "Reactions",
+      "value": 86
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 84
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 83
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 83
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 83
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Long Ball Pass",
+      "Anticipate"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Jockey",
+      "Pinged Pass",
+      "Press Proven"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 3,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=XK3VEUFlGe0&t=331s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=XK3VEUFlGe0&t=331s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, The BEST Level 55 CDM Build in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=XK3VEUFlGe0",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Leski's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

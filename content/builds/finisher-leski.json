@@ -10,7 +10,7 @@
     "ST"
   ],
   "summary": "PLACEHOLDER",
-  "badge": null,
+  "badge": "recommended",
   "level": 55,
   "picture": null,
   "body": {
@@ -166,13 +166,13 @@
       "role": "made-by",
       "name": "Leski",
       "url": "https://www.youtube.com/watch?v=dnz3MWQwp3o",
-      "creatorId": null
+      "creatorId": "leski"
     },
     {
       "role": "reference",
       "name": "Leski",
       "url": "https://www.youtube.com/watch?v=dnz3MWQwp3o",
-      "creatorId": null
+      "creatorId": "leski"
     }
   ],
   "sources": [

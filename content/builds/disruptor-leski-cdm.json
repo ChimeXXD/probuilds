@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "disruptor-leski-cdm",
+  "slug": "disruptor-leski-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 12:02) read by Claude from Leski's video of 2026-11-05; level MAX (55). Body tab (9:05) shows 5'8\" (173 cm), 143 lbs (65 kg), Acceleration Type: Explosive (Running Style: The Buzz). PlayStyles tab (10:32): Signature slots show Intercept+ and Jockey+ (Disruptor+ swaps Relentless for Intercept+, so Intercept is under plus); regular Quick Step, Anticipate, Tiki Taka, Pinged Pass, which he says (9:28) is the setup he recommends; Press Proven came from his club's facility. Specialization Disruptor+ (he says so at 0:00). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Leski's Disruptor",
+  "archetype": "disruptor",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A Disruptor for CDM with the Disruptor+ specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 173,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 85
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 81
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 92
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 84
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 65
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 86
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Jockey"
+    ],
+    "plus": [
+      "Intercept"
+    ],
+    "regular": [
+      "Quick Step",
+      "Anticipate",
+      "Tiki Taka",
+      "Pinged Pass"
+    ]
+  },
+  "specialization": "Disruptor+",
+  "skillMoves": 3,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=86Oo21_FRU0&t=722s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=86Oo21_FRU0&t=722s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, INSANE Level 55 CDM Build for FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=86Oo21_FRU0",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Leski's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

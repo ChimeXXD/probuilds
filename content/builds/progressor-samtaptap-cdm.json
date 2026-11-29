@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-samtaptap-cdm",
+  "slug": "progressor-samtaptap-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:55) read by Claude from SamTapTap's video of 2026-11-15; level 55 (MAX). Body tab (1:08) shows 6'2\", 176 lbs with no cm or kg; 188 cm is the conversion of 6'2\" (Pro Clubs Weekly's caption shows 187 for 6'2\") and 80 kg is what the game prints for 176 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:55): Signature Anticipate+ and Long Ball Pass+ (the archetype's own pair); regular Intercept, Bruiser, Pinged Pass, Quick Step. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Positions: he says it is mainly for central defensive midfield and can also play centre back or full back (0:25); CDM and CB recorded. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "SamTapTap's Progressor",
+  "archetype": "progressor",
+  "positions": [
+    "CDM",
+    "CB"
+  ],
+  "summary": "A Progressor made mainly for defensive midfield, which he says can also play centre back or full back.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 188,
+    "weightKg": 80,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 82
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 77
+    },
+    {
+      "name": "Agility",
+      "value": 84
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 84
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 82
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 82
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 80
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 84
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Anticipate",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Intercept",
+      "Bruiser",
+      "Pinged Pass",
+      "Quick Step"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 3,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=vnfwrwRrnTI&t=355s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=vnfwrwRrnTI&t=355s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 55* Progressor Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=vnfwrwRrnTI",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from SamTapTap's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "disruptor-jcrowe98-cdm",
+  "slug": "disruptor-jcrowe98-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The last of four midfielder builds in this video (the Disruptor section, 13:57 to the end; the Creator, Maestro and Recycler sections are not recorded). Raw values (Attribute Totals: OFF, Tags: Key Attributes, 16:17) read by Claude from JCrowe98's video of 2026-11-23 and re-checked on 29 Nov; level MAX (55). Position: he says (16:02) it is \"the most effective by far in terms of playing CDM\" and calls it \"probably the best DM build\" (15:54). Body tab (16:02) shows 6'2\", 165 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (16:12): Signature Intercept+ and Jockey+; regular Tiki Taka, Pinged Pass, Bruiser, Quick Step; no Club Facilities PlayStyle. Specialization: the Specializations tab is not shown; Disruptor+ is taken from the Intercept+ signature slot (the game's tooltip there says signature PlayStyles change only with a specialization, and Disruptor+ is the Disruptor specialization that gives Intercept+) and from his words at 15:54, \"Jockey and Bruiser are great, but jockey and intercept has to be the ones for me\" (Anchor gives Bruiser+); to check. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "JCrowe98's Disruptor",
+  "archetype": "disruptor",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A Disruptor for CDM, at 6'2\", with the Disruptor+ specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 83
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 80
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 83
+    },
+    {
+      "name": "Long Passing",
+      "value": 89
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 83
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 78
+    },
+    {
+      "name": "Composure",
+      "value": 76
+    },
+    {
+      "name": "Interceptions",
+      "value": 92
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 83
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 81
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Jockey"
+    ],
+    "plus": [
+      "Intercept"
+    ],
+    "regular": [
+      "Tiki Taka",
+      "Pinged Pass",
+      "Bruiser",
+      "Quick Step"
+    ]
+  },
+  "specialization": "Disruptor+",
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=EBsF-lhRLLo&t=977s",
+      "creatorId": "jcrowe98"
+    },
+    {
+      "role": "reference",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=EBsF-lhRLLo&t=977s",
+      "creatorId": "jcrowe98"
+    }
+  ],
+  "sources": [
+    {
+      "title": "JCrowe98, The Best Level 55 Midfielder Builds in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=EBsF-lhRLLo",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from JCrowe98's video; position and specialization re-checked against the video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

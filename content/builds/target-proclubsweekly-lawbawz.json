@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "target-proclubsweekly-lawbawz",
+  "slug": "target-proclubsweekly-lawbawz",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Lawbawz (Fenix, striker, Target), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-13; level MAX (55). Body tab (0:17) shows 6'0\", 213 lbs; the channel's caption reads '182cm 97kg', used here, to check; the video's note says to go up to 6'5\" without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Rapid+ and Enforcer+ (Runner swaps Precision Header for Rapid+, so Rapid is under plus); regular Aerial Fortress, Low Driven Shot, Tiki Taka, Acrobatic. Specialization Runner (equipped, 0:50). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Lawbawz.",
+  "title": "Pro Clubs Weekly's Target",
+  "archetype": "target",
+  "positions": [
+    "ST"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 97,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 84
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 85
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 55
+    },
+    {
+      "name": "Agility",
+      "value": 80
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 51
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 80
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 45
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 70
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Enforcer"
+    ],
+    "plus": [
+      "Rapid"
+    ],
+    "regular": [
+      "Aerial Fortress",
+      "Low Driven Shot",
+      "Tiki Taka",
+      "Acrobatic"
+    ]
+  },
+  "specialization": "Runner",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=MAehv1mN3_g&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=MAehv1mN3_g&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST TARGET STRIKER BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=MAehv1mN3_g",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

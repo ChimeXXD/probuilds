@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-leski-winger",
+  "slug": "spark-leski-winger",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 8:10) read by Claude from Leski's video of 2026-11-15; level MAX (55). Body (3:18, the Set Height and Weight screen) shows 5'9\" (175 cm), 132 lbs (60 kg), Acceleration Type: Explosive (Running Style: The Buzz). PlayStyles tab (4:00): Signature slots show Quick Step+ and Rapid+ (Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus; he says Trickster+ in place of Quick Step+ is an option); regular Incisive Pass, Pinged Pass, Tiki Taka, Press Proven. Specialization Spark+ (he says so at 0:46). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Leski's Winger Spark",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A shorter, explosive Spark for the wing, with the Spark+ specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 175,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 80
+    },
+    {
+      "name": "Shot Power",
+      "value": 81
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 86
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 74
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Incisive Pass",
+      "Pinged Pass",
+      "Tiki Taka",
+      "Press Proven"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=UOTM2aJ1wlA&t=490s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=UOTM2aJ1wlA&t=490s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, Level 55 META Winger Build for FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=UOTM2aJ1wlA",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Leski's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

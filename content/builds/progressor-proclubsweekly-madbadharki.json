@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-proclubsweekly-madbadharki",
+  "slug": "progressor-proclubsweekly-madbadharki",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of MadBadHarki (Fenix, centre back, Progressor), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-16; level MAX (55); 1 AP unspent. Body tab (0:17) shows 6'2\", 205 lbs; the channel's caption reads '187cm 93kg', used here, to check; the video's note says to go to maximum height without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:50): Signature Jockey+ and Long Ball Pass+ (Progressor+ swaps Anticipate for Jockey+, so Jockey is under plus); regular Intercept, Block, Aerial Fortress, Anticipate. Specialization Progressor+ (equipped, 0:56). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player MadBadHarki.",
+  "title": "Pro Clubs Weekly's Progressor",
+  "archetype": "progressor",
+  "positions": [
+    "CB"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 187,
+    "weightKg": 93,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 84
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 70
+    },
+    {
+      "name": "Dribbling",
+      "value": 65
+    },
+    {
+      "name": "Composure",
+      "value": 75
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 90
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 92
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 92
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 79
+    },
+    {
+      "name": "Aggression",
+      "value": 94
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Long Ball Pass"
+    ],
+    "plus": [
+      "Jockey"
+    ],
+    "regular": [
+      "Intercept",
+      "Block",
+      "Aerial Fortress",
+      "Anticipate"
+    ]
+  },
+  "specialization": "Progressor+",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=VTjU8wQu7ug&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=VTjU8wQu7ug&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST CENTRE BACK BUILD *PROGRESSOR* | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=VTjU8wQu7ug",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

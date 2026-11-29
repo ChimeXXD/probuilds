@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-leski-cb",
+  "slug": "boss-leski-cb",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 14:20, same at 12:40) read by Claude from Leski's video of 2026-10-25; level MAX (55). Body tab (8:44) shows 6'5\" (196 cm), 176 lbs (80 kg), Acceleration Type: Controlled (Running Style: Elbows Out); he suggests 6'2\" for leagues with a height cap (8:57). PlayStyles tab (11:08): Signature slots show Aerial Fortress+ and Bruiser+, the pair he liked most; Capitano also offers Block+, and he played Aerial Fortress+ with Block+ and Bruiser+ with Block+ too. Regular Quick Step, Jockey, Intercept, Anticipate; Press Proven came from his club's facility. Specialization Capitano (he says so at 1:22). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Leski's Boss",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A Boss centre back at maximum height with the Capitano specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 65
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 66
+    },
+    {
+      "name": "Dribbling",
+      "value": 60
+    },
+    {
+      "name": "Composure",
+      "value": 70
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 84
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 92
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 89
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 89
+    },
+    {
+      "name": "Aggression",
+      "value": 89
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Bruiser",
+      "Aerial Fortress"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Jockey",
+      "Intercept",
+      "Anticipate"
+    ]
+  },
+  "specialization": "Capitano",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=b5CkfpfN7b8&t=860s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=b5CkfpfN7b8&t=860s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, This Level 55 CB Build is a BRICK WALL in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=b5CkfpfN7b8",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Leski's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

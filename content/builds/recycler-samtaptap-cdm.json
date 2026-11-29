@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-samtaptap-cdm",
+  "slug": "recycler-samtaptap-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:25) read by Claude from SamTapTap's video of 2026-11-03; level 55 (MAX). Body tab (0:45) shows 6'0\", 165 lbs with no cm or kg (he calls it the default); 182 cm is what the game prints for 6'0\" in Leski's videos and 75 kg what it prints for 165 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:28): Signature Intercept+ and Press Proven+ (the archetype's own pair); regular Pinged Pass, Anticipate, Bruiser, Long Ball Pass. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Position CDM from his words (0:09). Summary paraphrases his words. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "SamTapTap's Recycler",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A Recycler for CDM, the holding midfielder in front of the back four, at the default 6'0\" and 165 lbs.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 75,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 87
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 84
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 70
+    },
+    {
+      "name": "Agility",
+      "value": 84
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 84
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 84
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 70
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept",
+      "Press Proven"
+    ],
+    "plus": [],
+    "regular": [
+      "Pinged Pass",
+      "Anticipate",
+      "Bruiser",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 3,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=xCqxJRFl7eM&t=325s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=xCqxJRFl7eM&t=325s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 55* Recycler Archetype Build Video! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=xCqxJRFl7eM",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from SamTapTap's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

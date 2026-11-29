@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "marauder-whitegamer7-level40",
+  "slug": "marauder-whitegamer7-level40",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. LEVEL 40, NOT 55: this is WhiteGamer7's build for the old level 40 cap (video of 2026-10-13, Season 1); his level 55 full back is marauder-whitegamer7-fullback. It is here only because Marauder had too few level 55 videos; Chime decides whether to keep it. Values read by Claude from the Customise screen at 1:00 and 4:00 (total cost 959 AP, before Confirm; the Totals label is covered by his banner), joined because his webcam covers part of each frame; they agree where both show. Body tab (0:10) shows 6'0\", 160 lbs; his caption reads '182cm'; 73 kg is the conversion of 160 lbs, to check. AcceleRATE explosive is his words (0:45, 2:56: Agility at least 10 above Strength), not the game's text. PlayStyles tab (5:30): one Signature slot, Quick Step+; regular Bruiser, Aerial Fortress and Rapid (he names Jockey as the other option for the last slot). No specialization (none existed at level 40). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "WhiteGamer7's Level 40 Marauder",
+  "archetype": "marauder",
+  "positions": [
+    "LB",
+    "RB"
+  ],
+  "summary": "WhiteGamer7's earlier Marauder full back at 6'0\", made for the level 40 cap.",
+  "badge": "recommended",
+  "level": 40,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 73,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 86
+    },
+    {
+      "name": "Att. Position",
+      "value": 65
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 60
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Short Passing",
+      "value": 74
+    },
+    {
+      "name": "Long Passing",
+      "value": 72
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 70
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 80
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 85
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 78
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Quick Step"
+    ],
+    "plus": [],
+    "regular": [
+      "Bruiser",
+      "Aerial Fortress",
+      "Rapid"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 1,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=Siq5HhEQfSw&t=60s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=Siq5HhEQfSw&t=60s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST FULLBACK (LB/RB) BUILD FOR LVL 40 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=Siq5HhEQfSw",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from WhiteGamer7's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

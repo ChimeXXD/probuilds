@@ -27,6 +27,87 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Playlist 'EA FC27 - Face Creations' (https://www.youtube.com/playlist?list=PLM30xERFMmrU), 88 FC 27 face tutorials as of 20 Nov 2026, including Kanye West (_wbTzx9-3Uw), Neymar, Pogba and Lamine Yamal. Chime pointed to it on 20 Nov; its still frames were used only to learn how the editor works (RESEARCH §9), no values taken. Strong candidate for a featured spot, and a tutorial credit on any face Chime makes by following one of these videos."
+    },
+    {
+      "id": "leski",
+      "name": "Leski",
+      "url": "https://www.youtube.com/@LeskiGames",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Clubs build videos, one archetype or position per video, levels 40 and 55 (channel checked 29 Nov 2026). Builds read from his videos by hand under D-66 and D-123; Chime named him one of their two main build sources (29 Nov 2026)."
+    },
+    {
+      "id": "whitegamer7",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/@WhiteGamer7",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs news and build videos, a 'BEST <position> BUILD FOR LVL 55' series (channel checked 29 Nov 2026). Builds read from his videos by hand under D-66 and D-123; Chime named him one of their two main build sources (29 Nov 2026)."
+    },
+    {
+      "id": "starvision",
+      "name": "StarVision",
+      "url": "https://www.youtube.com/@StarVisionGK",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs goalkeeper channel: GK builds, settings and tips (about 2.1K subscribers, checked 29 Nov 2026). Keeper builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "pro-clubs-weekly",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/@Proclubsweekly",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel with a 'Baller Builds' series showing the builds of named league players (checked 29 Nov 2026). Builds read from its videos by hand under D-66 and D-123; each note names the player whose build it is."
+    },
+    {
+      "id": "samtaptap",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/@SamTapTap",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel with a '*LEVEL 55* <Archetype> Archetype Build Video' series covering most outfield archetypes (about 5.5K subscribers, checked 29 Nov 2026). Builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "bonfire5th",
+      "name": "Bonfire5th",
+      "url": "https://www.youtube.com/@Bonfire5th",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs build channel (about 500 subscribers, checked 29 Nov 2026), 'Best Level 55 <Archetype> Build' videos. Builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "addictzant",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/@AddictzAnt",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Clubs build channel ('*LEVEL 55* BEST <position> BUILD' videos, about 8.5K subscribers, checked 29 Nov 2026); the presenter calls himself Dixan. Builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "imbones",
+      "name": "ImBones",
+      "url": "https://www.youtube.com/@imbones",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel (about 91K subscribers, checked 29 Nov 2026) with level 55 build videos. Builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "jcrowe98",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/@JCrowe98",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Clubs channel (about 23K subscribers, checked 29 Nov 2026) with level 55 build and gameplay videos. Builds read from his videos by hand under D-66 and D-123; some of his videos show only boosted (Totals ON) attribute screens, which are not used."
     }
   ]
 }

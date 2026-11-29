@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "disruptor-imbones-cm",
+  "slug": "disruptor-imbones-cm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 2:30) read by Claude from ImBones's video of 2026-10-27; level MAX (55). Body tab (3:06) shows 5'10\", 160 lbs with no cm or kg; 178 cm is the conversion of 5'10\" (Pro Clubs Weekly's caption shows 177 for 5'10\") and 73 kg the conversion of 160 lbs, to check; he says 5'11\" or 6'0\" also work. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:58): Signature Relentless+ and Jockey+ (the archetype's own pair); regular Quick Step, Slide Tackle, Intercept, Long Ball Pass. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Positions CM and CDM from his title and words (0:14). Summary paraphrases his words at 0:34. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "ImBones's Disruptor",
+  "archetype": "disruptor",
+  "positions": [
+    "CM",
+    "CDM"
+  ],
+  "summary": "A Disruptor built as an all-round centre midfielder, for CM or CDM.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 178,
+    "weightKg": 73,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 87
+    },
+    {
+      "name": "Curve",
+      "value": 85
+    },
+    {
+      "name": "Agility",
+      "value": 68
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 75
+    },
+    {
+      "name": "Dribbling",
+      "value": 79
+    },
+    {
+      "name": "Composure",
+      "value": 70
+    },
+    {
+      "name": "Interceptions",
+      "value": 89
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 70
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 65
+    },
+    {
+      "name": "Stamina",
+      "value": 85
+    },
+    {
+      "name": "Strength",
+      "value": 87
+    },
+    {
+      "name": "Aggression",
+      "value": 85
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Relentless",
+      "Jockey"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Slide Tackle",
+      "Intercept",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 3,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "ImBones",
+      "url": "https://www.youtube.com/watch?v=O3qtUbLdWKQ&t=150s",
+      "creatorId": "imbones"
+    },
+    {
+      "role": "reference",
+      "name": "ImBones",
+      "url": "https://www.youtube.com/watch?v=O3qtUbLdWKQ&t=150s",
+      "creatorId": "imbones"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ImBones, BEST CM/CDM BUILD *Very OP* FOR LEVEL 55 | EAFC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=O3qtUbLdWKQ",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from ImBones's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

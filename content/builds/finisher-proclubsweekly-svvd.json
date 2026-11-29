@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-proclubsweekly-svvd",
+  "slug": "finisher-proclubsweekly-svvd",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of SVVD (The Pharaohs, winger), a Finisher played on the wing, presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:26) read by Claude from Pro Clubs Weekly's video of 2026-11-23; level MAX (55). Body tab (0:17) shows 6'0\", 154 lbs; the channel's caption reads '182cm 70kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:40): Signature Low Driven Shot+ and First Touch+; regular Quick Step, Rapid, Relentless, Technical; the Club Facilities PlayStyle is his club's. No specialization: Finisher+ and the others are locked (0:46). Positions LW and RW from the video title (winger / wide midfielder). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player SVVD.",
+  "title": "Pro Clubs Weekly's Winger Finisher",
+  "archetype": "finisher",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 70,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 88
+    },
+    {
+      "name": "Shot Power",
+      "value": 94
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 76
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 70
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 70
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 83
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 85
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot",
+      "First Touch"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Relentless",
+      "Technical"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=iVLcVOAV7WA&t=26s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=iVLcVOAV7WA&t=26s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST WINGER / WIDE MIDFIELDER BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=iVLcVOAV7WA",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

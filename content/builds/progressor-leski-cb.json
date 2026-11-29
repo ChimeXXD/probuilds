@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-leski-cb",
+  "slug": "progressor-leski-cb",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 14:22) read by Claude from Leski's video of 2026-11-22; level MAX (55). Body tab (11:30) shows 6'4\" (194 cm), 165 lbs (75 kg), Acceleration Type: Controlled (Running Style: Medalist). PlayStyles tab (12:25): Signature slots show Anticipate+ and Quick Step+ (Janitor swaps Long Ball Pass for Quick Step+, so Quick Step is under plus here); regular Jockey, Slide Tackle, Aerial Fortress, Intercept; the Tiki Taka shown under Club Facilities comes from his club's facility, not the build. Specialization Janitor from his description and the specialization screens. Before publishing: Chime or Sharon checks every value (D-66), and whether a specialization's PlayStyle+ belongs under signature or plus.",
+  "title": "Leski's CB Progressor",
+  "archetype": "progressor",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A Progressor centre back with the Janitor specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 194,
+    "weightKg": 75,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 75
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 86
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 70
+    },
+    {
+      "name": "Dribbling",
+      "value": 65
+    },
+    {
+      "name": "Composure",
+      "value": 75
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 84
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 84
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 90
+    },
+    {
+      "name": "Jumping",
+      "value": 89
+    },
+    {
+      "name": "Stamina",
+      "value": 65
+    },
+    {
+      "name": "Strength",
+      "value": 87
+    },
+    {
+      "name": "Aggression",
+      "value": 85
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Anticipate"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Jockey",
+      "Slide Tackle",
+      "Aerial Fortress",
+      "Intercept"
+    ]
+  },
+  "specialization": "Janitor",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=_NoMWLjlqgg&t=862s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=_NoMWLjlqgg&t=862s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, My Meta CB Build is TOO GOOD in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=_NoMWLjlqgg",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Leski's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

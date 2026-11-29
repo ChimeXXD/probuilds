@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-whitegamer7-cm",
+  "slug": "maestro-whitegamer7-cm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the last attribute screen (6:25, after Confirm, 1 AP left) of WhiteGamer7's video of 2026-11-06; level MAX (55). The Attribute Totals label is covered there; the values match his words (Agility 88, Strength 78) and the earlier Totals OFF screens except Finishing (69 earlier, 71 at the end) and Strength (80 earlier, 78 at the end), so the end values are used. His webcam covers Sprint Speed on every frame: 83 is what he says (1:50), not read from the screen. Body tab (0:16) shows 5'10\", 149 lbs; the game's cm text is covered by his caption '177cm' and no kg is shown; 68 kg is the conversion of 149 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (6:12): Signature Pinged Pass+ and Long Ball Pass+; regular Incisive Pass, Quick Step, Technical, Press Proven. No specialization (0:23). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "WhiteGamer7's CM Maestro",
+  "archetype": "maestro",
+  "positions": [
+    "CM"
+  ],
+  "summary": "A Maestro for CM at 5'10\", with no specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 177,
+    "weightKg": 68,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 85
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 83
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 71
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 90
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 75
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 79
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 78
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Quick Step",
+      "Technical",
+      "Press Proven"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=HgzKPR1Xjok&t=385s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=HgzKPR1Xjok&t=385s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST CM BUILD FOR LVL 55 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=HgzKPR1Xjok",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from WhiteGamer7's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

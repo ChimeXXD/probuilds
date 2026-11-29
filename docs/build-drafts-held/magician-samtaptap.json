@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-samtaptap",
+  "slug": "magician-samtaptap",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:30) read by Claude from SamTapTap's video of 2026-10-23, made the day after the level cap rose to 55 (Season 2); his Magician card shows level 55 (1:46); 2 AP unspent. Body tab (2:16) shows 5'7\", 132 lbs with no cm or kg; 170 cm is what the game prints for 5'7\" and 60 kg what it prints for 132 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (3:52): Signature Finesse Shot+ and Technical+ (the archetype's own pair); regular Tiki Taka, Quick Step, Rapid, Incisive Pass; the Club Facilities PlayStyle is his club's. Specialization not shown or said: PLACEHOLDER. POSITIONS ARE NOT FROM THE VIDEO: he never names a position; CAM and ST are only where the other Magician builds here are played, and the validator needs one. Chime sets them. Summary not given. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "SamTapTap's Magician",
+  "archetype": "magician",
+  "positions": [
+    "CAM",
+    "ST"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 170,
+    "weightKg": 60,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 85
+    },
+    {
+      "name": "Shot Power",
+      "value": 85
+    },
+    {
+      "name": "Long Shots",
+      "value": 82
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 82
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 82
+    },
+    {
+      "name": "Curve",
+      "value": 84
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot",
+      "Technical"
+    ],
+    "plus": [],
+    "regular": [
+      "Tiki Taka",
+      "Quick Step",
+      "Rapid",
+      "Incisive Pass"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=0SKscBv0KR4&t=330s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=0SKscBv0KR4&t=330s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 55* Magician Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=0SKscBv0KR4",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from SamTapTap's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

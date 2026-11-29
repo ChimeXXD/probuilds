@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-addictzant-cam",
+  "slug": "creator-addictzant-cam",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the Customise screen at 3:56 (total cost 1419 AP, before Confirm; the Totals label is covered by his channel banner) of AddictzAnt's video of 2026-10-31; level MAX (55). The values match what he says (Agility 84, Dribbling 88, Ball Control 85, Sprint Speed 85, 2:48-3:40). Body: he recommends 5'7\" and 143 lbs (0:13; 5'8\" or 5'9\" also fine); the screen at 0:22 shows 5'9\" while he sets it, and his on-screen note gives 5'7\" = 170 cm and 143 lbs = 65 kg, used here. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles: Signature Incisive Pass+ and Inventive+ (4:10); regular Pinged Pass, Long Ball Pass, Tiki Taka (4:01-4:15) and First Touch (his own pick for the open slot at 4:37; he names Rapid or Technical as options). Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary paraphrases his words at 4:08. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "AddictzAnt's Creator",
+  "archetype": "creator",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A Creator for CAM, built as the team's main playmaker.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 170,
+    "weightKg": 65,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 81
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 85
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 80
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 72
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 88
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 90
+    },
+    {
+      "name": "Agility",
+      "value": 84
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 65
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass",
+      "Inventive"
+    ],
+    "plus": [],
+    "regular": [
+      "Pinged Pass",
+      "Long Ball Pass",
+      "Tiki Taka",
+      "First Touch"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 4,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=93I5o2dilEk&t=236s",
+      "creatorId": "addictzant"
+    },
+    {
+      "role": "reference",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=93I5o2dilEk&t=236s",
+      "creatorId": "addictzant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AddictzAnt, *LEVEL 55* BEST CAM BUILD | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=93I5o2dilEk",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AddictzAnt's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-proclubsweekly-turin",
+  "slug": "recycler-proclubsweekly-turin",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Turin (MBK eSports, CDM, Recycler), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-24; level MAX (55). Body tab (0:17) shows 6'0\", 143 lbs; the channel's caption reads '182cm 65kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Intercept+ and Press Proven+; regular Tiki Taka, Pinged Pass, Relentless, Block. No specialization: the Specializations tab (0:50) shows Recycler+ locked (and the others locked). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Turin.",
+  "title": "Pro Clubs Weekly's Recycler",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 65,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 85
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 84
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 81
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 89
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 80
+    },
+    {
+      "name": "Balance",
+      "value": 77
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 72
+    },
+    {
+      "name": "Interceptions",
+      "value": 90
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 75
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 88
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 83
+    },
+    {
+      "name": "Stamina",
+      "value": 82
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 75
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept",
+      "Press Proven"
+    ],
+    "plus": [],
+    "regular": [
+      "Tiki Taka",
+      "Pinged Pass",
+      "Relentless",
+      "Block"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=I9tnRXB3q_4&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=I9tnRXB3q_4&t=29s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST CDM BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=I9tnRXB3q_4",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

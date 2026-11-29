@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-proclubsweekly-ronski",
+  "slug": "maestro-proclubsweekly-ronski",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Ronski (MBK eSports, CAM, Maestro), presented by Pro Clubs Weekly. Values read by Claude from the attribute screen at 0:34 of Pro Clubs Weekly's video of 2026-11-20; level MAX (55); 3 AP unspent. That screen says Attribute Totals: OFF but marks four attributes with a club-facility icon (Agility 92, Vision 95, Short Passing 90, Dribbling 87), and the Maestro+ unlock criteria at 0:51 give the raw Vision 90 and Dribbling 85, so the marked values include a facility boost. Vision 90 and Dribbling 85 are from the unlock criteria; Agility and Short Passing raw values are not shown: PLACEHOLDER. Body tab (0:17) shows 5'10\", 143 lbs; the channel's caption reads '177cm 65kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:46): Signature Pinged Pass+ and Long Ball Pass+; regular Incisive Pass, Dead Ball, Press Proven, Technical (the video's caption says to swap Dead Ball if you don't take set pieces); the Club Facilities PlayStyle is his club's. No specialization: Maestro+ and the others are locked (0:51). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Ronski.",
+  "title": "Pro Clubs Weekly's CAM Maestro",
+  "archetype": "maestro",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 177,
+    "weightKg": 65,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 80
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 80
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 75
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 90
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 87
+    },
+    {
+      "name": "Agility",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Dead Ball",
+      "Press Proven",
+      "Technical"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=1xBfYwqyMxw&t=34s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=1xBfYwqyMxw&t=34s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST CAM BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=1xBfYwqyMxw",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

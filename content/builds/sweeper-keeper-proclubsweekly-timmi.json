@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "sweeper-keeper-proclubsweekly-timmi",
+  "slug": "sweeper-keeper-proclubsweekly-timmi",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Timmi (MBK eSports, goalkeeper), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:26) read by Claude from Pro Clubs Weekly's video of 2026-11-09; level MAX (55, the archetype card at 0:10). The Defending column (Interceptions, Heading Accuracy, Def. Awareness, Standing Tackle, Sliding Tackle) is never shown: PLACEHOLDER. Skill Moves and Weak Foot both show 1 star. Body tab (0:17) shows 6'7\", 176 lbs; the channel's caption reads '200cm 80kg', used here, to check; the video's note says to drop to 6'4\" where height is capped. A keeper's AcceleRATE is not shown: null. PlayStyles tab (0:51): Signature Cross Claimer+ and Footwork+; regular 1v1 Close Down, Far Reach, Deflector, Far Throw. No specialization (the video's caption says so at 0:51). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Timmi.",
+  "title": "Pro Clubs Weekly's Sweeper Keeper",
+  "archetype": "sweeper-keeper",
+  "positions": [
+    "GK"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 200,
+    "weightKg": 80,
+    "accelerate": null
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 80
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 66
+    },
+    {
+      "name": "Att. Position",
+      "value": 50
+    },
+    {
+      "name": "Finishing",
+      "value": 40
+    },
+    {
+      "name": "Shot Power",
+      "value": 50
+    },
+    {
+      "name": "Long Shots",
+      "value": 45
+    },
+    {
+      "name": "Volleys",
+      "value": 40
+    },
+    {
+      "name": "Penalties",
+      "value": 55
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 40
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 40
+    },
+    {
+      "name": "Short Passing",
+      "value": 50
+    },
+    {
+      "name": "Long Passing",
+      "value": 75
+    },
+    {
+      "name": "Curve",
+      "value": 40
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 70
+    },
+    {
+      "name": "Reactions",
+      "value": 96
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 65
+    },
+    {
+      "name": "Composure",
+      "value": 75
+    },
+    {
+      "name": "Interceptions",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Def. Awareness",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Standing Tackle",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": "PLACEHOLDER"
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    },
+    {
+      "name": "GK Diving",
+      "value": 93
+    },
+    {
+      "name": "GK Handling",
+      "value": 92
+    },
+    {
+      "name": "GK Kicking",
+      "value": 80
+    },
+    {
+      "name": "GK Positioning",
+      "value": 90
+    },
+    {
+      "name": "GK Reflexes",
+      "value": 93
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Cross Claimer",
+      "Footwork"
+    ],
+    "plus": [],
+    "regular": [
+      "1v1 Close Down",
+      "Far Reach",
+      "Deflector",
+      "Far Throw"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 1,
+  "weakFoot": 1,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=ii5SQ0UIt4A&t=26s",
+      "creatorId": "pro-clubs-weekly"
+    },
+    {
+      "role": "reference",
+      "name": "Pro Clubs Weekly",
+      "url": "https://www.youtube.com/watch?v=ii5SQ0UIt4A&t=26s",
+      "creatorId": "pro-clubs-weekly"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pro Clubs Weekly, BEST GOALKEEPER BUILD | MAX LEVEL 55 | EA FC 27 PRO CLUBS BALLER BUILD",
+      "url": "https://www.youtube.com/watch?v=ii5SQ0UIt4A",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Pro Clubs Weekly's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

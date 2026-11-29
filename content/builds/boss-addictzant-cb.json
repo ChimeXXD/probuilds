@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-addictzant-cb",
+  "slug": "boss-addictzant-cb",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the Customise screen at 3:52 (total cost 1415 AP, before Confirm; the Totals label is covered by his channel banner) of AddictzAnt's video of 2026-11-05; level MAX (55). Body (0:20) shows 6'5\", 176 lbs; his on-screen note gives 6'5\" = 196 cm and 176 lbs = 80 kg, used here; he says 6'4\" (193 cm) also works (0:15). AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (4:04 and said at 3:54-4:28): Signature Aerial Fortress+ and Bruiser+; regular Quick Step, Anticipate, Block, Jockey (he says Jockey or Precision Header for the fourth, and picks Jockey). Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary not given. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "AddictzAnt's Boss",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "PLACEHOLDER",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 87
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 84
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 60
+    },
+    {
+      "name": "Composure",
+      "value": 88
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 80
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 88
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 93
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Anticipate",
+      "Block",
+      "Jockey"
+    ]
+  },
+  "specialization": "PLACEHOLDER",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=Ec1C6NHMT6E&t=232s",
+      "creatorId": "addictzant"
+    },
+    {
+      "role": "reference",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=Ec1C6NHMT6E&t=232s",
+      "creatorId": "addictzant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AddictzAnt, *LEVEL 55* BEST CB BUILD | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=Ec1C6NHMT6E",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from AddictzAnt's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

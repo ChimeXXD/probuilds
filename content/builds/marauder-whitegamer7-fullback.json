@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "marauder-whitegamer7-fullback",
+  "slug": "marauder-whitegamer7-fullback",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-14; level MAX (55). His webcam covers part of the screen, so values were joined from 3:52 (all but Agility) and 5:42 (Agility 85); they agree where both show, and he says 88 Acceleration and 88 Sprint Speed (2:11). Body tab (0:18) shows 6'0\", 160 lbs; the game's cm text is covered by his caption '182cm' and no kg is shown; 73 kg is the conversion of 160 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (5:32): Signature slots show Quick Step+ and Bruiser+ (Athlete swaps Whipped Pass for Bruiser+, so Bruiser is under plus); regular Aerial Fortress, Jockey, Anticipate, Rapid. Specialization Athlete (he says so at 0:26). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "WhiteGamer7's Marauder",
+  "archetype": "marauder",
+  "positions": [
+    "LB",
+    "RB"
+  ],
+  "summary": "A Marauder full back at 6'0\" with the Athlete specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 73,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 65
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 60
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Short Passing",
+      "value": 65
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 78
+    },
+    {
+      "name": "Interceptions",
+      "value": 70
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 90
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 80
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 85
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 92
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Quick Step"
+    ],
+    "plus": [
+      "Bruiser"
+    ],
+    "regular": [
+      "Aerial Fortress",
+      "Jockey",
+      "Anticipate",
+      "Rapid"
+    ]
+  },
+  "specialization": "Athlete",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=kYZiUq2kpAQ&t=232s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=kYZiUq2kpAQ&t=232s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST FULLBACK (LB/RB) BUILD FOR LVL 55 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=kYZiUq2kpAQ",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from WhiteGamer7's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

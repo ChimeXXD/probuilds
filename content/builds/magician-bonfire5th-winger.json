@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-bonfire5th-winger",
+  "slug": "magician-bonfire5th-winger",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 2:34, 0 AP left) read by Claude from Bonfire5th's video of 2026-10-28; level MAX (55). Body tab (0:28) shows 5'8\", 147 lbs with no cm or kg; 173 cm is what the game prints for 5'8\" in Leski's videos and 67 kg is the conversion of 147 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (1:02): Signature Finesse Shot+ and Technical+; regular Quick Step, Rapid, First Touch, Low Driven Shot; Tiki Taka comes from his club's facility. No specialization: he says he left it on the default (0:32). Positions LW and RW from his words (1:02, 2:55). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Bonfire5th's Winger Magician",
+  "archetype": "magician",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A Magician mainly for the wing, at 5'8\", with no specialization.",
+  "badge": null,
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 173,
+    "weightKg": 67,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 81
+    },
+    {
+      "name": "Finishing",
+      "value": 83
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 70
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 55
+    },
+    {
+      "name": "Curve",
+      "value": 90
+    },
+    {
+      "name": "Agility",
+      "value": 86
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot",
+      "Technical"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "First Touch",
+      "Low Driven Shot"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Bonfire5th",
+      "url": "https://www.youtube.com/watch?v=9R6mXMM_yik&t=154s",
+      "creatorId": "bonfire5th"
+    },
+    {
+      "role": "reference",
+      "name": "Bonfire5th",
+      "url": "https://www.youtube.com/watch?v=9R6mXMM_yik&t=154s",
+      "creatorId": "bonfire5th"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bonfire5th, Best Level 55 Magician Build on Pro Clubs FC27",
+      "url": "https://www.youtube.com/watch?v=9R6mXMM_yik",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from Bonfire5th's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

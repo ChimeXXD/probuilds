@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "disruptor-whitegamer7-cdm",
+  "slug": "disruptor-whitegamer7-cdm",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Third of three CDM builds in this video (11:30 to the end). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-12; level MAX (55). His webcam covers part of the screen, so values were joined from 14:20 (all but Agility) and 12:20 (Agility 85, which he also says at 12:01); they agree where both show. Body tab (11:43) shows 6'0\", 160 lbs; the game's cm text is covered by his caption '182cm' and no kg is shown; 73 kg is the conversion of 160 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (said at 14:51-16:15): Signature Jockey+ and Intercept+ (Disruptor+ swaps Relentless for Intercept+, so Intercept is under plus); regular Pinged Pass, Quick Step, Bruiser, Anticipate (he names Press Proven as the other option for the last slot). Specialization Disruptor+ (11:55). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "WhiteGamer7's Disruptor",
+  "archetype": "disruptor",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A Disruptor for CDM at 6'0\" with the Disruptor+ specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 182,
+    "weightKg": 73,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 83
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 82
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 92
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 80
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 80
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 82
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Jockey"
+    ],
+    "plus": [
+      "Intercept"
+    ],
+    "regular": [
+      "Pinged Pass",
+      "Quick Step",
+      "Bruiser",
+      "Anticipate"
+    ]
+  },
+  "specialization": "Disruptor+",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=kQbZbfdUKQo&t=860s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=kQbZbfdUKQo&t=860s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST CDM BUILD FOR LVL 55 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=kQbZbfdUKQo",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from WhiteGamer7's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}

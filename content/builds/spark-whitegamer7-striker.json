@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-whitegamer7-striker",
+  "slug": "spark-whitegamer7-striker",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Second of three striker builds in this video (5:05-9:14). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-02; level MAX (55). His webcam covers part of the screen, so values were joined from 7:20 (all but Agility) and 9:12 (after Confirm, 0 AP left: Agility 92, which he also says at 5:25); they agree where both show. Body tab (5:16) shows 5'9\", 132 lbs; the game's cm and kg text is covered by his caption '175cm 60kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (9:08): Signature Rapid+ and Quick Step+ (Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus); regular Low Driven Shot, Technical, Press Proven, First Touch. Specialization Spark+ (5:25). Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "WhiteGamer7's Striker Spark",
+  "archetype": "spark",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A Spark played at ST, at 5'9\", with the Spark+ specialization.",
+  "badge": "recommended",
+  "level": 55,
+  "picture": null,
+  "body": {
+    "heightCm": 175,
+    "weightKg": 60,
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 91
+    },
+    {
+      "name": "Shot Power",
+      "value": 85
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 87
+    },
+    {
+      "name": "Reactions",
+      "value": 87
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 82
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Low Driven Shot",
+      "Technical",
+      "Press Proven",
+      "First Touch"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=fNjzLM-6Xg8&t=440s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=fNjzLM-6Xg8&t=440s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST STRIKER BUILD FOR LVL 55 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=fNjzLM-6Xg8",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-29",
+      "note": "Draft read from WhiteGamer7's video."
+    }
+  ],
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29"
+}
