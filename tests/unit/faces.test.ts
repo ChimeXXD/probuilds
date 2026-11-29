@@ -141,7 +141,7 @@ describe("faces library data", () => {
     expect(ids(visibleFaces(cards, "all", "Zidane"))).toEqual([]);
   });
 
-  it("sends Missing a face and Request a face to Submit's Request tab (D-121 (5))", () => {
+  it("sends Request a face to Submit's Request tab (D-121 (5))", () => {
     expect(REQUEST_FACE_HREF).toBe("/submit/request");
   });
 });

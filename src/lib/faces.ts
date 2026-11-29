@@ -17,8 +17,8 @@ export const FACE_FILTERS: readonly { value: FaceFilter; label: string }[] = [
   { value: "musician", label: "Musicians" },
 ];
 
-// Request a face is Submit's second tab (D-121 (5)); the dashed "Missing a face?" tile at the end of the grid (D-70)
-// and the request panel both open it. /faces/request redirects there (public/_redirects). The page waits on Supabase
+// Request a face is Submit's second tab (D-121 (5)); the Faces library's "Who should we make next?" panel opens it
+// (its "Missing a face?" tile is gone, D-130). /faces/request redirects there (public/_redirects). The page waits on Supabase
 // (D-84, D-96): preview only for now.
 export const REQUEST_FACE_HREF = "/submit/request";
 

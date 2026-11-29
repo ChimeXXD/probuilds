@@ -7,7 +7,6 @@ import { useSmoothTab } from "@/components/ui/useSmoothTab";
 import { Icon } from "@/components/shell/Icon";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { FilterChip, FilterChipGhost } from "@/components/ui/FilterChip";
-import { PRESS_CARD, STATE_TRANSITION } from "@/components/ui/interaction";
 import { PillRow } from "@/components/ui/PillRow";
 import {
   FACE_FILTERS,
@@ -21,8 +20,8 @@ import { FaceCard } from "./FaceCard";
 import { FaceSearch } from "./FaceSearch";
 
 // Figma "Faces library" (phone 333:1139, tablet 345:1310, desktop 345:1391; D-70 option A, the poster grid): the
-// header, search and kind chips (D-68), the faces two / three / six across with the dashed "Missing a face?" tile
-// last, then "Who should we make next?" (D-97 (5)). Phone stacks search over chips (the chips scroll sideways to
+// header, search and kind chips (D-68), the faces two / three / six across, then "Who should we make next?" (D-97 (5)),
+// the one way to ask for a face (the dashed "Missing a face?" tile that ended the grid is gone, D-130). Phone stacks search over chips (the chips scroll sideways to
 // the screen's edge); tablet and desktop put the chips left and the search right on one row. Nothing matching shows
 // the no-results card instead of the grid and panel (372:1853 / 427:9875 / 427:9960). While Figma's sample faces are
 // listed (drafts, preview only), its demo note says their pictures are stand-ins (D-107, D-108); it marks them in place
@@ -105,20 +104,6 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
               {shown.map((card) => (
                 <FaceCard key={card.id} card={card} place={place.get(card.id) ?? 0} />
               ))}
-              <li data-flip="missing-face">
-                {/* Figma "Suggest a face" (341:1316): the picture's size, a dashed border/strong outline, lime plus. */}
-                <Link
-                  href={REQUEST_FACE_HREF}
-                  data-testid="missing-face-tile"
-                  className={`group flex aspect-[4/5] flex-col justify-end gap-1.5 rounded-md border border-dashed border-border-strong p-4 hover:border-input-border-hovered hover:bg-hover-fill-page ${STATE_TRANSITION} ${PRESS_CARD}`}
-                >
-                  <span className={`flex text-text-secondary group-hover:text-text-primary ${STATE_TRANSITION}`}>
-                    <Icon name="plus" size={24} />
-                  </span>
-                  <span className="type-label text-text-primary">Missing a face?</span>
-                  <span className="type-caption text-text-muted">Suggest one on Submit</span>
-                </Link>
-              </li>
             </ul>
           </div>
           <RequestPanel />

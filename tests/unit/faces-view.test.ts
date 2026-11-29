@@ -82,10 +82,9 @@ describe("FacesView", () => {
     expect(withPicture).not.toContain("In-game screenshot");
   });
 
-  it("ends the grid with the dashed Missing a face tile, opening Submit's Request tab (D-70, D-121 (5))", () => {
-    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="missing-face-tile"|<a[^>]*data-testid="missing-face-tile"[^>]*href="\/submit\/request"/);
-    expect(html).toContain("Missing a face?");
-    expect(html).toContain("Suggest one on Submit");
+  it("ends the grid with the last face: no Missing a face tile, the request panel is the way to ask (D-130)", () => {
+    expect(html).not.toContain("missing-face-tile");
+    expect(html).not.toContain("Missing a face?");
   });
 
   it("has the Who should we make next panel with Request a face (D-97 (5))", () => {

@@ -93,7 +93,6 @@ test("faces: chips show Figma's counts and filter by kind", async ({ page }) => 
   expect(await shownCards(page)).toEqual(["face-card-5"]);
   await chip(page, 2).click();
   expect(await shownCards(page)).toEqual(["face-card-1", "face-card-2", "face-card-3", "face-card-6", "face-card-7"]);
-  await expect(page.getByTestId("missing-face-tile")).toBeVisible();
   await chip(page, 1).click();
   await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(7);
 });
@@ -124,20 +123,14 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   expect(await counts(page)).toEqual(["7", "5", "1", "1"]);
 });
 
-test("faces: Missing a face and the request panel's Request a face open Submit's Request tab (D-121 (5))", async ({ page }) => {
+test("faces: the request panel's Request a face opens Submit's Request tab (D-121 (5)); no Missing a face tile (D-130)", async ({ page }) => {
   await page.goto("/faces");
-  const tile = page.getByTestId("missing-face-tile");
-  await expect(tile).toHaveAttribute("href", "/submit/request");
-  await expect(tile.getByText("Missing a face?")).toBeVisible();
-  await expect(tile.getByText("Suggest one on Submit")).toBeVisible();
-  // The tile is the picture's size, beside the last card (Michael Olise).
-  const slot = await page.getByTestId("face-card-7").getByTestId("face-picture").boundingBox();
-  const box = await tile.boundingBox();
-  expect(slot && box && Math.round(box.height)).toBe(Math.round(slot?.height ?? 0));
-  expect(slot && box && Math.round(box.x - (slot.x + slot.width))).toBe(12);
+  await expect(page.getByTestId("missing-face-tile")).toHaveCount(0);
+  await expect(page.getByText("Missing a face?")).toHaveCount(0);
   await expect(page.getByText("Who should we make next?")).toBeVisible();
-  await expect(page.getByTestId("request-face-link")).toHaveAttribute("href", "/submit/request");
-  await tile.click();
+  const link = page.getByTestId("request-face-link");
+  await expect(link).toHaveAttribute("href", "/submit/request");
+  await link.click();
   await expect(page).toHaveURL(/\/submit\/request$/);
   await expect(page.getByTestId("submit-tab").filter({ hasText: "Request a face" })).toHaveAttribute("aria-current", "page");
 });
@@ -146,10 +139,10 @@ test("faces on tablet: three columns, 24 px apart, chips and a 300 px search on 
   await page.setViewportSize({ width: 834, height: 1100 });
   await page.goto("/faces");
   expect(await columns(page)).toBe(3);
-  const card = await page.getByTestId("face-card-7").boundingBox();
-  const tile = await page.getByTestId("missing-face-tile").boundingBox();
+  const card = await page.getByTestId("face-card-1").boundingBox();
+  const next = await page.getByTestId("face-card-2").boundingBox();
   expect(card && Math.round(card.width)).toBe(235);
-  expect(card && tile && Math.round(tile.x - (card.x + card.width))).toBe(24);
+  expect(card && next && Math.round(next.x - (card.x + card.width))).toBe(24);
   const search = await page.getByTestId("search-field").boundingBox();
   const chips = await chip(page, 1).boundingBox();
   expect(search?.width).toBe(300);
@@ -177,7 +170,6 @@ test("faces: no sideways scroll at this width; chips, search, cards and links ar
     page.getByTestId("search-input"),
     ...[1, 2, 3, 4].map((n) => chip(page, n)),
     page.getByTestId("face-card-1"),
-    page.getByTestId("missing-face-tile"),
     page.getByTestId("request-face-link"),
   ];
   for (const t of targets) {

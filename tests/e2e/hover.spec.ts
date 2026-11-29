@@ -86,9 +86,8 @@ test.describe("preview: cards and tiles", () => {
     await hoverChanges(page, page.getByTestId("home-faces").getByRole("link", { name: "See all" }), "text-decoration-line");
   });
 
-  test("Faces: the Missing a face tile and the search field", async ({ page }) => {
+  test("Faces: the search field and Request a face", async ({ page }) => {
     await page.goto("/faces");
-    await hoverChanges(page, page.getByTestId("missing-face-tile"), "background-color");
     await hoverChanges(page, page.getByTestId("search-field"), "border-color");
     // The arrow in "Request a face" nudges towards where it goes.
     const button = page.getByTestId("request-face-link");
