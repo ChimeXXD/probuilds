@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { type ArchetypePrices, costBetween, levelGuide, pointCost } from "@/lib/level-guide";
+import { apAtLevel } from "@/lib/submit/editor";
+
+// The level guide (D-136 (2)), on a small made-up price table (test data, not the game's): two attributes and the
+// weak-foot stars. The real tables are Pro Clubs HQ's (content/archetypes/prices-fc27.json).
+const prices: ArchetypePrices = {
+  attributes: {
+    Acceleration: { start: 60, max: 95, cost: [{ from: 61, to: 80, ap: 2 }, { from: 81, to: 95, ap: 5 }] },
+    Finishing: { start: 50, max: 90, cost: [{ from: 51, to: 90, ap: 3 }] },
+  },
+  weakFoot: { start: 3, max: 5, cost: [{ star: 4, ap: 20 }, { star: 5, ap: 40 }] },
+};
+const targets = { Acceleration: 90, Finishing: 80, "Weak Foot": 5, Volleys: 70 };
+
+describe("level guide", () => {
+  it("prices a point by the band its new value falls in, and a climb point by point", () => {
+    expect(pointCost(prices.attributes.Acceleration!, 80)).toBe(2);
+    expect(pointCost(prices.attributes.Acceleration!, 81)).toBe(5);
+    expect(pointCost(prices.attributes.Acceleration!, 96)).toBe(Infinity);
+    expect(costBetween((v) => pointCost(prices.attributes.Acceleration!, v), 60, 90)).toBe(20 * 2 + 10 * 5);
+  });
+
+  const guide = levelGuide(prices, targets, apAtLevel);
+
+  it("costs the whole build from the starting values, and leaves unpriced attributes at the build's value", () => {
+    expect(guide.total).toBe(90 + 30 * 3 + 60);
+    expect(guide.unpriced).toEqual(["Volleys"]);
+    expect(guide.steps.every((s) => s.values.Volleys === 70)).toBe(true);
+  });
+
+  it("never spends more than a level gives, and never lowers a value as the level rises", () => {
+    expect(guide.steps).toHaveLength(55);
+    for (const [i, step] of guide.steps.entries()) {
+      expect(step.ap).toBe(apAtLevel(i + 1));
+      expect(step.spent).toBeLessThanOrEqual(step.ap);
+      const before = guide.steps[i - 1];
+      if (before) for (const name of Object.keys(targets)) expect(step.values[name]).toBeGreaterThanOrEqual(before.values[name]!);
+    }
+  });
+
+  it("climbs every attribute together and reaches the whole build once the AP covers it", () => {
+    const first = guide.steps[0]!;
+    // Level 1's 100 AP: both attributes move, neither finishes alone.
+    expect(first.values.Acceleration).toBeGreaterThan(60);
+    expect(first.values.Finishing).toBeGreaterThan(50);
+    const full = guide.steps.find((s) => s.spent === guide.total)!;
+    expect(full.values).toEqual({ Acceleration: 90, Finishing: 80, "Weak Foot": 5, Volleys: 70 });
+    expect(full.ap).toBeGreaterThanOrEqual(guide.total);
+  });
+});

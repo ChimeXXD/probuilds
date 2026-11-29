@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Chime's builds review: level guide 1–55, build names, archetype arrows (Sun 29 Nov 2026, evening, D-136)
+
+- **Chime (video):** Faces "rubbish" (redesigned in Chime's other session; untouched here); arrows to the next archetype; build names from the videos, not the creator ("CM Maestro build", "Ibrahimović Target Man build"); the AP section on every build, every level 1–55, attributes moving with the level, animated; read prices from Pro Clubs HQ ("break the rule"; D-136 supersedes rule 9 for prices).
+- **Built:** `content/archetypes/prices-fc27.json` (Pro Clubs HQ's builder data, all 13 archetypes; keepers' Long Shots and Volleys unpriced) with its validator (`src/lib/content/prices.ts`); the guide (`src/lib/level-guide.ts`: each level's AP spent on top of the level below, furthest-behind attribute first, values never drop); every priced build's level switch runs 1–55 with real AP, spent, left and "short" callout, the specialization's unlock level, the prices credited; attributes, bars (translateX), gauges and key stats follow the level (roll, --dur-base; still from the keyboard). Archetype pages: ‹ previous · next › archetype links (wrapping). 63 builds renamed from their videos; 6 player builds added (AstuteExxy: Van Dijk, De Bruyne, Valverde, Ronaldo, Mbappé, Osimhen); Haaland and Szoboszlai held (position guessed).
+- **Evidence the data is right:** at Pro Clubs HQ's prices nearly every level-55 creator build costs 1,413–1,419 of 1,419 AP; the two Season 1 level-40 builds cost more than level 40 gives (as expected after the 22 Oct re-pricing).
+- **Reviews:** /code-review found 9, fixed 6 (client-module constant breaking number styles, "∞ AP short" on a build above the cap, star-price validation, test regex, duplicated neighbour logic, dead branch); bar radius fixed after.
+- **Checks:** lint, typecheck, unit 510, preview build; preview e2e 657 passed, 3 specs updated for new content (Ronaldo search finds the player build; − steps one level) — those three not yet re-run (memory). **Not verified:** live e2e this round; Chime's iPhone.
+
 ## Chime's video review: theme motion, 63 creator builds, no dashed tiles, Faces looks (Sun 29 Nov 2026, D-135)
 
 - **Chime (video):** theme switch and its icon change instantly; read builds from YouTube (Leski and WhiteGamer7 as Recommended, others too; 3 per keeper archetype, 5 per other); remove every dashed "Submit a build" tile; make "Watch the video" visible; Faces looks bland, four per row on desktop; the tutorial should show its real thumbnail. Picked: real thumbnail always, Recommended, three Faces looks to choose from.

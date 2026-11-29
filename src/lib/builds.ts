@@ -132,6 +132,17 @@ export function archetypeViews(file: ArchetypeFile): ArchetypeView[] {
   }));
 }
 
+/** The archetypes either side of `id`, in rail order, wrapping round (D-136 (4)); null when `id` isn't one. */
+export function archetypeNeighbours(views: ArchetypeView[], id: string): { prev: { id: string; name: string }; next: { id: string; name: string } } | null {
+  const at = views.findIndex((v) => v.id === id);
+  if (at === -1) return null;
+  const side = (i: number) => {
+    const v = views[(i + views.length) % views.length]!;
+    return { id: v.id, name: v.name };
+  };
+  return { prev: side(at - 1), next: side(at + 1) };
+}
+
 /** The archetype's builds page: the Stance card and its "See … builds" button both open it (D-121 (3)). */
 export const buildsHref = (a: { id: string }) => `/builds/${a.id}`;
 

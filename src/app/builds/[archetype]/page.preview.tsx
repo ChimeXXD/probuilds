@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArchetypeBuildsView } from "@/components/builds/ArchetypeBuildsView";
 import { PlayStyleInfoProvider } from "@/components/builds/PlayStyleInfo";
 import { archetypeBuilds, buildCardView } from "@/lib/archetype-page";
-import { archetypeViews } from "@/lib/builds";
+import { archetypeNeighbours, archetypeViews } from "@/lib/builds";
 import { infosFor, plusUses } from "@/lib/content/playstyles";
 import { siteContent } from "@/lib/content/site-content";
 import { pageMeta } from "@/lib/page-meta";
@@ -31,9 +31,11 @@ export default async function ArchetypePage({ params }: Props) {
   const archetype = archetypeOf((await params).archetype);
   if (!archetype) notFound();
   const cards = archetypeBuilds(siteContent().builds, archetype.id).map((b) => buildCardView(b));
+  // The archetypes either side, in the game's order, wrapping round (D-136 (4)).
+  const { prev, next } = archetypeNeighbours(archetypeViews(siteContent().archetypeFile), archetype.id)!;
   return (
     <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, plusUses(cards))}>
-      <ArchetypeBuildsView archetype={archetype} cards={cards} />
+      <ArchetypeBuildsView archetype={archetype} cards={cards} prev={prev} next={next} />
     </PlayStyleInfoProvider>
   );
 }

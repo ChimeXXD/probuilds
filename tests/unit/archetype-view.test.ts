@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ArchetypeBuildsView } from "@/components/builds/ArchetypeBuildsView";
 import { archetypeBuilds, buildCardView } from "@/lib/archetype-page";
-import { archetypeViews } from "@/lib/builds";
+import { archetypeNeighbours, archetypeViews } from "@/lib/builds";
 import { loadContent } from "@/lib/content/load";
 import { sampleOnly } from "./sample-builds";
 
@@ -16,7 +16,7 @@ const render = (id: string) => {
   const archetype = views.find((v) => v.id === id);
   if (!archetype) throw new Error(id);
   const cards = archetypeBuilds(sampleOnly(content).builds, id).map((b) => buildCardView(b));
-  return renderToStaticMarkup(createElement(ArchetypeBuildsView, { archetype, cards }));
+  return renderToStaticMarkup(createElement(ArchetypeBuildsView, { archetype, cards, ...archetypeNeighbours(views, id)! }));
 };
 const spark = render("spark");
 const target = render("target");
@@ -34,6 +34,14 @@ describe("ArchetypeBuildsView", () => {
     expect(spark).toContain("Forward · 1 build");
     expect(target).toMatch(/<h1[^>]*>Target<\/h1>/);
     expect(target).toContain("Forward · 0 builds");
+  });
+
+  // D-136 (4): the archetypes either side, one tap away, in the game's order, wrapping round.
+  it("links to the archetypes either side, named, wrapping from the last to the first", () => {
+    expect(spark).toMatch(/<a[^>]*href="\/builds\/creator"[^>]*rel="prev"|<a[^>]*rel="prev"[^>]*href="\/builds\/creator"/);
+    expect(spark).toContain('aria-label="Previous archetype: Creator"');
+    expect(spark).toContain('aria-label="Next archetype: Magician"');
+    expect(target).toContain('aria-label="Next archetype: Shot Stopper"');
   });
 
   it("shows the archetype's emblem, named by the archetype (D-106)", () => {

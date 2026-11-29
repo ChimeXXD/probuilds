@@ -1,7 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // Motion on the Build page's summary column (motion-bookmarks.pdf / motion-placement.pdf): the Number stepper (#12)
-// on "Your level". Preview only: the sample build is a draft.
+// on "Your level". Preview only: the sample build is a draft. Since D-136 the switch is the level guide: every level from
+// 1 to 55 at Pro Clubs HQ's prices, so − and + move one level (55 → 54) and every figure follows the guide.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/builds/finisher/meta-finisher";
@@ -28,7 +29,7 @@ const tapAndRead = (page: Page, name: "Level down" | "Level up") =>
 test("number stepper: a tap rolls the level, the new value in from above when it falls", async ({ page }) => {
   await page.goto(URL);
   expect(await tapAndRead(page, "Level down")).toEqual(["roll-in-down", "roll-out-down"]);
-  await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("54");
   await page.getByTestId("level-switch").getByRole("button", { name: "Level up" }).click();
   await page.waitForTimeout(200);
   await page.getByTestId("level-switch").getByRole("button", { name: "Level down" }).click();
@@ -53,7 +54,7 @@ test("number stepper: a tap faster than the roll, or a key press, sets the numbe
   await page.waitForTimeout(200);
   await level.getByRole("button", { name: "Level down" }).focus();
   await page.keyboard.press("Enter");
-  await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("54");
   expect(await levelRoll(page)).toEqual(["none"]);
   await page.getByRole("slider", { name: "Your level" }).focus();
   await page.keyboard.press("ArrowRight");
@@ -101,11 +102,16 @@ test("exposure slider: the knob settles on the new level by transform, with one 
   expect(await knobX(page)).toBeCloseTo(1, 2);
   const knob = page.getByTestId("level-knob");
   expect(await knob.evaluate((el) => [getComputedStyle(el).transitionProperty, getComputedStyle(el).transitionTimingFunction.slice(0, 7)])).toEqual(["transform, translate, scale, rotate", "linear("]);
+  // A pointer press on the track at level 32 (the slider's own change, with a pointer behind it): the knob travels there.
   const frames = await page.getByTestId("level-switch").evaluate(async (root) => {
     const carrier = root.querySelector('[data-testid="level-knob"]')!;
     const k = carrier.firstElementChild!;
     const x = () => { const r = k.getBoundingClientRect(); const t = carrier.parentElement!.getBoundingClientRect(); return (r.left + r.width / 2 - t.left) / t.width; };
-    root.querySelector<HTMLButtonElement>('button[aria-label="Level down"]')!.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+    const input = root.querySelector<HTMLInputElement>('input[type="range"]')!;
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "32");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    window.dispatchEvent(new PointerEvent("pointerup"));
     const out: number[] = [];
     const t0 = performance.now();
     while (performance.now() - t0 < 600) { await new Promise(requestAnimationFrame); out.push(x()); }
@@ -126,7 +132,7 @@ test("exposure slider: arrow keys move the knob at once; reduced motion never an
   const knob = page.getByTestId("level-knob");
   await page.getByRole("slider", { name: "Your level" }).focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("54");
   expect(await knob.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
@@ -144,11 +150,13 @@ test("exposure slider: dragging across a detent gives a light haptic tick where 
   const box = (await slider.boundingBox())!;
   await page.mouse.move(box.x + box.width - 16, box.y + box.height / 2);
   await page.mouse.down();
-  // The slider spans the drawn levels, 32 to 55 (audit #11): its left end is level 32.
+  // Across most of the track: a light tick (5 ms) at the detents passed on the way, ending near level 1.
   await page.mouse.move(box.x + 16, box.y + box.height / 2, { steps: 6 });
   await page.mouse.up();
-  await expect(page.getByTestId("level-switch").getByLabel("Level", { exact: true })).toHaveText("32");
-  expect(await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations)).toEqual([5]);
+  expect(Number(await page.getByTestId("level-switch").getByLabel("Level", { exact: true }).textContent())).toBeLessThan(5);
+  const ticks = await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations);
+  expect(ticks.length).toBeGreaterThan(0);
+  expect(ticks.every((t) => t === 5)).toBe(true);
 });
 
 // Stat card (#13) and Storage meter (#14): the AP numbers roll with the level, numbers that didn't change stay still,
@@ -165,9 +173,9 @@ test("stat card: the AP numbers roll to their new values; the key stats, unchang
     await new Promise(requestAnimationFrame);
     return [...root.querySelectorAll("p b > span")].map((n) => [...n.children].map((c) => getComputedStyle(c).animationName));
   });
-  // 1,419 → 724, 1,410 → 724, 9 → 0: all fall, so each arrives from above.
-  expect(names).toEqual([["roll-in-down", "roll-out-down"], ["roll-in-down", "roll-out-down"], ["roll-in-down", "roll-out-down"]]);
-  await expect(page.getByTestId("level-switch").getByText("AP at level 32: 724 · spent 724 · left 0")).toBeVisible();
+  // 1,419 → 1,369 and 126 → 76 fall, so they arrive from above; spent stays 1,293 (the build still fits), so it stays.
+  expect(names).toEqual([["roll-in-down", "roll-out-down"], ["none"], ["roll-in-down", "roll-out-down"]]);
+  await expect(page.getByTestId("level-switch").getByText("AP at level 54: 1,369 · spent 1,293 · left 76")).toBeVisible();
   const stats = await page.getByRole("main").locator("dl").first().locator("dd > span > span").evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
   expect(stats).toEqual(["none", "none", "none", "none", "none", "none"]);
 });
@@ -176,12 +184,14 @@ test("storage meter: spent from the left and left over from the right, by scaleX
   await page.goto(URL);
   const before = await meter(page);
   expect(before.map((m) => m.part)).toEqual(["spent", "left"]);
-  expect(before[0]!.scale).toBeCloseTo(1410 / 1419, 3);
-  expect(before[1]!.scale).toBeCloseTo(9 / 1419, 3);
+  expect(before[0]!.scale).toBeCloseTo(1293 / 1419, 3);
+  expect(before[1]!.scale).toBeCloseTo(126 / 1419, 3);
   expect(before.map((m) => m.transition)).toEqual(["transform, translate, scale, rotate", "transform, translate, scale, rotate"]);
   await page.getByTestId("level-switch").getByRole("button", { name: "Level down" }).click();
+  await expect.poll(async () => (await meter(page)).map((m) => Math.round(m.scale * 1000) / 1000)).toEqual([Math.round((1293 / 1369) * 1000) / 1000, Math.round((76 / 1369) * 1000) / 1000]);
+  // Level 32 is 569 AP short of the build: all of it is spent and the bar turns to the danger colour.
+  await page.getByRole("slider", { name: "Your level" }).fill("32");
   await expect.poll(async () => (await meter(page)).map((m) => Math.round(m.scale * 1000) / 1000)).toEqual([1, 0]);
-  // Level 32 is 695 AP short of the build: the spent bar turns to the danger colour.
   await expect(page.getByTestId("ap-meter").locator('[data-part="spent"]')).toHaveClass(/bg-status-danger/);
   // From the keyboard, and with reduced motion, the bar changes at once.
   await page.getByRole("slider", { name: "Your level" }).focus();
@@ -192,8 +202,9 @@ test("storage meter: spent from the left and left over from the right, by scaleX
   expect((await meter(page)).map((m) => m.transition)).toEqual(["none", "none"]);
 });
 
-// Audit #11 (29 Nov): − jumped 55 → 32 and then did nothing, and the slider offered levels 1 to 31 it couldn't reach.
-test("level: − and + stop at the drawn levels, and the slider's range is those levels", async ({ page }) => {
+// Audit #11 and D-136 (2): the level guide runs from 1 to 55, one level a step; − and + stop at the ends, the slider's
+// range is every level and screen readers hear "Level n of 55".
+test("level: − and + step one level and stop at 1 and 55; the slider runs 1 to 55", async ({ page }) => {
   await page.goto(URL);
   const level = page.getByTestId("level-switch");
   const down = level.getByRole("button", { name: "Level down" });
@@ -201,15 +212,16 @@ test("level: − and + stop at the drawn levels, and the slider's range is those
   const slider = page.getByRole("slider", { name: "Your level" });
   await expect(up).toHaveAttribute("aria-disabled", "true");
   await expect(down).not.toHaveAttribute("aria-disabled");
-  await expect(slider).toHaveAttribute("min", "32");
+  await expect(slider).toHaveAttribute("min", "1");
   await expect(slider).toHaveAttribute("max", "55");
   await expect(slider).toHaveAttribute("aria-valuetext", "Level 55 of 55");
   await down.focus();
   await page.keyboard.press("Enter");
-  await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("54");
+  await expect(up).not.toHaveAttribute("aria-disabled");
+  await slider.focus();
+  await page.keyboard.press("Home");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("1");
   await expect(down).toHaveAttribute("aria-disabled", "true");
-  await expect(down).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
-  await expect(slider).toHaveAttribute("aria-valuetext", "Level 32 of 55");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Level 1 of 55");
 });

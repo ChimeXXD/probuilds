@@ -19,40 +19,47 @@ test("sample build: the header says it is a sample, and no Draft tag", async ({ 
 test("sample build: every drawn section shows its values, none as a dash", async ({ page }) => {
   await page.goto(URL);
   const main = page.getByRole("main");
-  await expect(main.getByText("AP at level 55: 1,419 · spent 1,410 · left 9")).toBeVisible();
+  // The level guide at Pro Clubs HQ's prices (D-136): the sample costs 1,293 of level 55's 1,419 AP.
+  await expect(main.getByText("AP at level 55: 1,419 · spent 1,293 · left 126")).toBeVisible();
+  await expect(page.getByTestId("prices-credit")).toHaveText("Level guide at Pro Clubs HQ's prices · raw values");
   await expect(main.getByText("Level 55 · 185 cm · 80 kg")).toBeVisible();
   const stats = [["PAC", "88"], ["SHO", "80"], ["PAS", "58"], ["DRI", "84"], ["DEF", "38"], ["PHY", "66"]] as const;
   for (const [code, value] of stats) {
     await expect(main.locator("dl").first().getByText(code, { exact: true }).locator("xpath=..")).toContainText(value);
   }
-  await expect(page.getByTestId("all-of-it")).toHaveText("All of it at level 55Every step of the build fits, with 9 AP to spare.");
+  await expect(page.getByTestId("all-of-it")).toHaveText("All of it at level 55Every step of the build fits, with 126 AP to spare.");
   await expect(main.getByText(/^Targets Ball Control, Composure, Reactions: one at 92, two at 90\./)).toBeVisible();
   await expect(main.getByText("Reached at level 55")).toBeVisible();
-  await expect(main.getByText("Reached from level 50 with the sample prices. Counts raw values only.")).toBeVisible();
+  await expect(main.getByText("Reached from level 50 on the level guide. Counts raw values only.")).toBeVisible();
   await expect(main.getByText("Controlled Explosive")).toBeVisible();
   await expect(main.getByRole("listitem").filter({ hasText: "Finishing" })).toContainText("94");
   await expect(main.getByText(/^Draft only: PlayStyle icons are EA's art/)).toBeVisible();
   await expect(main.getByText("–", { exact: true })).toHaveCount(0);
 });
 
-test("sample build: Level down shows the drawn level-32 state, and Level up goes back to 55", async ({ page }) => {
+// D-136 (2): any level, with the attributes at that level; Figma's level-32 state, now worked out at real prices.
+test("sample build: at level 32 the guide spends all 724 AP, says what's short, and the attributes follow", async ({ page }) => {
   await page.goto(URL);
   const level = page.getByTestId("level-switch");
-  await level.getByRole("button", { name: "Level down" }).click();
+  const finishing = page.getByRole("main").getByRole("listitem").filter({ hasText: "Finishing" });
+  await expect(finishing).toContainText("94");
+  await page.getByRole("slider", { name: "Your level" }).fill("32");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("32");
   await expect(level.getByText("AP at level 32: 724 · spent 724 · left 0")).toBeVisible();
-  await expect(page.getByTestId("level-short")).toHaveText("At level 32 you're 695 AP short of this build. Its specialization needs level 50.");
+  await expect(page.getByTestId("level-short")).toHaveText("At level 32 you're 569 AP short of this build. Its specialization needs level 50.");
+  await expect.poll(async () => Number((await finishing.locator(":scope > span").first().textContent())?.match(/\d+/)?.[0])).toBeLessThan(94);
   await level.getByRole("button", { name: "Level up" }).click();
-  await expect(level.getByLabel("Level", { exact: true })).toHaveText("55");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("33");
+  await page.getByRole("slider", { name: "Your level" }).fill("55");
   await expect(page.getByTestId("level-short")).toHaveCount(0);
 });
 
-test("sample build: the level slider snaps to the nearest drawn level", async ({ page }) => {
+test("sample build: the level slider takes any level from 1 to 55", async ({ page }) => {
   await page.goto(URL);
   const slider = page.getByRole("slider", { name: "Your level" });
   await expect(slider).toHaveValue("55");
   await slider.fill("35");
-  await expect(slider).toHaveValue("32");
+  await expect(slider).toHaveValue("35");
   await expect(page.getByTestId("level-short")).toBeVisible();
   // The control is at least 44 px tall to touch.
   expect((await slider.boundingBox())?.height).toBeGreaterThanOrEqual(44);
@@ -105,7 +112,8 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
   // 393. So the places are checked on macOS, and Figma's spacing everywhere: 48 px under the PlayStyles list on phone,
   // 40 from tablet.
   const mac = process.platform === "darwin";
-  for (const [width, y, gap] of [[393, 1674.13, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
+  // Phone 28 px lower since D-136 (2): the prices' credit line under the level switch.
+  for (const [width, y, gap] of [[393, 1702.13, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
     await page.addStyleTag({ content: "[data-testid=preview-bar]{display:none!important}" });

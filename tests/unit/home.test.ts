@@ -37,7 +37,7 @@ describe("homeView", () => {
     expect(view?.builds.map((b) => [b.title, b.tag, b.line, b.href])).toEqual([
       ["Meta Finisher", "Meta pick", "Level 55 · 185 cm · 80 kg", "/builds/finisher/meta-finisher"],
       // Leski's builds are Recommended since D-135, so Maestro's line has one.
-      ["Leski's Maestro", "Recommended", "Level 55 · 183 cm · 65 kg", "/builds/maestro/maestro-leski"],
+      ["Box-to-Box CM Maestro build", "Recommended", "Level 55 · 183 cm · 65 kg", "/builds/maestro/maestro-leski"],
     ]);
     expect(view?.builds[0]?.keyStats.map((s) => s.value)).toEqual(["88", "80", "58", "84", "38", "66"]);
     expect(view?.sampleNote).toBe(SAMPLE_BUILDS_NOTE);

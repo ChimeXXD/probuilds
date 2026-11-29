@@ -130,8 +130,9 @@ test("the share cards show the level picked with the level switch", async ({ pag
   await page.getByTestId("level-switch").getByRole("button", { name: "Level down" }).click();
   await page.getByRole("button", { name: "Share build" }).click();
   const cards = page.getByRole("dialog", { name: "Share build" }).getByTestId("share-cards");
-  await expect(cards.getByRole("figure", { name: "Share card 1 of 2" })).toContainText("Level32");
-  await expect(cards.getByRole("figure", { name: "Share card 2 of 2" })).toContainText("Meta Finisher · Level 32 · Finisher");
+  // − steps one level since the level guide (D-136 (2)).
+  await expect(cards.getByRole("figure", { name: "Share card 1 of 2" })).toContainText("Level54");
+  await expect(cards.getByRole("figure", { name: "Share card 2 of 2" })).toContainText("Meta Finisher · Level 54 · Finisher");
 });
 
 // D-112 (2), D-114 (4): in light mode the cards are light, and EA's white PlayStyle icons are tinted text/primary.

@@ -1,7 +1,8 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ATTRIBUTE_GROUPS } from "@/lib/content/attributes";
-import { DEMO_PLAYSTYLES } from "@/lib/content/demo";
+import { DEMO_PLAYSTYLES, demoBuild } from "@/lib/content/demo";
 import { loadContent } from "@/lib/content/load";
 
 // Drafts on the preview show demo values, never the word PLACEHOLDER (D-126). The files keep "PLACEHOLDER", so the
@@ -52,8 +53,11 @@ describe("demo values for drafts (D-126)", () => {
     for (const list of Object.values(DEMO_PLAYSTYLES)) for (const name of list) expect(names.has(name)).toBe(true);
   });
 
+  // Every real build has a title now (D-136 (3)), so the rule is checked on a copy of one with its title taken away.
   it("titles an untitled build from its credit and archetype", () => {
-    expect(preview.builds.find((b) => b.id === "maestro-leski")?.title).toBe("Leski's Maestro");
+    const file = JSON.parse(readFileSync(join(root, "builds", "maestro-leski.json"), "utf8"));
+    const archetype = raw.archetypeFile.archetypes.find((a) => a.id === "maestro")!;
+    expect(demoBuild({ ...file, title: "PLACEHOLDER" }, archetype, new Set()).title).toBe("Leski's Maestro");
   });
 
   it("fills every outfield attribute a draft leaves out, so its card and page show all six groups", () => {

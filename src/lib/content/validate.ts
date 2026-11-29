@@ -7,6 +7,7 @@ import { checkSampleRecipe } from "./validate-face-recipe.ts";
 import { ACCELERATE_RATES, PART_TABS, POSITIONS } from "./types.ts";
 import { checkPlayStyleNames, PLAYSTYLES_FILE, validatePlayStylesFile } from "./playstyles.ts";
 import { validateArchetypeFile, validateChangelog, validateCreators } from "./validate-other.ts";
+import { PRICES_FILE, validatePricesFile } from "./prices.ts";
 
 export type { Problem } from "./check.ts";
 
@@ -326,6 +327,7 @@ export function validateAll(files: { path: string; data: unknown }[]): Problem[]
     if (path === "archetypes/fc27.json") return validateArchetypeFile(path, data);
     if (path === "creators.json") return validateCreators(path, data);
     if (path === PLAYSTYLES_FILE) return validatePlayStylesFile(path, data);
+    if (path === PRICES_FILE) return validatePricesFile(path, data, ctx.archetypeIds);
     if (path.startsWith("faces/")) return named(validateFace(path, data, ctx));
     if (path.startsWith("builds/")) return named(validateBuild(path, data, ctx));
     if (path.startsWith("changelog/")) return named(validateChangelog(path, data, ctx));

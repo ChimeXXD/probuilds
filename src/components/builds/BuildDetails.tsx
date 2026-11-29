@@ -1,5 +1,5 @@
 import type { BuildPageView, SpecializationView } from "@/lib/build-page";
-import { NUMBER_SM } from "./BuildAttributes";
+import { NUMBER_SM } from "./number-sm";
 import { PlayStyleArt } from "./PlayStyleArt";
 import { PlayStyleButton } from "./PlayStyleInfo";
 

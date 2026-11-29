@@ -1,5 +1,10 @@
 # Handoff: read this first when you pick the project back up
 
+## Latest: Sun 29 Nov 2026 (evening). Level guide, build names, archetype arrows, D-136
+
+Nothing is running. See PROGRESS and D-136.
+**Open for Chime:** (1) the guide's spending rule (each new point to the attribute furthest behind; D-43's "order the build was made" has no source) — keep or choose another; (2) key stats and gauges scale with their group as the level changes (A-18 still open); (3) keepers' Long Shots and Volleys have no confirmed price, so the guide leaves them at the build's value; (4) shared builds (/b/<id>) don't get the guide yet (would need the price table in the browser); (5) builds held in docs/build-drafts-held/ (positions not shown); the 8 player builds come from one small channel (AstuteExxy); (6) titles to approve (docs/build-sourcing-log.md "Titles"); (7) Faces is in the other session; this session's three looks are still on the preview until that lands.
+
 ## Latest: Sun 29 Nov 2026 (later). Chime's video review, D-135
 
 Nothing is running. See PROGRESS and D-135.

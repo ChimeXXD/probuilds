@@ -44,9 +44,10 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
   if (!state) return null;
   const setLevel = (next: number, at: number, byKey: boolean) => {
     if (next === state.level) return;
-    setOwn({ level: next, still: byKey || at - lastChange.current < 140 });
+    const still = byKey || at - lastChange.current < 140;
+    setOwn({ level: next, still });
     lastChange.current = at;
-    choose(next);
+    choose(next, still);
   };
   // A click from Enter or Space has no pointer behind it (detail 0).
   const step = (e: MouseEvent<HTMLButtonElement>, dir: -1 | 1) => setLevel(stepLevel(drawn, state.level, dir), e.timeStamp, e.detail === 0);
@@ -151,6 +152,16 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
           </div>
         </div>
       </section>
+      {levels.pricesFrom && (
+        // The prices' source, credited as creators are (D-136 (1)).
+        <p data-testid="prices-credit" className="type-caption pt-2 text-text-muted">
+          {"Level guide at "}
+          <a href={levels.pricesFrom.url} target="_blank" rel="noopener noreferrer" className="tap-target text-text-secondary underline-offset-4 hover:underline">
+            {`${levels.pricesFrom.name}'s prices`}
+          </a>
+          {" · raw values"}
+        </p>
+      )}
       {state.callout && (
         <div data-testid="level-short">
           <Callout>{state.callout}</Callout>

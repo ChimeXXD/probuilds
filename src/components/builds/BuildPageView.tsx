@@ -9,7 +9,7 @@ import { LIME, POSITION } from "./BuildCard";
 import { BuildDetails } from "./BuildDetails";
 import { ChosenLevel } from "./ChosenLevel";
 import { Emblem } from "./Emblem";
-import { KeyStats } from "./KeyStats";
+import { LevelKeyStats } from "./LevelKeyStats";
 import { LevelSwitch } from "./LevelSwitch";
 import { ShareBuild } from "./ShareBuild";
 import { StickyColumn } from "@/components/ui/StickyColumn";
@@ -65,7 +65,7 @@ export function BuildPageView({ view }: { view: View }) {
           <div className="flex min-w-0 flex-1 flex-col tablet:gap-6">
             <div className="hidden tablet:block">{raw}</div>
             <BuildDetails view={view} />
-            <BuildAttributes groups={view.attributeGroups} mastery={view.mastery} />
+            <BuildAttributes groups={view.attributeGroups} mastery={view.mastery} levels={view.levels} />
             {view.footnote && <p className="type-caption py-1 text-text-secondary">{view.footnote}</p>}
           </div>
         </div>
@@ -193,7 +193,7 @@ function BuildHero({ view }: { view: View }) {
           <p className="type-caption text-text-secondary">{view.body}</p>
         </div>
       </div>
-      <KeyStats stats={view.keyStats} roll />
+      <LevelKeyStats stats={view.keyStats} levels={view.levels} />
       {!view.picture && <p className="type-caption text-text-muted">{PICTURE_CAPTION}</p>}
     </div>
   );

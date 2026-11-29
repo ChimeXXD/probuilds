@@ -112,8 +112,9 @@ describe("BuildPageView", () => {
     expect(meta).toMatch(/<h2[^>]*>Attributes<\/h2>/);
     expect(meta).toContain("Mastery +2: levelling Finisher adds +1 to Finishing and Composure");
     expect(meta).toMatch(/<h3[^>]*>Shooting<\/h3>/);
-    expect(meta).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Finishing<\/span><span[^>]*>Mastery \+2<\/span><\/div><span[^>]*>94<\/span>/);
-    expect(page).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Acceleration<\/span><\/div><span[^>]*>PLACEHOLDER<\/span>/);
+    // The value rolls when the level changes (D-136 (2)), so it sits in the rolling number's spans.
+    expect(meta).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Finishing<\/span><span[^>]*>Mastery \+2<\/span><\/div><span[^>]*>(?:<span[^>]*>)*94<\/span>/);
+    expect(page).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Acceleration<\/span><\/div><span[^>]*>(?:<span[^>]*>)*PLACEHOLDER<\/span>/);
     expect(page).toContain("Mastery +2: levelling Spark adds +1 to Crossing and Dribbling"); // a Spark attribute only
   });
 

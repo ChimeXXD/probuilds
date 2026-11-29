@@ -4,7 +4,8 @@
 // only Figma's sample figures (D-107): a recorded build needs each archetype's attribute prices (O-14), the level
 // engine (Sharon's PR #7) and a rule for the key stats (A-18) first.
 import { buildCardView, type BuildCardView } from "./archetype-page.ts";
-import { allOfItView, type LevelsView, levelsView, SAMPLE_FOOTNOTE, SAMPLE_LABEL } from "./build-level.ts";
+import { allOfItView, guideAllOfIt, guideLevelsView, type LevelsView, levelsView, SAMPLE_FOOTNOTE, SAMPLE_LABEL } from "./build-level.ts";
+import type { PricesFile } from "./content/prices.ts";
 import { GROUPS, playStylePlusIcon, playStyleSlug } from "./builds.ts";
 import { ATTRIBUTE_GROUPS } from "./content/attributes.ts";
 import { keyStatsOf } from "./content/demo.ts";
@@ -212,7 +213,19 @@ function facts(build: LoadedBuild): BuildPageView["facts"] {
 }
 
 /** One build, worded for its page. */
-export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["sources"], currentSeason?: number): BuildPageView {
+export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["sources"], currentSeason?: number, prices: PricesFile | null = null): BuildPageView {
+  // The level guide where the archetype is priced (D-136 (2)), else the sample's drawn levels, else none. Its
+  // specialization unlocks where the guide first meets the targets the page shows.
+  const shownSpecialization = specializationView(build);
+  const guide = guideLevelsView(build, prices, shownSpecialization?.targets ?? []);
+  const specialization =
+    guide && shownSpecialization
+      ? {
+          ...shownSpecialization,
+          reachedFrom:
+            guide.specializationAt === null ? null : `Reached from level ${guide.specializationAt} on the level guide. Counts raw values only.`,
+        }
+      : shownSpecialization;
   const card = buildCardView(build, currentSeason);
   const reference = build.credits.find((c) => c.role === "reference");
   const sample = build.sample ?? null;
@@ -238,9 +251,9 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
     reference: reference ? { name: reference.name, url: reference.url } : null,
     uncheckedNote: reference && build.versionTag.verifiedOn === null ? UNCHECKED_NOTE : null,
     shared: null,
-    levels: levelsView(build),
-    allOfIt: allOfItView(build),
-    specialization: specializationView(build),
+    levels: guide ?? levelsView(build),
+    allOfIt: guide ? guideAllOfIt(guide) : allOfItView(build),
+    specialization,
     facts: facts(build),
     playStylesPlus: card.playStylesPlus.map((p) => ({ ...p, signature: signature.has(p.name) })),
     playStyles,

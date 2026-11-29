@@ -10,7 +10,7 @@ A **FUT.GG-style hub for EA SPORTS FC 27 Clubs (Pro Clubs), led by faces** (D-02
 - **Faces** (the lead): a library of lookalike and era faces (2007, 2008 and 2017 Ronaldo; living musicians; Michael Jackson by decision, D-26), each written as a step-by-step recipe and paired with a matching build.
 - **Meta builds as cards**: one clean card per build, for all 13 FC 27 archetypes and every position. Each card has a version tag ("FC 27 · Season 2 · verified 19 Nov 2026") and a source and credit line (D-05).
 - **Builds by archetype** (13, D-33), a **public changelog** of meta changes (D-06), and a **submit** flow that builds a recipe or build and opens a prefilled GitHub issue for Chime to review (D-09).
-- **Not now:** a build planner. It comes only after Chime verifies the attribute cost tables in game (D-07). We don't fight Pro Clubs HQ on tools. We win on design, mobile speed, always free and the faces library (D-03).
+- **Level guide** on every build (D-136): any level 1–55 from Pro Clubs HQ's prices, credited. A full free-form planner is still not now (D-07). We don't fight Pro Clubs HQ on tools. We win on design, mobile speed, always free and the faces library (D-03).
 - Primary user: Chime in Lagos, on an iPhone next to the console. Research: `docs/RESEARCH.md`. PRD: `docs/PRD.md`. Spec: `docs/SPEC.md`. Formats: `docs/FORMAT.md`.
 
 ## Project frame (D-01)
@@ -78,7 +78,7 @@ Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` before s
 6. **Never trust a content file.** `validate.ts` checks every field against `docs/FORMAT.md`. One bad file fails the build. Submissions are validated the same way before Chime sees them.
 7. **Values are stored as the game shows them** (A-09, A-12): `item` ("Nose 116"), `named` ("Warm Black"), `slider` (Sculpt, 0–100 with its end labels), and `position` for controls with no number (Skin Tone, Visual Age), measured from Chime's screenshot. The editor's structure is in `docs/RESEARCH.md` §9.
 8. **Withdrawn means gone.** `"status": "withdrawn"` is not built, listed or linked. Takedowns are acted on within 72 hours (D-10).
-9. **Never copy another site's builds or cost tables.** Facts (a PlayStyle name, a specialization target EA states) are free. Another site's finished build, tier list or cost table is not (D-08). A streamer's build read from their video follows D-66.
+9. **Never copy another site's builds or tier lists.** Facts (a PlayStyle name, a specialization target EA states) are free. Another site's finished build or tier list is not (D-08). A streamer's build read from their video follows D-66. Exception (D-136): attribute prices, starting values and caps come from Pro Clubs HQ, credited as the source.
 10. **Renders are not enough.** Check pages on Chime's iPhone next to the TV before a gate passes (L-01).
 
 ## Two people, one review gate (D-22, D-23)

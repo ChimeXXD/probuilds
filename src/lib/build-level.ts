@@ -4,6 +4,9 @@
 // for now the switch moves between the levels the sample draws and nowhere else.
 import { LEVEL_MAX } from "./content/attributes.ts";
 import type { LoadedBuild } from "./content/load.ts";
+import type { PricesFile } from "./content/prices.ts";
+import { levelGuide } from "./level-guide.ts";
+import { apAtLevel } from "./submit/editor.ts";
 
 // Copy from the Figma frames, word for word.
 export const SAMPLE_LABEL = "Sample build · values and prices not checked in game";
@@ -31,6 +34,13 @@ export interface LevelsView {
   max: number;
   /** The level the specialization unlocks at, marked with a taller tick on the track; null when not recorded. */
   specializationAt: number | null;
+  /**
+   * The level guide's values (D-136 (2)): every attribute and star rating the build raises, and their value at each
+   * state's level (one row per state, in `names` order). Null for the sample's drawn levels, which have none.
+   */
+  values: { names: string[]; byLevel: number[][] } | null;
+  /** Where the prices come from, credited under the switch; null for the sample's figures. */
+  pricesFrom: { name: string; url: string } | null;
 }
 
 const count = (n: number) => n.toLocaleString("en-US");
@@ -74,7 +84,65 @@ export function levelsView(build: LoadedBuild): LevelsView | null {
           ? null
           : `At level ${l.level} you're ${count(l.apShort)} AP short of this build.${reachedFrom ? ` Its specialization needs level ${reachedFrom}.` : ""}`,
     }));
-  return { states, initial: build.level, max: LEVEL_MAX, specializationAt: reachedFrom ?? null };
+  return { states, initial: build.level, max: LEVEL_MAX, specializationAt: reachedFrom ?? null, values: null, pricesFrom: null };
+}
+
+/**
+ * The level guide for a build whose archetype is priced (D-136 (2)): every level from 1 to 55, its AP (RESEARCH §10.1),
+ * what the build spends there and has left, every attribute's value, and the level the specialization's targets are all
+ * met. Null when the archetype has no prices, the build's level isn't recorded, an attribute isn't a number, or a
+ * value can't be bought at the archetype's prices (past its cap).
+ */
+export function guideLevelsView(
+  build: LoadedBuild,
+  prices: PricesFile | null,
+  /** The specialization's targets as the page shows them (a sample counts all at one value, D-107). */
+  goal: { attribute: string; target: number | null }[] = [],
+): LevelsView | null {
+  const table = prices?.archetypes[build.archetype.id];
+  if (!prices || !table || typeof build.level !== "number") return null;
+  const targets: Record<string, number> = {};
+  for (const a of build.attributes) {
+    if (typeof a.value !== "number") return null;
+    targets[a.name] = a.value;
+  }
+  if (typeof build.skillMoves === "number") targets["Skill Moves"] = build.skillMoves;
+  if (typeof build.weakFoot === "number") targets["Weak Foot"] = build.weakFoot;
+  const guide = levelGuide(table, targets, apAtLevel, LEVEL_MAX);
+  // A value past the archetype's cap (or a star with no price) can't be bought at any level: no guide, not "∞ AP short".
+  if (!Number.isFinite(guide.total)) return null;
+  const names = Object.keys(guide.steps[0]?.values ?? {});
+  const met = (values: Record<string, number>) => goal.length > 0 && goal.every((t) => t.target !== null && (values[t.attribute] ?? 0) >= t.target);
+  const unlockAt = guide.steps.find((s) => met(s.values))?.level ?? null;
+  const states = guide.steps.map((s) => {
+    const short = guide.total > s.ap ? guide.total - s.ap : null;
+    return {
+      level: s.level,
+      ap: count(s.ap),
+      spent: count(s.spent),
+      left: count(s.ap - s.spent),
+      share: apShare(s.ap, s.spent, short),
+      callout:
+        short === null
+          ? null
+          : `At level ${s.level} you're ${count(short)} AP short of this build.${unlockAt && unlockAt > s.level ? ` Its specialization needs level ${unlockAt}.` : ""}`,
+    };
+  });
+  return {
+    states,
+    initial: build.level,
+    max: LEVEL_MAX,
+    specializationAt: unlockAt,
+    values: { names, byLevel: guide.steps.map((s) => names.map((n) => s.values[n]!)) },
+    pricesFrom: { name: prices.source.name, url: prices.source.url },
+  };
+}
+
+/** "All of it at level 55 · Every step of the build fits, with 9 AP to spare." from the guide, at the build's own level. */
+export function guideAllOfIt(levels: LevelsView | null): { heading: string; text: string } | null {
+  const own = levels?.states.find((s) => s.level === levels.initial);
+  if (!own || own.callout !== null) return null;
+  return { heading: `All of it at level ${own.level}`, text: `Every step of the build fits, with ${own.left} AP to spare.` };
 }
 
 /** "All of it at level 55 · Every step of the build fits, with 9 AP to spare." at the build's own level. */

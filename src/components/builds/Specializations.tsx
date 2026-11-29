@@ -1,5 +1,5 @@
 import type { SpecializationView } from "@/lib/builds";
-import { NUMBER_SM } from "./BuildAttributes";
+import { NUMBER_SM } from "./number-sm";
 import { PlayStyleButton } from "./PlayStyleInfo";
 
 // The archetype's specializations on the Builds page (D-121 (3), replacing the "Mastery attributes" and "AP cost

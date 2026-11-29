@@ -78,9 +78,10 @@ test("desktop: results open in a panel under the field; ↓ moves one highlight 
   await openSearch(page);
   await page.getByTestId("top-search-input").fill("Ronaldo");
   const panel = page.getByTestId("top-search-panel");
-  await expect(panel.getByRole("status")).toHaveText("2 results for “Ronaldo”");
+  // The face, its paired build and the Cristiano Ronaldo build (D-136 (3)).
+  await expect(panel.getByRole("status")).toHaveText("3 results for “Ronaldo”");
   const options = panel.getByRole("option");
-  await expect(options).toHaveCount(2);
+  await expect(options).toHaveCount(3);
   await expect(options.nth(0)).toHaveAttribute("aria-selected", "true");
   // 8 px under the field (DESIGN.md: menus open 8 px under their trigger on a computer).
   const [field, box] = [await page.getByTestId("top-search").boundingBox(), await panel.boundingBox()];

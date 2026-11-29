@@ -9,6 +9,7 @@ import { demoBuild, demoFace } from "./demo.ts";
 import { type PlayStyleInfo, playStyleInfos, PLAYSTYLES_FILE, type PlayStylesFile } from "./playstyles.ts";
 import type { Archetype, ArchetypeFile, Build, ChangelogEntry, Credit, Creator, CreatorsFile, Embed, Face, Placeholder, Status } from "./types.ts";
 import { validateAll } from "./validate.ts";
+import { PRICES_FILE, type PricesFile } from "./prices.ts";
 
 export interface ContentFile {
   path: string; // under content/: "faces/x.json"
@@ -30,6 +31,8 @@ export interface Content {
   creators: Creator[];
   /** What each PlayStyle does, in EA's words (content/playstyles.json); empty when the file is absent (fixtures). */
   playStyles: PlayStyleInfo[];
+  /** Attribute prices per archetype for the level guide (content/archetypes/prices-fc27.json, D-136); null when absent. */
+  prices: PricesFile | null;
   builds: LoadedBuild[]; // by id
   faces: LoadedFace[]; // by id
   changelog: LoadedChangelogEntry[]; // newest first
@@ -84,6 +87,7 @@ export function loadContent(root: string, { includeDrafts = false, demoValues = 
   const archetypeFile = find("archetypes/fc27.json") as ArchetypeFile | undefined;
   const creatorsFile = find("creators.json") as CreatorsFile | undefined;
   const playStylesFile = find(PLAYSTYLES_FILE) as PlayStylesFile | undefined;
+  const pricesFile = (find(PRICES_FILE) as PricesFile | undefined) ?? null;
   if (!archetypeFile) problems.push({ file: "archetypes/fc27.json", path: "", message: "is missing" });
   if (!creatorsFile) problems.push({ file: "creators.json", path: "", message: "is missing" });
   if (!archetypeFile || !creatorsFile) throw new ContentError(problems);
@@ -180,6 +184,7 @@ export function loadContent(root: string, { includeDrafts = false, demoValues = 
     archetypeFile,
     creators: creatorsFile.creators,
     playStyles: playStylesFile ? playStyleInfos(playStylesFile) : [],
+    prices: pricesFile,
     builds: byId(loadedBuilds),
     faces: byId(loadedFaces),
     changelog: loadedChangelog,

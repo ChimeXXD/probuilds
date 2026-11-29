@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BuildPage({ params }: Props) {
   const build = buildOf(await params);
   if (!build) notFound();
-  const view = buildPageView(build, siteContent().archetypeFile.sources);
+  const view = buildPageView(build, siteContent().archetypeFile.sources, undefined, siteContent().prices);
   return (
     <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, buildPlayStyleUses(view))}>
       <BuildPageView view={view} />

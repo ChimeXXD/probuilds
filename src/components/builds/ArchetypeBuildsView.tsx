@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Icon } from "@/components/shell/Icon";
+import { iconButtonClass } from "@/components/ui/interaction";
 import { PromptPanel } from "@/components/ui/PromptPanel";
 import { type BuildCardView, buildCountLabel, SAMPLE_CARDS_NOTE } from "@/lib/archetype-page";
 import type { ArchetypeView } from "@/lib/builds";
@@ -11,7 +13,10 @@ import { Emblem } from "./Emblem";
 // the panel that asks for a build (PromptPanel; it replaced Figma's dashed "Submit a build" tile in the last row's gap,
 // D-135). Content: 8 / 20 / 32 px on phone, 24 / 40 / 64 on tablet and desktop.
 // Figma's builds are samples (D-107): "Sample values: not real builds yet" sits once above them (288:1094).
-export function ArchetypeBuildsView({ archetype, cards }: { archetype: ArchetypeView; cards: BuildCardView[] }) {
+// Beside the name, the archetypes either side as two arrows (D-136 (4)), so the next archetype's builds are one tap
+// away instead of back on Builds. Each names where it goes; from tablet the names show, on phone the arrows alone.
+type Side = { id: string; name: string };
+export function ArchetypeBuildsView({ archetype, cards, prev, next }: { archetype: ArchetypeView; cards: BuildCardView[]; prev: Side; next: Side }) {
   return (
     <main className="flex flex-col gap-5 px-5 pt-2 pb-8 tablet:gap-6 tablet:px-10 tablet:pt-6 tablet:pb-16 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0">
       <nav aria-label="Breadcrumb">
@@ -33,10 +38,14 @@ export function ArchetypeBuildsView({ archetype, cards }: { archetype: Archetype
         <span role="img" aria-label={archetype.name} data-testid="archetype-emblem" className="flex size-14 shrink-0">
           <Emblem id={archetype.id} className="size-full" />
         </span>
-        <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h1 className="type-h1 break-words text-text-primary">{archetype.name}</h1>
           <p className="type-caption text-text-secondary">{buildCountLabel(archetype.groupLabel, cards.length)}</p>
         </div>
+        <nav aria-label="Other archetypes" data-testid="archetype-steps" className="flex shrink-0 items-center gap-1 tablet:gap-2">
+          <ArchetypeStep side={prev} dir="prev" />
+          <ArchetypeStep side={next} dir="next" />
+        </nav>
       </header>
       {cards.some((c) => c.sample) && <p className="type-caption text-text-muted">{SAMPLE_CARDS_NOTE}</p>}
       {/* TODO(Chime): no empty state in Figma for an archetype with no builds yet; the list is left out. */}
@@ -59,5 +68,21 @@ export function ArchetypeBuildsView({ archetype, cards }: { archetype: Archetype
         />
       </div>
     </main>
+  );
+}
+
+/** One arrow to a neighbouring archetype: the chevron, and from tablet its name beside it. */
+function ArchetypeStep({ side, dir }: { side: Side; dir: "prev" | "next" }) {
+  return (
+    <Link
+      href={`/builds/${side.id}`}
+      rel={dir}
+      aria-label={`${dir === "prev" ? "Previous" : "Next"} archetype: ${side.name}`}
+      data-testid={`archetype-${dir}`}
+      className={`flex h-11 min-w-11 items-center justify-center gap-1 rounded-sm border border-border-subtle px-2 text-text-primary tablet:px-3 ${iconButtonClass("page")} ${dir === "next" ? "flex-row-reverse" : ""}`}
+    >
+      <Icon name={dir === "prev" ? "chevron-left" : "chevron-right"} size={20} />
+      <span className="type-label hidden tablet:inline">{side.name}</span>
+    </Link>
   );
 }

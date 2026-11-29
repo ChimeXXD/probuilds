@@ -54,7 +54,8 @@ test("build: Share build opens the sheet; Copy link puts the page's address on t
   await dialog.getByRole("button", { name: "Copy link" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("status")).toHaveText("Link copied. Paste it in any chat.");
+  // The toast, not the level switch's own status output (D-136 gave every build page one).
+  await expect(page.getByRole("status").filter({ hasText: "Link copied" })).toHaveText("Link copied. Paste it in any chat.");
   await expect(share).toBeFocused();
 });
 
