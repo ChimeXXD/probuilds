@@ -236,9 +236,19 @@ function SourceLink({ source }: { source: Source }) {
 // Hover (D-121 (1), DESIGN.md Color): the faint grey fill of the surface the badge sits on, from the hover tokens
 // (gated to a mouse by the hover variant), over --dur-fast; press 0.97, none under reduced motion (emil-design-eng).
 // Written out in full so Tailwind finds each class.
-const HOVER = { page: "hover:bg-hover-fill-page", surface: "hover:bg-hover-fill", raised: "hover:bg-hover-fill-raised" } as const;
+// `ground`: on the landing's gradient ground (PageGround, the Builds page). The page's solid fill read there as a hard
+// dark-green block (Chime, 30 Nov: "too harsh… make it lighter, smoother"), so it is a faint veil of the text colour
+// that lets the gradient show through, and it eases in over --dur-base instead of --dur-fast.
+const HOVER = {
+  page: "hover:bg-hover-fill-page",
+  surface: "hover:bg-hover-fill",
+  raised: "hover:bg-hover-fill-raised",
+  ground: "hover:bg-hover-veil",
+} as const;
 const STATE =
   "transition-[background-color,scale] duration-(--dur-fast) ease-(--ease-out) active:scale-[0.97] motion-reduce:active:scale-100";
+const STATE_SOFT =
+  "transition-[background-color,scale] duration-(--dur-base) ease-(--ease-out) active:scale-[0.97] motion-reduce:active:scale-100";
 
 /**
  * A PlayStyle or PlayStyle+ badge (and its name, when given as children) as a button that opens the info sheet.
@@ -270,7 +280,7 @@ export function PlayStyleButton({
       aria-label={tier === "plus" ? `${name}, PlayStyle+: what it does` : `${name}: what it does`}
       data-testid="playstyle-button"
       onClick={(e) => open(name, tier, e.currentTarget, e.detail === 0)}
-      className={`cursor-pointer rounded-md text-left ${STATE} ${HOVER[on]} ${className}`}
+      className={`cursor-pointer rounded-md text-left ${on === "ground" ? STATE_SOFT : STATE} ${HOVER[on]} ${className}`}
     >
       {children}
     </button>

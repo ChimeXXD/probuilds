@@ -16,7 +16,7 @@ import {
   REQUEST_FACE_HREF,
   visibleFaces,
 } from "@/lib/faces";
-import { CollectibleCard, FACE_LOOKS, type FaceLook, GridCard, PosterCard, SpotlightCard } from "./FaceLooks";
+import { CollectibleCard, FACE_LOOKS, type FaceLook, PosterCard, SpotlightCard } from "./FaceLooks";
 import { FaceSearch } from "./FaceSearch";
 import { PromptPanel } from "@/components/ui/PromptPanel";
 
@@ -35,12 +35,12 @@ const DEMO_NOTE =
 export function FacesView({ cards }: { cards: FaceCardView[] }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
   const [query, setQuery] = useState("");
-  const [look, setLook] = useState<FaceLook>("d");
+  const [look, setLook] = useState<FaceLook>("a");
   // The look in the address, so each can be shared (?look=b); a static page reads it once in the browser.
   useEffect(() => {
     const asked = new URLSearchParams(window.location.search).get("look");
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (asked === "a" || asked === "b" || asked === "c" || asked === "d") setLook(asked);
+    if (asked === "a" || asked === "b" || asked === "c") setLook(asked);
   }, []);
   const choose = (next: FaceLook) => {
     setLook(next);
@@ -119,17 +119,11 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
               ref={grid}
               data-testid="face-grid"
               data-look={look}
-              className={
-                look === "d"
-                  ? // The grid's hairlines: a rule over the first row, each cell ruled right and below, the last of a row open.
-                    "grid grid-cols-2 border-t border-border-subtle tablet:grid-cols-3 desktop:grid-cols-4 [&>li:nth-child(2n)]:border-r-0 tablet:[&>li:nth-child(2n)]:border-r tablet:[&>li:nth-child(3n)]:border-r-0 desktop:[&>li:nth-child(3n)]:border-r desktop:[&>li:nth-child(4n)]:border-r-0"
-                  : "grid grid-cols-2 gap-x-3 gap-y-4 tablet:grid-cols-3 tablet:gap-x-6 tablet:gap-y-8 desktop:grid-cols-4"
-              }
+              className="grid grid-cols-2 gap-x-3 gap-y-4 tablet:grid-cols-3 tablet:gap-x-6 tablet:gap-y-8 desktop:grid-cols-4"
             >
               {shown.map((card, i) => {
                 const at = place.get(card.id) ?? 0;
                 const eager = i === 0 ? "first" : i < 2;
-                if (look === "d") return <GridCard key={card.id} card={card} place={at} eager={eager} />;
                 if (look === "a") return <PosterCard key={card.id} card={card} place={at} eager={eager} />;
                 if (look === "c") return <CollectibleCard key={card.id} card={card} place={at} eager={eager} />;
                 // The spotlight goes to the first face of the whole library, not of a filtered or searched list.

@@ -35,6 +35,8 @@
   --color-hover-fill: color-mix(in srgb, var(--color-bg-surface), var(--color-text-primary) 2%);
   --color-hover-fill-raised: color-mix(in srgb, var(--color-bg-raised), var(--color-text-primary) 2%);
   --color-hover-fill-page: color-mix(in srgb, var(--color-bg-page), var(--color-text-primary) 1%);
+  /* See-through, for a hover on the gradient ground (PageGround), where a solid page fill shows as a dark block. */
+  --color-hover-veil: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
 }
 
 /* The room the floating bottom nav takes at the foot of a phone screen, for what must stay clear of it (the page's

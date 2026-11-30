@@ -34,7 +34,7 @@ export function PhoneFacts({ archetype }: { archetype: ArchetypeView }) {
         <ul className="flex gap-8">
           {archetype.signature.map((p) => (
             <li key={p.name} className="flex flex-col items-center">
-              <PlayStyleButton name={p.name} tier="playStyle" className="-m-1.5 flex flex-col items-center gap-2 p-1.5">
+              <PlayStyleButton name={p.name} tier="playStyle" on="ground" className="-m-1.5 flex flex-col items-center gap-2 p-1.5">
                 <Badge icon={p.icon} />
                 <span className="type-label text-center text-text-primary">{p.name}</span>
               </PlayStyleButton>
@@ -63,7 +63,7 @@ export function WideFacts({ archetype }: { archetype: ArchetypeView }) {
         <ul className="flex gap-10">
           {archetype.signature.map((p) => (
             <li key={p.name} className="flex flex-col items-center gap-2 text-center">
-              <PlayStyleButton name={p.name} tier="playStyle" className="-m-1.5 flex flex-col items-center gap-2 p-1.5 text-center">
+              <PlayStyleButton name={p.name} tier="playStyle" on="ground" className="-m-1.5 flex flex-col items-center gap-2 p-1.5 text-center">
                 <Badge icon={p.icon} />
                 <span className="type-label text-text-primary">{p.name}</span>
               </PlayStyleButton>

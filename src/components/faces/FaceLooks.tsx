@@ -11,9 +11,8 @@ import type { FaceCardView } from "@/lib/faces";
 // collectibles (one face in the spotlight above the grid); C, Leonardo's and fal's model cards (a framed card with chips
 // on the picture and a line of facts under it). No gradients or textures (Chime's no-slop notes): text sits on solid
 // bands. Hover (pointer only, D-121 (1)): the picture eases 3 % larger in its frame; press 0.98.
-export type FaceLook = "a" | "b" | "c" | "d";
+export type FaceLook = "a" | "b" | "c";
 export const FACE_LOOKS: readonly { look: FaceLook; label: string }[] = [
-  { look: "d", label: "D · Grid" },
   { look: "a", label: "A · Posters" },
   { look: "b", label: "B · Spotlight" },
   { look: "c", label: "C · Cards" },
@@ -159,41 +158,6 @@ export function CollectibleCard({ card, place, eager }: { card: FaceCardView; pl
             <Emblem id={card.archetype.id} className="size-4 shrink-0" />
             {card.archetype.name}
             <span className="-ml-0.5 hidden tablet:inline">{`build · ${facts(card)}`}</span>
-          </span>
-        </div>
-      </Link>
-    </li>
-  );
-}
-
-/**
- * D: the grid (Chime, 30 Nov, from the landing drafts: "not mad at it, but it can be refined"). Each face in a cell of a
- * hairline grid, the landing's frame; the picture fills the card's top, and the kind and name sit on a solid plate
- * that rises just into its foot, over the shoulders, so it never covers the face (no fade or blur behind the words). No 360° chip here: a card can't
- * turn, so the chip is kept for the face's page, where the picture does (Chime, 30 Nov).
- */
-export function GridCard({ card, place, eager }: { card: FaceCardView; place: number; eager: boolean | "first" }) {
-  return (
-    <li data-flip={card.id} className="flex border-r border-b border-border-subtle p-2 tablet:p-3 desktop:p-4">
-      <Link href={card.href} prefetch={false} data-testid={`face-card-${place}`} className={`group flex w-full ${STATE_TRANSITION} ${PRESS}`}>
-        <div className="relative flex w-full flex-col overflow-hidden rounded-md bg-bg-surface">
-          <div data-testid="face-picture" className="relative aspect-[4/5] overflow-hidden">
-            <Picture card={card} eager={eager} className="" />
-            {card.draft && !card.sample && (
-              <span className="absolute top-3 right-3 flex">
-                <DraftTag />
-              </span>
-            )}
-          </div>
-          {/* The plate rises 20 px into the picture, over the shoulders, never the face; a row's plates share one height. */}
-          <span className="relative mx-2 -mt-5 mb-2 flex flex-1 flex-col gap-1 rounded-sm border border-border-subtle bg-bg-page px-2.5 py-2 tablet:mx-2.5 tablet:mb-2.5 tablet:px-3.5 tablet:py-3">
-            <span className="type-overline flex gap-1 text-[11px] leading-[14px] text-text-muted tablet:text-[13px] tablet:leading-[16px]">
-              <span>{card.kindLabel}</span>
-              <span className="hidden tablet:inline">{`· ${facts(card)}`}</span>
-            </span>
-            <h2 className="font-display text-[18px] leading-[18px] font-extrabold break-words text-text-primary uppercase tablet:text-[22px] tablet:leading-[22px] desktop:text-[24px] desktop:leading-[24px]">
-              {card.title}
-            </h2>
           </span>
         </div>
       </Link>
