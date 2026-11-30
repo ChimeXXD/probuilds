@@ -49,7 +49,8 @@ describe("facePageView", () => {
       const view = facePageView(face(id), always);
       expect(view.embed?.title).toBe(title);
       expect(view.tutorial?.label).toBe("Tutorial by CodeName Max");
-      expect(view.recipe.total).toBe(18);
+      // Michael Jackson carries CodeName Max's real values since 30 Nov: preset, 4 part screens and 94 Sculpt screens.
+      expect(view.recipe.total).toBe(id === "michael-jackson" ? 99 : 18);
       // Figma's samples other than 2008 Ronaldo weren't made by anyone (faces-library-audit item 18): no maker line (D-115).
       expect(view.madeBy).toBeNull();
     }
