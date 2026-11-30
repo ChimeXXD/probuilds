@@ -1,3 +1,4 @@
+import figmaRecipe from "./fixtures/figma-sample-recipe.json";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
@@ -7,9 +8,13 @@ import { buildPreviewView } from "@/lib/build-preview";
 // What the face page shows around the steps (Figma 353:1410 / 427:8649 / 427:8767 and 372:1984): kind, plain title,
 // version tag (rule 4), credit line (rule 5), the sample note, the limits callout, the tutorial facade and the matching
 // build card (D-79).
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
+const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
-const face = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
+const found = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
+const face = (id: string) => (id === "cristiano-ronaldo-2008" ? withFigmaRecipe(found(id)) : found(id));
 const always = () => true;
 
 describe("facePageView", () => {

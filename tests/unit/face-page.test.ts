@@ -1,3 +1,4 @@
+import figmaRecipe from "./fixtures/figma-sample-recipe.json";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
@@ -16,9 +17,12 @@ import {
 // The face page's rules (`/faces/[slug]`, Figma "Phase 2 · Faces": 353:1410, 353:1524, 353:1648, 372:1984, 372:2108;
 // D-71 to D-74, D-79). One step is one game screen, in the game's order; the section bar weighs each section by its
 // values; ticks live in the browser under face:<id>:v<version> (A-07).
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
+const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
-const ronaldo = content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace;
+const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace);
 const fixture = fixtures.faces.find((f) => f.id === "test-footballer-2010") as LoadedFace;
 
 describe("Figma's sample recipe (D-107)", () => {

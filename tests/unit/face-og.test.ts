@@ -1,3 +1,4 @@
+import figmaRecipe from "./fixtures/figma-sample-recipe.json";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,8 +7,11 @@ import { faceOgView, OG_SIZE, tokenColour } from "@/lib/face-og";
 
 // The face's link preview (Figma 430:7306, "Link preview · face · 1200×630", drawn at 600×315; D-97 (1)): the in-game
 // face on the left; the Face tag, the name, "<kind> · <steps> steps · matching build", the domain and the version tag.
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
+const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
-const ronaldo = content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace;
+const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace);
 
 describe("faceOgView", () => {
   it("words 2008 Ronaldo's preview as Figma draws it", () => {
