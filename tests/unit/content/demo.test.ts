@@ -17,7 +17,10 @@ const groupOf = new Map(ATTRIBUTE_GROUPS.flatMap((g) => g.attributes.map((a) => 
 describe("demo values for drafts (D-126)", () => {
   it("leaves no PLACEHOLDER in any build or face a preview shows", () => {
     expect(values(preview.builds)).not.toContain("PLACEHOLDER");
-    expect(values(preview.faces)).not.toContain("PLACEHOLDER");
+    // Except an unknown preset number, which stays unknown (the face page says "Not recorded yet").
+    const unknownPreset = (f: (typeof preview.faces)[number]) => ({ ...f, preset: { number: 0 } });
+    expect(values(preview.faces.map(unknownPreset))).not.toContain("PLACEHOLDER");
+    expect(preview.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.preset.number).toBe("PLACEHOLDER");
     // The raw load still carries them: the demo is a view of the draft, not a change to it.
     expect(values(raw.builds)).toContain("PLACEHOLDER");
   });
