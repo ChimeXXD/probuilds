@@ -385,6 +385,21 @@ ul { padding: 0; list-style: none; }
   .col-pitch.reveal { opacity: 1; translate: none; }
 }
 @media (max-width: 743px) { .arch-group { grid-template-columns: 96px 1fr; gap: 0; } .arch-row { gap: 6px; } .arch { width: 44px; height: 44px; } .arch .emb { width: 24px; height: 23px; } }
+
+/* Phones: the app's bottom bar (BottomNav.tsx), so every page is a tap away; the top bar hides its links here. */
+.tabbar { display: none; }
+@media (max-width: 743px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar { position: fixed; z-index: 20; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); margin: 0 auto;
+    width: 344px; max-width: calc(100% - 16px); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+    padding: 5px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--page); box-shadow: 0 8px 30px rgb(0 0 0 / .4); }
+  .tabbar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-width: 48px; border-radius: 999px;
+    color: var(--t2); text-decoration: none; transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .tabbar a .ico { width: 24px; height: 24px; }
+  .tabbar a[aria-current="page"] { background: var(--accent); color: var(--on-accent); padding: 0 18px 0 13px; font: 700 15px/16px var(--display); letter-spacing: .06em; text-transform: uppercase; }
+  .tabbar a:active { scale: .97; }
+}
+@media (max-width: 359px) { .tabbar a[aria-current="page"] { padding: 0 10px 0 8px; } }
 </style>
 </head>
 <body>
@@ -823,5 +838,6 @@ ul { padding: 0; list-style: none; }
   }
 })();
 </script>
+<nav class="tabbar" aria-label="Pages"><a href="/" aria-current="page" aria-label="Home"><i class="ico" style="--i:url(/icons/home.svg)" aria-hidden="true"></i><span>Home</span></a><a href="/faces" aria-label="Faces"><i class="ico" style="--i:url(/icons/faces.svg)" aria-hidden="true"></i></a><a href="/builds" aria-label="Builds"><i class="ico" style="--i:url(/icons/builds.svg)" aria-hidden="true"></i></a><a href="/changelog" aria-label="Changelog"><i class="ico" style="--i:url(/icons/changelog.svg)" aria-hidden="true"></i></a><a href="/submit" aria-label="Submit"><i class="ico" style="--i:url(/icons/submit.svg)" aria-hidden="true"></i></a></nav>
 </body>
 </html>
