@@ -166,7 +166,7 @@ describe("build page data", () => {
       credit: "Made by Chime in game",
       reference: null,
       uncheckedNote: null,
-      picture: { src: "/builds/faces/standard-03.webp", alt: "ProBuilds face for a standard build" },
+      picture: { src: "/builds/faces/players/ronaldo-2008.webp", alt: "ProBuilds face in the style of Cristiano Ronaldo in 2008" },
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       mastery: {

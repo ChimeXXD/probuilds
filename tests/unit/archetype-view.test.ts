@@ -61,7 +61,7 @@ describe("ArchetypeBuildsView", () => {
     expect(spark).toContain(">LW<");
     expect(spark).toContain("Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg");
     // Its generated face (Chime, 30 Nov: "for each builds, let us start adding the images that we generated").
-    expect(spark).toContain("/builds/faces/standard-03.webp");
+    expect(spark).toContain("/builds/faces/players/ronaldo-2008.webp");
   });
 
   it("has the six key stats and the PlayStyles+ with their badges", () => {
