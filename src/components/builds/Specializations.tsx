@@ -20,7 +20,7 @@ export function Specializations({ items, heading }: { items: SpecializationView[
     <section aria-labelledby={`specializations-${heading}`} className={`flex w-full flex-col gap-3 ${heading === "phone" ? "items-stretch" : ""}`}>
       <Heading
         id={`specializations-${heading}`}
-        className={heading === "phone" ? "type-caption text-center text-text-muted" : "type-label text-text-secondary"}
+        className={heading === "phone" ? "type-overline text-center text-text-muted" : "type-overline text-text-muted"}
       >
         Specializations
       </Heading>
