@@ -122,7 +122,11 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
   if (typeof d.title === "string" && /official/i.test(d.title)) c.add("title", 'must never say "official" (CLAUDE.md rule 3, D-69)');
   if (c.obj("target", d.target)) c.oneOf("target.look", d.target.look, ["matchday"]);
   c.int("timeMinutes", d.timeMinutes, { min: 1, recorded: true });
-  if (c.obj("preset", d.preset)) c.int("preset.number", d.preset.number, { min: 1, recorded: true });
+  if (c.obj("preset", d.preset)) {
+    c.int("preset.number", d.preset.number, { min: 1, recorded: true });
+    // D-140: a picture of the preset face, Chime's console capture (or a creator's frame until then), under faces/.
+    if (d.preset.picture !== undefined && c.obj("preset.picture", d.preset.picture)) checkPicture(c, "preset.picture", d.preset.picture, "faces/");
+  }
 
   if (c.arr("parts", d.parts)) {
     const order = d.parts.map((tab) => (isObj(tab) ? tab.tab : undefined));

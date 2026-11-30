@@ -21,6 +21,18 @@ export function StepCard({ screen, onBack, onNext }: { screen: RecipeScreen; onB
       <h2 id="step-title" className="type-h3 text-text-primary">
         {screen.title}
       </h2>
+      {screen.picture && (
+        // D-140: the preset face to pick, as the game's grid shows it (no number there).
+        // eslint-disable-next-line @next/next/no-img-element -- static export; our own sized capture
+        <img
+          data-testid="preset-picture"
+          src={screen.picture.src}
+          alt={screen.picture.alt}
+          width={240}
+          height={240}
+          className="aspect-square w-full max-w-60 rounded-md border border-border-subtle object-cover"
+        />
+      )}
       <dl className="flex flex-col">
         {screen.values.map((v, i) => (
           <ValueRow key={`${v.label}-${i}`} value={v} place={i + 1} />
@@ -55,12 +67,35 @@ function ValueRow({ value, place }: { value: RecipeValue; place: number }) {
           value.value
         ) : (
           // FORMAT §Value: a knob's place along the track, drawn, never a game number (Design System Value chip 203:284).
-          <span role="img" aria-label={`Knob at ${value.position}% of the track`} className="relative flex h-3.5 w-[126px] items-center">
-            <span className="h-1.5 w-full rounded-full bg-action-selected" />
-            <span className="absolute size-3.5 -translate-x-1/2 rounded-full bg-accent-fill light:bg-accent-text" style={{ left: `${value.position}%` }} />
-          </span>
+          value.track === "skin" ? (
+            <SkinTrack position={value.position} />
+          ) : (
+            <span role="img" aria-label={`Knob at ${value.position}% of the track`} className="relative flex h-3.5 w-[126px] items-center">
+              <span className="h-1.5 w-full rounded-full bg-action-selected" />
+              <span className="absolute size-3.5 -translate-x-1/2 rounded-full bg-accent-fill light:bg-accent-text" style={{ left: `${value.position}%` }} />
+            </span>
+          )
         )}
       </dd>
     </div>
+  );
+}
+
+// Skin Tone as the game draws it (Chime, 30 Nov: "show the dark skin tone to the light skin tone instead of our lime"):
+// the light-to-dark track (public/art/skin-tone-track.svg, sampled from the editor) and a white-ringed knob filled with
+// the shade under it: the knob shows the same gradient, sized to the track and shifted so its centre is that shade.
+const TRACK_W = 160;
+const KNOB = 20;
+function SkinTrack({ position }: { position: number }) {
+  const gradient = { backgroundImage: "url(/art/skin-tone-track.svg)", backgroundSize: `${TRACK_W}px 100%` };
+  const x = (position / 100) * TRACK_W;
+  return (
+    <span role="img" aria-label={`Skin Tone knob at ${position}% from light to dark`} className="relative flex h-5 items-center" style={{ width: TRACK_W }}>
+      <span className="h-2 w-full rounded-full" style={gradient} />
+      <span
+        className="absolute -translate-x-1/2 rounded-full border-2 border-text-primary shadow-elevation-3"
+        style={{ ...gradient, left: x, width: KNOB, height: KNOB, backgroundPosition: `${KNOB / 2 - x}px 0` }}
+      />
+    </span>
   );
 }
