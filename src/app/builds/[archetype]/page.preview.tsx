@@ -7,6 +7,7 @@ import { archetypeNeighbours, archetypeViews } from "@/lib/builds";
 import { infosFor, plusUses } from "@/lib/content/playstyles";
 import { siteContent } from "@/lib/content/site-content";
 import { pageMeta } from "@/lib/page-meta";
+import { PageGround } from "@/components/ui/PageGround";
 
 // One page per archetype, its builds as stat strip cards (Figma 288:1031 / 290:796 / 290:1084; D-62). Preview only
 // (D-105) until builds are published (its emblems ship since D-106): rename this file to page.tsx to put
@@ -35,6 +36,7 @@ export default async function ArchetypePage({ params }: Props) {
   const { prev, next } = archetypeNeighbours(archetypeViews(siteContent().archetypeFile), archetype.id)!;
   return (
     <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, plusUses(cards))}>
+      <PageGround />
       <ArchetypeBuildsView archetype={archetype} cards={cards} prev={prev} next={next} />
     </PlayStyleInfoProvider>
   );

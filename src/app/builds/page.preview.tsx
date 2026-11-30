@@ -5,6 +5,7 @@ import { archetypeViews } from "@/lib/builds";
 import { infosFor } from "@/lib/content/playstyles";
 import { siteContent } from "@/lib/content/site-content";
 import { pageMeta } from "@/lib/page-meta";
+import { PageGround } from "@/components/ui/PageGround";
 
 export const metadata: Metadata = pageMeta("Builds", "Meta builds for all 13 FC 27 Pro Clubs archetypes: one card per build, each with its season and source.");
 
@@ -20,6 +21,7 @@ export default function BuildsPage() {
   ]);
   return (
     <PlayStyleInfoProvider infos={infosFor(playStyles, uses)}>
+      <PageGround />
       <BuildsView archetypes={archetypes} />
     </PlayStyleInfoProvider>
   );

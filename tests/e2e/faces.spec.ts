@@ -137,14 +137,15 @@ test("faces: the request panel's Request a face opens Submit's Request tab (D-12
   await expect(page.getByTestId("submit-tab").filter({ hasText: "Request a face" })).toHaveAttribute("aria-current", "page");
 });
 
-test("faces on tablet: three columns, 24 px apart, chips and a 300 px search on one row", async ({ page }) => {
+// The grid look (D · Grid, Chime 30 Nov): each face in a ruled cell, 12 px in on tablet and 16 px on desktop.
+test("faces on tablet: three columns of ruled cells, chips and a 300 px search on one row", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1100 });
   await page.goto("/faces");
   expect(await columns(page)).toBe(3);
   const card = await page.getByTestId("face-card-1").boundingBox();
   const next = await page.getByTestId("face-card-2").boundingBox();
-  expect(card && Math.round(card.width)).toBe(235);
-  expect(card && next && Math.round(next.x - (card.x + card.width))).toBe(24);
+  expect(card && next && Math.abs(card.width - next.width)).toBeLessThan(2);
+  expect(card && next && Math.round(next.x - (card.x + card.width))).toBeGreaterThanOrEqual(24);
   const search = await page.getByTestId("search-field").boundingBox();
   const chips = await chip(page, 1).boundingBox();
   expect(search?.width).toBe(300);
@@ -157,8 +158,9 @@ test("faces on desktop: four columns in the 1200 px column, a 360 px search besi
   await page.goto("/faces");
   expect(await columns(page)).toBe(4);
   const card = await page.getByTestId("face-card-1").boundingBox();
-  expect(card?.x).toBe(120);
-  expect(card?.width).toBe(282);
+  // 16 px inside its cell of the 1200 px column (a quarter, 300 px, less the padding and the cell's rule).
+  expect(card && Math.round(card.x)).toBe(136);
+  expect(card && Math.round(card.width)).toBe(267);
   const search = await page.getByTestId("search-field").boundingBox();
   expect(search?.width).toBe(360);
   expect(search && search.x + search.width).toBe(1320);

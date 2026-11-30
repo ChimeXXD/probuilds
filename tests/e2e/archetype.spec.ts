@@ -13,7 +13,7 @@ test("archetype: See Finisher builds opens the Finisher page, and the breadcrumb
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Finisher");
   await expect(page.getByText(countLine("Forward", "finisher"), { exact: true })).toBeVisible();
   await expect(page.getByTestId("build-card-meta-finisher")).toBeVisible();
-  await expect(page.getByRole("img", { name: "Finisher" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Finisher", exact: true })).toBeVisible();
   await expect(page.getByTestId("bottom-nav").getByRole("link", { name: "Builds" })).toHaveAttribute("aria-current", "page");
   const crumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(crumb.getByText("Finisher")).toHaveAttribute("aria-current", "page");
@@ -49,46 +49,55 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   const leski = page.getByTestId("build-card-finisher-leski");
   await expect(leski.getByText("Draft", { exact: true })).toBeVisible();
   await expect(leski.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
-  // On Figma's 393 px phone: one column, 12 px apart, as drawn (at 360 the body line may wrap, as it should).
+  // On a 393 px phone: one build per row, full width, one after another (the redesign, Chime 30 Nov).
   await page.setViewportSize({ width: 393, height: 852 });
   const meta = await page.getByTestId("build-card-meta-finisher").boundingBox();
-  const tallBox = await tall.boundingBox();
   const second = await page.locator("[data-testid^=build-card-]").nth(1).boundingBox();
-  expect(meta && second && Math.round(second.y - (meta.y + meta.height))).toBe(12);
-  // Alone in its row, each card is as tall as its own header: Recommended (26 px with its border) 2 px taller than the
-  // Meta pick tag (24 px), no tag 12 px shorter, as 288:1096, 288:1136 and 288:1174 draw them (266, 268, 254). Leski's
-  // card has a footer, so every card keeps a footer row (14 px more each than Figma's three alone).
-  const quickBox = await quick.boundingBox();
-  const heights = [meta, tallBox, quickBox].map((b) => Math.round(b?.height ?? 0));
-  expect(heights.map((h) => h - (heights[0] ?? 0))).toEqual([0, 2, -12]);
+  expect(meta && [Math.round(meta.x), Math.round(meta.width)]).toEqual([0, 393]);
+  expect(meta && second && Math.round(second.y - (meta.y + meta.height))).toBeGreaterThanOrEqual(0);
 });
 
-test("archetype on desktop: three cards a row, each row one height, headers and all (D-62 (3))", async ({ page }) => {
+// The redesign (Chime, 30 Nov): the builds as one ruled list; the head is split in two, the stat chart on the right.
+test("archetype on desktop: one build per row across the 1200 px column, the chart beside the name", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/builds/finisher");
   const cards = page.locator("[data-testid^=build-card-]");
   const boxes = await Promise.all([0, 1, 2, 3].map((i) => cards.nth(i).boundingBox()));
-  const [first] = boxes;
   expect(boxes.map((b) => b && [Math.round(b.x), Math.round(b.width)])).toEqual([
-    [120, 384],
-    [528, 384],
-    [936, 384],
-    [120, 384],
+    [120, 1200],
+    [120, 1200],
+    [120, 1200],
+    [120, 1200],
   ]);
-  // The first row shares one height; the fourth card starts the second.
-  expect(boxes.slice(0, 3).every((b) => b && first && Math.round(b.y) === Math.round(first.y) && Math.round(b.height) === Math.round(first.height))).toBe(true);
+  expect(boxes.every((b, i) => i === 0 || (b && boxes[i - 1] && b.y > boxes[i - 1]!.y))).toBe(true);
+  const chart = await page.getByRole("img", { name: /^Meta Finisher: PAC/ }).boundingBox();
+  expect(chart && chart.x).toBeGreaterThan(720);
+  // Pointing at a build draws it in the chart.
+  await cards.nth(3).hover();
+  await expect(page.getByRole("img", { name: new RegExp(`^${await cards.nth(3).getByRole("heading", { level: 2 }).innerText()}: PAC`, "i") })).toBeVisible();
 });
 
-test("archetype on tablet: two cards a row, 24 px apart (290:796)", async ({ page }) => {
+test("archetype on tablet: one build per row, its six stats beside the name", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1100 });
   await page.goto("/builds/finisher");
+  const card = page.getByTestId("build-card-meta-finisher");
+  expect((await card.boundingBox())?.width).toBe(834);
+  const name = await card.getByRole("heading", { level: 2 }).boundingBox();
+  const pac = await card.getByText("PAC", { exact: true }).boundingBox();
+  expect(name && pac && pac.x).toBeGreaterThan(name!.x + 200);
+});
+
+test("archetype: the position row narrows the list and the stats sort it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/builds/finisher");
   const cards = page.locator("[data-testid^=build-card-]");
-  const [a, b, c, d] = await Promise.all([0, 1, 2, 3].map((i) => cards.nth(i).boundingBox()));
-  // The second row: two across, the left one 40 px in, each 365 px, one height; 24 px under the first row.
-  expect(c && [Math.round(c.x), Math.round(c.width)]).toEqual([40, 365]);
-  expect(d && [Math.round(d.x), Math.round(d.width)]).toEqual([429, 365]);
-  expect(c && d && [Math.round(d.y - c.y), Math.round(d.height - c.height)]).toEqual([0, 0]);
-  expect(a && b && c && Math.round(c.y - (Math.max(a.y + a.height, b.y + b.height)))).toBe(24);
+  const all = await cards.count();
+  await page.getByRole("button", { name: "LW", exact: true }).click();
+  expect(await cards.count()).toBeLessThan(all);
+  await page.getByRole("button", { name: "All positions" }).click();
+  await page.getByRole("button", { name: "Sort by PAC" }).click();
+  const pac = await cards.evaluateAll((els) => els.map((el) => Number(el.querySelector("dd")?.textContent)));
+  expect(pac).toEqual([...pac].sort((a, b) => b - a));
 });
 
 test("archetype: the draft build's card shows demo values in place of unrecorded ones (D-126), its version tag and credit", async ({ page }) => {

@@ -30,7 +30,7 @@ export function PhoneFacts({ archetype }: { archetype: ArchetypeView }) {
   return (
     <div className="flex flex-col items-center gap-5 px-5 pt-2 pb-10 tablet:hidden">
       <div className="flex flex-col items-center gap-3">
-        <p className="type-caption text-center text-text-muted">Signature PlayStyles</p>
+        <p className="type-overline text-center text-text-muted">Signature PlayStyles</p>
         <ul className="flex gap-8">
           {archetype.signature.map((p) => (
             <li key={p.name} className="flex flex-col items-center">
@@ -53,13 +53,13 @@ export function WideFacts({ archetype }: { archetype: ArchetypeView }) {
   return (
     <div className="hidden min-w-0 flex-1 flex-col gap-6 tablet:flex desktop:gap-7">
       <div className="flex flex-col gap-1">
-        <p className="type-label text-text-secondary">{`${archetype.groupLabel} · Archetype ${archetype.place} of ${archetype.total}`}</p>
+        <p className="type-overline text-text-muted">{`${archetype.groupLabel} · Archetype ${archetype.place} of ${archetype.total}`}</p>
         <h2 className="type-h2 text-text-primary">{archetype.name}</h2>
         {/* TODO(Chime): no wording yet for an archetype checked in game; only the unchecked line shows. */}
         {!archetype.checked && <p className="type-caption text-text-muted">Not yet checked in game</p>}
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="type-label text-text-secondary">Signature PlayStyles</h3>
+        <h3 className="type-overline text-text-muted">Signature PlayStyles</h3>
         <ul className="flex gap-10">
           {archetype.signature.map((p) => (
             <li key={p.name} className="flex flex-col items-center gap-2 text-center">
