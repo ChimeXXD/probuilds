@@ -44,7 +44,7 @@ export function BuildPageView({ view }: { view: View }) {
           />
         )}
         <div className="flex flex-col tablet:flex-row tablet:items-start tablet:gap-10 desktop:gap-16">
-          <StickyColumn className="flex flex-col tablet:w-75 tablet:shrink-0 tablet:gap-6 desktop:w-100">
+          <StickyColumn from="tablet" tall="hold" testId="build-summary" className="flex flex-col tablet:w-75 tablet:shrink-0 tablet:gap-6 desktop:w-100">
             {/* Figma 371:2719 / 427:5557: the warning tops the summary column, above the badge. */}
             {view.olderSeason && (
               <div data-testid="older-season">
