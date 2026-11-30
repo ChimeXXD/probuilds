@@ -166,7 +166,7 @@ describe("build page data", () => {
       credit: "Made by Chime in game",
       reference: null,
       uncheckedNote: null,
-      picture: null,
+      picture: { src: "/builds/faces/standard-03.webp", alt: "ProBuilds face for a standard build" },
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       mastery: {

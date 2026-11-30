@@ -12,7 +12,11 @@
   "summary": "PLACEHOLDER",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 164,
     "weightKg": 70,

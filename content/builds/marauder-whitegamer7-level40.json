@@ -13,7 +13,11 @@
   "summary": "An earlier Marauder full back at 6'0\", made for the level 40 cap.",
   "badge": "recommended",
   "level": 40,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 73,

@@ -12,7 +12,11 @@
   "summary": "An all-round Shot Stopper at 6'5\" with the Spider specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/keeper-04.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 80,

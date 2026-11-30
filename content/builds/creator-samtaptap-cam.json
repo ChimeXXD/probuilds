@@ -12,7 +12,11 @@
   "summary": "A Creator at 5'7\" for playing behind the striker or on the wing.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 170,
     "weightKg": 65,

@@ -12,7 +12,11 @@
   "summary": "A Disruptor for CDM with the Disruptor+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 173,
     "weightKg": 65,

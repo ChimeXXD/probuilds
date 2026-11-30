@@ -12,7 +12,11 @@
   "summary": "PLACEHOLDER",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/powerful-04.webp",
+    "alt": "ProBuilds face for a tall, powerful build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 193,
     "weightKg": 88,

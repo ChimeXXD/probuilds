@@ -12,7 +12,11 @@
   "summary": "A taller, controlled Spark played up front at ST, with the Spark+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 183,
     "weightKg": 60,

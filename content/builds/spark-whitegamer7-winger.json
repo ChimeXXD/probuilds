@@ -13,7 +13,11 @@
   "summary": "A Spark winger at 6'0\" with the Spark+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-01.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 60,

@@ -13,7 +13,11 @@
   "summary": "A Magician mainly for the wing, at 5'8\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 173,
     "weightKg": 67,

@@ -117,7 +117,7 @@ One file per game. Unverified fields are `null`, never guessed.
 - `accelerate`: one of the game's seven AcceleRATE types, `"explosive"`, `"mostly-explosive"`, `"controlled-explosive"`, `"controlled"`, `"controlled-lengthy"`, `"mostly-lengthy"`, `"lengthy"`, or `null`.
 - `level` and attribute values are integers once recorded. Attribute `name` must be in `ATTRIBUTE_GROUPS` (`src/lib/content/attributes.ts`), once each, with a value from 0 to 99. The names still need checking against the game's own screen.
 - `badge` (A-18, D-34, D-62): `"meta"` (Meta pick), `"recommended"` or `null`. A published Meta pick needs a `verifiedOn` date (D-30). "Most copied" is counted later, so it isn't stored here.
-- `picture` (A-18, D-41, D-42): `{ "file": "builds/<slug>.webp", "alt": "…", "by": "Chime" }`, our own in-game face, or `null` for the empty slot.
+- `picture` (A-18, D-41, D-42): `{ "file": "builds/<slug>.webp", "alt": "…", "by": "Chime" }`, our own in-game face, or `null` for the empty slot. A generated ProBuilds face (D-138) is `{ "file": "builds/faces/<type>-NN.webp", "alt": "ProBuilds face for a … build", "by": "ProBuilds" }`.
 - `spend` (A-18, D-43): the order the build was made in, or `null` (the page then has no level switch). Attribute and star values, raised step by step from the archetype's starting values:
   `{ "start": [ { "name": "Finishing", "value": 70 } ], "startStars": { "skillMoves": 3, "weakFoot": 3 }, "steps": [ { "raise": "Finishing", "to": 85 }, { "raise": "Weak Foot", "to": 4 } ] }`
   Every step raises its value, and walking the steps must end on the build's own `attributes`, `skillMoves` and `weakFoot`.

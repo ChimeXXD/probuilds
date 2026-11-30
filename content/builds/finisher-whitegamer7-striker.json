@@ -12,7 +12,11 @@
   "summary": "A Finisher striker at 5'9\", with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-08.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 175,
     "weightKg": 70,

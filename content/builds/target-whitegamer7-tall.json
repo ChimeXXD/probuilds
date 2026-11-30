@@ -12,7 +12,11 @@
   "summary": "A tall Target striker at 6'5\" with the Runner specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/powerful-05.webp",
+    "alt": "ProBuilds face for a tall, powerful build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 82,
