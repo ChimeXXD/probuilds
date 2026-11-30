@@ -12,7 +12,11 @@
   "summary": "A Magician played at ST, at 5'9\", with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-07.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 175,
     "weightKg": 60,

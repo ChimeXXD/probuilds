@@ -104,7 +104,7 @@ describe("archetype page data", () => {
       title: "2008 Winger",
       draft: true,
       badge: null,
-      picture: null,
+      picture: { src: "/builds/faces/standard-03.webp", alt: "ProBuilds face for a standard build" },
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       versionTag: "FC 27 · Season 2 · Not yet checked in game",

@@ -15,7 +15,11 @@
   "summary": "A Magician for ST, CAM and the wings, at 5'5\", with the Hotshot specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-07.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

@@ -12,7 +12,11 @@
   "summary": "A deep-lying playmaker Maestro for CDM, the most defensive of the creator's three level 55 Maestros, with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-06.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 183,
     "weightKg": 65,

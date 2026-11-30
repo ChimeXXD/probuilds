@@ -12,7 +12,11 @@
   "summary": "The most attacking of the creator's three level 55 Maestro builds, made for CAM, with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 170,
     "weightKg": 65,

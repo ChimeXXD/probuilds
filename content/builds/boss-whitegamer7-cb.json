@@ -12,7 +12,11 @@
   "summary": "The Boss centre back the creator says he uses in Division Rivals, at 6'5\" with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 80,

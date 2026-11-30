@@ -12,7 +12,11 @@
   "summary": "A Progressor centre back with the Janitor specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-01.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 194,
     "weightKg": 75,

@@ -13,7 +13,11 @@
   "summary": "A shooting Creator based on Federico Valverde, with the Sniper specialization, made to score from long range.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

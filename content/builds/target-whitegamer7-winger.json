@@ -13,7 +13,11 @@
   "summary": "A Target played on the wing at 6'1\", with the Runner specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 185,
     "weightKg": 80,

@@ -13,7 +13,11 @@
   "summary": "A short, quick Spark at 5'7\" with the Spark+ specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-06.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 170,
     "weightKg": 60,

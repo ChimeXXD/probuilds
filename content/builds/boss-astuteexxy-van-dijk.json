@@ -12,7 +12,11 @@
   "summary": "A tall, fast and physical Boss centre back loosely based on Virgil van Dijk, at 6'5\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

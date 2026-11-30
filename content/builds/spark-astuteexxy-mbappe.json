@@ -14,7 +14,11 @@
   "summary": "A fast, strong Spark based on Kylian Mbappé, for the wing or up front, at 6'0\", with the Spark+ specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-04.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

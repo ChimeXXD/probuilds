@@ -12,7 +12,11 @@
   "summary": "A Progressor centre back at 6'5\", made for the level 40 cap.",
   "badge": null,
   "level": 40,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-08.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 75,

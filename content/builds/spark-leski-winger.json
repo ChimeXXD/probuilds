@@ -13,7 +13,11 @@
   "summary": "A shorter, explosive Spark for the wing, with the Spark+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 175,
     "weightKg": 60,

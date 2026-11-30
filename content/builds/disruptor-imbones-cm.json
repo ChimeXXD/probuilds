@@ -13,7 +13,11 @@
   "summary": "A Disruptor built as an all-round centre midfielder, for CM or CDM.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 178,
     "weightKg": 73,

@@ -13,7 +13,11 @@
   "summary": "A Progressor made mainly for defensive midfield, which he says can also play centre back or full back.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 188,
     "weightKg": 80,

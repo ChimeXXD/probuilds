@@ -12,7 +12,11 @@
   "summary": "A Marauder played as a tall, lengthy striker, based on Victor Osimhen, at 6'2\", with the Speedster specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-07.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

@@ -12,7 +12,11 @@
   "summary": "A Sweeper Keeper for competitive leagues with height and PlayStyle limits (VPG and similar), at 6'4\".",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/keeper-02.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 193,
     "weightKg": 80,

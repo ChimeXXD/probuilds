@@ -12,7 +12,11 @@
   "summary": "A Shot Stopper for leagues that cap height and ban Far Reach, at 6'4\" with the Spider specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/keeper-03.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 193,
     "weightKg": 80,

@@ -15,7 +15,11 @@
   "summary": "A Marauder for the flank, at the default 5'10\" and 165 lbs, made to run up and down the wing.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-01.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 178,
     "weightKg": 75,

@@ -12,7 +12,11 @@
   "summary": "A Recycler for CDM, the holding midfielder in front of the back four, at the default 6'0\" and 165 lbs.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 75,
