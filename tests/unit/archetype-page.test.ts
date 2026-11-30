@@ -35,8 +35,8 @@ describe("archetype page data", () => {
     expect(archetypeBuilds(samples, "spark").map((b) => b.id)).toEqual(["spark-2008-winger"]);
     // Figma's three sample builds, in the order the Archetype frames draw them (288:1031): Meta pick, Recommended, none;
     // Leski's draft (D-123 (2)), with no badge, sits among the rest in content order.
-    // Leski's builds are Recommended since D-135, so Leski's Finisher sits with Tall Finisher, in content order.
-    expect(archetypeBuilds(samples, "finisher").map((b) => b.id)).toEqual(["meta-finisher", "finisher-leski", "tall-finisher", "quick-finisher"]);
+    // Leski's Finisher is Recommended (D-135); Tall Finisher isn't since D-139 (two per archetype), so it sits with the rest.
+    expect(archetypeBuilds(samples, "finisher").map((b) => b.id)).toEqual(["meta-finisher", "finisher-leski", "quick-finisher", "tall-finisher"]);
     expect(archetypeBuilds(samples, "maestro").map((b) => b.id)).toEqual(["maestro-leski"]);
     expect(archetypeBuilds(samples, "target")).toEqual([]);
     // Over all the content: every archetype lists only its own builds, Meta picks, then Recommended, then the rest.
@@ -124,7 +124,7 @@ describe("archetype page data", () => {
     const [meta, tall, quick] = ["meta-finisher", "tall-finisher", "quick-finisher"].map((id) => cards.find((c) => c.id === id));
     expect(SAMPLE_CARDS_NOTE).toBe("Sample values: not real builds yet");
     expect(meta).toMatchObject({ title: "Meta Finisher", badge: "Meta pick", sample: true, positions: ["ST", "CF"], body: "Level 55 · 185 cm · 80 kg" });
-    expect(tall).toMatchObject({ title: "Tall Finisher", badge: "Recommended", sample: true, positions: ["ST"], body: "Level 55 · 193 cm · 88 kg" });
+    expect(tall).toMatchObject({ title: "Tall Finisher", badge: null, sample: true, positions: ["ST"], body: "Level 55 · 193 cm · 88 kg" });
     expect(quick).toMatchObject({ title: "Quick Finisher", badge: null, sample: true, positions: ["ST", "CF"], body: "Level 55 · 173 cm · 72 kg" });
     expect(tall?.keyStats.map((k) => k.value)).toEqual(["80", "90", "66", "78", "42", "88"]);
     expect(quick?.keyStats.map((k) => k.value)).toEqual(["94", "88", "74", "89", "34", "66"]);

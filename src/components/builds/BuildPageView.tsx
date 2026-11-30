@@ -5,7 +5,7 @@ import { Callout } from "@/components/ui/Callout";
 import { DraftTag } from "@/components/ui/DraftTag";
 import { type BuildPageView as View, PICTURE_CAPTION, RAW_VALUES_NOTE } from "@/lib/build-page";
 import { BuildAttributes } from "./BuildAttributes";
-import { LIME, POSITION } from "./BuildCard";
+import { LIME, POSITION, RECOMMENDED } from "./BuildCard";
 import { BuildDetails } from "./BuildDetails";
 import { ChosenLevel } from "./ChosenLevel";
 import { Emblem } from "./Emblem";
@@ -95,7 +95,7 @@ function BuildHeader({ view }: { view: View }) {
               <div className="flex flex-wrap gap-1.5">
                 {view.badge === "Meta pick" && <span className={`type-label pill py-0.75 [--pill-h:26px] [--pill-x:10px] ${LIME}`}>Meta pick</span>}
                 {view.badge === "Recommended" && (
-                  <span className="type-label pill border border-border-strong bg-bg-raised py-0.5 [--pill-h:26px] [--pill-x:10px] text-text-primary">Recommended</span>
+                  <span className={`type-label pill py-0.5 [--pill-h:26px] [--pill-x:10px] ${RECOMMENDED}`}>Recommended</span>
                 )}
                 {draft && <DraftTag />}
               </div>

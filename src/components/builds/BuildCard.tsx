@@ -19,6 +19,9 @@ import { PlayStyleButton } from "./PlayStyleInfo";
 export const CARD_STATE =
   "transition-[background-color,scale] duration-(--dur-fast) ease-(--ease-out) hover:bg-hover-fill has-[>a:active]:scale-[0.98] motion-reduce:has-[>a:active]:scale-100";
 export const LIME = "bg-accent-fill text-accent-on-fill light:ring-1 light:ring-accent-on-fill light:ring-inset";
+// Recommended in lime (Chime, 30 Nov: "the recommended … should be lime"): a lime outline, lime text and a faint lime
+// tint, so it reads as lime but stays apart from the solid Meta pick. Light mode takes the accent's dark green.
+export const RECOMMENDED = "border border-accent-text bg-accent-state-hovered text-accent-text";
 // Position chips are neutral: lime is kept for the badge, the main action and the selection (DESIGN.md "one accent", D-115).
 export const POSITION = "bg-bg-raised text-text-primary ring-1 ring-border-subtle ring-inset";
 
@@ -53,7 +56,7 @@ export function BuildCard({ card }: { card: BuildCardView }) {
                 {/* Figma draws this tag 24 px tall on phone (288:1100) and 26 px, like Recommended, from tablet (290:952). */}
                 {card.badge === "Meta pick" && <span className={`type-caption pill py-0.5 [--pill-h:24px] [--pill-x:10px] tablet:py-[3px] tablet:[--pill-h:26px] ${LIME}`}>Meta pick</span>}
                 {card.badge === "Recommended" && (
-                  <span className="type-caption pill border border-border-strong bg-bg-raised py-0.5 [--pill-h:26px] [--pill-x:10px] text-text-primary">Recommended</span>
+                  <span className={`type-caption pill py-0.5 [--pill-h:26px] [--pill-x:10px] ${RECOMMENDED}`}>Recommended</span>
                 )}
                 {draft && <DraftTag />}
               </div>
