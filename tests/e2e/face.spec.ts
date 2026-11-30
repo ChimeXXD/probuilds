@@ -25,7 +25,8 @@ test("not started: title, version tag, credit, sample note, step 1 (preset) and 
   await expect(card(page)).toContainText("Head › Presets");
   await expect(card(page).getByRole("heading", { name: "Pick the preset" })).toBeVisible();
   await expect(page.getByTestId("value-chip-1")).toContainText("Preset");
-  await expect(page.getByTestId("value-chip-1")).toContainText("Not recorded yet");
+  await expect(page.getByTestId("value-chip-1")).toContainText("This face");
+  await expect(card(page).getByTestId("preset-picture")).toBeVisible();
   await expect(page.getByRole("button", { name: "Back" })).toBeDisabled();
   await expect(page.getByTestId("next-line")).toHaveText("Next: Customize › Skin · 6 values");
   await expect(page.getByTestId("limits-callout")).toHaveText("The game can't do this exactly: the hairline sits a little higher than the real one.");

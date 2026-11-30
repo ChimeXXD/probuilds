@@ -26,3 +26,16 @@ describe("2008 Ronaldo (Xaiiros's video)", () => {
     expect(sculpt.at(-1)?.title).toBe("Jaw · Jaw");
   });
 });
+
+describe("2008 Ronaldo's preset and skin tone (D-140)", () => {
+  it("shows the preset face instead of a number", () => {
+    const preset = recipe.screens[0];
+    expect(preset?.picture).toEqual({ src: "/faces/cristiano-ronaldo-2008-preset.webp", alt: expect.any(String) });
+    expect(preset?.values[0]?.value).toBe("This face");
+  });
+
+  it("draws Skin Tone on the game's light-to-dark track", () => {
+    const skin = recipe.screens.find((s) => s.section === "Skin");
+    expect(skin?.values[0]).toMatchObject({ label: "Skin Tone", position: 44, track: "skin" });
+  });
+});

@@ -130,7 +130,7 @@ describe("a recorded recipe, read from the face's parts, sculpt and Visual Age",
     expect(screenAt(recipe, 1)?.values).toEqual([{ label: "Preset", value: "7", position: null }]);
     expect(screenAt(recipe, 2)).toMatchObject({ where: "Customize › Skin", hint: "Set them top to bottom, as the game lists them" });
     // Skin Tone has no number: a drawn track at the knob's place (FORMAT §Value).
-    expect(screenAt(recipe, 2)?.values[0]).toEqual({ label: "Skin Tone", value: null, position: 40 });
+    expect(screenAt(recipe, 2)?.values[0]).toEqual({ label: "Skin Tone", value: null, position: 40, track: "skin" });
     expect(screenAt(recipe, 2)?.values[1]).toEqual({ label: "Complexion", value: "4", position: null });
     // A step's own tip is the screen's hint.
     expect(screenAt(recipe, 4)).toMatchObject({ where: "Customize › Hair", values: [{ label: "Hair colour", value: "Warm Black" }], hint: "Test tip." });

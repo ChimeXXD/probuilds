@@ -22,7 +22,12 @@
   },
   "timeMinutes": "PLACEHOLDER",
   "preset": {
-    "number": "PLACEHOLDER"
+    "number": "PLACEHOLDER",
+    "picture": {
+      "file": "faces/cristiano-ronaldo-2008-preset.webp",
+      "alt": "The photo preset to start from: a blond man with short hair",
+      "by": "Xaiiros"
+    }
   },
   "parts": [
     {
@@ -1919,6 +1924,11 @@
       "version": 1,
       "date": "2026-11-30",
       "note": "Every value from Xaiiros's video: Skin, Face and Hair, and 56 Sculpt sub-regions in the order the video sets them. The sample screens are gone. Preset number still to find."
+    },
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "note": "The preset step shows the preset face (D-140), for now the frame from Xaiiros's video until Chime's console capture."
     }
   ],
   "createdAt": "2026-11-19",

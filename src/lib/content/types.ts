@@ -162,7 +162,8 @@ export interface Face<P = never> extends Versioned {
   title: string;
   target: { look: "matchday" };
   timeMinutes: number | P;
-  preset: { number: number | P };
+  /** The photo preset: its number, and (D-140) a picture of the preset face, since the game shows no number. */
+  preset: { number: number | P; picture?: Screenshot };
   parts: PartTab<P>[];
   sculpt: Sculpt<P> | null;
   visualAge: VisualAge<P> | null;
