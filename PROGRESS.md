@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Faces library: Mobbin references, Chime picks Speak, phone screen in Figma (Sun 29 – Mon 30 Nov 2026)
+
+- 24 Mobbin references on the board (refs-faces.js); Chime loved Speak's Favorites for its layout. Layout drafts made before the pick were a mistake (Chime corrected it; memory updated).
+- Figma: Face card gets Layout=inside (picture fills the card, kind and name inside over a token fade, 360° pill via a boolean); new phone frame 558:12335 on Design screens. Reviewed: light mode fixed, overlap fixed, label added. Open: face crops too tight for text inside (the name covers the mouth), old copy in the copied frame, tablet and desktop after approval.
+- No code changed. **Not verified:** nothing built; Figma only.
+
 ## Chime: "Do your recommendation, not the decisions" (Sun 29 Nov 2026, late, D-137)
 
 - **Settled by recommendation (D-137):** the level guide reaches the specialization's targets first, then climbs evenly (Meta Finisher now unlocks at level 20, was 50); key stats keep scaling (A-18 open); keepers' Long Shots and Volleys stay unpriced and the credit line says so; shared builds get the guide with D-99's storage; held builds stay held; titles stay.

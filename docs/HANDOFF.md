@@ -1,5 +1,26 @@
 # Handoff: read this first when you pick the project back up
 
+## Latest: Sun 29 – Mon 30 Nov 2026. Faces library redesign started: Mobbin pick (Speak), phone screen in Figma
+
+Nothing is running (the reference board's server was stopped). Code is unchanged since 494f59f (D-137, CI green: live 121, preview 663). Faces work is in Figma and the git-ignored `reference/board/`.
+
+**What happened, in order:**
+1. **Level guide finished (D-137, 494f59f):** Chime said "do your recommendation, not the decisions". The guide reaches the specialization's targets first (Meta Finisher unlocks at level 20); keepers' Long Shots and Volleys are named as not priced; shared builds wait for D-99's storage; held builds stay held; titles stay. The flaky Request test was a real fade on a reused button, now keyed apart.
+2. **Faces library (Chime: "terrible right now"; Faces is now this session's, not the other one's):** Chime asked for Mobbin references. I built four layout drafts before Chime had picked (`reference/board/faces-drafts.html`, now unlinked). Chime: "I said let us pick a reference on Mobbin… Why did you create a layout?" Memory updated: references first, design only after the pick.
+3. **References round:** 24 Mobbin screens on the board (`reference/board/refs-faces.js`, pictures in `img/faces/`), in five neutral groups: name inside the picture, framed tiles, one big plus the rest, rows by kind, rosters. Device tags must be `iphone`/`ipad`/`desktop` or the board hides them.
+4. **Chime's pick (notes.json):** `fa-speak` (Speak · Favorites), loved for its **layout**: two rounded cards a row, the picture fills the card, a pill top-right, the text inside the picture's lower part.
+5. **Figma (file hyFx4…, Design screens › Phase 2 · Faces):**
+   - **Face card** component (205:329, Design System page) has a new **Layout** property: `below` (the old card, unchanged) and `inside` (558:868 default, 558:879 hovered), plus a **Turns 360°** boolean for the pill. The fade is a token-bound mask (bg/page), so it is green in dark mode and cream in light; both checked.
+   - New frame **Faces library · phone 390 · Speak layout** (558:12335) at x 3147 in the Faces section, labelled (559:12511). The original phone, tablet and desktop frames are untouched.
+   - Review fixed: light mode unreadable (the fade was fixed green), the set overlapping "Sheet · specimen", the missing label, white default fills on new auto-layout frames, the bottom nav left below the frame.
+
+**Open for Chime:**
+1. **Approve the phone screen**, then tablet 834 and desktop 1440 from the same card (D-58), then code.
+2. **The names cover the lower face:** Speak shows half-bodies, our pictures are tight face crops, so the name sits on the chin and mouth (Neymar's two-line name covers his mouth). Fix: new head-and-shoulders crops with the eye-line rule, from the original in-game screenshots.
+3. **The copied frame keeps the older Figma copy** (five faces, "Xaiiros's" in the demo note) while the site has seven faces and credits JaxStash. Update once the screen is approved.
+4. Speak's third line under the title is left out: nothing in our content fills it without inventing copy.
+5. Earlier open items below still stand (iPhone pass, wording lists, Figma mirroring from D-134).
+
 ## Latest: Sun 29 Nov 2026 (evening). Level guide, build names, archetype arrows, D-136
 
 Nothing is running. See PROGRESS and D-136.
