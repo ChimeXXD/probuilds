@@ -59,13 +59,17 @@ function partValue(label: string, v: PartValue): RecipeValue {
 const sliderValue = (s: SliderValue): RecipeValue => ({ label: `${s.low} ← → ${s.high}`, value: String(s.value), position: null });
 
 /** A recorded face's screens, in the game's order of work (FORMAT §Face recipe). */
+export const PRESET_UNKNOWN = "Not recorded yet";
+
 function recordedScreens(face: LoadedFace): Omit<RecipeScreen, "step" | "next">[] {
   const screens: Omit<RecipeScreen, "step" | "next">[] = [
     {
       section: "Preset",
       where: "Head › Presets",
       title: "Pick the preset",
-      values: [{ label: "Preset", value: String(face.preset.number), position: null }],
+      // A preset not found yet (a creator's video that shows the base face only as a picture) says so instead of
+      // "PLACEHOLDER".
+      values: [{ label: "Preset", value: typeof face.preset.number === "number" ? String(face.preset.number) : PRESET_UNKNOWN, position: null }],
       hint: PRESET_HINT,
     },
   ];

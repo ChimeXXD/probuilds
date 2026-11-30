@@ -1,0 +1,96 @@
+{
+  "sections": [
+    {
+      "name": "Preset",
+      "values": 1,
+      "screens": 1
+    },
+    {
+      "name": "Skin",
+      "values": 4,
+      "screens": 1
+    },
+    {
+      "name": "Head",
+      "values": 3,
+      "screens": 1
+    },
+    {
+      "name": "Face",
+      "values": 2,
+      "screens": 1
+    },
+    {
+      "name": "Hair",
+      "values": 4,
+      "screens": 1
+    },
+    {
+      "name": "Sculpt",
+      "values": 24,
+      "screens": 12
+    },
+    {
+      "name": "Visual Age",
+      "values": 1,
+      "screens": 1
+    }
+  ],
+  "screens": [
+    {
+      "step": 1,
+      "where": "Head \u203a Presets",
+      "title": "Pick the preset",
+      "values": [
+        {
+          "label": "Preset",
+          "value": "147"
+        }
+      ],
+      "hint": "Count photo presets only: left to right, top to bottom. Skip your own saved heads.",
+      "next": "Customize \u203a Skin \u00b7 4 values"
+    },
+    {
+      "step": 2,
+      "where": "Customize \u203a Skin",
+      "title": "Skin",
+      "values": [
+        {
+          "label": "Complexion",
+          "value": "8"
+        },
+        {
+          "label": "Skin Surface",
+          "value": "33"
+        },
+        {
+          "label": "Scarring",
+          "value": "None"
+        },
+        {
+          "label": "Lip Makeup",
+          "value": "54"
+        }
+      ],
+      "hint": "Set them top to bottom, as the game lists them.",
+      "next": "Customize \u203a Head \u00b7 3 values"
+    },
+    {
+      "step": 9,
+      "where": "Sculpt \u203a Shape \u203a Skeletal",
+      "title": "Eyes \u00b7 Eyelid Upper",
+      "values": [
+        {
+          "label": "Down \u2190 \u2192 Up",
+          "value": "62"
+        },
+        {
+          "label": "Narrow \u2190 \u2192 Widen",
+          "value": "48"
+        }
+      ],
+      "hint": "Symmetry on. Each slider runs 0 to 100.",
+      "next": "Sculpt \u203a Chin \u00b7 Chin \u00b7 1 slider"
+    }
+  ]
+}

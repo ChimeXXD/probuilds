@@ -70,7 +70,7 @@ describe("faces library data", () => {
       sample: true,
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view" },
       // The richer cards' facts (D-135): the recipe's screens, the 360° turn, and the paired build's archetype.
-      steps: 18,
+      steps: 60,
       turns: true,
       archetype: { id: "spark", name: "Spark" },
     });
