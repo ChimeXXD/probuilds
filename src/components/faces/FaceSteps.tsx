@@ -104,7 +104,17 @@ export function FaceSteps({ recipe, storage, paired }: { recipe: Recipe; storage
           <p className="type-label text-text-primary" aria-live="polite">
             <StepLabel label={progressLabel(recipe, step)} still={!moved} />
           </p>
-          <AllSteps recipe={recipe} step={step} onPick={go} />
+          <div className="flex shrink-0 items-center gap-4">
+            {/* Back to step 1 from anywhere in the walk (Chime, 30 Nov: "a place I can click reset… instead of me going
+                back"). Shown once past the first step; the done card has its own Start over. */}
+            {!done && step !== firstStep(recipe) && (
+              <button type="button" data-testid="face-start-over" onClick={startOver} className={`type-label tap-target flex items-center gap-1 text-text-secondary hover:text-text-primary ${TEXT_LINK}`}>
+                <Icon name="history" size={16} />
+                Start over
+              </button>
+            )}
+            <AllSteps recipe={recipe} step={step} onPick={go} />
+          </div>
         </div>
         <SectionBar sections={sections} pop={moved} />
       </div>

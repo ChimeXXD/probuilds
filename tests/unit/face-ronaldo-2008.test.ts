@@ -30,7 +30,7 @@ describe("2008 Ronaldo (Xaiiros's video)", () => {
 describe("2008 Ronaldo's preset and skin tone (D-140)", () => {
   it("shows the preset face instead of a number", () => {
     const preset = recipe.screens[0];
-    expect(preset?.picture).toEqual({ src: "/faces/cristiano-ronaldo-2008-preset.webp", alt: expect.any(String) });
+    expect(preset?.picture).toEqual({ src: "/faces/cristiano-ronaldo-2008-preset-console.webp", alt: expect.any(String) });
     expect(preset?.values[0]?.value).toBe("This face");
   });
 
@@ -46,7 +46,7 @@ describe("Michael Jackson (CodeName Max's video)", () => {
   it("walks the preset, Skin, Head, Face, Hair and 94 Sculpt screens, starting from the preset face", () => {
     expect(r.total).toBe(99);
     expect(r.sections.map((s) => s.name)).toEqual(["Preset", "Skin", "Head", "Face", "Hair", "Sculpt"]);
-    expect(r.screens[0]?.picture?.src).toBe("/faces/michael-jackson-preset.webp");
+    expect(r.screens[0]?.picture?.src).toBe("/faces/michael-jackson-preset-console.webp");
   });
   it("has the video's values", () => {
     expect(r.screens.find((s) => s.section === "Head")?.values[0]?.value).toBe("93");
