@@ -65,7 +65,7 @@ describe("BuildPageView", () => {
 
   it("shows the face, archetype, positions, level, height and weight, and the six key stats", () => {
     // Its generated face (Chime, 30 Nov), so no "No picture yet" caption.
-    expect(page).toContain("/builds/faces/standard-03.webp");
+    expect(page).toContain("/builds/faces/players/ronaldo-2008.webp");
     expect(page).not.toContain("No picture yet, so it shows the ProBuilds face");
     expect(page).toContain("/art/archetypes/sprite.svg#spark");
     expect(page).toMatch(/>Spark<\/p>/);
