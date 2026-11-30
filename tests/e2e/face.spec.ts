@@ -170,3 +170,15 @@ test("every control on the page is at least 44 px to touch", async ({ page }) =>
   );
   expect(small).toEqual([]);
 });
+
+test("Start over beside All steps takes you back to step 1 from deep in the walk (Chime, 30 Nov)", async ({ page }) => {
+  await page.goto(URL);
+  await expect(page.getByTestId("face-start-over")).toHaveCount(0);
+  for (let i = 0; i < 9; i++) await next(page).click();
+  await expect(page.getByTestId("face-progress")).toContainText("Step 10 of 60");
+  await page.getByTestId("face-start-over").click();
+  await expect(page.getByTestId("face-progress")).toContainText("Step 1 of 60 · Preset");
+  await expect(page.getByTestId("face-start-over")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByTestId("face-resume")).toHaveCount(0);
+});

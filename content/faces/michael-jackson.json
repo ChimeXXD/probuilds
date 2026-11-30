@@ -24,7 +24,7 @@
   "preset": {
     "number": "PLACEHOLDER",
     "picture": {
-      "file": "faces/michael-jackson-preset.webp",
+      "file": "faces/michael-jackson-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, swept-back blond hair",
       "by": "Chime"
     }
