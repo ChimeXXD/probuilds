@@ -34,7 +34,7 @@ test("faces: the seven sample faces, each with its kind, name, page and picture;
     await expect(card).toHaveAttribute("href", `/faces/${slug}`);
     await expect(card.getByText(kind, { exact: true })).toBeVisible();
     await expect(card.getByText(title, { exact: true })).toBeVisible();
-    // The picture loads and fills the 4:5 slot: Chime's own capture for the two faces Chime turned (D-131), Figma's
+    // The picture loads and fills the square slot (Magnific's tile, 30 Nov): Chime's own capture for the two faces Chime turned (D-131), Figma's
     // stand-in for the rest. The demo note marks the samples, so no Draft tag (D-107).
     const img = card.locator("img");
     await img.scrollIntoViewIfNeeded();
@@ -42,7 +42,7 @@ test("faces: the seven sample faces, each with its kind, name, page and picture;
     await expect(img).toHaveAttribute("src", own ? `/faces/${slug}-1.webp` : `/sample/faces/${slug}.webp`);
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(468);
     const slot = await card.getByTestId("face-picture").boundingBox();
-    expect(slot && Math.abs(slot.height - (slot.width * 5) / 4)).toBeLessThan(1);
+    expect(slot && Math.abs(slot.height - slot.width)).toBeLessThan(1);
     await expect(card.getByText("Draft", { exact: true })).toHaveCount(0);
   }
   expect(await columns(page)).toBe(2);
@@ -137,33 +137,43 @@ test("faces: the request panel's Request a face opens Submit's Request tab (D-12
   await expect(page.getByTestId("submit-tab").filter({ hasText: "Request a face" })).toHaveAttribute("aria-current", "page");
 });
 
-test("faces on tablet: three columns, 24 px apart, chips and a 300 px search on one row", async ({ page }) => {
+// Magnific's layout (Chime's pick, 30 Nov): the search across the top, then the title, then the chips with Request a
+// face on their row, then the square tiles; the request panel under the grid until desktop.
+test("faces on tablet: a full-width search on top, three columns 16 px apart, Request a face on the chips' row", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1100 });
   await page.goto("/faces");
   expect(await columns(page)).toBe(3);
   const card = await page.getByTestId("face-card-1").boundingBox();
   const next = await page.getByTestId("face-card-2").boundingBox();
-  expect(card && Math.round(card.width)).toBe(235);
-  expect(card && next && Math.round(next.x - (card.x + card.width))).toBe(24);
+  expect(card && Math.round(card.width)).toBe(241);
+  expect(card && next && Math.round(next.x - (card.x + card.width))).toBe(16);
   const search = await page.getByTestId("search-field").boundingBox();
+  const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+  expect(search?.width).toBe(754);
+  expect(search && title && search.y < title.y).toBe(true);
   const chips = await chip(page, 1).boundingBox();
-  expect(search?.width).toBe(300);
-  expect(search && chips && Math.abs(search.y + search.height / 2 - (chips.y + chips.height / 2))).toBeLessThan(1);
+  const top = await page.getByTestId("request-face-top").boundingBox();
+  expect(top && chips && Math.abs(top.y + top.height / 2 - (chips.y + chips.height / 2))).toBeLessThan(1);
+  const panel = await page.getByTestId("request-face-link").boundingBox();
+  const grid = await page.getByTestId("face-grid").boundingBox();
+  expect(panel && grid && panel.y > grid.y + grid.height).toBe(true);
 });
 
-// Four across on desktop since Chime's review (29 Nov, D-135; was six).
-test("faces on desktop: four columns in the 1200 px column, a 360 px search beside the chips", async ({ page }) => {
+// Desktop: four across in the 1200 px column beside the 288 px request panel (Magnific's upload panel).
+test("faces on desktop: four columns beside the request panel, the search across the 1200 px column", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/faces");
   expect(await columns(page)).toBe(4);
   const card = await page.getByTestId("face-card-1").boundingBox();
   expect(card?.x).toBe(120);
-  expect(card?.width).toBe(282);
+  expect(card?.width).toBe(210);
   const search = await page.getByTestId("search-field").boundingBox();
-  expect(search?.width).toBe(360);
+  expect(search?.width).toBe(1200);
   expect(search && search.x + search.width).toBe(1320);
   const request = await page.getByTestId("request-face-link").boundingBox();
   expect(request?.width).toBe(240);
+  const grid = await page.getByTestId("face-grid").boundingBox();
+  expect(request && grid && request.x > grid.x + grid.width).toBe(true);
 });
 
 test("faces: no sideways scroll at this width; chips, search, cards and links are at least 44 px to tap", async ({ page }) => {
