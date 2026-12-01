@@ -22,7 +22,8 @@ export interface Context {
 
 const ROLES = ["made-by", "tutorial", "submitted-by", "reference"] as const;
 /** Deceased subjects a decision allows, by exact name. Everyone else must be living (D-10, D-26). */
-const DECEASED_ALLOWED: ReadonlySet<unknown> = new Set(["Michael Jackson"]);
+// D-26: Michael Jackson. D-141: Pelé, Johan Cruyff and Diego Maradona (Chime, 1 Dec 2026: "add all 79 faces").
+const DECEASED_ALLOWED: ReadonlySet<unknown> = new Set(["Michael Jackson", "Pelé", "Johan Cruyff", "Diego Maradona"]);
 
 /** Fields every build and face carries: status, version tag, credits, history (D-05, D-08). */
 function checkVersioned(c: Check, d: Obj, ctx: Context) {
@@ -109,7 +110,7 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
 
   if (c.obj("subject", d.subject)) {
     c.str("subject.name", d.subject.name);
-    c.oneOf("subject.kind", d.subject.kind, ["footballer", "athlete", "musician"]);
+    c.oneOf("subject.kind", d.subject.kind, ["footballer", "athlete", "musician", "manager", "screen"]);
     c.bool("subject.living", d.subject.living);
     if (d.subject.living === false && !DECEASED_ALLOWED.has(d.subject.name as string))
       c.add("subject.living", "a deceased subject needs a decision allowing them by name (D-10, D-26)");

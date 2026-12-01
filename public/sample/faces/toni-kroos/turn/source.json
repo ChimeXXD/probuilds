@@ -1,0 +1,23 @@
+{
+  "face": "Toni Kroos",
+  "slug": "toni-kroos",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=O5ZxWq_N4Lk",
+    "id": "O5ZxWq_N4Lk",
+    "title": "How to Make TONI KROOS in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 698.93,
+    "end": 702.23,
+    "frontAt": 702.37,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

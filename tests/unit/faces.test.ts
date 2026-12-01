@@ -53,9 +53,9 @@ const cards = [
 const ids = (list: FaceCardView[]) => list.map((c) => c.id);
 
 describe("faces library data", () => {
-  it("has the four filters in the design's order: All, Footballers, Athletes, Musicians (D-68)", () => {
-    expect(FACE_FILTERS.map((f) => f.label)).toEqual(["All", "Footballers", "Athletes", "Musicians"]);
-    expect(FACE_FILTERS.map((f) => f.value)).toEqual(["all", "footballer", "athlete", "musician"]);
+  it("has the filters in the design's order: All, Footballers, Athletes, Musicians, then Managers and Film & TV (D-68, D-141)", () => {
+    expect(FACE_FILTERS.map((f) => f.label)).toEqual(["All", "Footballers", "Athletes", "Musicians", "Managers", "Film & TV"]);
+    expect(FACE_FILTERS.map((f) => f.value)).toEqual(["all", "footballer", "athlete", "musician", "manager", "screen"]);
   });
 
   it("words a face for its card: plain title as written, the kind, its page, draft and sample marked (D-69, D-107)", () => {
@@ -78,7 +78,8 @@ describe("faces library data", () => {
   });
 
   it("lists the sample faces as the library draws them: titles, kinds, order, each with its picture (D-107, D-108, D-123)", () => {
-    const list = faceCards(content.faces, inPublic);
+    // The first seven are Figma's and the first creator turns; the D-141 faces follow them (places 8 on).
+    const list = faceCards(content.faces, inPublic).slice(0, 7);
     expect(list.map((c) => [c.title, c.kindLabel])).toEqual([
       ["2008 Ronaldo", "Footballer"],
       ["Neymar Jr (Mohawk)", "Footballer"],
@@ -93,7 +94,7 @@ describe("faces library data", () => {
     expect(list.every((c) => c.sample && c.draft && c.picture !== null)).toBe(true);
     const own = new Set(["cristiano-ronaldo-2008", "michael-jackson"]);
     for (const c of list) expect(c.picture?.src.startsWith(own.has(c.id) ? `/faces/${c.id}-1.` : "/sample/faces/")).toBe(true);
-    expect(filterCounts(list, "")).toEqual({ all: 7, footballer: 5, athlete: 1, musician: 1 });
+    expect(filterCounts(list, "")).toEqual({ all: 7, footballer: 5, athlete: 1, musician: 1, manager: 0, screen: 0 });
   });
 
   it("puts samples first by their place, then other faces in the content's order", () => {
@@ -137,10 +138,10 @@ describe("faces library data", () => {
   });
 
   it("counts each chip over the faces the search leaves (every chip at 0 for a name we lack)", () => {
-    expect(filterCounts(cards, "")).toEqual({ all: 5, footballer: 3, athlete: 1, musician: 1 });
-    expect(filterCounts(cards, "james")).toEqual({ all: 1, footballer: 0, athlete: 1, musician: 0 });
-    expect(filterCounts(cards, "Zidane")).toEqual({ all: 0, footballer: 0, athlete: 0, musician: 0 });
-    expect(filterCounts([], "")).toEqual({ all: 0, footballer: 0, athlete: 0, musician: 0 });
+    expect(filterCounts(cards, "")).toEqual({ all: 5, footballer: 3, athlete: 1, musician: 1, manager: 0, screen: 0 });
+    expect(filterCounts(cards, "james")).toEqual({ all: 1, footballer: 0, athlete: 1, musician: 0, manager: 0, screen: 0 });
+    expect(filterCounts(cards, "Zidane")).toEqual({ all: 0, footballer: 0, athlete: 0, musician: 0, manager: 0, screen: 0 });
+    expect(filterCounts([], "")).toEqual({ all: 0, footballer: 0, athlete: 0, musician: 0, manager: 0, screen: 0 });
   });
 
   it("shows the faces of the chosen kind that match the search, in the content's order", () => {

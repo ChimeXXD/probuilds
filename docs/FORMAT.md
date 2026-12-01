@@ -168,7 +168,7 @@ One file per game. Unverified fields are `null`, never guessed.
 }
 ```
 
-- `subject.kind`: `"footballer"`, `"athlete"` (another sport's star) or `"musician"` (D-10, D-68). `living: false` fails validation unless a decision allows that subject by exact name (D-10, D-26: Michael Jackson).
+- `subject.kind`: `"footballer"`, `"athlete"` (another sport's star), `"musician"` (D-10, D-68), `"manager"` (a football manager) or `"screen"` (an actor or a film/TV character) (D-141). `living: false` fails validation unless a decision allows that subject by exact name (D-10, D-26: Michael Jackson; D-141: Pelé, Johan Cruyff, Diego Maradona).
 - `title` is the plain name, era or look included ("2008 Ronaldo"), never "official" (D-69).
 - Order of work: preset, then `parts`, then `sculpt`, then `visualAge`. Sculpting a region turns its part into "Custom <part>" in the game, so parts come first (inferred from the editor; confirm on PS5).
 - `preset.picture` (D-140, optional): `{ "file": "faces/<slug>-preset.webp", "alt": "…", "by": "Chime" }`, the preset face to pick, Chime's console capture (a creator's frame until then). The game's preset grid has no numbers, so the face page shows this picture, and "This face" instead of a number.

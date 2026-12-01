@@ -1,0 +1,23 @@
+{
+  "face": "Rayan Cherki",
+  "slug": "rayan-cherki",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=T9Kn1wx3aRg",
+    "id": "T9Kn1wx3aRg",
+    "title": "How to Make RAYAN CHERKI in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 689.07,
+    "end": 692.27,
+    "frontAt": 692.4,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

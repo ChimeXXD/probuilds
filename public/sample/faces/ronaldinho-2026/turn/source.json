@@ -1,0 +1,23 @@
+{
+  "face": "2026 Ronaldinho",
+  "slug": "ronaldinho-2026",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=Wa357WJJ5qk",
+    "id": "Wa357WJJ5qk",
+    "title": "How to Make 2026 RONALDINHO in EA FC 27 (Current Edition)",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 694.93,
+    "end": 698.23,
+    "frontAt": 698.37,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

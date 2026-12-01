@@ -2082,6 +2082,21 @@
         "mode": "shape",
         "layer": "flesh",
         "region": "Mouth",
+        "subRegion": "Mouth Corner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
         "subRegion": "Mouth Corners",
         "sliders": [
           {
@@ -2632,21 +2647,6 @@
             "low": "Round",
             "high": "Angular",
             "value": 50
-          }
-        ],
-        "tip": null
-      },
-      {
-        "mode": "shape",
-        "layer": "flesh",
-        "region": "Mouth",
-        "subRegion": "Mouth Corner",
-        "sliders": [
-          {
-            "kind": "slider",
-            "low": "Neutral",
-            "high": "Less",
-            "value": 40
           }
         ],
         "tip": null

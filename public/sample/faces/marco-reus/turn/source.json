@@ -1,0 +1,23 @@
+{
+  "face": "Marco Reus",
+  "slug": "marco-reus",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=b3VZzgVzG3o",
+    "id": "b3VZzgVzG3o",
+    "title": "How to Make MARCO REUS in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 686.07,
+    "end": 689.33,
+    "frontAt": 689.47,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

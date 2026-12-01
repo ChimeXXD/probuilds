@@ -1,0 +1,23 @@
+{
+  "face": "2018 Neymar Jr",
+  "slug": "neymar-jr-2018",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=OZ3wwG5P9tA",
+    "id": "OZ3wwG5P9tA",
+    "title": "How to Make 2018 NEYMAR JR in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 708.77,
+    "end": 712.13,
+    "frontAt": 712.27,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}
