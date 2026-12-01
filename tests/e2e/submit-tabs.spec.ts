@@ -62,28 +62,23 @@ test("without the host's redirect, the static page still sends the browser on", 
 test("switching tabs: the bar holds still while the page under it slides in from the tab's side", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => {
-    const seen: string[][] = [];
-    Object.assign(window, { transitions: seen });
-    const start = document.startViewTransition?.bind(document);
-    if (!start) return;
-    document.startViewTransition = ((arg: Parameters<typeof start>[0]) => {
-      const t = start(arg);
-      t.ready.then(() =>
-        seen.push(
-          document.documentElement.getAnimations({ subtree: true }).map((a) => {
-            const effect = a.effect as KeyframeEffect;
-            return `${effect.pseudoElement} ${String((effect.getKeyframes()[0] as Record<string, unknown> | undefined)?.translate ?? "")}`;
-          }),
-        ),
-      );
-      return t;
-    }) as typeof document.startViewTransition;
+    // PageMotion's entrance: which of the page's parts it animates, and from where.
+    const seen: string[] = [];
+    Object.assign(window, { entrances: seen });
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (this: Element, keyframes, options) {
+      const content = document.getElementById("content");
+      if (content && this.parentElement === content && Array.isArray(keyframes))
+        seen.push(`${(this as HTMLElement).dataset.testid ?? this.id ?? this.tagName} ${String((keyframes[0] as Record<string, unknown>).translate ?? "")}`);
+      return animate.call(this, keyframes, options);
+    };
   });
   await page.goto("/submit");
   await tab(page, "Request a face").click();
   await expect(page).toHaveURL(/\/submit\/request\/?$/);
-  await expect.poll(() => page.evaluate(() => (window as unknown as { transitions: string[][] }).transitions.length)).toBe(1);
-  const [anims] = await page.evaluate(() => (window as unknown as { transitions: string[][] }).transitions);
-  expect(anims).toContain("::view-transition-new(page) 40px");
-  expect(anims!.filter((a) => a.includes("(page-tabs)"))).toEqual([]);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { entrances: string[] }).entrances.length)).toBeGreaterThan(0);
+  const anims = await page.evaluate(() => (window as unknown as { entrances: string[] }).entrances);
+  expect(anims.every((a) => a.endsWith(" 40px 0"))).toBe(true);
+  expect(anims.filter((a) => a.startsWith("submit-tabs"))).toEqual([]);
+  expect(anims.filter((a) => a.startsWith("content"))).toEqual([]);
 });

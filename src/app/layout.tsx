@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { type ReactNode, ViewTransition } from "react";
+import type { ReactNode } from "react";
 import { BottomNav } from "@/components/shell/BottomNav";
+import { PageBoundary } from "@/components/shell/PageBoundary";
 import { PageMotion } from "@/components/shell/PageMotion";
 import { PreviewBar } from "@/components/shell/PreviewBar";
 import { ShellSymbols } from "@/components/shell/ShellSymbols";
@@ -59,12 +60,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <PageGround />
         <TopBar drafts={SHOW_DRAFTS} />
         <PreviewBar />
-        {/* Each page is one View Transition group, so a page change eases in (PageMotion, globals.css). */}
-        <ViewTransition name="page">
-          <div id="content" tabIndex={-1} data-testid="page" className="flex-1 outline-none">
+        {/* PageMotion slides each new page in (a plain animation of this box, not a View Transition: Safari froze on
+            those, 1 Dec). PageBoundary wakes only for a build card opening its build, so its picture and name can travel. */}
+        <PageBoundary>
+          <div id="content" tabIndex={-1} data-testid="page" className="flex-1 overflow-x-clip outline-none">
             {children}
           </div>
-        </ViewTransition>
+        </PageBoundary>
         <PageMotion />
         <SiteFooter drafts={SHOW_DRAFTS} />
         <BottomNav drafts={SHOW_DRAFTS} />
