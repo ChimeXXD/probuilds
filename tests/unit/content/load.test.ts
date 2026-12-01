@@ -177,8 +177,8 @@ describe("loadContent with drafts, for the preview site", () => {
   it("loads the real drafts: the sample build, its face and the changelog entries", () => {
     const content = loadContent(join(import.meta.dirname, "..", "..", "..", "content"), { includeDrafts: true });
     expect(content.builds.map((b) => b.id)).toContain("spark-2008-winger");
-    // 2008 Ronaldo is published (D-143) and leads to a published winger build.
-    expect(content.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.pairedBuild?.id).toBe("spark-leski-winger");
+    // Ronaldo's face (today's, since 1 Dec) is published and leads to AstuteExxy's Finisher striker build.
+    expect(content.faces.find((f) => f.id === "cristiano-ronaldo")?.pairedBuild?.id).toBe("finisher-astuteexxy-ronaldo");
     expect(content.changelog.map((e) => e.id)).toEqual(
       expect.arrayContaining(["2026-09-25-launch", "2026-10-22-archetype-update", "2026-11-10-title-update-1-2-0"]),
     );

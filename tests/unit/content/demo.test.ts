@@ -19,7 +19,7 @@ describe("demo values for drafts (D-126)", () => {
     expect(values(preview.builds)).not.toContain("PLACEHOLDER");
     // Every face is published (D-143): a preset the game doesn't number is null, not a placeholder.
     expect(values(preview.faces)).not.toContain("PLACEHOLDER");
-    expect(preview.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.preset.number).toBeNull();
+    expect(preview.faces.find((f) => f.id === "cristiano-ronaldo")?.preset.number).toBeNull();
     // The raw load still carries them: the demo is a view of the draft, not a change to it.
     expect(values(raw.builds)).toContain("PLACEHOLDER");
   });
