@@ -399,7 +399,7 @@ ul { padding: 0; list-style: none; }
   .tabbar a[aria-current="page"] { background: var(--accent); color: var(--on-accent); padding: 0 18px 0 13px; font: 700 15px/16px var(--display); letter-spacing: .06em; text-transform: uppercase; }
   .tabbar a:active { scale: .97; }
 }
-@media (max-width: 359px) { .tabbar a[aria-current="page"] { padding: 0 10px 0 8px; } }
+@media (max-width: 359px) { .tabbar a { min-width: 44px; } .tabbar a[aria-current="page"] { gap: 6px; padding: 0 10px 0 8px; } }
 </style>
 </head>
 <body>
