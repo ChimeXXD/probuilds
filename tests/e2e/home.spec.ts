@@ -32,3 +32,17 @@ test("the landing doesn't offer Request a face while its database waits (D-144)"
   await expect(page.getByText("Can I ask for a face?")).toHaveCount(0);
   await expect(page.locator('a[href="/submit/request"]')).toHaveCount(0);
 });
+
+test("the landing's face search knows every face and stays on this site; nothing loads from another site", async ({ page }) => {
+  const elsewhere: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://127.0.0.1")) elsewhere.push(r.url());
+  });
+  await page.goto("/");
+  await page.locator("#q").fill("guardiola");
+  await expect(page.locator("#suggest .opt")).toHaveText([/Pep Guardiola/]);
+  // The landing itself (its fonts and pictures are self-hosted); the face page's tutorial thumbnail comes after.
+  expect(elsewhere).toEqual([]);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/faces\/pep-guardiola\/?$/);
+});

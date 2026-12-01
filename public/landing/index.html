@@ -2,13 +2,13 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProBuilds · Lookalike faces and meta builds for FC 27 Pro Clubs</title>
 <meta name="description" content="Lookalike faces and meta builds for EA SPORTS FC 27 Pro Clubs. Always free.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="preload" href="/landing/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/landing/fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Barlow and Barlow Condensed (SIL OFL), self-hosted like the app's, so no visitor's browser asks Google (D-144). -->
+<style>@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(/landing/fonts/barlow-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(/landing/fonts/barlow-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(/landing/fonts/barlow-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/landing/fonts/barlow-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/landing/fonts/barlow-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/landing/fonts/barlow-condensed-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>/* ProBuilds landing · hero (round 3, after rollups.com).
    What makes Rollups read premium, carried over in ProBuilds' own tokens: a hairline frame the whole page sits in,
    one tinted ground with a faint sideways gradient and grain, a calm two-column split, a single line diagram that
@@ -676,7 +676,9 @@ ul { padding: 0; list-style: none; }
   });
 
   /* ---- Face search: a combobox over the face library ---- */
-  const FACES = [
+  // Every face, written in after the build from the site's own search data (scripts/preview-home.mjs); these seven
+  // stand in until then.
+  const FACES = /*FACES*/[
     { slug: "cristiano-ronaldo-2008", name: "2008 Ronaldo", kind: "Footballer", alias: "cristiano ronaldo cr7 manchester united" },
     { slug: "michael-jackson", name: "Michael Jackson", kind: "Musician", alias: "mj" },
     { slug: "neymar-jr-mohawk", name: "Neymar Jr (Mohawk)", kind: "Footballer", alias: "neymar" },
@@ -685,7 +687,7 @@ ul { padding: 0; list-style: none; }
     { slug: "michael-olise", name: "Michael Olise", kind: "Footballer", alias: "olise" },
     { slug: "lebron-james", name: "LeBron James", kind: "Athlete", alias: "lebron" },
   ];
-  const SITE = "https://preview.probuilds.pages.dev";
+  const SITE = ""; // links stay on whichever site this is (probuilds.club or the preview)
   const form = document.getElementById("find");
   const input = document.getElementById("q");
   // A 320 px phone cuts the example off mid-word; keep the placeholder whole there
@@ -713,7 +715,7 @@ ul { padding: 0; list-style: none; }
     const q = input.value;
     list = match(q);
     if (!list.length) {
-      rows.innerHTML = `<p class="opt-empty">No face for “${esc(q.trim())}” yet. <a href="${SITE}/submit/request">Request it</a> and vote for what we make next.</p>`;
+      rows.innerHTML = `<p class="opt-empty">No face for “${esc(q.trim())}” yet. <a href="${SITE}/faces">See all faces</a>.</p>`;
       active = -1; hl.style.opacity = 0;
     } else {
       rows.innerHTML = list.map((f, i) => `<div class="opt" role="option" id="opt-${i}" aria-selected="false" data-i="${i}"><span class="opt-name">${mark(f.name, q)}</span><span class="opt-kind">${f.kind}</span></div>`).join("");
