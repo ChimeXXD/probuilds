@@ -95,7 +95,9 @@ ul { padding: 0; list-style: none; }
 /* ---------- Hero ---------- */
 .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(640px, calc(100svh - 73px), 860px); border-bottom: 1px solid var(--rule); }
 .col { position: relative; min-width: 0; }
-.col-copy { display: grid; grid-template-rows: auto 1fr auto; padding: 24px var(--pad) 32px; }
+.col-copy { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding: 24px var(--pad) 32px; }
+/* While the web fonts load, a wider fallback mustn't push the page sideways (CI's 320 px phone run, 1 Dec). */
+.hero, .builds { overflow-x: clip; }
 .col-art { border-left: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; padding: 40px var(--pad) 24px; }
 
 .notice { justify-self: start; display: inline-flex; align-items: center; gap: 16px; min-height: 40px; padding: 8px 16px; border-radius: 4px;
