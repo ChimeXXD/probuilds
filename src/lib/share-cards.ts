@@ -83,6 +83,8 @@ export function shareCardsView(build: LoadedBuild, input: CardInput): ShareCards
       title: input.title,
       archetype: { id: input.archetype.id, name: input.archetype.name },
       archetypeLine: `${input.archetype.name} · ${input.archetype.groupLabel}`,
+      // The build's own face (every listed build has one), as its page and card show it; the ProBuilds face only without.
+      picture: build.picture ? `/${build.picture.file}` : null,
       positions: input.positions,
       level: String(build.level),
       height: `${build.body.heightCm} cm`,
