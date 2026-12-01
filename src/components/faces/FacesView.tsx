@@ -34,7 +34,8 @@ const DEMO_NOTE =
 // and links its creator.
 const CREDIT_NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 
-export function FacesView({ cards }: { cards: FaceCardView[] }) {
+/** `requests`: Request a face is on (REQUESTS_ON, D-144); off, the page has no Request button. */
+export function FacesView({ cards, requests = true }: { cards: FaceCardView[]; requests?: boolean }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
   const [query, setQuery] = useState("");
   const counts = filterCounts(cards, query);
@@ -99,11 +100,13 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
         </div>
         {/* Magnific's "New character": the one filled button in the row, and the page's only way to ask for a face
             (D-142). Its icon alone on a phone, where the chips need the room; its label still names it. */}
-        <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
-          <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
-            <span className="max-tablet:sr-only">Request a face</span>
-          </ButtonLabel>
-        </Link>
+        {requests && (
+          <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
+            <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
+              <span className="max-tablet:sr-only">Request a face</span>
+            </ButtonLabel>
+          </Link>
+        )}
       </div>
       {shown.length > 0 ? (
         <div ref={flipList}>
@@ -122,7 +125,7 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
           </div>
         </div>
       ) : (
-        <NoFaces enter={query !== ""} />
+        <NoFaces enter={query !== ""} requests={requests} />
       )}
       {/* Cards a search drops fade out in this layer (useFlip); outside the grid, so they still fade when a search
           leaves nothing and the grid gives way to the no-results card. */}
@@ -178,7 +181,7 @@ function FaceTile({ card, place, eager }: { card: FaceCardView; place: number; e
 }
 
 /** Figma "Empty" (372:1935): the face icon, "No faces here yet" and Request a face (Medium), centred. */
-function NoFaces({ enter }: { enter: boolean }) {
+function NoFaces({ enter, requests }: { enter: boolean; requests: boolean }) {
   // A search that leaves nothing fades the card in (--dur-base) instead of swapping it in at once.
   const fade = enter ? "animate-[fade-in_var(--dur-base)_var(--ease-out)_both]" : "";
   return (
@@ -189,10 +192,16 @@ function NoFaces({ enter }: { enter: boolean }) {
       <h2 className="type-h3 text-text-primary">No faces here yet</h2>
       {/* Figma sets this line on one line at 393, running 3 px into the card's 24 px padding: -4 px each side allows
           that, and it still wraps, balanced, on narrower phones. */}
-      <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
-      <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
-        <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
-      </Link>
+      {requests ? (
+        <>
+          <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
+          <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
+            <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
+          </Link>
+        </>
+      ) : (
+        <p className="type-body -mx-1 text-balance text-text-secondary">Check the spelling, or try another name</p>
+      )}
     </div>
   );
 }

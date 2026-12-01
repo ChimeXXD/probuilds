@@ -18,8 +18,8 @@ import { TopSearch } from "./TopSearch";
 // pixel, and Linux's wider text pushed search 1 px (390) and 7 px (744) into the side padding (audit #1, 29 Nov).
 // Hover (D-121 (1)): a section link turns text/primary over the page's faint fill (8 px each side, taken back by a
 // negative margin so nothing moves); the season chip's border, fill and text step up; the logo dims a little.
-// `drafts`: this build has the preview-only pages. probuilds.club links only to the sections it has, and has no search
-// yet (audit #2).
+// `drafts`: this build has the preview-only pages. probuilds.club links only to the sections it has (audit #2); search
+// is on both since D-144.
 const season = seasonParts();
 export function TopBar({ drafts }: { drafts: boolean }) {
   const pathname = usePathname();
@@ -62,7 +62,7 @@ export function TopBar({ drafts }: { drafts: boolean }) {
           </Link>
           <div className="flex items-center tablet:gap-1">
             <ThemeSwitch />
-            {drafts && <TopSearch />}
+            <TopSearch />
           </div>
         </div>
       </div>

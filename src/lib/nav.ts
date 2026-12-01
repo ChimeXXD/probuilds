@@ -13,21 +13,22 @@ export interface Section {
 
 export const SECTIONS: readonly Section[] = [
   { href: "/", label: "Home", icon: "home" },
-  { href: "/faces", label: "Faces", icon: "faces", preview: true },
-  { href: "/builds", label: "Builds", icon: "builds", preview: true },
+  { href: "/faces", label: "Faces", icon: "faces" },
+  { href: "/builds", label: "Builds", icon: "builds" },
   { href: "/changelog", label: "Changelog", icon: "changelog" },
-  { href: "/submit", label: "Submit", icon: "submit", preview: true },
+  { href: "/submit", label: "Submit", icon: "submit" },
 ];
 
 export const FOOTER_LINKS: readonly { href: string; label: string; preview?: true }[] = [
   { href: "/about", label: "About" },
   { href: "/changelog", label: "Changelog" },
-  { href: "/submit", label: "Submit", preview: true },
+  { href: "/submit", label: "Submit" },
   { href: "/takedown", label: "Takedown" },
 ];
 
 // What a build links to: the preview (drafts) has every page; probuilds.club only the ones it builds, so no link there
-// leads to a 404 until the preview-only pages launch (audit #2, 29 Nov). Search is preview-only too (TopBar).
+// leads to a 404 until the preview-only pages launch (audit #2, 29 Nov). Faces, Builds, Submit and Search launched with
+// D-144; the `preview` flag stays for a section built on the preview first.
 export const navSections = (drafts: boolean) => SECTIONS.filter((s) => drafts || !s.preview);
 export const footerLinks = (drafts: boolean) => FOOTER_LINKS.filter((l) => drafts || !l.preview);
 
