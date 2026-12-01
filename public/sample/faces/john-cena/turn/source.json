@@ -1,0 +1,23 @@
+{
+  "face": "John Cena",
+  "slug": "john-cena",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=ZkaijS1fk7w",
+    "id": "ZkaijS1fk7w",
+    "title": "How to Make JOHN CENA - WWE in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 691.8,
+    "end": 695.07,
+    "frontAt": 695.2,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

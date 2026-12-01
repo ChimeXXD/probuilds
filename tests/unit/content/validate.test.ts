@@ -101,12 +101,12 @@ describe("validateFace", () => {
     }
   });
 
-  it("passes each kind the library filters by, and fails any other (D-68)", () => {
-    for (const kind of ["footballer", "athlete", "musician"]) {
+  it("passes each kind the library filters by, and fails any other (D-68, D-141)", () => {
+    for (const kind of ["footballer", "athlete", "musician", "manager", "screen"]) {
       expect(validateFace("faces/x.json", changed(faceGood, (f) => (f.subject.kind = kind)), ctx)).toEqual([]);
     }
     const bad = changed(faceGood, (f) => (f.subject.kind = "actor"));
-    expect(messages(validateFace("faces/x.json", bad, ctx))).toEqual(['must be one of footballer, athlete, musician, got "actor"']);
+    expect(messages(validateFace("faces/x.json", bad, ctx))).toEqual(['must be one of footballer, athlete, musician, manager, screen, got "actor"']);
   });
 
   it("holds an athlete to the same living rule as everyone else (D-10)", () => {

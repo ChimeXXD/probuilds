@@ -346,7 +346,7 @@
             "kind": "slider",
             "low": "Narrow",
             "high": "Widen",
-            "value": 70
+            "value": 50
           },
           {
             "kind": "slider",
@@ -358,13 +358,19 @@
             "kind": "slider",
             "low": "Neutral",
             "high": "Up",
-            "value": 50
+            "value": 90
           },
           {
             "kind": "slider",
             "low": "Round",
             "high": "Angular",
-            "value": 50
+            "value": 69
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 55
           }
         ],
         "tip": null
@@ -2071,6 +2077,21 @@
         "mode": "shape",
         "layer": "flesh",
         "region": "Mouth",
+        "subRegion": "Mouth Corner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
         "subRegion": "Mouth Corners",
         "sliders": [
           {
@@ -2555,21 +2576,6 @@
       },
       {
         "mode": "shape",
-        "layer": "flesh",
-        "region": "Mouth",
-        "subRegion": "Mouth Corner",
-        "sliders": [
-          {
-            "kind": "slider",
-            "low": "Neutral",
-            "high": "Less",
-            "value": 50
-          }
-        ],
-        "tip": null
-      },
-      {
-        "mode": "shape",
         "layer": "fat",
         "region": "Mouth",
         "subRegion": "Lower Lip",
@@ -3039,6 +3045,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Every value from CodeName Max's video (UOrV95yMy50): Skin, Hair and 100 Sculpt sub-regions. The sample screens are gone. Preset picture: Chime's console crop preset-08."
+    },
+    {
+      "version": 1,
+      "date": "2026-12-01",
+      "note": "Upper Forehead re-read: the first pass took Lower Forehead's sliders from a frame where the panel hadn't caught up with the header; now its own five sliders."
     }
   ],
   "createdAt": "2026-11-26",

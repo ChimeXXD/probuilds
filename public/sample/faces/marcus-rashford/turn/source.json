@@ -1,0 +1,23 @@
+{
+  "face": "Marcus Rashford",
+  "slug": "marcus-rashford",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=VUIvm4omdLs",
+    "id": "VUIvm4omdLs",
+    "title": "How to Make MARCUS RASHFORD in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 695.13,
+    "end": 698.4,
+    "frontAt": 698.53,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

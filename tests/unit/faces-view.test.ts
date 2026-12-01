@@ -37,13 +37,15 @@ describe("FacesView", () => {
     expect(html).not.toContain('aria-label="Clear search"');
   });
 
-  it("has the four kind chips with counts, All pressed (D-68)", () => {
+  it("has the six kind chips with counts, All pressed (D-68, D-141)", () => {
     const chip = (n: number, label: string, count: number, pressed: boolean) =>
       new RegExp(`<button[^>]*data-testid="filter-chip-${n}"[^>]*aria-pressed="${pressed}"[^>]*>.*?${label}.*?>${count}<`);
-    expect(html).toMatch(chip(1, "All", 7, true));
-    expect(html).toMatch(chip(2, "Footballers", 5, false));
-    expect(html).toMatch(chip(3, "Athletes", 1, false));
+    expect(html).toMatch(chip(1, "All", 85, true));
+    expect(html).toMatch(chip(2, "Footballers", 76, false));
+    expect(html).toMatch(chip(3, "Athletes", 2, false));
     expect(html).toMatch(chip(4, "Musicians", 1, false));
+    expect(html).toMatch(chip(5, "Managers", 3, false));
+    expect(html).toMatch(chip(6, "Film &amp; TV", 3, false));
   });
 
   it("shows the seven sample faces in their order: kind, plain title, page, picture, no Draft tag", () => {

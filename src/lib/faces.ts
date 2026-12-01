@@ -5,17 +5,19 @@ import type { LoadedFace } from "./content/load.ts";
 import { faceRecipe } from "./face-page.ts";
 import type { SubjectKind } from "./content/types.ts";
 
-/** Footballers, Athletes, Musicians (D-68). */
+/** Footballers, Athletes, Musicians (D-68); Managers and Film & TV (D-141). */
 export type FaceKind = SubjectKind;
 export type FaceFilter = "all" | FaceKind;
 
-export const KIND_LABEL = { footballer: "Footballer", athlete: "Athlete", musician: "Musician" } as const satisfies Record<FaceKind, string>;
+export const KIND_LABEL = { footballer: "Footballer", athlete: "Athlete", musician: "Musician", manager: "Manager", screen: "Film & TV" } as const satisfies Record<FaceKind, string>;
 
 export const FACE_FILTERS: readonly { value: FaceFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "footballer", label: "Footballers" },
   { value: "athlete", label: "Athletes" },
   { value: "musician", label: "Musicians" },
+  { value: "manager", label: "Managers" },
+  { value: "screen", label: "Film & TV" },
 ];
 
 // Request a face is Submit's second tab (D-121 (5)); the Faces library's "Who should we make next?" panel opens it
@@ -120,7 +122,7 @@ export function matchesSearch(card: FaceCardView, query: string): boolean {
 
 /** Each chip's count: the faces of that kind the search leaves. */
 export function filterCounts(cards: FaceCardView[], query: string): Record<FaceFilter, number> {
-  const counts: Record<FaceFilter, number> = { all: 0, footballer: 0, athlete: 0, musician: 0 };
+  const counts: Record<FaceFilter, number> = { all: 0, footballer: 0, athlete: 0, musician: 0, manager: 0, screen: 0 };
   for (const card of cards) {
     if (!matchesSearch(card, query)) continue;
     counts.all += 1;

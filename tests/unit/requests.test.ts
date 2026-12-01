@@ -40,7 +40,7 @@ describe("the list", () => {
   });
 
   it("filters by kind, keeping the rank from the whole list", () => {
-    expect(REQUEST_KINDS.map((k) => k.label)).toEqual(["All", "Footballers", "Athletes", "Musicians"]);
+    expect(REQUEST_KINDS.map((k) => k.label)).toEqual(["All", "Footballers", "Athletes", "Musicians", "Managers", "Film & TV"]);
     expect(byKind(SAMPLE_REQUESTS, "musician").map((r) => [r.rank, r.name])).toEqual([
       [2, "Kanye West"],
       [4, "Burna Boy"],
