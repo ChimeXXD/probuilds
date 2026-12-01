@@ -332,21 +332,22 @@ describe("validateAll on the real content/ folder", () => {
     "content/archetypes/fc27.json",
     "content/creators.json",
     "content/builds/spark-2008-winger.json",
+    "content/builds/spark-leski-winger.json",
     "content/faces/cristiano-ronaldo-2008.json",
     "content/changelog/2026-09-25-launch.json",
     "content/changelog/2026-10-22-archetype-update.json",
     "content/changelog/2026-11-10-title-update-1-2-0.json",
   ].map((path) => ({ path: path.replace("content/", ""), data: read(path) }));
 
-  it("passes every file as it is today (the examples are drafts)", () => {
+  it("passes every file as it is today (the examples are drafts; 2008 Ronaldo is published, D-143)", () => {
     expect(validateAll(files)).toEqual([]);
   });
 
-  it("fails both example files if they are marked published", () => {
+  it("fails the example build if it is marked published; the published files still pass", () => {
     const published = files.map((f) =>
       f.path.startsWith("faces/") || f.path.startsWith("builds/") ? { ...f, data: { ...(f.data as object), status: "published" } } : f,
     );
     const failing = new Set(validateAll(published).map((p) => p.file));
-    expect(failing).toEqual(new Set(["builds/spark-2008-winger.json", "faces/cristiano-ronaldo-2008.json"]));
+    expect(failing).toEqual(new Set(["builds/spark-2008-winger.json"]));
   });
 });

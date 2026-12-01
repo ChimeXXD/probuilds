@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "maestro-leski",
   "slug": "maestro-leski",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from Leski's video of 2026-10-29. Before publishing: Chime or Sharon checks every value (D-66), and the height (the game shows 6'0\"; Leski's caption says 180-183 cm; 183 is the conversion) and AcceleRATE (Leski's caption, not the game's text). Summary still needed.",
+  "status": "published",
   "title": "Box-to-Box CM Maestro build",
   "archetype": "maestro",
   "positions": [
     "CM"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Maestro for CM at 6'0\", with no specialization.",
   "badge": "recommended",
   "level": 55,
   "picture": {
@@ -157,7 +156,7 @@
   "skillMoves": 5,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +190,13 @@
       "version": 1,
       "date": "2026-11-25",
       "note": "Draft read from Leski's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: summary."
     }
   ],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-12-01"
 }

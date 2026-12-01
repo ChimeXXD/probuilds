@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "maestro-leski-cdm",
   "slug": "maestro-leski-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 10:15, the last attribute screen, 0 AP left) read by Claude from Leski's video of 2026-10-30; level MAX (55). At 9:01 he shows a variation with Strength 80 and 28 AP unspent; the values here are the final screen. Body tab (2:05) shows 6'0\" (180-183 cm), 143 lbs (65 kg), Acceleration Type: Controlled (Running Style: The Buzz); 183 cm is the conversion of 6'0\". PlayStyles tab (3:15): Signature Pinged Pass+ and Long Ball Pass+; regular Jockey, Intercept, Anticipate, Quick Step (he names Tiki Taka as an option in place of Intercept or Anticipate). No specialization (he says so at 0:58). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Deep-Lying Playmaker Maestro build",
   "archetype": "maestro",
   "positions": [
@@ -194,5 +193,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

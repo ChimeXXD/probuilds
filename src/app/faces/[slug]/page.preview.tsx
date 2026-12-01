@@ -46,7 +46,7 @@ export default async function FacePage({ params }: { params: Promise<{ slug: str
   const view = facePageView(face, (file) => existsSync(join(publicDir, file)));
   // The paired build's PlayStyle+ badges open what each does (D-121 (4)).
   return (
-    <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, plusUses([view.paired]))}>
+    <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, plusUses(view.paired ? [view.paired] : []))}>
       <FacePageView view={view} />
     </PlayStyleInfoProvider>
   );

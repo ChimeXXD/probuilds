@@ -27,7 +27,7 @@ describe("homeView", () => {
       href: "/faces/neymar-jr-mohawk",
       title: "Neymar Jr (Mohawk)",
       line: "Footballer · 103 steps",
-      picture: { src: "/sample/faces/neymar-jr-mohawk.webp" },
+      picture: { src: "/faces/neymar-jr-mohawk-1.webp" },
     });
   });
 

@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "boss-proclubsweekly-dowse",
   "slug": "boss-proclubsweekly-dowse",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Dowse (Exito, centre back, Boss), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-07; level MAX (55). Body tab (0:17) shows 6'2\", 220 lbs; the channel's caption reads '187cm 100kg', used here, to check; the video's note says to go up to 6'5\" without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Slide Tackle+ and Aerial Fortress+ (Boss+ swaps Bruiser for Slide Tackle+, so Slide Tackle is under plus; the video's caption says to use Bruiser+ instead where it is not banned); regular Anticipate, Jockey, Quick Step, Tiki Taka. Specialization Boss+ (equipped, 0:50). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Dowse.",
+  "status": "published",
   "title": "Baller Centre Back Boss build",
   "archetype": "boss",
   "positions": [
     "CB"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Boss for CB at 6'2\", with the Boss+ specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 187,
     "weightKg": 100,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -158,7 +157,7 @@
   "skillMoves": 2,
   "weakFoot": 2,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

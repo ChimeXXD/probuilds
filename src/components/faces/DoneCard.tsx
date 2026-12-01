@@ -8,7 +8,8 @@ import type { BuildPreviewView } from "@/lib/build-preview";
 // corners, 20 / 18 px in, 10 px apart: the lime check (32 px), "Face done" (H3), what to do now (Body, secondary), and
 // Start over (secondary) beside Back to faces (primary), half each. Then "Set up the matching build" (H3) over the
 // build's card. The build slides up once as the face is finished (UI-BRIEF §3); under reduced motion it only fades.
-export function DoneCard({ paired, onStartOver }: { paired: BuildPreviewView; onStartOver: () => void }) {
+// A face with no matching build (D-143) shows the card alone.
+export function DoneCard({ paired, onStartOver }: { paired: BuildPreviewView | null; onStartOver: () => void }) {
   return (
     <>
       <section aria-labelledby="face-done-title" className="flex flex-col gap-2.5 rounded-[20px] bg-bg-surface px-[18px] py-5">
@@ -28,7 +29,7 @@ export function DoneCard({ paired, onStartOver }: { paired: BuildPreviewView; on
           </Link>
         </div>
       </section>
-      <section
+      {paired && <section
         aria-labelledby="matching-build-title"
         className="flex flex-col gap-3 transition-[opacity,translate] duration-300 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:starting:translate-y-0"
       >
@@ -36,7 +37,7 @@ export function DoneCard({ paired, onStartOver }: { paired: BuildPreviewView; on
           Set up the matching build
         </h2>
         <BuildPreviewCard build={paired} testId="paired-build" />
-      </section>
+      </section>}
     </>
   );
 }

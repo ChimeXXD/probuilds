@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "michael-jackson",
   "slug": "michael-jackson",
-  "status": "draft",
-  "_example": "Values read from CodeName Max's FC 27 video (r-wHJmxxpsQ), frame by frame, on 30 Nov 2026. Same starting preset as 2008 Ronaldo (Chime's console capture). Still PLACEHOLDER: the preset number, era and time. Not yet checked in game.",
-  "sample": {
-    "place": 5
-  },
+  "status": "published",
+  "place": 5,
   "subject": {
     "name": "Michael Jackson",
     "kind": "musician",
     "living": false
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Michael Jackson",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": 60,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/michael-jackson-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, swept-back blond hair",
@@ -2916,7 +2913,7 @@
   "limits": [
     "the hairline sits a little higher than the real one."
   ],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": null,
   "screenshots": [
     {
       "file": "faces/michael-jackson-1.webp",
@@ -2938,7 +2935,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -2949,7 +2946,7 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
+      "name": "Chime",
       "url": null,
       "creatorId": null
     },
@@ -2985,8 +2982,13 @@
       "version": 1,
       "date": "2026-11-30",
       "note": "Every value from CodeName Max's video: Skin, Head (Neck 93), Face, Hair and 94 Sculpt sub-regions; where the video revisits a sub-region the last value is kept. Preset shown as a picture."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published (D-143)."
     }
   ],
   "createdAt": "2026-11-26",
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-01"
 }

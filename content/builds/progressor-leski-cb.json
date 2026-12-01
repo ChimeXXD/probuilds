@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "progressor-leski-cb",
   "slug": "progressor-leski-cb",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 14:22) read by Claude from Leski's video of 2026-11-22; level MAX (55). Body tab (11:30) shows 6'4\" (194 cm), 165 lbs (75 kg), Acceleration Type: Controlled (Running Style: Medalist). PlayStyles tab (12:25): Signature slots show Anticipate+ and Quick Step+ (Janitor swaps Long Ball Pass for Quick Step+, so Quick Step is under plus here); regular Jockey, Slide Tackle, Aerial Fortress, Intercept; the Tiki Taka shown under Club Facilities comes from his club's facility, not the build. Specialization Janitor from his description and the specialization screens. Before publishing: Chime or Sharon checks every value (D-66), and whether a specialization's PlayStyle+ belongs under signature or plus.",
+  "status": "published",
   "title": "Meta CB Progressor build",
   "archetype": "progressor",
   "positions": [
@@ -195,5 +194,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

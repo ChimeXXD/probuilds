@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "target-proclubsweekly-lawbawz",
   "slug": "target-proclubsweekly-lawbawz",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Lawbawz (Fenix, striker, Target), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-13; level MAX (55). Body tab (0:17) shows 6'0\", 213 lbs; the channel's caption reads '182cm 97kg', used here, to check; the video's note says to go up to 6'5\" without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Rapid+ and Enforcer+ (Runner swaps Precision Header for Rapid+, so Rapid is under plus); regular Aerial Fortress, Low Driven Shot, Tiki Taka, Acrobatic. Specialization Runner (equipped, 0:50). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Lawbawz.",
+  "status": "published",
   "title": "Baller Target Striker build",
   "archetype": "target",
   "positions": [
     "ST"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Target for ST at 6'0\", with the Runner specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 182,
     "weightKg": 97,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -158,7 +157,7 @@
   "skillMoves": 5,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

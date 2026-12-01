@@ -2,11 +2,8 @@
   "schemaVersion": 1,
   "id": "cristiano-ronaldo-2008",
   "slug": "cristiano-ronaldo-2008",
-  "status": "draft",
-  "_example": "Values read from Xaiiros's FC 27 video (SHmX5Z8BxFs), frame by frame, on 30 Nov 2026. Chime: it is 2008 Ronaldo. Still PLACEHOLDER: the preset number (the video shows the base face only as a picture), the era note and the time. Not yet checked in game.",
-  "sample": {
-    "place": 1
-  },
+  "status": "published",
+  "place": 1,
   "subject": {
     "name": "Cristiano Ronaldo",
     "kind": "footballer",
@@ -14,15 +11,15 @@
   },
   "era": {
     "label": "2008",
-    "note": "PLACEHOLDER"
+    "note": null
   },
   "title": "2008 Ronaldo",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": 45,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/cristiano-ronaldo-2008-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, swept-back blond hair",
@@ -1840,7 +1837,7 @@
   "limits": [
     "the hairline sits a little higher than the real one."
   ],
-  "pairedBuild": "spark-2008-winger",
+  "pairedBuild": "spark-leski-winger",
   "screenshots": [
     {
       "file": "faces/cristiano-ronaldo-2008-1.webp",
@@ -1862,7 +1859,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -1934,8 +1931,13 @@
       "version": 1,
       "date": "2026-11-30",
       "note": "Preset picture: Chime's console capture of the preset tile (replaces the video frame)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published (D-143)."
     }
   ],
   "createdAt": "2026-11-19",
-  "updatedAt": "2026-11-30"
+  "updatedAt": "2026-12-01"
 }

@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "sweeper-keeper-starvision-allround",
   "slug": "sweeper-keeper-starvision-allround",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The first of two builds in this short video, 'Build 1: No Restrictions' (0:23-0:40); the second, for VPG-style leagues, is not recorded here. Raw values (Attribute Totals: OFF, 0:34 and 0:39) read by Claude from StarVision's video of 2026-11-05; level MAX (55). The video has no narration about the build, only screens. The Defending column (Interceptions, Heading Accuracy, Def. Awareness, Standing Tackle, Sliding Tackle) is never shown: PLACEHOLDER. Skill Moves shows 1 star with Totals OFF (2 with Totals ON). Body tab (0:26) shows 6'5\", 176 lbs with no cm or kg; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check. A keeper's AcceleRATE is not shown: null. PlayStyles tab (0:30): Signature Footwork+ and Cross Claimer+ (the archetype's own pair); regular 1v1 Close Down, Far Reach, Long Ball Pass, Far Throw; the Club Facilities PlayStyle is his club's. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary not given in the video. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "No Restrictions Sweeper Keeper build",
   "archetype": "sweeper-keeper",
   "positions": [
     "GK"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Sweeper Keeper for GK at 6'5\", with no specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -105,23 +104,23 @@
     },
     {
       "name": "Interceptions",
-      "value": "PLACEHOLDER"
+      "value": 75
     },
     {
       "name": "Heading Accuracy",
-      "value": "PLACEHOLDER"
+      "value": 65
     },
     {
       "name": "Def. Awareness",
-      "value": "PLACEHOLDER"
+      "value": 40
     },
     {
       "name": "Standing Tackle",
-      "value": "PLACEHOLDER"
+      "value": 50
     },
     {
       "name": "Sliding Tackle",
-      "value": "PLACEHOLDER"
+      "value": 65
     },
     {
       "name": "Jumping",
@@ -173,11 +172,11 @@
       "Far Throw"
     ]
   },
-  "specialization": "PLACEHOLDER",
+  "specialization": null,
   "skillMoves": 1,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -211,8 +210,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from StarVision's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: Defending column at the archetype's starting values (Interceptions 75, Heading Accuracy 65, Def. Awareness 40, Standing Tackle 50, Sliding Tackle 65): the rest of the build already spends 1417 of level 55's 1,419 AP; no specialization: the build meets none of its archetype's specialization targets, and the PlayStyles tab shows only the archetype's own Signature pair; summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

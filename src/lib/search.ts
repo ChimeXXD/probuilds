@@ -34,7 +34,7 @@ export function searchIndex(content: Content, pictureExists: (file: string) => b
       ...buildPreviewView(build, { sample: Boolean(build.sample) }),
       text: fold(`${build.title} ${build.archetype.name}`),
       positionWords: build.positions.map(fold),
-      faceIds: content.faces.filter((f) => f.pairedBuild.id === build.id).map((f) => f.id),
+      faceIds: content.faces.filter((f) => f.pairedBuild?.id === build.id).map((f) => f.id),
     })),
     suggestions: [...content.faces.slice(0, 3).map((f) => f.title), ...content.archetypeFile.archetypes.slice(0, 3).map((a) => a.name)],
   };

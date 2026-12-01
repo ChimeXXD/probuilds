@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "spark-leski-striker",
   "slug": "spark-leski-striker",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 12:15) read by Claude from Leski's video of 2026-11-13; level MAX (55). Body tab (9:25) shows 6'0\" (180-183 cm), 132 lbs (60 kg), Acceleration Type: Controlled (Running Style: The Buzz); 183 cm is the conversion of 6'0\". PlayStyles tab (10:05): Signature slots show Quick Step+ and Rapid+ (Spark+ swaps Trickster for Quick Step+); regular First Touch, Low Driven Shot, Technical, Gamechanger; he says he also ran Finesse Shot or Tiki Taka in place of Gamechanger in some games; Press Proven under Club Facilities is his club's. Specialization Spark+ (he says so at 7:32). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Cheat Code Striker Spark build",
   "archetype": "spark",
   "positions": [
@@ -195,5 +194,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

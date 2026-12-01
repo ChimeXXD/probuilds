@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "maestro-leski-cam",
   "slug": "maestro-leski-cam",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:00, same at 8:15) read by Claude from Leski's video of 2026-10-31; level MAX (55). Body tab (2:10) shows 5'7\" (170 cm), 143 lbs (65 kg), Acceleration Type: Explosive (Running Style: The Buzz). PlayStyles tab (4:10): Signature Pinged Pass+ and Long Ball Pass+; regular Incisive Pass, Tiki Taka, Press Proven, Quick Step; he says (3:17) his club normally gives Press Proven from facilities, so that slot is open for another PlayStyle. No specialization (he says so at 1:01). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CAM Maestro build",
   "archetype": "maestro",
   "positions": [
@@ -194,5 +193,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "paolo-maldini",
   "slug": "paolo-maldini",
-  "status": "draft",
-  "_example": "A sample face added with its creator's turn (D-141): picture and 36-frame turn cut from the end of CodeName Max's FC 27 video (69BaLSlqjRk), and every value read frame by frame from the same video on 1 Dec 2026; starting preset: preset-08 of Chime's console crops. Still PLACEHOLDER: the preset number, era note and time. Not yet checked in game.",
-  "sample": {
-    "place": 84
-  },
+  "status": "published",
+  "place": 84,
   "subject": {
     "name": "Paolo Maldini",
     "kind": "footballer",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Paolo Maldini",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/paolo-maldini-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, messy red hair and a thin moustache",
@@ -3009,16 +3006,16 @@
   },
   "visualAge": null,
   "limits": [],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": "boss-whitegamer7-cb",
   "screenshots": [
     {
-      "file": "sample/faces/paolo-maldini.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Paolo Maldini, front view",
+      "file": "faces/paolo-maldini-1.webp",
+      "alt": "Paolo Maldini in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/paolo-maldini/turn",
+    "folder": "faces/paolo-maldini/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -3036,7 +3033,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -3047,8 +3044,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=69BaLSlqjRk",
       "creatorId": null
     },
     {
@@ -3063,6 +3060,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Added from CodeName Max's video (69BaLSlqjRk) with its 360° turn and every value: 2 part screens and 101 Sculpt sub-regions (D-141)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-12-01",

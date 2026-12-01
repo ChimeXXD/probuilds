@@ -30,6 +30,9 @@ import { FaceSearch } from "./FaceSearch";
 // and desktop. Nothing matching shows the no-results card instead of the grid.
 const DEMO_NOTE =
   "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
+// Published faces read from creators' tutorials (D-143): the page says where the recipes come from; each face credits
+// and links its creator.
+const CREDIT_NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 
 export function FacesView({ cards }: { cards: FaceCardView[] }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
@@ -64,7 +67,9 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
         <p className="type-body text-text-secondary tablet:max-w-[600px]">
           Lookalike and era faces, each a step-by-step recipe with a build to match.
         </p>
-        {cards.some((c) => c.sample) && <p className="type-caption text-text-muted tablet:max-w-[600px]">{DEMO_NOTE}</p>}
+        {cards.length > 0 && (
+          <p className="type-caption text-text-muted tablet:max-w-[600px]">{cards.some((c) => c.sample) ? DEMO_NOTE : CREDIT_NOTE}</p>
+        )}
       </header>
       <div className="flex items-center gap-4">
         {/* A sideways-scrolling row also clips up and down: 4 px of padding (cancelled by -4 px margin) keeps each

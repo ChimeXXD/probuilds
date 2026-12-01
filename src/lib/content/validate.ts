@@ -117,14 +117,15 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
   }
   if (c.obj("era", d.era)) {
     c.str("era.label", d.era.label);
-    c.str("era.note", d.era.note, { recorded: true });
+    c.str("era.note", d.era.note, { recorded: true, nullable: true });
   }
   c.str("title", d.title);
   if (typeof d.title === "string" && /official/i.test(d.title)) c.add("title", 'must never say "official" (CLAUDE.md rule 3, D-69)');
   if (c.obj("target", d.target)) c.oneOf("target.look", d.target.look, ["matchday"]);
-  c.int("timeMinutes", d.timeMinutes, { min: 1, recorded: true });
+  c.int("timeMinutes", d.timeMinutes, { min: 1, recorded: true, nullable: true });
   if (c.obj("preset", d.preset)) {
-    c.int("preset.number", d.preset.number, { min: 1, recorded: true });
+    // The game numbers no preset (D-140): a face with the preset's picture may leave the number out (null, D-143).
+    c.int("preset.number", d.preset.number, { min: 1, recorded: true, nullable: d.preset.picture !== undefined });
     // D-140: a picture of the preset face, Chime's console capture (or a creator's frame until then), under faces/.
     if (d.preset.picture !== undefined && c.obj("preset.picture", d.preset.picture)) checkPicture(c, "preset.picture", d.preset.picture, "faces/");
   }
@@ -178,7 +179,7 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
   }
 
   if (c.arr("limits", d.limits)) d.limits.forEach((limit, i) => c.str(at("limits", i), limit, { recorded: true }));
-  if (typeof d.pairedBuild !== "string" || !ctx.buildIds.has(d.pairedBuild)) {
+  if (d.pairedBuild !== null && (typeof d.pairedBuild !== "string" || !ctx.buildIds.has(d.pairedBuild))) {
     c.add("pairedBuild", `unknown build ${JSON.stringify(d.pairedBuild)}`);
   }
 
@@ -192,6 +193,8 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
     if ("faceOfTheWeek" in d.sample) c.bool("sample.faceOfTheWeek", d.sample.faceOfTheWeek);
   }
   if ("sample" in d && c.published) c.add("sample", "published but is still a sample (D-107)");
+  if ("place" in d) c.int("place", d.place, { min: 1 });
+  if ("faceOfTheWeek" in d) c.bool("faceOfTheWeek", d.faceOfTheWeek);
   const folders = sample && !c.published ? ["faces/", "sample/faces/"] : ["faces/"];
   if (c.arr("screenshots", d.screenshots)) {
     d.screenshots.forEach((shot, i) => {
@@ -203,19 +206,21 @@ export function validateFace(file: string, data: unknown, ctx: Context): Problem
   // from their tutorial (D-123), kept under sample/faces/ like the stand-in pictures and naming the video it came from.
   if (c.obj("turn", d.turn, { nullable: true })) {
     const turn = d.turn;
-    if (!folders.some((folder) => isUnder(turn.folder, folder))) {
-      c.add("turn.folder", `must be a folder under ${folders.map((folder) => `"${folder}"`).join(" or ")}`);
-    }
+    const inFolders = folders.some((folder) => isUnder(turn.folder, folder));
+    if (!inFolders) c.add("turn.folder", `must be a folder under ${folders.map((folder) => `"${folder}"`).join(" or ")}`);
     c.int("turn.frames", turn.frames, { min: 12, max: 72 });
     c.str("turn.by", turn.by);
-    const fromVideo = isUnder(turn.folder, "sample/faces/");
-    // Chime's own clip names no video (docs/FORMAT.md): a creator's frames belong under sample/faces/, which a build
-    // without drafts deletes, never under faces/.
-    if (isUnder(turn.folder, "faces/") && turn.source !== undefined && turn.source !== null) {
-      c.add("turn.source", 'only a creator\'s turn under "sample/faces/" names a video (D-123)');
-    } else if (fromVideo && typeof d.slug === "string" && !isUnder(turn.folder, `sample/faces/${d.slug}/`)) {
-      // A creator's frames sit beside the face's own stand-in, so one face can't turn with another person's head.
-      c.add("turn.folder", `must be a folder under "sample/faces/${d.slug}/"`);
+    // A creator's turn (D-123) names the video it was cut from, and so is credited to that channel (rule 5). Since D-143
+    // a published face may keep it, under faces/<slug>/; a draft sample's stays under sample/faces/<slug>/. Chime's own
+    // clips name no video. Either way a named turn sits in the face's own folder, so one face can't turn with another
+    // person's head.
+    const fromVideo = turn.source !== undefined && turn.source !== null;
+    if (isUnder(turn.folder, "sample/faces/") && !fromVideo) {
+      c.add("turn.source", 'a creator\'s turn under "sample/faces/" names its video (D-123)');
+    }
+    if (fromVideo && inFolders && typeof d.slug === "string") {
+      const own = [`faces/${d.slug}/`, `sample/faces/${d.slug}/`].filter((f) => folders.some((folder) => f.startsWith(folder)));
+      if (!own.some((f) => isUnder(turn.folder, f))) c.add("turn.folder", `must be a folder under ${own.map((f) => `"${f}"`).join(" or ")}`);
     }
     if (fromVideo && c.obj("turn.source", turn.source)) {
       const source = turn.source;

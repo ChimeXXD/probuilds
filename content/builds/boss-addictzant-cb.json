@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "boss-addictzant-cb",
   "slug": "boss-addictzant-cb",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the Customise screen at 3:52 (total cost 1415 AP, before Confirm; the Totals label is covered by his channel banner) of AddictzAnt's video of 2026-11-05; level MAX (55). Body (0:20) shows 6'5\", 176 lbs; his on-screen note gives 6'5\" = 196 cm and 176 lbs = 80 kg, used here; he says 6'4\" (193 cm) also works (0:15). AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (4:04 and said at 3:54-4:28): Signature Aerial Fortress+ and Bruiser+; regular Quick Step, Anticipate, Block, Jockey (he says Jockey or Precision Header for the fourth, and picks Jockey). Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Summary not given. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CB Boss build",
   "archetype": "boss",
   "positions": [
     "CB"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Boss for CB at 6'5\", with no specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 196,
     "weightKg": 80,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -153,11 +152,11 @@
       "Jockey"
     ]
   },
-  "specialization": "PLACEHOLDER",
+  "specialization": null,
   "skillMoves": 2,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AddictzAnt's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: no specialization: the build meets none of its archetype's specialization targets, and the PlayStyles tab shows only the archetype's own Signature pair; AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

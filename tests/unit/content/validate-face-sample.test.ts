@@ -91,16 +91,15 @@ describe("validateFace creators' turn frames (D-123)", () => {
     expect(problems(changed(faceGood, (f) => (f.turn = { ...own, source: null })))).toEqual([]);
   });
 
-  it("fails a video named on Chime's own turn under faces/", () => {
-    const own = { folder: "faces/test-footballer-2010/turn", frames: 36, by: "Test Channel", source: { ...SOURCE } };
-    expect(problems(sampled((f) => (f.turn = own)))).toEqual([["turn.source", 'only a creator\'s turn under "sample/faces/" names a video (D-123)']]);
+  // D-143: a published face keeps its creator's turn, under its own faces/<slug>/ folder, still naming the video.
+  it("passes a creator's turn under the face's own faces/ folder, naming the video, on a published face (D-143)", () => {
+    const named = { folder: "faces/test-footballer-2010/turn", frames: 36, by: "Test Channel", source: { ...SOURCE } };
+    expect(problems(changed(faceGood, (f) => (f.turn = structuredClone(named))))).toEqual([]);
+    expect(problems(sampled((f) => (f.turn = structuredClone(named))))).toEqual([]);
   });
 
-  it("fails a creator's frames on a face that isn't a sample", () => {
-    const bad = changed(faceGood, (f) => {
-      f.status = "draft";
-      f.turn = structuredClone(STAND_IN_TURN);
-    });
+  it("fails a creator's frames under sample/faces/ on a published face", () => {
+    const bad = changed(faceGood, (f) => (f.turn = structuredClone(STAND_IN_TURN)));
     expect(problems(bad)).toEqual([["turn.folder", 'must be a folder under "faces/"']]);
   });
 
@@ -112,14 +111,17 @@ describe("validateFace creators' turn frames (D-123)", () => {
 
   it("fails a creator's frames from another face's folder: no face turns with someone else's head", () => {
     expect(problems(turning((t) => (t.folder = "sample/faces/donald-trump/turn")))).toEqual([
-      ["turn.folder", 'must be a folder under "sample/faces/test-footballer-2010/"'],
+      ["turn.folder", 'must be a folder under "faces/test-footballer-2010/" or "sample/faces/test-footballer-2010/"'],
     ]);
+    const published = changed(faceGood, (f) => (f.turn = { folder: "faces/donald-trump/turn", frames: 36, by: "Test Channel", source: { ...SOURCE } }));
+    expect(problems(published)).toEqual([["turn.folder", 'must be a folder under "faces/test-footballer-2010/"']]);
   });
 
-  it("fails a creator's frames with no video to credit", () => {
-    for (const source of [undefined, null, "https://www.youtube.com/watch?v=abc123"]) {
-      expect(problems(turning((t) => (t.source = source)))).toEqual([["turn.source", "must be an object"]]);
+  it("fails a creator's frames under sample/faces/ with no video to credit", () => {
+    for (const source of [undefined, null]) {
+      expect(problems(turning((t) => (t.source = source)))).toEqual([["turn.source", 'a creator\'s turn under "sample/faces/" names its video (D-123)']]);
     }
+    expect(problems(turning((t) => (t.source = "https://www.youtube.com/watch?v=abc123")))).toEqual([["turn.source", "must be an object"]]);
   });
 
   it("checks the video: a web link, its title, its channel, and the frames credited to that channel", () => {

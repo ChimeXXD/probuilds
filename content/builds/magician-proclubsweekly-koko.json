@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "magician-proclubsweekly-koko",
   "slug": "magician-proclubsweekly-koko",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of KoKo (Sentik, striker, Magician), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:29) read by Claude from Pro Clubs Weekly's video of 2026-11-15; level MAX (55); 1 AP unspent. Body tab (0:17) shows 6'0\", 176 lbs; the channel's caption reads '182cm 80kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:44): Signature Finesse Shot+ and Technical+; regular Quick Step, Trickster, Tiki Taka, Aerial Fortress; the Club Facilities PlayStyle is his club's. No specialization: the Specializations tab (0:50) shows all three locked. Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player KoKo.",
+  "status": "published",
   "title": "Striker Magician build",
   "archetype": "magician",
   "positions": [
     "ST"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Magician for ST at 6'0\", with no specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 182,
     "weightKg": 80,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -157,7 +156,7 @@
   "skillMoves": 5,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

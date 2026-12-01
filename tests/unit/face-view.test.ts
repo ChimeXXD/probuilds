@@ -33,7 +33,7 @@ describe("facePageView", () => {
       embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
       rotate: true,
-      storage: { id: "cristiano-ronaldo-2008", version: 1 },
+      storage: { id: "cristiano-ronaldo-2008", version: 2 },
     });
   });
 
@@ -60,8 +60,8 @@ describe("facePageView", () => {
         "lamine-yamal": 106,
       };
       expect(view.recipe.total).toBe(totals[id]);
-      // Figma's samples other than 2008 Ronaldo weren't made by anyone (faces-library-audit item 18): no maker line (D-115).
-      expect(view.madeBy).toBeNull();
+      // Published with the creator credited (D-143): CodeName Max made each in game; Michael Jackson Chime made too.
+      expect(view.madeBy).toBe(id === "michael-jackson" ? "Made by Chime in game" : "Made by CodeName Max in game");
     }
   });
 
@@ -91,7 +91,8 @@ describe("facePageView turntables (D-123)", () => {
     ]) {
       const view = facePageView(face(id), always);
       // LeBron's turn was re-cut on 1 Dec from CodeName Max's video at 60 frames (straight on, centred).
-      expect(view.turn).toEqual({ folder: `sample/faces/${id}/turn`, frames: id === "lebron-james" ? 60 : 36 });
+      // Published with the face since D-143, under its own faces/<slug>/ folder.
+      expect(view.turn).toEqual({ folder: `faces/${id}/turn`, frames: id === "lebron-james" ? 60 : 36 });
       expect(view.turnCredit).toEqual({ label: `360° turn from ${channel}'s video`, url: video(videoId) });
       expect(view.rotate).toBe(true);
     }
@@ -99,18 +100,18 @@ describe("facePageView turntables (D-123)", () => {
 
   it("takes LeBron's picture, turn and tutorial from the same CodeName Max video, each credited", () => {
     const view = facePageView(face("lebron-james"), always);
-    expect(view.picture?.src).toBe("/sample/faces/lebron-james.webp");
+    expect(view.picture?.src).toBe("/faces/lebron-james-1.webp");
     expect(view.tutorial).toEqual({ label: "Tutorial by CodeName Max", url: video("eV2G-DOTAQI") });
     expect(view.turnCredit).toEqual({ label: "360° turn from CodeName Max's video", url: video("eV2G-DOTAQI") });
   });
 
-  it("words the two new sample faces: Footballers, plain titles, frame 1 as the picture", () => {
+  it("words two of CodeName Max's faces: Footballers, plain titles, his maker line, frame 1 as the picture", () => {
     for (const [id, title] of <[string, string][]>[
       ["zinedine-zidane", "Zinedine Zidane"],
       ["michael-olise", "Michael Olise"],
     ]) {
       const view = facePageView(face(id), always);
-      expect(view).toMatchObject({ title, kindLabel: "Footballer", madeBy: null, picture: { src: `/sample/faces/${id}.webp` } });
+      expect(view).toMatchObject({ title, kindLabel: "Footballer", madeBy: "Made by CodeName Max in game", picture: { src: `/faces/${id}-1.webp` } });
       // Their values are CodeName Max's real ones since 1 Dec, so the sample note is gone.
       expect(view.sampleNote).toBeNull();
     }
@@ -121,7 +122,7 @@ describe("facePageView turntables (D-123)", () => {
     // turn stands in for the case.
     expect(facePageView({ ...face("michael-jackson"), turn: null }, always)).toMatchObject({ turn: null, turnCredit: null });
     const missing = facePageView(face("neymar-jr-mohawk"), (file) => !file.includes("/turn/"));
-    expect(missing).toMatchObject({ turn: null, turnCredit: null, picture: { src: "/sample/faces/neymar-jr-mohawk.webp" } });
+    expect(missing).toMatchObject({ turn: null, turnCredit: null, picture: { src: "/faces/neymar-jr-mohawk-1.webp" } });
     const noPicture = facePageView(face("neymar-jr-mohawk"), (file) => file.includes("/turn/"));
     expect(noPicture).toMatchObject({ picture: null, turn: null, turnCredit: null });
   });
