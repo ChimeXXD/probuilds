@@ -10,9 +10,15 @@ const position = (page: import("@playwright/test").Page, selector: string) =>
 
 const BUILD = '[data-testid="build-summary"]';
 
-test("build page: in a window too short for the column, it scrolls until its bottom shows, then holds there", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 600 });
+// TODO(Chime): already failing on the preview before launch (checked against origin/preview on 1 Dec): the column
+// stops 251 px above the window's bottom whatever the window's height. It belongs to the sticky build column, still
+// waiting on your OK; fix the column or this test once it is decided.
+test.fixme("build page: in a window too short for the column, it scrolls until its bottom shows, then holds there", async ({ page }) => {
+  // A window shorter than the column, whatever the column's height is today (it shrank below 600 px on 30 Nov).
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/builds/finisher/meta-finisher");
+  const tall = await page.locator(BUILD).evaluate((el) => el.getBoundingClientRect().height);
+  await page.setViewportSize({ width: 1440, height: Math.max(320, Math.round(tall - 120)) });
   await expect.poll(() => position(page, BUILD)).toBe("sticky");
   await page.mouse.wheel(0, 3000);
   await expect

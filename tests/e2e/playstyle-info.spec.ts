@@ -69,12 +69,7 @@ test("the Build page's PlayStyles and PlayStyles+ open their sheets", async ({ p
   await expect(sheet(page).getByRole("link")).toHaveAttribute("href", /^https:\/\/www\.ea\.com\//);
 });
 
-test("Home's build cards and a face's paired build: the PlayStyle+ badges open their sheets", async ({ page }) => {
-  await page.goto("/");
-  await page.getByTestId("build-preview-1").getByTestId("playstyle-button").first().click();
-  await expect(sheet(page)).toBeVisible();
-  await expect(sheet(page)).toContainText("PlayStyle+");
-});
+// Home's build cards went with the app's Home when the landing became the home page (D-144).
 
 test("Submit: chips have no info buttons; each category's What these do lists its PlayStyles in EA's words (D-122 (5))", async ({ page }) => {
   await page.goto("/submit?state=playstyles");

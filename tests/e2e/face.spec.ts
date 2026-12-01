@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/faces/cristiano-ronaldo-2008";
-const KEY = "face:cristiano-ronaldo-2008:v1";
+const KEY = "face:cristiano-ronaldo-2008:v2"; // version 2 since it was published (D-143)
 const card = (page: Page) => page.getByTestId("step-card");
 const next = (page: Page) => page.getByRole("button", { name: "Done, next" });
 
@@ -79,9 +79,10 @@ test("finished: Face done, then the matching build card (D-79)", async ({ page }
   await expect(page.getByText("Save it, then check it in a match cutscene, not only in the editor.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Set up the matching build" })).toBeVisible();
   const paired = page.getByTestId("paired-build");
-  await expect(paired.locator("a").first()).toHaveAttribute("href", "/builds/spark/spark-2008-winger");
-  await expect(paired).toContainText("Level 55 · 180 cm · 75 kg"); // demo values for the draft (D-126)
-  await expect(paired).toContainText("Trickster");
+  // 2008 Ronaldo leads to Leski's winger Spark since the faces were published (D-143).
+  await expect(paired.locator("a").first()).toHaveAttribute("href", "/builds/spark/spark-leski-winger");
+  await expect(paired).toContainText("Level 55 · 175 cm · 60 kg");
+  await expect(paired).toContainText("Rapid");
   await expect(page.getByRole("link", { name: "Back to faces" })).toHaveAttribute("href", "/faces");
   await expect(page.getByTestId("next-line")).toHaveCount(0);
   await page.reload();

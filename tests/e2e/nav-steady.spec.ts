@@ -65,7 +65,7 @@ for (const width of [360, 390, 430]) {
     test.use({ viewport: { width, height: 844 } });
 
     test("the bottom nav doesn't fade or vanish while the next page slides in", async ({ page }) => {
-      const diffs = await sampleNav(page, "/", "Changelog");
+      const diffs = await sampleNav(page, "/faces", "Changelog"); // home is the landing (D-144)
       // The change was caught several times while it ran, and the icon looked the same each time.
       expect(diffs.length).toBeGreaterThanOrEqual(3);
       for (const d of diffs) expect(d).toBeLessThan(0.2);
@@ -77,7 +77,7 @@ test.describe("narrow computer window", () => {
   test.use({ viewport: { width: 390, height: 800 }, hasTouch: false, isMobile: false });
 
   test("the bottom nav holds still through a page change, clicked", async ({ page }) => {
-    const diffs = await sampleNav(page, "/changelog", "Home", "click");
+    const diffs = await sampleNav(page, "/changelog", "Faces", "click"); // Home is the landing, a full page load (D-144)
     expect(diffs.length).toBeGreaterThanOrEqual(3);
     for (const d of diffs) expect(d).toBeLessThan(0.2);
   });

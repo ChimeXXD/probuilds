@@ -31,41 +31,43 @@ const near = (a: { left: number; right: number }, b: { x: number; width: number 
   !!b && Math.abs(a.left - b.x) < 1.5 && Math.abs(a.right - (b.x + b.width)) < 1.5;
 
 test.describe("bottom bar", () => {
-  // The slide pushes the icons between Home and the tab; the live build's nav has only Home and Changelog (audit #2).
-  test.skip(process.env.PROBUILDS_DRAFTS !== "1", "the full nav is on the preview build");
+  // The slide pushes the icons between the current tab and the tapped one. Both builds have the full nav since launch,
+  // and Home is the landing (D-144), so the run starts on Faces.
   test("the lime pill slides to the tapped tab by clip-path, the icons beside it slide by transform, the label fades in", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/faces");
     const nav = page.getByTestId("bottom-nav");
     const fill = nav.locator("div[inert]");
     await expect(fill).toHaveCount(1);
     await expect(fill).toHaveAttribute("aria-hidden", "true");
-    // At rest the pill covers Home exactly.
-    expect(near(await pillBox(fill), await nav.getByRole("link", { name: "Home" }).boundingBox())).toBe(true);
+    // At rest the pill covers Faces exactly.
+    expect(near(await pillBox(fill), await nav.getByRole("link", { name: "Faces" }).boundingBox())).toBe(true);
     // The copy is hidden from screen readers and can't be clicked: still five links.
     await expect(nav.getByRole("link")).toHaveCount(5);
 
-    await nav.getByRole("link", { name: "Changelog" }).click();
+    await nav.getByRole("link", { name: "Submit" }).click();
     const moving = await running(page);
     expect(moving.some((a) => a.props.includes("clip-path"))).toBe(true);
     expect(moving.some((a) => a.props.includes("transform"))).toBe(true); // the icons the pill pushes along
     expect(moving.some((a) => a.props.includes("opacity"))).toBe(true); // the label
     // Only clip-path, transform and opacity move: nothing that lays the page out again.
-    expect(moving.flatMap((a) => a.props).every((p) => ["clip-path", "transform", "opacity"].includes(p))).toBe(true);
+    // (The nav's own animations: the Faces page's first chip eases its own colours as the page starts.)
+    const inNav = moving.filter((a) => a.testId === "bottom-nav");
+    expect(inNav.flatMap((a) => a.props).every((p) => ["clip-path", "transform", "opacity"].includes(p))).toBe(true);
     // The icons' slide is timed from --spring-fade-ms (minified to .32s): 320 ms, like the pill's own transition.
-    const flip = await nav.getByRole("link", { name: "Faces" }).evaluate((el) => el.getAnimations()[0]?.effect?.getComputedTiming().duration);
+    const flip = await nav.getByRole("link", { name: "Builds" }).evaluate((el) => el.getAnimations()[0]?.effect?.getComputedTiming().duration);
     expect(flip).toBe(320);
 
-    await expect(page).toHaveURL(/\/changelog$/);
+    await expect(page).toHaveURL(/\/submit$/);
     await settle(page);
-    const changelog = nav.getByRole("link", { name: "Changelog" });
-    await expect(changelog).toHaveAttribute("aria-current", "page");
-    expect(near(await pillBox(fill), await changelog.boundingBox())).toBe(true);
-    await expect(fill.getByText("Changelog")).toBeVisible();
+    const submit = nav.getByRole("link", { name: "Submit" });
+    await expect(submit).toHaveAttribute("aria-current", "page");
+    expect(near(await pillBox(fill), await submit.boundingBox())).toBe(true);
+    await expect(fill.getByText("Submit")).toBeVisible();
   });
 
   test("reduced motion: the pill fades in at the new tab instead of sliding", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/faces");
     const nav = page.getByTestId("bottom-nav");
     await nav.getByRole("link", { name: "Builds" }).click();
     const moving = await running(page);
@@ -97,7 +99,7 @@ test.describe("tab pill", () => {
     expect(moving.some((a) => a.layer && a.props.includes("opacity"))).toBe(true);
     await settle(page);
     expect(near(await pillBox(fill), await chip(3).boundingBox())).toBe(true);
-    await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(1);
+    await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(2); // LeBron James and John Cena
 
     // Back to the left: the grid comes in from the left.
     await chip(2).click();

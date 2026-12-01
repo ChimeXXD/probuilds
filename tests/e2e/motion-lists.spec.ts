@@ -21,16 +21,17 @@ const settle = (page: Page) => page.evaluate(() => Promise.all(document.getAnima
 test("Faces search: typing glides the cards that stay, fades the ones that drop out and those that come back", async ({ page }) => {
   await page.goto("/faces");
   const results = page.locator("main");
-  await page.getByTestId("search-input").fill("ronaldo");
+  // "neymar" keeps eight faces, from the second card on, so they glide up (2008 Ronaldo is first, so it wouldn't move).
+  await page.getByTestId("search-input").fill("neymar");
   const out = await moving(results);
   // The cards that left fade (and shrink a little) in the layer; the ones that stayed glide (translate).
   expect(out).toContain("opacity,scale");
   expect(out).toContain("translate");
   await settle(page);
   await page.getByTestId("search-input").fill("");
-  expect(await moving(results)).toContain("opacity,scale"); // the six coming back fade in
+  expect(await moving(results)).toContain("opacity,scale"); // the faces coming back fade in
   await settle(page);
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(7);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(85);
   // The copies are gone once they have faded: nothing extra is left on the page.
   expect(await results.locator("[aria-hidden=true] [data-flip]").count()).toBe(0);
 });

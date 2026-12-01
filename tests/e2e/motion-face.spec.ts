@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/faces/cristiano-ronaldo-2008";
-const KEY = "face:cristiano-ronaldo-2008:v1";
+const KEY = "face:cristiano-ronaldo-2008:v2"; // version 2 since it was published (D-143)
 
 /** Each running animation under `selector`: its keyframe properties or transition property, and its CSS name. */
 const animations = (page: Page, selector: string) =>

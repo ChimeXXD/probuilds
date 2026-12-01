@@ -90,9 +90,10 @@ test.describe("computer", () => {
 
 test("phone: a tab tapped in the bottom nav slides its page in from its side", async ({ page }) => {
   await record(page);
-  await page.goto("/about");
-  await page.getByTestId("bottom-nav").getByRole("link", { name: "Home" }).tap();
-  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+  // Home is the landing (a separate page, D-144), so the tab is Faces, left of the Changelog.
+  await page.goto("/changelog");
+  await page.getByTestId("bottom-nav").getByRole("link", { name: "Faces" }).tap();
+  await expect(page).toHaveURL(/\/faces\/?$/);
   await expect.poll(async () => (await transitions(page)).length).toBe(1);
   const [t] = await transitions(page);
   expect(pageIn(t!)).toEqual([expect.objectContaining({ duration: 300, from: "-40px" })]);

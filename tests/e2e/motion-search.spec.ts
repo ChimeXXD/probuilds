@@ -19,7 +19,7 @@ const openSearch = async (page: Page) => {
 
 test("tablet: the search icon widens into a field in place by clip-path; Enter goes to Search", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1194 });
-  await page.goto("/");
+  await page.goto("/changelog"); // an app page with the top bar: home is the landing (D-144)
   const trigger = page.getByTestId("top-bar").getByRole("button", { name: "Search" });
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   const form = await openSearch(page);
@@ -42,12 +42,13 @@ test("tablet: the search icon widens into a field in place by clip-path; Enter g
   await page.getByTestId("top-search-input").fill("Neymar");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/search\?q=Neymar$/);
-  await expect(page.getByTestId("search-count")).toHaveText("2 results for “Neymar”");
+  // Eight Neymar faces since D-141 and the build they lead to (D-143).
+  await expect(page.getByTestId("search-count")).toHaveText("9 results for “Neymar”");
 });
 
 test("Esc closes it at once (nothing animates on keyboard input); a click elsewhere closes it eased", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1194 });
-  await page.goto("/");
+  await page.goto("/changelog"); // an app page with the top bar: home is the landing (D-144)
   const form = await openSearch(page);
   await settle(page);
   await page.keyboard.press("Escape");
@@ -65,7 +66,7 @@ test("Esc closes it at once (nothing animates on keyboard input); a click elsewh
 test("reduced motion: the field fades in, nothing widens", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 834, height: 1194 });
-  await page.goto("/");
+  await page.goto("/changelog"); // an app page with the top bar: home is the landing (D-144)
   const form = await openSearch(page);
   const moving = await transitions(form);
   expect(moving).toContain("opacity");
@@ -74,7 +75,7 @@ test("reduced motion: the field fades in, nothing widens", async ({ page }) => {
 
 test("desktop: results open in a panel under the field; ↓ moves one highlight at once, a pointer glides it; Enter opens", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/changelog"); // an app page with the top bar: home is the landing (D-144)
   await openSearch(page);
   await page.getByTestId("top-search-input").fill("Ronaldo");
   const panel = page.getByTestId("top-search-panel");

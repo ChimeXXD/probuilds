@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { NAV, PREVIEW } from "./mode";
+import { NAV } from "./mode";
 
 // D-121 (1): every clickable thing says so on hover, with a mouse or trackpad only (DESIGN.md: hover inside
 // (hover: hover) and (pointer: fine)); presses scale. These run as a computer (no touch, a fine pointer).
@@ -27,7 +27,7 @@ test.describe("computer: hover and press", () => {
     await expect(chip).toHaveAttribute("href", "/changelog");
     await hoverChanges(page, chip, "border-color");
     await hoverChanges(page, bar.getByRole("button", { name: /mode/i }), "background-color");
-    if (PREVIEW) await hoverChanges(page, bar.getByRole("button", { name: "Search" }), "background-color");
+    await hoverChanges(page, bar.getByRole("button", { name: "Search" }), "background-color");
     await chip.click();
     await expect(page).toHaveURL(/\/changelog\/?$/);
   });
@@ -45,7 +45,7 @@ test.describe("computer: hover and press", () => {
     await hoverChanges(page, copy, "background-color");
     await hoverChanges(page, copy, "border-color");
     await page.goto("/not-found-page");
-    await hoverChanges(page, page.locator("main").getByRole("link", { name: PREVIEW ? "Faces" : "Home" }), "background-color");
+    await hoverChanges(page, page.locator("main").getByRole("link", { name: "Faces" }), "background-color");
   });
 
   test("a press scales a button to 0.97", async ({ page }) => {
@@ -79,13 +79,6 @@ test.describe("computer: hover and press", () => {
 test.describe("preview: cards and tiles", () => {
   test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview pages");
   test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false });
-
-  test("Home: face posters, build cards, See all", async ({ page }) => {
-    await page.goto("/");
-    await hoverChanges(page, page.getByTestId("face-picture").first(), "border-color");
-    await hoverChanges(page, page.getByTestId("build-preview-1"), "background-color");
-    await hoverChanges(page, page.getByTestId("home-faces").getByRole("link", { name: "See all" }), "text-decoration-line");
-  });
 
   test("Faces: the search field and Request a face", async ({ page }) => {
     await page.goto("/faces");

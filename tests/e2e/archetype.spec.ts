@@ -39,7 +39,7 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   await expect(quick.getByText("Level 55 · 173 cm · 72 kg")).toBeVisible();
   await expect(quick.getByText("Rapid")).toBeVisible();
   // The sample cards carry no Draft tag or credit; the note marks them (D-113). Every card has its version tag (rule 4,
-  // audit #22). Leski's draft has all three.
+  // audit #22). Leski's build is published since D-143: its version tag, no Draft tag.
   for (const id of ["meta", "tall", "quick"]) {
     const sample = page.getByTestId(`build-card-${id}-finisher`);
     await expect(sample.getByText("Draft", { exact: true })).toHaveCount(0);
@@ -47,7 +47,7 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
     await expect(sample.getByText(/Made by/)).toHaveCount(0);
   }
   const leski = page.getByTestId("build-card-finisher-leski");
-  await expect(leski.getByText("Draft", { exact: true })).toBeVisible();
+  await expect(leski.getByText("Draft", { exact: true })).toHaveCount(0);
   await expect(leski.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
   // On Figma's 393 px phone: one column, 12 px apart, as drawn (at 360 the body line may wrap, as it should).
   await page.setViewportSize({ width: 393, height: 852 });

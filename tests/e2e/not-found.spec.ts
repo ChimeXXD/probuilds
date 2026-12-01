@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { PREVIEW } from "./mode";
 
 // The 404 (Figma 420:4819 / 423:4713 / 423:4836): the replay card (D-93), no search (D-95).
 
@@ -9,7 +8,8 @@ test("an unknown address shows the 404 with its way back to faces and builds", a
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Over the bar");
   await expect(page.getByText("That link went high. The page may have moved, or what was on it has been taken down.")).toBeVisible();
-  const [first, second] = PREVIEW ? [["Faces", "/faces"], ["Builds", "/builds"]] : [["Home", "/"], ["Changelog", "/changelog"]];
+  // Faces and Builds are on both builds since launch (D-144).
+  const [first, second] = [["Faces", "/faces"], ["Builds", "/builds"]];
   await expect(page.getByRole("main").getByRole("link", { name: first![0] })).toHaveAttribute("href", first![1]!);
   await expect(page.getByRole("main").getByRole("link", { name: second![0] })).toHaveAttribute("href", second![1]!);
   await expect(page.getByRole("searchbox")).toHaveCount(0);
