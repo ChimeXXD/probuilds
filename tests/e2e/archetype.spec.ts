@@ -43,12 +43,12 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   for (const id of ["meta", "tall", "quick"]) {
     const sample = page.getByTestId(`build-card-${id}-finisher`);
     await expect(sample.getByText("Draft", { exact: true })).toHaveCount(0);
-    await expect(sample.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
+    await expect(sample.getByText("FC 27 · Season 2")).toBeVisible();
     await expect(sample.getByText(/Made by/)).toHaveCount(0);
   }
   const leski = page.getByTestId("build-card-finisher-leski");
   await expect(leski.getByText("Draft", { exact: true })).toHaveCount(0);
-  await expect(leski.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
+  await expect(leski.getByText("FC 27 · Season 2")).toBeVisible();
   // On Figma's 393 px phone: one column, 12 px apart, as drawn (at 360 the body line may wrap, as it should).
   await page.setViewportSize({ width: 393, height: 852 });
   const meta = await page.getByTestId("build-card-meta-finisher").boundingBox();
@@ -98,7 +98,7 @@ test("archetype: the draft build's card shows demo values in place of unrecorded
   await expect(card.getByRole("heading", { level: 2 })).toHaveText("2008 Winger");
   await expect(card.getByText("Draft", { exact: true })).toBeVisible();
   await expect(card.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
-  await expect(card.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
+  await expect(card.getByText("FC 27 · Season 2")).toBeVisible();
   await expect(card.getByText("Made by Chime in game")).toBeVisible();
   for (const code of ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]) await expect(card.getByText(code, { exact: true })).toBeVisible();
   await expect(card.getByText("Trickster")).toBeVisible();

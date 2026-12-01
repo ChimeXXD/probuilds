@@ -30,7 +30,7 @@ describe("the sample build's page (D-107)", () => {
   // version tag, so it waits until a build is checked (audit #12, D-134).
   it("credits the sample's maker without claiming it was made or played in game", () => {
     expect(view.credit).toBeNull();
-    expect(view.versionTag).toBe("FC 27 · Season 2 · Not yet checked in game");
+    expect(view.versionTag).toBe("FC 27 · Season 2");
   });
 
   it("shows the key stats and group gauges as drawn", () => {
@@ -138,7 +138,7 @@ describe("the sample build's page (D-107)", () => {
     // D-135: the video link is an outlined button naming the creator, under the line.
     expect(video).toContain("Read from a creator&#x27;s video");
     expect(video).toMatch(/<a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*>.*Watch a creator&#x27;s video/);
-    expect(video).toContain("Not yet checked in game: we read this build from the creator&#x27;s video.");
+    expect(video).not.toContain("Not yet checked in game");
   });
 
   it("warns above the build when it was made for an older season (Figma 371:2719)", () => {

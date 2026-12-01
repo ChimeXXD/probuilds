@@ -76,7 +76,8 @@ export function BuildPageView({ view }: { view: View }) {
 
 /** The tag, name, version tag (rule 4) and credit (rule 5) (Figma 298:3653); a shared build's Share and Make your own. */
 function BuildHeader({ view }: { view: View }) {
-  const tagTone = view.checked && !view.olderSeason ? "text-text-secondary" : "text-status-warning";
+  // Amber only for an older season: an unchecked build carries no warning (D-145).
+  const tagTone = view.olderSeason ? "text-status-warning" : "text-text-secondary";
   // The sample's own line stands in for the Draft tag (D-107): Figma draws it under the badge.
   const draft = view.draft && !view.sampleLabel;
   return (

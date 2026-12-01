@@ -14,7 +14,7 @@ test("not started: title, version tag, credit, sample note, step 1 (preset) and 
   await page.goto(URL);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("2008 Ronaldo");
   await expect(page.getByText("Footballer", { exact: true })).toBeVisible();
-  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
+  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
   const credit = page.getByTestId("credit-line");
   await expect(credit).toContainText("Made by Chime in game");
   await expect(credit.getByRole("link", { name: "Tutorial by Xaiiros" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=SHmX5Z8BxFs");

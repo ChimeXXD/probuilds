@@ -59,7 +59,7 @@ describe("Figma's sample shared build (439:8847)", () => {
     expect(view.sampleLabel).toBeNull();
     expect(view.credit).toBe("Shared from Submit a build");
     expect(view.uncheckedNote).toBe("A player shared this build. It goes on ProBuilds' lists only after Chime plays it in game.");
-    expect(view.versionTag).toBe("FC 27 · Season 2 · Not yet checked in game");
+    expect(view.versionTag).toBe("FC 27 · Season 2");
     expect(view.share.overview.link).toBe("probuilds.club/b/k7x2m9");
     // The sample's figures and footnote stay, as the frame draws them.
     expect(view.levels?.initial).toBe(55);
@@ -109,7 +109,7 @@ describe("a shared build from Supabase is never trusted (CLAUDE.md rule 6)", () 
     expect(build?.versionTag).toMatchObject({ verifiedOn: null, verifiedBy: null });
     const view = sharedBuildPageView(build as LoadedBuild, sources, "abc234");
     expect(view.credit).not.toContain("Played for one match");
-    expect(view.versionTag).toMatch(/Not yet checked in game$/);
+    expect(view.versionTag).toBe("FC 27 · Season 2");
   });
 
   it("shows the mannequin, whatever picture the document names (D-100 (1))", () => {

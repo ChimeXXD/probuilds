@@ -160,7 +160,7 @@ describe("build page data", () => {
       draft: true,
       badge: null,
       archetype: { id: "spark", name: "Spark", groupLabel: "Forward" },
-      versionTag: "FC 27 · Season 2 · Not yet checked in game",
+      versionTag: "FC 27 · Season 2",
       checked: false,
       olderSeason: null,
       credit: "Made by Chime in game",
@@ -226,9 +226,8 @@ describe("build page data", () => {
     );
     expect(view.credit).toBeNull();
     expect(view.reference).toEqual({ name: "Leski", url: "https://www.youtube.com/watch?v=x" });
-    expect(view.uncheckedNote).toBe(
-      "Not yet checked in game: we read this build from the creator's video. It becomes a Meta pick only after Chime or Sharon makes it and plays a match with it.",
-    );
+    // No "Not yet checked in game" note (D-145).
+    expect(view.uncheckedNote).toBeNull();
     const checked = buildPageView(
       recorded({
         versionTag: { ...draft.versionTag, verifiedOn: "2026-11-19" },

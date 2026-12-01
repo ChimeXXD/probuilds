@@ -15,7 +15,7 @@ test("shared build: /b/k7x2m9 opens Figma's sample with the shared header, and k
   const main = page.getByRole("main");
   await expect(main.getByText("Shared build", { exact: true }).nth(0)).toBeVisible();
   await expect(main.getByText("Shared by a player · not on ProBuilds' lists yet")).toBeVisible();
-  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
+  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
   await expect(main.getByText("Shared from Submit a build")).toBeVisible();
   await expect(page.getByTestId("shared-note")).toHaveText("A player shared this build. It goes on ProBuilds' lists only after Chime plays it in game.");
   await expect(main.getByRole("link", { name: "Make your own build" })).toHaveAttribute("href", "/submit");

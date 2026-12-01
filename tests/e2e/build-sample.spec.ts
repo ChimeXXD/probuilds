@@ -11,7 +11,7 @@ test("sample build: the header says it is a sample, and no Draft tag", async ({ 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meta Finisher");
   await expect(page.getByText("Sample build · values and prices not checked in game")).toBeVisible();
   await expect(page.getByText("Draft", { exact: true })).toHaveCount(0);
-  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
+  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
   // Not until it is checked in game (audit #12, D-134).
   await expect(page.getByText("Played for one match before it's called meta")).toHaveCount(0);
 });

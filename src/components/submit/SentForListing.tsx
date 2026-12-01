@@ -23,7 +23,7 @@ export function SentForListing({ onShare, onAnother }: { onShare: (from: HTMLEle
         <h1 tabIndex={-1} className="type-h1 pt-5 text-text-primary outline-none">
           Sent for listing
         </h1>
-        <p className="type-body-lg pt-2 text-text-secondary">Chime plays your build in game before it&apos;s listed. Your card stays yours to share, marked “Not yet checked in game”.</p>
+        <p className="type-body-lg pt-2 text-text-secondary">Chime plays your build in game before it&apos;s listed. Your card stays yours to share.</p>
         <div className="order-last flex flex-col gap-3 pt-6 tablet:order-none tablet:flex-row tablet:pt-7">
           <button type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full tablet:min-w-0 tablet:flex-1 tablet:px-0")} onClick={(e) => onShare(e.currentTarget, e.detail === 0)}>
             <ButtonLabel icon="share" iconSide="left">

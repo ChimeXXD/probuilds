@@ -70,7 +70,7 @@ describe("submitShareCards (the player's card)", () => {
       level: "44",
       height: "185 cm",
       weight: "80 kg",
-      versionTag: "FC 27 · Season 2 · Not yet checked in game",
+      versionTag: "FC 27 · Season 2",
       link: "probuilds.club/b/your-finisher",
       footer: "Made by you. Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.",
       picture: null,

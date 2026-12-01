@@ -140,7 +140,7 @@ export function StepNameShare({
             <h2 id="listing" className="type-label text-text-primary">
               Want it listed on ProBuilds?
             </h2>
-            <p className="type-caption text-text-secondary">Chime plays it in game first. Until then it&apos;s yours to share, marked “Not yet checked in game”.</p>
+            <p className="type-caption text-text-secondary">Chime plays it in game first. Until then it&apos;s yours to share.</p>
             {failed && (
               <p role="alert" data-testid="send-failed" className="type-caption flex items-center gap-2.5 rounded-md bg-status-danger-bg py-3 pr-3.5 pl-3 text-text-primary">
                 <span className="flex text-status-danger">

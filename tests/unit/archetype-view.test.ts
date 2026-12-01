@@ -74,7 +74,7 @@ describe("ArchetypeBuildsView", () => {
   });
 
   it("carries the version tag and credit line on the card (D-05, D-08)", () => {
-    expect(spark).toContain("FC 27 · Season 2 · Not yet checked in game");
+    expect(spark).toContain("FC 27 · Season 2");
     expect(spark).toContain("Made by Chime in game");
   });
 

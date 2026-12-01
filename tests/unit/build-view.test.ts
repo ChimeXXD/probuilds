@@ -53,7 +53,7 @@ describe("BuildPageView", () => {
   it("titles the page with the build, marked Draft, its version tag in words and its credit (rules 4, 5)", () => {
     expect(page).toMatch(/<h1[^>]*><span[^>]*>2008 Winger<\/span><\/h1>/);
     expect(page).toContain(">Draft<");
-    expect(page).toContain("FC 27 · Season 2 · Not yet checked in game");
+    expect(page).toContain("FC 27 · Season 2");
     expect(page).toContain("Made by Chime in game");
     expect(meta).toContain(">Meta pick<");
     expect(meta).toContain("Made by Chime in game · Played for one match before it&#x27;s called meta");
@@ -131,6 +131,6 @@ describe("BuildPageView", () => {
     });
     // D-135: the video link is an outlined button naming the creator.
     expect(video).toMatch(/<a[^>]*href="https:\/\/www.youtube.com\/watch\?v=x"[^>]*data-testid="watch-video"[^>]*>.*Watch Leski&#x27;s video/);
-    expect(video).toContain("Not yet checked in game: we read this build from the creator&#x27;s video.");
+    expect(video).not.toContain("Not yet checked in game");
   });
 });
