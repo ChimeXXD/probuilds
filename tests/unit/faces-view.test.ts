@@ -88,15 +88,16 @@ describe("FacesView", () => {
     expect(withPicture).not.toContain("In-game screenshot");
   });
 
-  it("ends the grid with the last face: no Missing a face tile, the request panel is the way to ask (D-130)", () => {
+  it("ends the grid with the last face: no Missing a face tile (D-130)", () => {
     expect(html).not.toContain("missing-face-tile");
     expect(html).not.toContain("Missing a face?");
   });
 
-  it("has the Who should we make next panel with Request a face (D-97 (5))", () => {
-    expect(html).toContain("Who should we make next?");
-    expect(html).toContain("Ask for a face, or vote for one someone already asked for");
-    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="request-face-link"|<a[^>]*data-testid="request-face-link"[^>]*href="\/submit\/request"/);
+  it("asks for a face only through the Request a face button on the chips' row, with no panel (D-142)", () => {
+    expect(html).not.toContain("Who should we make next?");
+    expect(html).not.toContain("Ask for a face, or vote for one someone already asked for");
+    expect(html).not.toContain("request-face-link");
+    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="request-face-top"|<a[^>]*data-testid="request-face-top"[^>]*href="\/submit\/request"/);
     expect(html).toContain("Request a face");
   });
 

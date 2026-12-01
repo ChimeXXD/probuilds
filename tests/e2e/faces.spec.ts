@@ -125,12 +125,13 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   expect(await counts(page)).toEqual(["7", "5", "1", "1"]);
 });
 
-test("faces: the request panel's Request a face opens Submit's Request tab (D-121 (5)); no Missing a face tile (D-130)", async ({ page }) => {
+test("faces: Request a face on the chips' row opens Submit's Request tab (D-121 (5)); no tile (D-130) or panel (D-142)", async ({ page }) => {
   await page.goto("/faces");
   await expect(page.getByTestId("missing-face-tile")).toHaveCount(0);
   await expect(page.getByText("Missing a face?")).toHaveCount(0);
-  await expect(page.getByText("Who should we make next?")).toBeVisible();
-  const link = page.getByTestId("request-face-link");
+  await expect(page.getByText("Who should we make next?")).toHaveCount(0);
+  await expect(page.getByTestId("request-face-link")).toHaveCount(0);
+  const link = page.getByTestId("request-face-top");
   await expect(link).toHaveAttribute("href", "/submit/request");
   await link.click();
   await expect(page).toHaveURL(/\/submit\/request$/);
@@ -138,7 +139,7 @@ test("faces: the request panel's Request a face opens Submit's Request tab (D-12
 });
 
 // Magnific's layout (Chime's pick, 30 Nov): the search across the top, then the title, then the chips with Request a
-// face on their row, then the square tiles; the request panel under the grid until desktop.
+// face on their row, then the square tiles (no request panel since D-142).
 test("faces on tablet: a full-width search on top, three columns 16 px apart, Request a face on the chips' row", async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1100 });
   await page.goto("/faces");
@@ -154,26 +155,23 @@ test("faces on tablet: a full-width search on top, three columns 16 px apart, Re
   const chips = await chip(page, 1).boundingBox();
   const top = await page.getByTestId("request-face-top").boundingBox();
   expect(top && chips && Math.abs(top.y + top.height / 2 - (chips.y + chips.height / 2))).toBeLessThan(1);
-  const panel = await page.getByTestId("request-face-link").boundingBox();
-  const grid = await page.getByTestId("face-grid").boundingBox();
-  expect(panel && grid && panel.y > grid.y + grid.height).toBe(true);
 });
 
-// Desktop: four across in the 1200 px column beside the 288 px request panel (Magnific's upload panel).
-test("faces on desktop: four columns beside the request panel, the search across the 1200 px column", async ({ page }) => {
+// Desktop: five across the full 1200 px column, 20 px apart, now the request panel is gone (D-142).
+test("faces on desktop: five columns across the 1200 px column, under the search", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/faces");
-  expect(await columns(page)).toBe(4);
+  expect(await columns(page)).toBe(5);
   const card = await page.getByTestId("face-card-1").boundingBox();
+  const next = await page.getByTestId("face-card-2").boundingBox();
   expect(card?.x).toBe(120);
-  expect(card?.width).toBe(210);
+  expect(card?.width).toBe(224);
+  expect(card && next && Math.round(next.x - (card.x + card.width))).toBe(20);
   const search = await page.getByTestId("search-field").boundingBox();
   expect(search?.width).toBe(1200);
   expect(search && search.x + search.width).toBe(1320);
-  const request = await page.getByTestId("request-face-link").boundingBox();
-  expect(request?.width).toBe(240);
   const grid = await page.getByTestId("face-grid").boundingBox();
-  expect(request && grid && request.x > grid.x + grid.width).toBe(true);
+  expect(grid && Math.round(grid.x + grid.width)).toBe(1320);
 });
 
 test("faces: no sideways scroll at this width; chips, search, cards and links are at least 44 px to tap", async ({ page }) => {
@@ -183,11 +181,13 @@ test("faces: no sideways scroll at this width; chips, search, cards and links ar
     page.getByTestId("search-input"),
     ...[1, 2, 3, 4].map((n) => chip(page, n)),
     page.getByTestId("face-card-1"),
-    page.getByTestId("request-face-link"),
+    page.getByTestId("request-face-top"),
   ];
   for (const t of targets) {
+    const id = (await t.getAttribute("data-testid")) ?? "";
     const box = await t.boundingBox();
-    expect(box && box.height >= 40 && box.width >= 44, await t.getAttribute("data-testid") ?? "").toBe(true);
+    // Request a face is a Small button (36 px, its 44 px tap area below), the page's one way to ask since D-142.
+    expect(box && box.height >= (id === "request-face-top" ? 36 : 40) && box.width >= 44, id).toBe(true);
     // A 40 px chip reaches 44 px with its ::before tap area.
     const tap = await t.evaluate((el) => {
       const before = getComputedStyle(el, "::before");

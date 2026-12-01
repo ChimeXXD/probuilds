@@ -22,11 +22,12 @@ import { FaceSearch } from "./FaceSearch";
 
 // The Faces library after Magnific's character picker (Mobbin, Chime's pick, 30 Nov: "C15"). The search runs the
 // width of the library at the top; under it the title, then the kind tabs on the left and "Request a face" on the
-// right; then square portraits with the name under each, and beside them (desktop) a tall panel that asks for the next
-// face, as Magnific's upload panel sits beside its grid. Tablet and phone put the panel under the grid. No 360° mark on
-// the cards: it shows only on a face's page, where the picture turns (Chime, 30 Nov). The landing's ground sits behind
-// the page (PageGround in page.preview.tsx). Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on
-// tablet and desktop. Nothing matching shows the no-results card instead of the grid and panel.
+// right; then square portraits with the name under each, five across on desktop. The "Who should we make next?" panel
+// that sat beside the grid (under it on tablet and phone) is gone: with many faces it looked out of place, and the
+// "Request a face" button on the chips' row is the one way in (Chime, 1 Dec; D-142). No 360° mark on the cards: it
+// shows only on a face's page, where the picture turns (Chime, 30 Nov). The landing's ground sits behind the page
+// (PageGround in page.preview.tsx). Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on tablet
+// and desktop. Nothing matching shows the no-results card instead of the grid.
 const DEMO_NOTE =
   "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
 
@@ -91,8 +92,8 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
             ))}
           />
         </div>
-        {/* Magnific's "New character": the one filled button in the row. Its icon alone on a phone, where the chips
-            need the room; the request panel under the grid carries the words there. */}
+        {/* Magnific's "New character": the one filled button in the row, and the page's only way to ask for a face
+            (D-142). Its icon alone on a phone, where the chips need the room; its label still names it. */}
         <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
           <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
             <span className="max-tablet:sr-only">Request a face</span>
@@ -100,21 +101,20 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
         </Link>
       </div>
       {shown.length > 0 ? (
-        <div ref={flipList} className="flex flex-col gap-6 desktop:grid desktop:grid-cols-[minmax(0,1fr)_288px] desktop:items-stretch">
+        <div ref={flipList}>
           {/* The old grid fades out in the layer over the new one (Smooth tab, useSmoothTab). */}
           <div className="relative">
             <div ref={leave} aria-hidden="true" inert className="pointer-events-none absolute inset-x-0 top-0 z-1" />
             <ul
               ref={grid}
               data-testid="face-grid"
-              className="grid grid-cols-2 gap-x-3 gap-y-5 tablet:grid-cols-3 tablet:gap-x-4 tablet:gap-y-6 desktop:grid-cols-4"
+              className="grid grid-cols-2 gap-x-3 gap-y-5 tablet:grid-cols-3 tablet:gap-x-4 tablet:gap-y-6 desktop:grid-cols-5 desktop:gap-x-5"
             >
               {shown.map((card, i) => (
                 <FaceTile key={card.id} card={card} place={place.get(card.id) ?? 0} eager={i === 0 ? "first" : i < 4} />
               ))}
             </ul>
           </div>
-          <RequestPanel />
         </div>
       ) : (
         <NoFaces enter={query !== ""} />
@@ -169,34 +169,6 @@ function FaceTile({ card, place, eager }: { card: FaceCardView; place: number; e
         </div>
       </Link>
     </li>
-  );
-}
-
-/**
- * Magnific's side panel, asking for the next face: a tall hairline panel beside the grid on desktop (the grid's full
- * height), a short one under it on tablet and phone; centred icon, heading, line and one button.
- */
-function RequestPanel() {
-  return (
-    <section
-      data-flip="request-face"
-      id="request-face"
-      aria-labelledby="request-face-title"
-      className="flex flex-col items-center justify-center gap-4 rounded-lg border border-border-subtle bg-bg-surface/60 px-6 py-10 text-center desktop:min-h-[360px]"
-    >
-      <span className="flex text-text-muted">
-        <Icon name="faces" size={32} />
-      </span>
-      <div className="flex flex-col gap-1.5">
-        <h2 id="request-face-title" className="type-h4 text-text-primary">
-          Who should we make next?
-        </h2>
-        <p className="type-body text-balance text-text-secondary">Ask for a face, or vote for one someone already asked for</p>
-      </div>
-      <Link href={REQUEST_FACE_HREF} data-testid="request-face-link" className={buttonClass("secondary", "w-full tablet:w-60 desktop:w-full", "medium", "surface")}>
-        <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
-      </Link>
-    </section>
   );
 }
 
