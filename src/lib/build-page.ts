@@ -18,8 +18,6 @@ import { shareCardsView, type ShareCardsView } from "./share-cards.ts";
 export const RAW_VALUES_NOTE = "Raw values, as with Attribute totals off: masteries, height and weight and Amps aren't added.";
 export const PICTURE_CAPTION = "No picture yet, so it shows the ProBuilds face";
 const PLAYED_NOTE = "Played for one match before it's called meta";
-const UNCHECKED_NOTE =
-  "Not yet checked in game: we read this build from the creator's video. It becomes a Meta pick only after Chime or Sharon makes it and plays a match with it.";
 
 /** The regular PlayStyle badges in public/art/playstyles (Figma PlayStyle/…, Tier=PlayStyle; EA's art, D-39). */
 // TODO(Chime): 11 regular badges aren't exported yet (Chip Shot, Power Shot, Dead Ball, Acrobatic, Gamechanger,
@@ -250,7 +248,8 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
     sampleLabel: sample ? SAMPLE_LABEL : null,
     credit,
     reference: reference ? { name: reference.name, url: reference.url } : null,
-    uncheckedNote: reference && build.versionTag.verifiedOn === null ? UNCHECKED_NOTE : null,
+    // No "Not yet checked in game" note on a build read from a video (Chime, 1 Dec 2026, D-145).
+    uncheckedNote: null,
     shared: null,
     levels: guide ?? levelsView(build),
     allOfIt: guide ? guideAllOfIt(guide) : allOfItView(build),

@@ -55,8 +55,6 @@ export function WideFacts({ archetype }: { archetype: ArchetypeView }) {
       <div className="flex flex-col gap-1">
         <p className="type-overline text-text-muted">{`${archetype.groupLabel} · Archetype ${archetype.place} of ${archetype.total}`}</p>
         <h2 className="type-h2 text-text-primary">{archetype.name}</h2>
-        {/* TODO(Chime): no wording yet for an archetype checked in game; only the unchecked line shows. */}
-        {!archetype.checked && <p className="type-caption text-text-muted">Not yet checked in game</p>}
       </div>
       <div className="flex flex-col gap-3">
         <h3 className="type-overline text-text-muted">Signature PlayStyles</h3>

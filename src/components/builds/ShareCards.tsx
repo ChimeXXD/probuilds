@@ -79,15 +79,28 @@ function Badges({ items, plus, compact = false, more = 0 }: { items: Overview["p
 // first 7 and "+N more", so the link and credit at the foot always fit (a 12-PlayStyle build pushed them off the card).
 const ROOMY = 6;
 const FITS = 8;
+const MAX_POSITIONS = 6;
 
 /** Card 1 of 2: the face, name, archetype, positions, level, height and weight, version tag and PlayStyles. */
 export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: string | null }) {
-  const fact = (label: string, value: string) => (
-    <div className="flex min-w-0 flex-1 basis-0 flex-col gap-1 border-l border-border-subtle pl-3.5">
-      <p className={LABEL}>{label}</p>
-      <p className="font-display text-[22px] leading-6 font-extrabold whitespace-nowrap text-text-primary">{value}</p>
-    </div>
-  );
+  // Level, Height and Weight are equal columns sized for the longest values ("100", "205 cm", "115 kg", D-145): the
+  // number in the display face, its unit smaller beside it, all on one baseline.
+  const fact = (label: string, value: string) => {
+    const [number, unit] = value.split(" ");
+    return (
+      <div className="flex min-w-0 flex-1 basis-0 flex-col gap-1.5 border-l border-border-subtle pl-2.5">
+        <p className={LABEL}>{label}</p>
+        <p className="flex items-baseline gap-0.5 whitespace-nowrap text-text-primary">
+          <span className="font-display text-[20px] leading-5 font-extrabold tabular-nums">{number}</span>
+          {unit && <span className="font-text text-[12px] leading-4 font-semibold text-text-secondary">{unit}</span>}
+        </p>
+      </div>
+    );
+  };
+  // Positions: three equal chips to a row, two rows (D-145). Past six, the first five and "+N".
+  const positions = card.positions.length > MAX_POSITIONS ? card.positions.slice(0, MAX_POSITIONS - 1) : card.positions;
+  const morePositions = card.positions.length - positions.length;
+  const chip = `flex h-5 items-center justify-center rounded-xs font-text text-[12px] leading-4 font-semibold ${LIME_RING}`;
   const compact = card.regular.length > ROOMY;
   const shown = card.regular.length > FITS ? card.regular.slice(0, FITS - 1) : card.regular;
   return (
@@ -115,16 +128,15 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
         </div>
       </div>
       <div className="mt-5.5 flex border-y border-border-subtle py-3">
-        {/* Positions take the width their chips need, two to a row (a build has up to 4), so a third chip wraps instead
-            of running under LEVEL, and the facts keep room for "183 cm" on one line. */}
-        <div className="flex max-w-[100px] shrink-0 flex-col gap-1 pr-3.5">
+        <div className="flex w-[118px] shrink-0 flex-col gap-1.5 pr-2.5">
           <p className={LABEL}>{card.positions.length === 1 ? "Position" : "Positions"}</p>
-          <div className="flex flex-wrap gap-1">
-            {card.positions.map((p) => (
-              <span key={p} className={`rounded-xs bg-accent-fill px-1.5 py-px font-text text-[14px] leading-5 font-semibold text-accent-on-fill ${LIME_RING}`}>
+          <div data-testid="card-positions" className="grid grid-cols-3 gap-1">
+            {positions.map((p) => (
+              <span key={p} className={`${chip} bg-accent-fill text-accent-on-fill`}>
                 {p}
               </span>
             ))}
+            {morePositions > 0 && <span className={`${chip} bg-bg-raised text-accent-text`}>{`+${morePositions}`}</span>}
           </div>
         </div>
         {fact("Level", card.level)}

@@ -20,7 +20,7 @@ describe("faceOgView", () => {
       tag: "Face",
       facts: "Footballer · 18 steps · matching build",
       domain: "probuilds.club",
-      versionTag: "FC 27 · Season 2 · Not yet checked in game",
+      versionTag: "FC 27 · Season 2",
       picture: "faces/cristiano-ronaldo-2008-1.jpg",
       alt: "2008 Ronaldo: Footballer · 18 steps · matching build",
     });

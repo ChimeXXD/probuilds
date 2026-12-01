@@ -13,7 +13,6 @@ export const metadata: Metadata = pageMeta("About", "What ProBuilds is, who make
 // preview shows them as drawn (D-107), with nothing under them when opened; probuilds.club leaves them out until
 // there is copy.
 const UNANSWERED = [
-  "What does “Not yet checked in game” mean?",
   "What's the date on every card?",
   "Can I send a build?",
   "How do face requests work?",

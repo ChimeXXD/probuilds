@@ -57,13 +57,14 @@ export function FacePageView({ view }: { view: View }) {
  * frames draw none, the Design System's Version tag (203:264) is used.
  */
 function FaceTitle({ view }: { view: View }) {
-  const tone = view.checked && !view.olderSeason ? "text-text-secondary" : "text-status-warning";
+  // Amber only for an older season: an unchecked face carries no warning (D-145).
+  const tone = view.olderSeason ? "text-status-warning" : "text-text-secondary";
   return (
     <div className="flex flex-col gap-1">
       <p className="type-caption text-text-muted">{view.kindLabel}</p>
       <h1 className="type-h1 break-words text-text-primary uppercase">{view.title}</h1>
       <p data-testid="version-tag" className={`type-caption flex items-center gap-2 ${tone}`}>
-        <Icon name={view.olderSeason ? "history" : view.checked ? "check-circle" : "warning"} size={16} />
+        {(view.olderSeason || view.checked) && <Icon name={view.olderSeason ? "history" : "check-circle"} size={16} />}
         {view.versionTag}
       </p>
       {view.olderSeason && <p className="type-caption text-status-warning">{view.olderSeason}</p>}

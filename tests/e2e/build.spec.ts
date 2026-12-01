@@ -21,7 +21,7 @@ test("build: the archetype page's card opens the build page, and the breadcrumb 
 test("build: the draft shows its version tag in words, its credit and every section, unrecorded values as demo values (D-126)", async ({ page }) => {
   await page.goto(URL);
   await expect(page.getByText("Draft", { exact: true })).toBeVisible();
-  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2 · Not yet checked in game");
+  await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
   await expect(page.getByText("Made by Chime in game", { exact: true })).toBeVisible();
   await expect(page.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
   // Its generated face (Chime, 30 Nov), so no "No picture yet" caption.

@@ -43,7 +43,7 @@ describe("BuildsView", () => {
 
   it("lists the facts, the button to the builds and the sources", () => {
     expect(html).toContain("Forward · Archetype 12 of 13");
-    expect(html).toContain("Not yet checked in game");
+    expect(html).not.toContain("Not yet checked in game");
     expect(html).toContain("Low Driven Shot");
     expect(html).toContain("Since Season 2");
     expect(html).toContain("/art/playstyles/first-touch.webp");

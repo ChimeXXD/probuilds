@@ -16,7 +16,7 @@ describe("link preview", () => {
       title: "Meta Finisher",
       lines: ["Finisher · ST · CF", "Level 55 · 185 cm · 80 kg"],
       domain: "probuilds.club",
-      versionTag: "FC 27 · Season 2 · Not yet checked in game",
+      versionTag: "FC 27 · Season 2",
       // The build's own face, drawn into its preview (not the ProBuilds mannequin).
       picture: "builds/faces/standard-01.webp",
     });

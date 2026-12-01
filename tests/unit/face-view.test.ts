@@ -26,7 +26,7 @@ describe("facePageView", () => {
       madeBy: "Made by Chime in game",
       tutorial: { label: "Tutorial by Xaiiros", url: "https://www.youtube.com/watch?v=SHmX5Z8BxFs" },
       sampleNote: "Sample recipe: values are placeholders until Chime records this recipe.",
-      versionTag: "FC 27 · Season 2 · Not yet checked in game",
+      versionTag: "FC 27 · Season 2",
       checked: false,
       olderSeason: null,
       limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
@@ -165,7 +165,7 @@ describe("buildPreviewView, the matching build (D-79)", () => {
   it("adds the version tag and credit on a real face's page (rules 4, 5)", () => {
     if (!finisher) throw new Error("meta-finisher missing");
     const view = buildPreviewView(finisher, { sample: false });
-    expect(view.versionTag).toBe("FC 27 · Season 2 · Not yet checked in game");
+    expect(view.versionTag).toBe("FC 27 · Season 2");
     // The sample build's maker is Figma's "— (sample)", which is left out (D-115); a real build names its maker.
     expect(view.credit).toBeNull();
   });
