@@ -5,6 +5,3 @@
 # Request a face moved into Submit as its second tab (D-121 (5)).
 /faces/request  /submit/request  301
 /faces/request/  /submit/request  301
-# The 2008 Ronaldo face was replaced by today's Cristiano Ronaldo (Chime, 1 Dec 2026).
-/faces/cristiano-ronaldo-2008  /faces/cristiano-ronaldo  301
-/faces/cristiano-ronaldo-2008/  /faces/cristiano-ronaldo  301

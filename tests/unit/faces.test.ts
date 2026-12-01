@@ -17,7 +17,7 @@ import {
 // the real content with drafts on, as the preview builds it. Every face is published since D-143, read from a
 // creator's tutorial and credited, with its picture under public/faces/.
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
-const draft = content.faces.find((f) => f.id === "cristiano-ronaldo") as LoadedFace;
+const draft = content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace;
 const none = () => false;
 const inPublic = (file: string) => existsSync(join(process.cwd(), "public", file));
 /** A copy of a face that isn't one of Figma's samples. */
@@ -60,19 +60,19 @@ describe("faces library data", () => {
 
   it("words a face for its card: plain title as written, the kind, its page, draft and sample marked (D-69, D-107, D-143)", () => {
     expect(faceCardView(draft, inPublic)).toEqual({
-      id: "cristiano-ronaldo",
-      href: "/faces/cristiano-ronaldo",
-      title: "Cristiano Ronaldo",
+      id: "cristiano-ronaldo-2008",
+      href: "/faces/cristiano-ronaldo-2008",
+      title: "2008 Ronaldo",
       name: "Cristiano Ronaldo",
       kind: "footballer",
       kindLabel: "Footballer",
       draft: false,
       sample: false,
-      picture: { src: "/faces/cristiano-ronaldo-1.webp", alt: "Cristiano Ronaldo in FC 27, front view, from CodeName Max's tutorial" },
+      picture: { src: "/faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view" },
       // The richer cards' facts (D-135): the recipe's screens, the 360° turn, and the paired build's archetype.
-      steps: 106,
+      steps: 60,
       turns: true,
-      archetype: { id: "finisher", name: "Finisher" },
+      archetype: { id: "spark", name: "Spark" },
     });
     expect(faceCardView({ ...draft, sample: { place: 1 } }, inPublic).sample).toBe(true);
     expect(faceCardView({ ...draft, status: "draft" }, inPublic).draft).toBe(true);
@@ -82,7 +82,7 @@ describe("faces library data", () => {
     // The first seven are Figma's and the first creator turns; the D-141 faces follow them (places 8 on).
     const list = faceCards(content.faces, inPublic).slice(0, 7);
     expect(list.map((c) => [c.title, c.kindLabel])).toEqual([
-      ["Cristiano Ronaldo", "Footballer"],
+      ["2008 Ronaldo", "Footballer"],
       ["Neymar Jr (Mohawk)", "Footballer"],
       ["Lamine Yamal", "Footballer"],
       ["LeBron James", "Athlete"],
@@ -90,8 +90,8 @@ describe("faces library data", () => {
       ["Zinedine Zidane", "Footballer"],
       ["Michael Olise", "Footballer"],
     ]);
-    // Every one is published with its picture under /faces/ (D-143): CodeName Max's front frame for each
-    // (today's Ronaldo replaced Chime's 2008 capture on 1 Dec).
+    // Every one is published with its picture under /faces/ (D-143): Chime's own captures for 2008 Ronaldo and
+    // Michael Jackson (D-131), CodeName Max's front frame for the rest.
     expect(list.every((c) => !c.sample && !c.draft && c.picture !== null)).toBe(true);
     for (const c of list) expect(c.picture?.src).toBe(`/faces/${c.id}-1.webp`);
     expect(filterCounts(list, "")).toEqual({ all: 7, footballer: 5, athlete: 1, musician: 1, manager: 0, screen: 0 });
@@ -107,19 +107,19 @@ describe("faces library data", () => {
     const withShot: LoadedFace = {
       ...draft,
       screenshots: [
-        { file: "faces/cristiano-ronaldo-1.webp", alt: "Chime's Pro in FC 27, front view", by: "Chime" },
-        { file: "faces/cristiano-ronaldo-2.webp", alt: "Side view", by: "Chime" },
+        { file: "faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view", by: "Chime" },
+        { file: "faces/cristiano-ronaldo-2008-2.webp", alt: "Side view", by: "Chime" },
       ],
     };
     const seen: string[] = [];
     const exists = (file: string) => (seen.push(file), true);
     expect(faceCardView(withShot, exists).picture).toEqual({
-      src: "/faces/cristiano-ronaldo-1.webp",
+      src: "/faces/cristiano-ronaldo-2008-1.webp",
       alt: "Chime's Pro in FC 27, front view",
     });
     // The card also asks whether the turn's frames are there (the 360° fact, D-135).
-    expect(seen).toContain("faces/cristiano-ronaldo-1.webp");
-    expect(seen).not.toContain("faces/cristiano-ronaldo-2.webp");
+    expect(seen).toContain("faces/cristiano-ronaldo-2008-1.webp");
+    expect(seen).not.toContain("faces/cristiano-ronaldo-2008-2.webp");
     expect(faceCardView(withShot, none).picture).toBeNull();
     expect(faceCardView({ ...draft, screenshots: [] }, () => true).picture).toBeNull();
   });

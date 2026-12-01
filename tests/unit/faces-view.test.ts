@@ -52,7 +52,7 @@ describe("FacesView", () => {
 
   it("shows the first seven faces in their order: kind, plain title, page, picture, no Draft tag", () => {
     const drawn = [
-      ["cristiano-ronaldo", "Footballer", "Cristiano Ronaldo"],
+      ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
       ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
       ["lamine-yamal", "Footballer", "Lamine Yamal"],
       ["lebron-james", "Athlete", "LeBron James"],

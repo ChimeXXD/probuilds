@@ -7,7 +7,7 @@ const PREVIEW = process.env.PROBUILDS_DRAFTS === "1";
 const NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 /** The first seven faces, in the order the library draws them: slug, kind, title. */
 const DRAWN = [
-  ["cristiano-ronaldo", "Footballer", "Cristiano Ronaldo"],
+  ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
   ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
   ["lamine-yamal", "Footballer", "Lamine Yamal"],
   ["lebron-james", "Athlete", "LeBron James"],
