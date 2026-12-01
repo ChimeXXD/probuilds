@@ -336,7 +336,8 @@ ul { padding: 0; list-style: none; }
 .foot-mark .echo path { stroke: var(--rule); }
 .foot-mark .mark-flag { stroke: var(--t3); stroke-width: .07; }
 .foot-mark .mark-slash { stroke: var(--accent); stroke-width: .08; fill: var(--accent); fill-opacity: 0; }
-[data-theme="light"] .foot-mark .mark-slash { stroke: #2c5748; fill: #2c5748; }
+/* On the light page the slash is solid lime, the logo's own colour (Chime, 1 Dec), with a dark green edge so it holds on cream. */
+[data-theme="light"] .foot-mark .mark-slash { stroke: #2c5748; fill: var(--accent); }
 /* Starts as the footer enters (see the script) and finishes in about 1.6 s, so the mark is drawn by the time you reach it.
    The mark paints on its own layer, so redrawing its lines never repaints the rest of the page. */
 .foot-in { contain: paint; }
@@ -344,6 +345,7 @@ ul { padding: 0; list-style: none; }
 .foot.in .foot-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.33, 1, .68, 1); }
 .foot.in .foot-mark .echo path { transition-delay: calc(var(--k) * 70ms + 80ms); }
 .foot.in .foot-mark .mark-slash { fill-opacity: .1; transition: stroke-dashoffset 700ms cubic-bezier(.33, 1, .68, 1) 450ms, fill-opacity 500ms var(--ease-out) 1000ms; }
+[data-theme="light"] .foot.in .foot-mark .mark-slash { fill-opacity: 1; }
 .foot-side { position: absolute; right: var(--pad); bottom: 40px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 20px; }
 .foot-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .foot-nav a { font: 500 15px/20px var(--text); color: var(--t2); padding: 4px 0; transition: color var(--dur-fast) var(--ease-out); }
@@ -373,6 +375,7 @@ ul { padding: 0; list-style: none; }
   .band-track { animation: none; }
   .foot-mark path { stroke-dashoffset: 0; }
   .foot-mark .mark-slash { fill-opacity: .1; }
+  [data-theme="light"] .foot-mark .mark-slash { fill-opacity: 1; }
 }
 
 @media (max-width: 1023px) {
