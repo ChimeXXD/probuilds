@@ -321,9 +321,13 @@ ul { padding: 0; list-style: none; }
 .foot-mark .mark-flag { stroke: var(--t3); stroke-width: .07; }
 .foot-mark .mark-slash { stroke: var(--accent); stroke-width: .08; fill: var(--accent); fill-opacity: 0; }
 [data-theme="light"] .foot-mark .mark-slash { stroke: #2c5748; fill: #2c5748; }
-.foot.in .foot-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 2400ms cubic-bezier(.65, 0, .35, 1); }
-.foot.in .foot-mark .echo path { transition-delay: calc(var(--k) * 140ms + 200ms); }
-.foot.in .foot-mark .mark-slash { fill-opacity: .1; transition: stroke-dashoffset 1400ms cubic-bezier(.65, 0, .35, 1) 1100ms, fill-opacity 900ms var(--ease-out) 2300ms; }
+/* Starts as the footer enters (see the script) and finishes in about 1.6 s, so the mark is drawn by the time you reach it.
+   The mark paints on its own layer, so redrawing its lines never repaints the rest of the page. */
+.foot-in { contain: paint; }
+.foot-mark { will-change: transform; }
+.foot.in .foot-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.33, 1, .68, 1); }
+.foot.in .foot-mark .echo path { transition-delay: calc(var(--k) * 70ms + 80ms); }
+.foot.in .foot-mark .mark-slash { fill-opacity: .1; transition: stroke-dashoffset 700ms cubic-bezier(.33, 1, .68, 1) 450ms, fill-opacity 500ms var(--ease-out) 1000ms; }
 .foot-side { position: absolute; right: var(--pad); bottom: 40px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 20px; }
 .foot-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .foot-nav a { font: 500 15px/20px var(--text); color: var(--t2); padding: 4px 0; transition: color var(--dur-fast) var(--ease-out); }
@@ -834,7 +838,7 @@ ul { padding: 0; list-style: none; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .2 });
     document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
     const foot = document.querySelector(".foot");
-    if (foot) { const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { foot.classList.add("in"); fo.disconnect(); } }, { threshold: .3 }); fo.observe(foot); }
+    if (foot) { const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { foot.classList.add("in"); fo.disconnect(); } }, { rootMargin: "0px 0px 20% 0px" }); fo.observe(foot); }
   } else {
     document.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-in"));
     document.querySelector(".foot")?.classList.add("in");
