@@ -10,7 +10,7 @@ export function KeyStats({ stats, roll = false, still = false }: { stats: { code
       {stats.map((s) => (
         <div key={s.code} className="flex flex-col items-center">
           <dt className="type-caption text-text-secondary">{s.code}</dt>
-          {/* TODO(Chime): no key stat values yet (A-18); a dash holds the place. */}
+          {/* A dash only where an attribute the stat needs isn't recorded. */}
           <dd className="type-number-md text-text-primary tabular-nums">{roll ? <RollingNumber value={s.value ?? "–"} still={still} /> : (s.value ?? "–")}</dd>
         </div>
       ))}

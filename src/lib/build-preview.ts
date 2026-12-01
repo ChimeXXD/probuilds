@@ -6,6 +6,7 @@
 import { bodyLine, creditLine, KEY_STATS } from "./archetype-page.ts";
 import { GROUPS, playStylePlusIcon } from "./builds.ts";
 import { keyStatsOf } from "./content/demo.ts";
+import { cardStats, isKeeperBuild } from "./content/key-stats.ts";
 import type { LoadedBuild } from "./content/load.ts";
 import type { Archetype, KeyStatCode, Position } from "./content/types.ts";
 import { versionWording } from "./content/version.ts";
@@ -52,7 +53,9 @@ export function buildPreviewView(build: LoadedBuild, { sample, tag = false }: { 
     picture: build.picture ? { src: `/${build.picture.file}`, alt: build.picture.alt } : null,
     positions: build.positions,
     line: recorded ? bodyLine(build) : `${build.archetype.name} · not recorded yet`,
-    keyStats: stats ? KEY_STATS.map((code) => ({ code, value: String(stats[code as KeyStatCode] ?? NO_STAT) })) : noStats(),
+    keyStats: stats
+      ? KEY_STATS.map((code) => ({ code, value: String(stats[code as KeyStatCode] ?? NO_STAT) }))
+      : cardStats(build.attributes, isKeeperBuild(build.positions)).map((s) => ({ code: s.code, value: s.value === null ? NO_STAT : String(s.value) })),
     playStylesPlus: plusOf([...build.playStyles.signature, ...build.playStyles.plus]),
     versionTag: sample ? null : versionWording(build.versionTag).tag,
     credit: sample ? null : creditLine(build.credits, Boolean(build.sample)),

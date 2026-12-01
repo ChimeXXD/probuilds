@@ -1,6 +1,7 @@
 "use client";
 
 import type { LevelsView } from "@/lib/build-level";
+import { statFormula, statValue } from "@/lib/content/key-stats";
 import { useChosenLevel } from "./ChosenLevel";
 
 // The level guide's values at the level picked on the switch (D-136 (2)), for the attributes, gauges and key stats.
@@ -24,5 +25,14 @@ export function useLevelValues(levels: LevelsView | null) {
     const base = sum(own);
     return base > 0 ? Math.round((rating * sum(row)) / base) : rating;
   };
-  return { valueOf, ratingOf, still, guided: values !== null };
+  /**
+   * A card stat or group gauge at the picked level: the game's formula on the level's values (content/key-stats.ts),
+   * else the build's own rating scaled as above.
+   */
+  const statOf = (code: string, rating: number, attributes: readonly string[]): number => {
+    if (!row) return rating;
+    const formula = statFormula(code);
+    return (formula && statValue(formula, valueOf)) ?? ratingOf(rating, attributes);
+  };
+  return { valueOf, ratingOf, statOf, still, guided: values !== null };
 }
