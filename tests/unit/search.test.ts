@@ -12,12 +12,14 @@ const index = searchIndex(sampleOnly(all), () => true);
 const fullIndex = searchIndex(all, () => true);
 
 describe("search", () => {
-  it("finds 2008 Ronaldo and its matching build for “Ronaldo”, as Figma draws", () => {
+  it("finds both Ronaldo faces and their matching builds for “Ronaldo”", () => {
     const r = searchResults(fullIndex, "Ronaldo");
-    expect(r.faces.map((f) => f.title)).toEqual(["2008 Ronaldo"]);
-    // Its paired build, and AstuteExxy's build named for Ronaldo.
-    expect(r.builds.map((b) => b.href)).toEqual(expect.arrayContaining(["/builds/spark/spark-leski-winger"]));
-    expect(resultsLine(r, "Ronaldo")).toBe(`${1 + r.builds.length} results for “Ronaldo”`);
+    expect(r.faces.map((f) => f.title)).toEqual(["2008 Ronaldo", "Cristiano Ronaldo"]);
+    // Their paired builds: Leski's winger for 2008, AstuteExxy's Finisher (also named for Ronaldo) for today's.
+    expect(r.builds.map((b) => b.href)).toEqual(
+      expect.arrayContaining(["/builds/spark/spark-leski-winger", "/builds/finisher/finisher-astuteexxy-ronaldo"]),
+    );
+    expect(resultsLine(r, "Ronaldo")).toBe(`${2 + r.builds.length} results for “Ronaldo”`);
   });
 
   it("finds builds by their name, archetype or positions", () => {
@@ -54,10 +56,10 @@ describe("search", () => {
   // Audit #9: "ronaldoo" found nothing. One letter wrong, extra or missing, or two swapped, in a word of five or more
   // still matches; two slips don't.
   it("forgives one slip in a longer word, but not in a short one", () => {
-    expect(searchResults(index, "ronaldoo").faces.map((f) => f.title)).toEqual(["2008 Ronaldo"]);
-    expect(searchResults(index, "ronalod").faces.map((f) => f.title)).toEqual(["2008 Ronaldo"]);
+    expect(searchResults(index, "ronaldoo").faces.map((f) => f.title)).toEqual(["2008 Ronaldo", "Cristiano Ronaldo"]);
+    expect(searchResults(index, "ronalod").faces.map((f) => f.title)).toEqual(["2008 Ronaldo", "Cristiano Ronaldo"]);
     expect(searchResults(index, "rnoaldoo").faces).toEqual([]);
-    expect(searchResults(index, "ronaldp").faces.map((f) => f.title)).toEqual(["2008 Ronaldo"]);
+    expect(searchResults(index, "ronaldp").faces.map((f) => f.title)).toEqual(["2008 Ronaldo", "Cristiano Ronaldo"]);
     expect(searchResults(index, "finsher").builds.map((b) => b.title)).toContain("Meta Finisher");
     expect(searchResults(index, "zz").faces).toEqual([]);
     expect(searchResults(index, "CM").builds.map((b) => b.title)).not.toContain("Meta Finisher");

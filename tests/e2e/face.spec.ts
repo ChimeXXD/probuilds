@@ -139,7 +139,7 @@ test("the tutorial loads only on tap, from youtube-nocookie.com (rule 5)", async
 
 test("the library's cards open their face pages", async ({ page }) => {
   await page.goto("/faces");
-  await page.getByTestId("face-card-3").click();
+  await page.getByTestId("face-card-4").click();
   await expect(page).toHaveURL(/\/faces\/lamine-yamal\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamine Yamal");
   await expect(page.getByTestId("embed-facade")).toContainText("How to Make LAMINE YAMAL (New Look) in EA FC 27");
