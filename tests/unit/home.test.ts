@@ -26,7 +26,7 @@ describe("homeView", () => {
     expect(view?.week).toMatchObject({
       href: "/faces/neymar-jr-mohawk",
       title: "Neymar Jr (Mohawk)",
-      line: "Footballer · 18 steps",
+      line: "Footballer · 103 steps",
       picture: { src: "/sample/faces/neymar-jr-mohawk.webp" },
     });
   });
