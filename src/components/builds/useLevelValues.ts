@@ -26,14 +26,17 @@ export function useLevelValues(levels: LevelsView | null) {
     return base > 0 ? Math.round((rating * sum(row)) / base) : rating;
   };
   /**
-   * A card stat or group gauge at the picked level: the game's formula on the level's values (content/key-stats.ts),
-   * else the build's own rating scaled as above.
+   * A card stat or group gauge at the picked level: the build's own rating moved by what the game's formula
+   * (content/key-stats.ts) gains or loses from the build's own level to this one. A recorded build's own rating is the
+   * formula's, so it reads exactly; a sample's Figma figure moves with it. Without a formula, scaled as above.
    */
   const statOf = (code: string, rating: number, attributes: readonly string[]): number => {
-    // At the build's own level, its own rating (a sample's is Figma's figure; a recorded build's is the formula's).
-    if (!row || row === own) return rating;
+    if (!row || !own || row === own) return rating;
     const formula = statFormula(code);
-    return (formula && statValue(formula, valueOf)) ?? ratingOf(rating, attributes);
+    const at = (r: number[]) => (formula ? statValue(formula, (name) => (index(name) >= 0 ? r[index(name)] : undefined)) : null);
+    const now = at(row);
+    const base = at(own);
+    return now !== null && base !== null ? rating + now - base : ratingOf(rating, attributes);
   };
   return { valueOf, ratingOf, statOf, still, guided: values !== null };
 }
