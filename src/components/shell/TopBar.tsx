@@ -26,9 +26,10 @@ export function TopBar({ drafts }: { drafts: boolean }) {
   return (
     <header data-testid="top-bar" className="h-[60px] border-b border-system-divider bg-bg-page tablet:h-[72px]">
       <div className="mx-auto flex h-full items-center gap-2 px-5 max-[359px]:gap-1 tablet:gap-3 tablet:px-10 min-[834px]:gap-4 desktop:max-w-(--layout-content-max) desktop:px-0">
-        <Link href="/" aria-label="ProBuilds home" className={`flex min-h-11 shrink-0 items-center hover:opacity-80 ${STATE_TRANSITION} ${PRESS}`}>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Home is the landing, a page of its own with no app data (scripts/preview-home.mjs): Next's link would first ask for data that isn't there (a 404) */}
+        <a href="/" aria-label="ProBuilds home" className={`flex min-h-11 shrink-0 items-center hover:opacity-80 ${STATE_TRANSITION} ${PRESS}`}>
           <Logo size="header" />
-        </Link>
+        </a>
         {/* No spacer elements: each would add two gaps, which 360 px phones and the 744 px iPad mini lack. The nav
             centres itself (mx-auto) and the actions push right on phone (ml-auto). */}
         <nav aria-label="Sections" className="hidden gap-6 tablet:mx-auto tablet:flex min-[834px]:gap-8">
