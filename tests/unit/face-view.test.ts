@@ -8,33 +8,32 @@ import { buildPreviewView } from "@/lib/build-preview";
 // What the face page shows around the steps (Figma 353:1410 / 427:8649 / 427:8767 and 372:1984): kind, plain title,
 // version tag (rule 4), credit line (rule 5), the sample note, the limits callout, the tutorial facade and the matching
 // build card (D-79).
-// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// Figma's sample recipe (D-107): Ronaldo's file now holds CodeName Max's real values (1 Dec), so the tests of the
 // sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
 const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
 const found = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
-const face = (id: string) => (id === "cristiano-ronaldo-2008" ? withFigmaRecipe(found(id)) : found(id));
+const face = (id: string) => (id === "cristiano-ronaldo" ? withFigmaRecipe(found(id)) : found(id));
 const always = () => true;
 
 describe("facePageView", () => {
-  it("words Figma's 2008 Ronaldo as drawn", () => {
-    const view = facePageView(face("cristiano-ronaldo-2008"), always);
+  it("words Ronaldo's face page: today's face from CodeName Max's video, replacing the 2008 one (Chime, 1 Dec)", () => {
+    const view = facePageView(face("cristiano-ronaldo"), always);
     expect(view).toMatchObject({
-      title: "2008 Ronaldo",
+      title: "Cristiano Ronaldo",
       kindLabel: "Footballer",
-      madeBy: "Made by Chime in game",
-      tutorial: { label: "Tutorial by Xaiiros", url: "https://www.youtube.com/watch?v=SHmX5Z8BxFs" },
       sampleNote: "Sample recipe: values are placeholders until Chime records this recipe.",
       versionTag: "FC 27 · Season 2",
       checked: false,
       olderSeason: null,
-      limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
-      embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
-      picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
+      limits: [],
+      embed: { videoId: "J3sRKg61m10", title: "How to Make CRISTIANO RONALDO in EA FC 27", channel: "CodeName Max" },
+      picture: { src: "/faces/cristiano-ronaldo-1.webp" },
       rotate: true,
-      storage: { id: "cristiano-ronaldo-2008", version: 2 },
+      storage: { id: "cristiano-ronaldo", version: 1 },
     });
+    expect(facePageView(found("cristiano-ronaldo"), always).sampleNote).toBeNull();
   });
 
   it("gives every sample face its own tutorial and the video's recipe", () => {
@@ -128,8 +127,12 @@ describe("facePageView turntables (D-123)", () => {
   });
 
   it("credits no video for Chime's own turn: the maker line already says who made it", () => {
-    const own = { ...face("cristiano-ronaldo-2008"), turn: { folder: "faces/cristiano-ronaldo-2008/turn", frames: 36, by: "Chime" } };
-    expect(facePageView(own, always)).toMatchObject({ turn: { folder: "faces/cristiano-ronaldo-2008/turn", frames: 36 }, turnCredit: null });
+    const own = {
+      ...face("cristiano-ronaldo"),
+      credits: [{ role: "made-by", name: "Chime", url: null, creatorId: null }],
+      turn: { folder: "faces/cristiano-ronaldo/turn", frames: 36, by: "Chime" },
+    } as LoadedFace;
+    expect(facePageView(own, always)).toMatchObject({ turn: { folder: "faces/cristiano-ronaldo/turn", frames: 36 }, turnCredit: null });
   });
 });
 

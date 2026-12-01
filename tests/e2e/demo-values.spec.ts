@@ -7,7 +7,7 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview pages");
 const PAGES = [
   "/",
   "/faces",
-  "/faces/cristiano-ronaldo-2008",
+  "/faces/cristiano-ronaldo",
   "/faces/lebron-james",
   "/builds/finisher",
   "/builds/maestro",

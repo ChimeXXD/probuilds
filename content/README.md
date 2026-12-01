@@ -6,7 +6,7 @@ Everything the site shows lives here as JSON. Formats: `docs/FORMAT.md`. The bui
 | --- | --- | --- |
 | `archetypes/fc27.json` | The 13 FC 27 archetypes | Sourced fields filled; unverified fields `null`; none checked in game yet |
 | `builds/` | Build cards | One example, `spark-2008-winger.json`, all values `PLACEHOLDER`, `draft` |
-| `faces/` | Face recipes, each paired with a build | One example, `cristiano-ronaldo-2008.json`, all values `PLACEHOLDER`, `draft` |
+| `faces/` | Face recipes, each paired with a build | 85 published faces read from creators' FC 27 videos, e.g. `cristiano-ronaldo.json` |
 | `changelog/` | Meta changes with EA sources | Three entries from EA pages, `draft` until Chime reviews the wording |
 | `creators.json` | Credited creators and featured spots | Three candidates (F.P. Virtual Pro Lookalike, R-Dot-10, JaxStash), `permission: not-asked` |
 

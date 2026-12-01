@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 // 16 px); no grey tap flash; the small links and the Request field are 44 px targets.
 const DRAFTS = process.env.PROBUILDS_DRAFTS === "1";
 const LIVE = ["/", "/changelog", "/about", "/takedown", "/no-such-page"];
-const PREVIEW = ["/faces", "/faces/cristiano-ronaldo-2008", "/builds", "/builds/finisher", "/builds/finisher/meta-finisher", "/search", "/submit", "/submit/request"];
+const PREVIEW = ["/faces", "/faces/cristiano-ronaldo", "/builds", "/builds/finisher", "/builds/finisher/meta-finisher", "/search", "/submit", "/submit/request"];
 const PAGES = DRAFTS ? [...LIVE, ...PREVIEW] : LIVE;
 
 for (const width of [320, 360, 390, 430]) {

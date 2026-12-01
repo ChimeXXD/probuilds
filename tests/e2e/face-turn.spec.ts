@@ -53,7 +53,7 @@ test("LeBron: the tutorial and the turn are both CodeName Max's, each credited",
 });
 
 // Chime's own turns (D-131, D-132): 60 frames, a full turn still a 288 px drag (4.8 px a frame), and no video to credit.
-for (const slug of ["cristiano-ronaldo-2008", "michael-jackson"]) {
+for (const slug of ["michael-jackson"]) {
   test(`${slug}: Chime's own 60-frame turn, credited to no video`, async ({ page }) => {
     await page.goto(`/faces/${slug}`);
     const img = page.getByTestId("face-picture-hero").locator("img");

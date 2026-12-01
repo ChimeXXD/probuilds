@@ -1,11 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // The face page's motion (motion-bookmarks #9 Step progress, #10 Checkbox list, #23 Morph popover;
-// docs/design/motion-placement.md "Face page"). Preview only: 2008 Ronaldo walks Xaiiros's 60 steps.
+// docs/design/motion-placement.md "Face page"). Preview only: Ronaldo walks CodeName Max's 106 steps.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
-const URL = "/faces/cristiano-ronaldo-2008";
-const KEY = "face:cristiano-ronaldo-2008:v2"; // version 2 since it was published (D-143)
+const URL = "/faces/cristiano-ronaldo";
+const KEY = "face:cristiano-ronaldo:v1"; // today's Ronaldo, version 1 (replaced the 2008 face, Chime 1 Dec)
 
 /** Each running animation under `selector`: its keyframe properties or transition property, and its CSS name. */
 const animations = (page: Page, selector: string) =>
@@ -34,13 +34,13 @@ test("Done, next: the step number rolls and the finished section pops; the secti
   // Timed from the motion tokens as the minified CSS writes them (--dur-base: .22s), so 220 ms, not 0.22.
   const pop = await page.getByTestId("section-bar").evaluate((el) => el.children[0]?.getAnimations()[0]?.effect?.getComputedTiming());
   expect(pop).toMatchObject({ duration: 220, delay: 150 });
-  await expect(page.getByTestId("face-progress")).toContainText("Step 2 of 60 · Skin");
+  await expect(page.getByTestId("face-progress")).toContainText("Step 2 of 106 · Skin");
 });
 
 test("arriving on a stored step: nothing rolls or pops", async ({ page }) => {
   await page.addInitScript(([key]) => localStorage.setItem(key as string, JSON.stringify({ step: 9 })), [KEY]);
   await page.goto(URL);
-  await expect(page.getByTestId("face-progress")).toContainText("Step 9 of 60 · Sculpt");
+  await expect(page.getByTestId("face-progress")).toContainText("Step 9 of 106 · Sculpt");
   const label = await animations(page, '[data-testid="face-progress"] p');
   expect(label).toEqual([]);
   const pops = (await animations(page, '[data-testid="section-bar"]')).filter((a) => a.props.includes("transform") && a.on === "span");

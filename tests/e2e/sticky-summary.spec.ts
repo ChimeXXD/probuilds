@@ -34,7 +34,7 @@ test("build page: the column sticks on a tablet too", async ({ page }) => {
 
 for (const [name, url, selector] of [
   ["build", "/builds/finisher/meta-finisher", BUILD],
-  ["face", "/faces/cristiano-ronaldo-2008", '[data-testid="face-summary"]'],
+  ["face", "/faces/cristiano-ronaldo", '[data-testid="face-summary"]'],
 ] as const) {
   test(`${name} page: the summary column sticks when it fits a 1440 × 900 window`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });

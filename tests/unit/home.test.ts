@@ -19,7 +19,7 @@ describe("homeView", () => {
   });
 
   it("shows four faces in the library's order, leaving out the face of the week (D-77)", () => {
-    expect(view?.faces.map((f) => f.title)).toEqual(["2008 Ronaldo", "Lamine Yamal", "LeBron James", "Michael Jackson"]);
+    expect(view?.faces.map((f) => f.title)).toEqual(["Cristiano Ronaldo", "Lamine Yamal", "LeBron James", "Michael Jackson"]);
   });
 
   it("features Figma's face of the week with its kind and step count", () => {
