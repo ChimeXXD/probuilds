@@ -15,6 +15,8 @@ export interface LinkPreview {
   /** "probuilds.club". */
   domain: string;
   versionTag: string | null;
+  /** The build's own face, a file in public/ ("builds/faces/players/mbappe.webp"); none for the generic images. */
+  picture?: string | null;
 }
 
 /** Figma's image size: 1200 × 630, drawn at half size. */
@@ -28,6 +30,7 @@ export function buildPreview(build: LoadedBuild): LinkPreview {
     lines: [[build.archetype.name, ...build.positions].join(" · "), bodyLine(build)],
     domain: SITE_DOMAIN,
     versionTag: versionWording(build.versionTag).tag,
+    picture: build.picture?.file ?? null,
   };
 }
 

@@ -19,16 +19,27 @@ const readAssets = () =>
     read("src", "lib", "og", "fonts", "Barlow-Medium.ttf"),
     read("src", "lib", "og", "fonts", "Barlow-SemiBold.ttf"),
     read("src", "lib", "og", "fonts", "BarlowCondensed-ExtraBold.ttf"),
-    // TODO(Chime): a build's own in-game picture once builds have them (D-41); every build shows the mannequin today.
+    // The ProBuilds face, for a preview with no picture of its own (the site's and shared builds').
     svg("public", "art", "probuilds-face.svg"),
     svg("public", "brand", "logo-mark-on-dark.svg"),
     svg("public", "brand", "logo-wordmark-on-dark.svg"),
   ]);
 
+/**
+ * A build's picture as a data address, from its JPEG copy in src/lib/og/pictures (next/og can't draw the WebP in
+ * public/; scripts/og-pictures.sh makes the copies, and tests/unit/og-pictures.test.ts checks every build has one).
+ */
+async function picture(file: string): Promise<string> {
+  const jpeg = `${file.replace(/\.[^.]+$/, "")}.jpg`;
+  return `data:image/jpeg;base64,${(await read("src", "lib", "og", "pictures", ...jpeg.split("/"))).toString("base64")}`;
+}
+
 /** The 1200 × 630 PNG for one preview. */
 export async function previewResponse(preview: LinkPreview): Promise<ImageResponse> {
   assets ??= readAssets();
-  const [medium, semiBold, condensed, face, mark, wordmark] = await assets;
+  const [medium, semiBold, condensed, mannequin, mark, wordmark] = await assets;
+  // A build's own face (public/<file>), as its page and share cards show it; the ProBuilds face only without one.
+  const face = preview.picture ? await picture(preview.picture) : mannequin;
   return new ImageResponse(<Preview preview={preview} face={face} mark={mark} wordmark={wordmark} />, {
     ...PREVIEW_SIZE,
     fonts: [
