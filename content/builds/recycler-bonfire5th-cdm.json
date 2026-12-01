@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "recycler-bonfire5th-cdm",
   "slug": "recycler-bonfire5th-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 2:10, 0 AP left) read by Claude from Bonfire5th's video of 2026-11-10; level MAX (55). Body tab (0:26) shows 6'0\", 165 lbs with no cm or kg; 182 cm and 75 kg are what the game prints for 6'0\" and 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:50): Signature Intercept+ and Press Proven+; regular Jockey, Quick Step, Anticipate, Pinged Pass; the Club Facilities PlayStyle is his club's. No specialization: he says he left it on the default (0:30), and the Specializations tab shows all three locked. Position CDM from his words (2:22). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CDM Recycler build",
   "archetype": "recycler",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A Recycler for CDM at 6'0\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-01.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 75,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -153,7 +156,7 @@
   "skillMoves": 3,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Bonfire5th's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

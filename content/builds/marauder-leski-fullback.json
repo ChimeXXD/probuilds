@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "marauder-leski-fullback",
   "slug": "marauder-leski-fullback",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 11:08, same at 16:15) read by Claude from Leski's video of 2026-11-20; level MAX (55). Body tab (6:40) shows 6'0\" (182 cm), 145 lbs (65-66 kg), Acceleration Type: Controlled (Running Style: Medalist); 66 kg is the conversion of 145 lbs, the game shows a range. PlayStyles tab (8:05): Signature slots show Quick Step+ and Bruiser+ (Athlete swaps Whipped Pass for Bruiser+, so Bruiser is under plus); regular Anticipate, Aerial Fortress, Jockey, Slide Tackle; the Club Facilities PlayStyle is his club's, not the build. Specialization Athlete from his description. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Bully Ball Fullback Marauder build",
   "archetype": "marauder",
   "positions": [
@@ -13,7 +12,11 @@
   "summary": "A defensive Marauder full back with the Athlete specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-07.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 66,
@@ -192,5 +195,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

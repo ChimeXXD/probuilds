@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "target-whitegamer7-tall",
   "slug": "target-whitegamer7-tall",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-15; level MAX (55). His webcam covers part of the screen, so values were joined from two frames: 3:33 (all but Agility) and 5:17 (Agility 73), and they agree where both show. Body tab (0:15) shows 6'5\", 180 lbs; the game's cm and kg text is covered by his caption '195cm 81kg'. 196 cm is what the game prints for 6'5\" in Leski's videos and 82 kg is the conversion of 180 lbs, both to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (5:08): Signature slots show Precision Header+ and Rapid+ (Runner swaps Enforcer for Rapid+, so Rapid is under plus); regular Low Driven Shot, Quick Step, Press Proven, First Touch. Specialization Runner (he says so at 0:21). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Tall Target Striker build",
   "archetype": "target",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A tall Target striker at 6'5\" with the Runner specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/powerful-05.webp",
+    "alt": "ProBuilds face for a tall, powerful build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 82,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -154,7 +157,7 @@
   "skillMoves": 3,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -188,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

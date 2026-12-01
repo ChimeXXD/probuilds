@@ -20,7 +20,7 @@ export type ResolvedCredit = Credit & { creator: Creator | null };
 export type ResolvedEmbed = Embed & { creator: Creator | null };
 export type LoadedBuild = Omit<Build, "archetype" | "credits"> & { archetype: Archetype; credits: ResolvedCredit[] };
 export type LoadedFace = Omit<Face, "pairedBuild" | "credits" | "embeds"> & {
-  pairedBuild: LoadedBuild;
+  pairedBuild: LoadedBuild | null;
   credits: ResolvedCredit[];
   embeds: ResolvedEmbed[];
 };
@@ -115,18 +115,19 @@ export function loadContent(root: string, { includeDrafts = false, demoValues = 
   // Two sample faces in one place would leave Figma's library order to file names (D-107 (2)).
   const places = new Set<number>();
   for (const { path, item } of faces) {
-    const place = item.sample?.place;
+    const place = item.place ?? item.sample?.place;
     if (place === undefined) continue;
-    if (places.has(place)) problems.push({ file: path, path: "sample.place", message: `place ${place} is used by another sample face` });
+    const field = item.place !== undefined ? "place" : "sample.place";
+    if (places.has(place)) problems.push({ file: path, path: field, message: `place ${place} is used by another face` });
     places.add(place);
   }
   // Home features one face of the week (Figma 364:2141).
-  const weeks = faces.filter(({ item }) => item.status !== "withdrawn" && item.sample?.faceOfTheWeek === true);
-  for (const { path } of weeks.slice(1)) problems.push({ file: path, path: "sample.faceOfTheWeek", message: "another sample face is already the face of the week" });
+  const weeks = faces.filter(({ item }) => item.status !== "withdrawn" && (item.faceOfTheWeek ?? item.sample?.faceOfTheWeek) === true);
+  for (const { path } of weeks.slice(1)) problems.push({ file: path, path: "faceOfTheWeek", message: "another face is already the face of the week" });
   // Only changelog entries and faces link; files are sorted by path, so this reports in path order.
   for (const { path, item } of [...changelog, ...faces]) {
     if (item.status !== "published") continue;
-    if ("pairedBuild" in item) link(path, "pairedBuild", "build", item.pairedBuild);
+    if ("pairedBuild" in item && item.pairedBuild !== null) link(path, "pairedBuild", "build", item.pairedBuild);
     if ("affects" in item) {
       item.affects.builds.forEach((id, i) => link(path, `affects.builds[${i}]`, "build", id));
       item.affects.faces.forEach((id, i) => link(path, `affects.faces[${i}]`, "face", id));
@@ -160,8 +161,8 @@ export function loadContent(root: string, { includeDrafts = false, demoValues = 
   const resolve = <T>(map: Map<string, T>, id: string, status: Status) => (status === "published" ? required(map, id) : map.get(id));
   for (const file of shownOf(faces)) {
     const face = demo(file.status) ? demoFace(file as Face<Placeholder>) : file;
-    const pairedBuild = resolve(loadedBuilds, face.pairedBuild, face.status);
-    if (!pairedBuild) continue;
+    const pairedBuild = face.pairedBuild === null ? null : resolve(loadedBuilds, face.pairedBuild, face.status);
+    if (pairedBuild === undefined) continue;
     loadedFaces.set(face.id, {
       ...face,
       pairedBuild,

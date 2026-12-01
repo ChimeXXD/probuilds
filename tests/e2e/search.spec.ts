@@ -5,14 +5,15 @@ import { expect, test } from "@playwright/test";
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 test("the top bar's search opens Search; typing finds faces and builds, in their groups with counts", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/changelog"); // home is the landing (D-144)
   await page.getByTestId("top-bar").getByRole("link", { name: "Search" }).click();
   await expect(page).toHaveURL(/\/search\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search");
   const input = page.getByTestId("search-input");
   await expect(input).toHaveAttribute("placeholder", "Search faces and builds");
   await input.fill("Ronaldo");
-  // The face, the build paired with it, and AstuteExxy's Cristiano Ronaldo build found by its name (D-136 (3)).
+  // The face, the build paired with it (Leski's winger Spark since D-143), and AstuteExxy's Cristiano Ronaldo build found
+  // by its name (D-136 (3)).
   await expect(page.getByTestId("search-count")).toHaveText("3 results for “Ronaldo”");
   const faces = page.getByTestId("search-faces");
   await expect(faces.getByRole("heading", { name: "Faces" })).toBeVisible();
@@ -22,7 +23,7 @@ test("the top bar's search opens Search; typing finds faces and builds, in their
   const builds = page.getByTestId("search-builds");
   await expect(builds.locator('[data-testid^="build-preview-"]')).toHaveCount(2);
   const hrefs = await builds.locator('[data-testid^="build-preview-"] a:first-of-type').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(hrefs.sort()).toEqual(["/builds/finisher/finisher-astuteexxy-ronaldo", "/builds/spark/spark-2008-winger"]);
+  expect(hrefs.sort()).toEqual(["/builds/finisher/finisher-astuteexxy-ronaldo", "/builds/spark/spark-leski-winger"]);
   // The query goes into the address, so the results survive a reload and can be shared.
   await expect(page).toHaveURL(/\?q=Ronaldo$/);
   await page.reload();

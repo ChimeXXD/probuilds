@@ -122,7 +122,7 @@ export interface VisualAge<P = never> {
 
 // Faces (FORMAT §Face recipe).
 
-export type SubjectKind = "footballer" | "athlete" | "musician";
+export type SubjectKind = "footballer" | "athlete" | "musician" | "manager" | "screen";
 
 export interface Screenshot {
   file: string;
@@ -158,16 +158,20 @@ export interface TurnSource {
 
 export interface Face<P = never> extends Versioned {
   subject: { name: string; kind: SubjectKind; living: boolean };
-  era: { label: string; note: string | P };
+  /** `note` is null when nothing about the era needs saying (D-143). */
+  era: { label: string; note: string | null | P };
   title: string;
   target: { look: "matchday" };
-  timeMinutes: number | P;
-  preset: { number: number | P };
+  /** How long the recipe took its maker in game; null when nobody timed it (a creator's face, D-143). */
+  timeMinutes: number | null | P;
+  /** The photo preset: its number, and (D-140) a picture of the preset face, since the game shows no number. */
+  preset: { number: number | null | P; picture?: Screenshot };
   parts: PartTab<P>[];
   sculpt: Sculpt<P> | null;
   visualAge: VisualAge<P> | null;
   limits: (string | P)[];
-  pairedBuild: string;
+  /** The build the face leads to (D-79); null for a face with no matching build, such as a non-footballer (D-143). */
+  pairedBuild: string | null;
   screenshots: Screenshot[];
   turn: Turn | null;
   embeds: Embed[];
@@ -177,6 +181,9 @@ export interface Face<P = never> extends Versioned {
    * `faceOfTheWeek` marks the face Home features (Figma 364:2141); the rule for real faces is still open.
    */
   sample?: { place: number; recipe?: SampleRecipe; faceOfTheWeek?: boolean };
+  /** Where the library lists a published face (1 first) and whether Home features it (D-143), as `sample` does for drafts. */
+  place?: number;
+  faceOfTheWeek?: boolean;
 }
 
 /** The face page's sections, in the game's order (D-72, D-73). */

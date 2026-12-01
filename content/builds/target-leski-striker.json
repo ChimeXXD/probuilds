@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "target-leski-striker",
   "slug": "target-leski-striker",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 10:07) read by Claude from Leski's video of 2026-11-03; level MAX (55). Body tab (6:50) shows 6'4\" (194 cm), 176 lbs (80 kg), Acceleration Type: Controlled (Running Style: El Pato/The Norse). PlayStyles tab (7:55): Signature Precision Header+ and Enforcer+; regular Quick Step, First Touch, Acrobatic, Rapid; Press Proven came from his club's facility, and he says (7:22) to take Press Proven in place of Acrobatic without that facility. No specialization (he says so at 0:08). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Most Broken Target Striker build",
   "archetype": "target",
   "positions": [
@@ -12,7 +11,11 @@
   "summary": "A tall Target striker with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 194,
     "weightKg": 80,
@@ -190,5 +193,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -8,24 +8,26 @@ import { loadContent } from "@/lib/content/load";
 import { faceCards, type FaceCardView } from "@/lib/faces";
 
 // The Faces library as the static export renders it (Figma 333:1139 / 345:1310 / 345:1391, no results 372:1853 /
-// 427:9875 / 427:9960), from the real content with drafts on (the preview): Figma's five sample faces with their
-// stand-in pictures (D-107, D-108), then Zidane and Olise, sample faces added for their creators' turns (D-123).
+// 427:9875 / 427:9960), from the real content with drafts on (the preview). Every face is published since D-143, read
+// from a creator's tutorial and credited; the first seven keep the places Figma's library drew them in.
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const cards = faceCards(content.faces, (file) => existsSync(join(process.cwd(), "public", file)));
-const DEMO_NOTE = "Demo: stand-in faces from CodeName Max&#x27;s and JaxStash&#x27;s YouTube tutorials. Each real card shows our own in-game recreation.";
+const DEMO_NOTE = "Demo: stand-in faces from CodeName Max&#x27;s YouTube tutorials. Each real card shows our own in-game recreation.";
+const CREDIT_NOTE = "Recipes are read from creators&#x27; FC 27 tutorials and credited on each face.";
 /** A draft that isn't one of Figma's samples: Chime's own face before it is published. */
-const ownDraft: FaceCardView = { ...(cards[0] as FaceCardView), id: "own", href: "/faces/own", sample: false, picture: null };
+const ownDraft: FaceCardView = { ...(cards[0] as FaceCardView), id: "own", href: "/faces/own", draft: true, sample: false, picture: null };
 const render = (list: FaceCardView[]) => renderToStaticMarkup(createElement(FacesView, { cards: list }));
 const html = render(cards);
 const empty = render([]);
 
 describe("FacesView", () => {
-  it("has the header from the design, with Figma's demo note while sample faces are listed (D-108)", () => {
+  it("has the header from the design; the credit note, or Figma's demo note while sample faces are listed (D-108, D-143)", () => {
     expect(html).toMatch(/<h1[^>]*>Faces<\/h1>/);
     expect(html).toContain("Lookalike and era faces, each a step-by-step recipe with a build to match.");
-    expect(html).toContain(`>${DEMO_NOTE}<`);
-    // Our own faces only: no stand-ins, so no note.
-    expect(render([ownDraft])).not.toContain("Demo:");
+    expect(html).toContain(`>${CREDIT_NOTE}<`);
+    expect(html).not.toContain("Demo:");
+    expect(render([{ ...(cards[0] as FaceCardView), sample: true }])).toContain(`>${DEMO_NOTE}<`);
+    expect(empty).not.toContain(CREDIT_NOTE);
   });
 
   it("has the search field, labelled, with the design's placeholder", () => {
@@ -37,16 +39,18 @@ describe("FacesView", () => {
     expect(html).not.toContain('aria-label="Clear search"');
   });
 
-  it("has the four kind chips with counts, All pressed (D-68)", () => {
+  it("has the six kind chips with counts, All pressed (D-68, D-141)", () => {
     const chip = (n: number, label: string, count: number, pressed: boolean) =>
       new RegExp(`<button[^>]*data-testid="filter-chip-${n}"[^>]*aria-pressed="${pressed}"[^>]*>.*?${label}.*?>${count}<`);
-    expect(html).toMatch(chip(1, "All", 7, true));
-    expect(html).toMatch(chip(2, "Footballers", 5, false));
-    expect(html).toMatch(chip(3, "Athletes", 1, false));
+    expect(html).toMatch(chip(1, "All", 85, true));
+    expect(html).toMatch(chip(2, "Footballers", 76, false));
+    expect(html).toMatch(chip(3, "Athletes", 2, false));
     expect(html).toMatch(chip(4, "Musicians", 1, false));
+    expect(html).toMatch(chip(5, "Managers", 3, false));
+    expect(html).toMatch(chip(6, "Film &amp; TV", 3, false));
   });
 
-  it("shows the seven sample faces in their order: kind, plain title, page, picture, no Draft tag", () => {
+  it("shows the first seven faces in their order: kind, plain title, page, picture, no Draft tag", () => {
     const drawn = [
       ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
       ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
@@ -59,13 +63,13 @@ describe("FacesView", () => {
     drawn.forEach(([slug, kind, title], i) => {
       const card = html.match(new RegExp(`<a[^>]*data-testid="face-card-${i + 1}"[^>]*>.*?</a>`))?.[0] ?? "";
       expect(card).toContain(`href="/faces/${slug}"`);
-      // Chime's own captures for the two faces Chime turned (D-131), Figma's stand-ins for the rest.
-      const src = slug === "cristiano-ronaldo-2008" || slug === "michael-jackson" ? `/faces/${slug}-1.webp` : `/sample/faces/${slug}.webp`;
+      // Chime's own captures for the two faces Chime turned (D-131), CodeName Max's front frame for the rest (D-143).
+      const src = `/faces/${slug}-1.webp`;
       expect(card).toMatch(new RegExp(`<img[^>]*src="${src}"`));
       expect(card).toContain(`>${kind}<`);
       expect(card).toContain(`>${title}<`);
     });
-    // The demo note marks the samples; Figma draws no Draft tag on them (D-113, amending D-104 (2)).
+    // All published (D-143), so no Draft tag.
     expect(html).not.toContain(">Draft<");
     expect(html).not.toContain("In-game screenshot");
   });
@@ -86,15 +90,16 @@ describe("FacesView", () => {
     expect(withPicture).not.toContain("In-game screenshot");
   });
 
-  it("ends the grid with the last face: no Missing a face tile, the request panel is the way to ask (D-130)", () => {
+  it("ends the grid with the last face: no Missing a face tile (D-130)", () => {
     expect(html).not.toContain("missing-face-tile");
     expect(html).not.toContain("Missing a face?");
   });
 
-  it("has the Who should we make next panel with Request a face (D-97 (5))", () => {
-    expect(html).toContain("Who should we make next?");
-    expect(html).toContain("Ask for a face, or vote for one someone already asked for");
-    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="request-face-link"|<a[^>]*data-testid="request-face-link"[^>]*href="\/submit\/request"/);
+  it("asks for a face only through the Request a face button on the chips' row, with no panel (D-142)", () => {
+    expect(html).not.toContain("Who should we make next?");
+    expect(html).not.toContain("Ask for a face, or vote for one someone already asked for");
+    expect(html).not.toContain("request-face-link");
+    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="request-face-top"|<a[^>]*data-testid="request-face-top"[^>]*href="\/submit\/request"/);
     expect(html).toContain("Request a face");
   });
 

@@ -25,21 +25,21 @@ test("archetype: See Finisher builds opens the Finisher page, and the breadcrumb
 test("archetype: Finisher shows Figma's three sample cards in its order, marked once as samples (288:1031)", async ({ page }) => {
   await page.goto("/builds/finisher");
   await expect(page.getByText("Sample values: not real builds yet", { exact: true })).toBeVisible();
-  // The Meta pick first, then the Recommended builds (Tall Finisher, Leski's and WhiteGamer7's, D-135), then the rest:
-  // Figma's three keep their order among them.
+  // The Meta pick first, then the Recommended builds (Leski's and WhiteGamer7's, two at most since D-139), then the rest,
+  // where Quick Finisher comes before Tall Finisher in content order.
   const ids = await page.locator("[data-testid^=build-card-]").evaluateAll((els) => els.map((el) => el.getAttribute("data-testid")!.slice(11)));
   expect(ids[0]).toBe("meta-finisher");
-  expect(ids.indexOf("tall-finisher")).toBeLessThan(ids.indexOf("quick-finisher"));
+  expect(ids.indexOf("quick-finisher")).toBeLessThan(ids.indexOf("tall-finisher"));
   const tall = page.getByTestId("build-card-tall-finisher");
   await expect(tall.locator("a").first()).toHaveAttribute("href", "/builds/finisher/tall-finisher");
-  await expect(tall.getByText("Recommended", { exact: true })).toBeVisible();
+  await expect(tall.getByText("Recommended", { exact: true })).toHaveCount(0);
   await expect(tall.getByText("Level 55 · 193 cm · 88 kg")).toBeVisible();
   await expect(tall.getByText("Precision Header")).toBeVisible();
   const quick = page.getByTestId("build-card-quick-finisher");
   await expect(quick.getByText("Level 55 · 173 cm · 72 kg")).toBeVisible();
   await expect(quick.getByText("Rapid")).toBeVisible();
   // The sample cards carry no Draft tag or credit; the note marks them (D-113). Every card has its version tag (rule 4,
-  // audit #22). Leski's draft has all three.
+  // audit #22). Leski's build is published since D-143: its version tag, no Draft tag.
   for (const id of ["meta", "tall", "quick"]) {
     const sample = page.getByTestId(`build-card-${id}-finisher`);
     await expect(sample.getByText("Draft", { exact: true })).toHaveCount(0);
@@ -47,7 +47,7 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
     await expect(sample.getByText(/Made by/)).toHaveCount(0);
   }
   const leski = page.getByTestId("build-card-finisher-leski");
-  await expect(leski.getByText("Draft", { exact: true })).toBeVisible();
+  await expect(leski.getByText("Draft", { exact: true })).toHaveCount(0);
   await expect(leski.getByText("FC 27 · Season 2 · Not yet checked in game")).toBeVisible();
   // On Figma's 393 px phone: one column, 12 px apart, as drawn (at 360 the body line may wrap, as it should).
   await page.setViewportSize({ width: 393, height: 852 });
@@ -55,12 +55,11 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   const tallBox = await tall.boundingBox();
   const second = await page.locator("[data-testid^=build-card-]").nth(1).boundingBox();
   expect(meta && second && Math.round(second.y - (meta.y + meta.height))).toBe(12);
-  // Alone in its row, each card is as tall as its own header: Recommended (26 px with its border) 2 px taller than the
-  // Meta pick tag (24 px), no tag 12 px shorter, as 288:1096, 288:1136 and 288:1174 draw them (266, 268, 254). Leski's
-  // card has a footer, so every card keeps a footer row (14 px more each than Figma's three alone).
+  // Alone in its row, each card is as tall as its own header: no tag is 12 px shorter than the Meta pick tag (24 px), as
+  // 288:1174 draws it. Tall Finisher has no tag since D-139. Leski's card has a footer, so every card keeps a footer row.
   const quickBox = await quick.boundingBox();
   const heights = [meta, tallBox, quickBox].map((b) => Math.round(b?.height ?? 0));
-  expect(heights.map((h) => h - (heights[0] ?? 0))).toEqual([0, 2, -12]);
+  expect(heights.map((h) => h - (heights[0] ?? 0))).toEqual([0, -12, -12]);
 });
 
 test("archetype on desktop: three cards a row, each row one height, headers and all (D-62 (3))", async ({ page }) => {

@@ -31,7 +31,7 @@ for (const width of [320, 360, 390, 430]) {
 }
 
 test("no tap flash anywhere, and a tap is a click at once", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/changelog"); // an app page: home is the landing (D-144)
   const [flash, touch] = await page.evaluate(() => [
     getComputedStyle(document.querySelector("footer a")!).getPropertyValue("-webkit-tap-highlight-color"),
     getComputedStyle(document.querySelector("footer a")!).touchAction,

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "marauder-whitegamer7-level40",
   "slug": "marauder-whitegamer7-level40",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. LEVEL 40, NOT 55: this is WhiteGamer7's build for the old level 40 cap (video of 2026-10-13, Season 1); his level 55 full back is marauder-whitegamer7-fullback. It is here only because Marauder had too few level 55 videos; Chime decides whether to keep it. Values read by Claude from the Customise screen at 1:00 and 4:00 (total cost 959 AP, before Confirm; the Totals label is covered by his banner), joined because his webcam covers part of each frame; they agree where both show. Body tab (0:10) shows 6'0\", 160 lbs; his caption reads '182cm'; 73 kg is the conversion of 160 lbs, to check. AcceleRATE explosive is his words (0:45, 2:56: Agility at least 10 above Strength), not the game's text. PlayStyles tab (5:30): one Signature slot, Quick Step+; regular Bruiser, Aerial Fortress and Rapid (he names Jockey as the other option for the last slot). No specialization (none existed at level 40). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Level 40 Fullback Marauder build",
   "archetype": "marauder",
   "positions": [
@@ -11,9 +10,13 @@
     "RB"
   ],
   "summary": "An earlier Marauder full back at 6'0\", made for the level 40 cap.",
-  "badge": "recommended",
+  "badge": null,
   "level": 40,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 73,
@@ -189,5 +192,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

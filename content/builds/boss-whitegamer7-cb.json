@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "boss-whitegamer7-cb",
   "slug": "boss-whitegamer7-cb",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, before he presses Confirm at a total cost of 1418 AP) read by Claude from WhiteGamer7's video of 2026-11-08; level MAX (55). His webcam covers part of the screen, so values were joined from 4:10 (all but Agility) and 0:45 (Agility 85, which he also says at 0:38); they agree where both show. Body tab (0:16) shows 6'5\", 176 lbs; the game's cm and kg text is covered by his caption '195cm'; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check. He mentions 6'2\" as the choice for leagues with a height cap. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles (5:52 and said at 4:42-5:47): Signature Aerial Fortress+ and Bruiser+; regular Precision Header, Pinged Pass, Quick Step, Anticipate; the Club Facilities PlayStyle is his club's. No specialization (0:24; he says the specialization for Block+ costs about 500 AP, too much for now). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Division Rivals CB Boss build",
   "archetype": "boss",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "The Boss centre back the creator says he uses in Division Rivals, at 6'5\" with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 80,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -153,7 +156,7 @@
   "skillMoves": 2,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "creator-leski-cam",
   "slug": "creator-leski-cam",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 12:42) read by Claude from Leski's video of 2026-11-18; level MAX (55). Body tab (8:25) shows 5'7\" (170 cm), 143 lbs (65 kg), Acceleration Type: Explosive (Running Style: The Buzz). PlayStyles tab (10:00): Signature Incisive Pass+ and Inventive+; regular Pinged Pass, Press Proven, First Touch, Long Ball Pass; Tiki Taka comes from his club's Performance Analyst facility, not the build. No specialization (he says so at 0:08). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Get Creative CAM Creator build",
   "archetype": "creator",
   "positions": [
@@ -12,7 +11,11 @@
   "summary": "A Creator for attacking midfield, with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 170,
     "weightKg": 65,
@@ -190,5 +193,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

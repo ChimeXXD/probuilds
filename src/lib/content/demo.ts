@@ -125,6 +125,9 @@ export function demoFace(face: Face<typeof PLACEHOLDER>): Face {
     if (Array.isArray(v)) return v.map((x, i) => fill(x, `${path}.${i}`));
     if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, `${path}.${k}`)]));
     if (v !== PLACEHOLDER) return v;
+    // An unknown preset stays unknown: a made-up number would send a player to the wrong head. The face page says
+    // "Not recorded yet" instead (face-page.ts).
+    if (path === ".preset.number") return v;
     const key = `${face.id}:${path}`;
     const field = path.slice(path.lastIndexOf(".") + 1);
     if (field === "percent") return pick(key, 35, 65);

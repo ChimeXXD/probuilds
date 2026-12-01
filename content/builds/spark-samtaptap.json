@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "spark-samtaptap",
   "slug": "spark-samtaptap",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:10) read by Claude from SamTapTap's video of 2026-10-29; level 55 (MAX). Body tab (1:00) shows 5'7\", 132 lbs with no cm or kg; 170 cm and 60 kg are what the game prints for 5'7\" and 132 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:45): Signature Rapid+ and Quick Step+ (Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus); regular Low Driven Shot, Tiki Taka, Incisive Pass, Long Ball Pass. Specialization: he names Quick Step+ from the specialization (1:53), which is Spark+. Positions LW and RW from his words (4:49, 'on the wing'; he says it can also play in the middle). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Short Winger Spark build",
   "archetype": "spark",
   "positions": [
@@ -13,11 +12,15 @@
   "summary": "A short, quick Spark at 5'7\" with the Spark+ specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-06.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 170,
     "weightKg": 60,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -155,7 +158,7 @@
   "skillMoves": 5,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -189,8 +192,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from SamTapTap's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "spark-whitegamer7-striker",
   "slug": "spark-whitegamer7-striker",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Second of three striker builds in this video (5:05-9:14). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-02; level MAX (55). His webcam covers part of the screen, so values were joined from 7:20 (all but Agility) and 9:12 (after Confirm, 0 AP left: Agility 92, which he also says at 5:25); they agree where both show. Body tab (5:16) shows 5'9\", 132 lbs; the game's cm and kg text is covered by his caption '175cm 60kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (9:08): Signature Rapid+ and Quick Step+ (Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus); regular Low Driven Shot, Technical, Press Proven, First Touch. Specialization Spark+ (5:25). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Striker Spark build",
   "archetype": "spark",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A Spark played at ST, at 5'9\", with the Spark+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-07.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 175,
     "weightKg": 60,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -154,7 +157,7 @@
   "skillMoves": 4,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -188,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

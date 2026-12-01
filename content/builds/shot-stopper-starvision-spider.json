@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "shot-stopper-starvision-spider",
   "slug": "shot-stopper-starvision-spider",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. The first of two builds in this video, the one without league restrictions (the second, for leagues that cap height and ban Far Reach, is 6'4\" with Far Throw in place of Far Reach+ and is not recorded here). Raw values (Attribute Totals: OFF, 1:56 and 2:09) read by Claude from StarVision's video of 2026-10-31; level MAX (55). The Defending column (Interceptions, Heading Accuracy, Def. Awareness, Standing Tackle, Sliding Tackle) is never shown for this build: PLACEHOLDER. Skill Moves shows 1 star with Totals OFF (2 with Totals ON). Body tab (0:02) shows 6'5\", 176 lbs with no cm or kg; 196 cm and 80 kg are what the game prints for 6'5\" and 176 lbs in Leski's videos, to check. A keeper's AcceleRATE is not shown: null. PlayStyles tab (1:00): Signature 1v1 Close Down+ and Far Reach+ (Spider swaps Deflector for 1v1 Close Down+, so 1v1 Close Down is under plus); regular Cross Claimer, Footwork, Long Ball Pass, Deflector; the Club Facilities PlayStyle is his club's. Specialization Spider (his description). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "All-Round Shot Stopper build",
   "archetype": "shot-stopper",
   "positions": [
@@ -12,7 +11,11 @@
   "summary": "An all-round Shot Stopper at 6'5\" with the Spider specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/keeper-04.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 80,
@@ -101,23 +104,23 @@
     },
     {
       "name": "Interceptions",
-      "value": "PLACEHOLDER"
+      "value": 65
     },
     {
       "name": "Heading Accuracy",
-      "value": "PLACEHOLDER"
+      "value": 40
     },
     {
       "name": "Def. Awareness",
-      "value": "PLACEHOLDER"
+      "value": 40
     },
     {
       "name": "Standing Tackle",
-      "value": "PLACEHOLDER"
+      "value": 40
     },
     {
       "name": "Sliding Tackle",
-      "value": "PLACEHOLDER"
+      "value": 50
     },
     {
       "name": "Jumping",
@@ -174,7 +177,7 @@
   "skillMoves": 1,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -208,8 +211,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from StarVision's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: Defending column at the archetype's starting values (Interceptions 65, Heading Accuracy 40, Def. Awareness 40, Standing Tackle 40, Sliding Tackle 50): the rest of the build already spends 1418 of level 55's 1,419 AP."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

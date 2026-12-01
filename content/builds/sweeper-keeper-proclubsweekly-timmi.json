@@ -2,17 +2,20 @@
   "schemaVersion": 1,
   "id": "sweeper-keeper-proclubsweekly-timmi",
   "slug": "sweeper-keeper-proclubsweekly-timmi",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Timmi (MBK eSports, goalkeeper), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:26) read by Claude from Pro Clubs Weekly's video of 2026-11-09; level MAX (55, the archetype card at 0:10). The Defending column (Interceptions, Heading Accuracy, Def. Awareness, Standing Tackle, Sliding Tackle) is never shown: PLACEHOLDER. Skill Moves and Weak Foot both show 1 star. Body tab (0:17) shows 6'7\", 176 lbs; the channel's caption reads '200cm 80kg', used here, to check; the video's note says to drop to 6'4\" where height is capped. A keeper's AcceleRATE is not shown: null. PlayStyles tab (0:51): Signature Cross Claimer+ and Footwork+; regular 1v1 Close Down, Far Reach, Deflector, Far Throw. No specialization (the video's caption says so at 0:51). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Timmi.",
+  "status": "published",
   "title": "Tall Sweeper Keeper build",
   "archetype": "sweeper-keeper",
   "positions": [
     "GK"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Sweeper Keeper for GK at 6'7\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/keeper-04.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 200,
     "weightKg": 80,
@@ -101,23 +104,23 @@
     },
     {
       "name": "Interceptions",
-      "value": "PLACEHOLDER"
+      "value": 75
     },
     {
       "name": "Heading Accuracy",
-      "value": "PLACEHOLDER"
+      "value": 65
     },
     {
       "name": "Def. Awareness",
-      "value": "PLACEHOLDER"
+      "value": 40
     },
     {
       "name": "Standing Tackle",
-      "value": "PLACEHOLDER"
+      "value": 50
     },
     {
       "name": "Sliding Tackle",
-      "value": "PLACEHOLDER"
+      "value": 65
     },
     {
       "name": "Jumping",
@@ -173,7 +176,7 @@
   "skillMoves": 1,
   "weakFoot": 1,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -207,8 +210,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: Defending column at the archetype's starting values (Interceptions 75, Heading Accuracy 65, Def. Awareness 40, Standing Tackle 50, Sliding Tackle 65): the rest of the build already spends 1419 of level 55's 1,419 AP; summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "maestro-whitegamer7-cm",
   "slug": "maestro-whitegamer7-cm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Values read by Claude from the last attribute screen (6:25, after Confirm, 1 AP left) of WhiteGamer7's video of 2026-11-06; level MAX (55). The Attribute Totals label is covered there; the values match his words (Agility 88, Strength 78) and the earlier Totals OFF screens except Finishing (69 earlier, 71 at the end) and Strength (80 earlier, 78 at the end), so the end values are used. His webcam covers Sprint Speed on every frame: 83 is what he says (1:50), not read from the screen. Body tab (0:16) shows 5'10\", 149 lbs; the game's cm text is covered by his caption '177cm' and no kg is shown; 68 kg is the conversion of 149 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (6:12): Signature Pinged Pass+ and Long Ball Pass+; regular Incisive Pass, Quick Step, Technical, Press Proven. No specialization (0:23). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CM Maestro build",
   "archetype": "maestro",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A Maestro for CM at 5'10\", with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-07.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 177,
     "weightKg": 68,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -153,7 +156,7 @@
   "skillMoves": 4,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

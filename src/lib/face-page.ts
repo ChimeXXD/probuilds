@@ -12,6 +12,8 @@ export interface RecipeValue {
   value: string | null;
   /** Where the knob sits, 0 to 100, on a control with no number (Skin Tone, Visual Age); else null. */
   position: number | null;
+  /** The track the knob sits on: "skin" draws the game's light-to-dark Skin Tone gradient (Chime, 30 Nov). */
+  track?: "skin";
 }
 
 export interface RecipeScreen {
@@ -24,6 +26,8 @@ export interface RecipeScreen {
   hint: string;
   /** The "Next: …" line under the card (without "Next: "). */
   next: string | null;
+  /** The preset face to pick (D-140): the game's preset grid has no numbers, so the step shows the face. */
+  picture?: { src: string; alt: string };
 }
 
 export interface Recipe {
@@ -53,20 +57,30 @@ const knob = (label: string, position: unknown): RecipeValue =>
   typeof position === "number" && Number.isFinite(position) ? { label, value: null, position } : { label, value: PLACEHOLDER, position: null };
 
 function partValue(label: string, v: PartValue): RecipeValue {
-  if (v.kind === "position") return knob(label, v.percent);
+  if (v.kind === "position") {
+    const value = knob(label, v.percent);
+    return label === "Skin Tone" && value.position !== null ? { ...value, track: "skin" } : value;
+  }
   return { label, value: v.kind === "item" ? String(v.number) : v.name, position: null };
 }
 const sliderValue = (s: SliderValue): RecipeValue => ({ label: `${s.low} ← → ${s.high}`, value: String(s.value), position: null });
 
 /** A recorded face's screens, in the game's order of work (FORMAT §Face recipe). */
+export const PRESET_UNKNOWN = "Not recorded yet";
+export const PRESET_PICTURED = "This face";
+const PRESET_PICTURE_HINT = "Find this face among the photo presets and pick it. The presets have no numbers in the game.";
+
 function recordedScreens(face: LoadedFace): Omit<RecipeScreen, "step" | "next">[] {
   const screens: Omit<RecipeScreen, "step" | "next">[] = [
     {
       section: "Preset",
       where: "Head › Presets",
       title: "Pick the preset",
-      values: [{ label: "Preset", value: String(face.preset.number), position: null }],
-      hint: PRESET_HINT,
+      // A preset not found yet (a creator's video that shows the base face only as a picture) says so instead of
+      // "PLACEHOLDER".
+      values: [{ label: "Preset", value: typeof face.preset.number === "number" ? String(face.preset.number) : face.preset.picture ? PRESET_PICTURED : PRESET_UNKNOWN, position: null }],
+      hint: face.preset.picture ? PRESET_PICTURE_HINT : PRESET_HINT,
+      ...(face.preset.picture ? { picture: { src: `/${face.preset.picture.file}`, alt: face.preset.picture.alt } } : {}),
     },
   ];
   for (const part of face.parts) {

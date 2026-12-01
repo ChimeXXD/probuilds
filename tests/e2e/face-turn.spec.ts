@@ -1,13 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 
-// Creators' turn frames (D-123): five sample faces turn by drag with frames cut from a creator's FC 27 tutorial, and
-// the credit line names and links that video, "360° turn from <channel>'s video" (rule 5). Preview only: the frames
-// live under sample/, which a build without drafts deletes.
-test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
+// Creators' turn frames (D-123): faces turn by drag with frames cut from a creator's FC 27 tutorial, and the credit
+// line names and links that video, "360° turn from <channel>'s video" (rule 5). On both builds since the faces were
+// published (D-143, D-144): the frames live in each face's own faces/<slug>/turn/ folder.
 
 const TURNS = [
   ["neymar-jr-mohawk", "CodeName Max", "UOrV95yMy50"],
-  ["lebron-james", "JaxStash", "aJez-2ttA3I"],
+  ["lebron-james", "CodeName Max", "eV2G-DOTAQI"],
   ["lamine-yamal", "CodeName Max", "IYBrT2yBauQ"],
   ["zinedine-zidane", "CodeName Max", "LlCyI-Fqpr0"],
   ["michael-olise", "CodeName Max", "s1KBQuNvRJc"],
@@ -30,10 +29,12 @@ for (const [slug, channel, videoId] of TURNS) {
   test(`${slug}: a drag turns the head through its frames, and the turn credits ${channel}'s video`, async ({ page }) => {
     await page.goto(`/faces/${slug}`);
     const img = page.getByTestId("face-picture-hero").locator("img");
-    await expect(img).toHaveAttribute("src", `/sample/faces/${slug}.webp`);
+    await expect(img).toHaveAttribute("src", `/faces/${slug}-1.webp`);
     await drag(page, 80);
-    // 8 px a frame: 80 px to the right is 10 frames on from the front (frame 01), so frame 11.
-    await expect(img).toHaveAttribute("src", `/sample/faces/${slug}/turn/11.webp`);
+    // 8 px a frame: 80 px to the right is 10 frames on from the front (frame 01), so frame 11. LeBron's turn has 60
+    // frames since 1 Dec (4.8 px a frame), so the same drag settles on frame 18, as on Chime's own turns.
+    const frame = slug === "lebron-james" ? "18" : "11";
+    await expect(img).toHaveAttribute("src", `/faces/${slug}/turn/${frame}.webp`);
     // Frames are cut to the picture's framing and shape, 520 × 640 (D-126).
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(520);
     const credit = page.getByTestId("credit-line").getByRole("link", { name: `360° turn from ${channel}'s video` });
@@ -42,12 +43,13 @@ for (const [slug, channel, videoId] of TURNS) {
   });
 }
 
-test("LeBron: the tutorial stays CodeName Max's while the turn is JaxStash's, each credited for what it is", async ({ page }) => {
+test("LeBron: the tutorial and the turn are both CodeName Max's, each credited", async ({ page }) => {
   await page.goto("/faces/lebron-james");
   const credit = page.getByTestId("credit-line");
   await expect(credit.getByRole("link", { name: "Tutorial by CodeName Max" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=eV2G-DOTAQI");
-  await expect(credit.getByRole("link", { name: "360° turn from JaxStash's video" })).toBeVisible();
-  await expect(credit).toHaveText(/^Tutorial by CodeName Max\s*360° turn from JaxStash.s video$/);
+  await expect(credit.getByRole("link", { name: "360° turn from CodeName Max's video" })).toBeVisible();
+  // Published with its maker credited (D-143): CodeName Max made it in game.
+  await expect(credit).toHaveText(/^Made by CodeName Max in game\s*·\s*Tutorial by CodeName Max\s*360° turn from CodeName Max.s video$/);
 });
 
 // Chime's own turns (D-131, D-132): 60 frames, a full turn still a 288 px drag (4.8 px a frame), and no video to credit.
@@ -85,8 +87,9 @@ test("Donald Trump's frames are kept but his face is not on the site (D-123)", a
   const res = await page.goto("/faces/donald-trump");
   expect(res?.status()).toBe(404);
   // Kept out of public/ (D-124): not even a direct link serves them.
-  const frame = await page.request.get("/sample/faces/donald-trump/turn/01.webp");
-  expect(frame.status()).toBe(404);
+  for (const path of ["/sample/faces/donald-trump/turn/01.webp", "/faces/donald-trump/turn/01.webp"]) {
+    expect((await page.request.get(path)).status()).toBe(404);
+  }
 });
 
 test.describe("computer", () => {

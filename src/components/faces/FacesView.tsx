@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFlip } from "@/components/ui/useFlip";
 import { useSmoothTab } from "@/components/ui/useSmoothTab";
 import { Icon } from "@/components/shell/Icon";
@@ -16,46 +16,35 @@ import {
   REQUEST_FACE_HREF,
   visibleFaces,
 } from "@/lib/faces";
-import { CollectibleCard, FACE_LOOKS, type FaceLook, PosterCard, SpotlightCard } from "./FaceLooks";
+import { DraftTag } from "@/components/ui/DraftTag";
+import { STATE_TRANSITION } from "@/components/ui/interaction";
 import { FaceSearch } from "./FaceSearch";
-import { PromptPanel } from "@/components/ui/PromptPanel";
 
-// Figma "Faces library" (phone 333:1139, tablet 345:1310, desktop 345:1391; D-70 option A, the poster grid): the
-// header, search and kind chips (D-68), the faces two / three / four across (four on desktop, was six: Chime, 29 Nov,
-// D-135), drawn in one of three looks while Chime picks (FaceLooks.tsx, ?look=a|b|c), then "Who should we make next?" (D-97 (5)),
-// the one way to ask for a face (the dashed "Missing a face?" tile that ended the grid is gone, D-130). Phone stacks search over chips (the chips scroll sideways to
-// the screen's edge); tablet and desktop put the chips left and the search right on one row. Nothing matching shows
-// the no-results card instead of the grid and panel (372:1853 / 427:9875 / 427:9960). While Figma's sample faces are
-// listed (drafts, preview only), its demo note says their pictures are stand-ins (D-107, D-108); it marks them in place
-// of the Draft tag (D-113). It is page-level, so it stays when a search leaves nothing (as 427:9875 and 427:9960 draw it).
-// Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on tablet and desktop.
+// The Faces library after Magnific's character picker (Mobbin, Chime's pick, 30 Nov: "C15"). The search runs the
+// width of the library at the top; under it the title, then the kind tabs on the left and "Request a face" on the
+// right; then square portraits with the name under each, five across on desktop. The "Who should we make next?" panel
+// that sat beside the grid (under it on tablet and phone) is gone: with many faces it looked out of place, and the
+// "Request a face" button on the chips' row is the one way in (Chime, 1 Dec; D-142). No 360° mark on the cards: it
+// shows only on a face's page, where the picture turns (Chime, 30 Nov). The landing's ground sits behind the page
+// (PageGround in page.preview.tsx). Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on tablet
+// and desktop. Nothing matching shows the no-results card instead of the grid.
 const DEMO_NOTE =
-  "Demo: stand-in faces from CodeName Max's and JaxStash's YouTube tutorials. Each real card shows our own in-game recreation.";
+  "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
+// Published faces read from creators' tutorials (D-143): the page says where the recipes come from; each face credits
+// and links its creator.
+const CREDIT_NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 
-export function FacesView({ cards }: { cards: FaceCardView[] }) {
+/** `requests`: Request a face is on (REQUESTS_ON, D-144); off, the page has no Request button. */
+export function FacesView({ cards, requests = true }: { cards: FaceCardView[]; requests?: boolean }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
   const [query, setQuery] = useState("");
-  const [look, setLook] = useState<FaceLook>("a");
-  // The look in the address, so each can be shared (?look=b); a static page reads it once in the browser.
-  useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("look");
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (asked === "a" || asked === "b" || asked === "c") setLook(asked);
-  }, []);
-  const choose = (next: FaceLook) => {
-    setLook(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set("look", next);
-    window.history.replaceState(null, "", url);
-  };
   const counts = filterCounts(cards, query);
   const shown = visibleFaces(cards, filter, query);
   // 1-based place in the full list, so a test ID names the same face under every filter.
   const place = new Map(cards.map((c, i) => [c.id, i + 1]));
   const { grid, leave, before: leaving } = useSmoothTab<HTMLUListElement>(filter);
-  // Typing a search moves the results instead of snapping them (D-121 (2), Chime's ask for search though it is
-  // keyboard input): cards that stay glide to their new places, the ones that drop out fade where they were, new ones
-  // fade in, and the request panel under the grid glides with them (useFlip). Short and quiet: --dur-base at most.
+  // Typing a search moves the results instead of snapping them (D-121 (2)): cards that stay glide to their new places,
+  // the ones that drop out fade where they were, new ones fade in (useFlip). Short and quiet: --dur-base at most.
   const { list: flipList, layer: flipLayer, before: flipBefore } = useFlip<HTMLDivElement>();
   const search = (q: string) => {
     flipBefore();
@@ -73,24 +62,24 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
 
   return (
     <main className="relative flex flex-col gap-5 px-5 pt-4 pb-8 tablet:gap-6 tablet:px-10 tablet:pt-6 tablet:pb-16 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0">
+      <FaceSearch value={query} onChange={search} width="w-full" />
       <header className="flex flex-col gap-2">
         <h1 className="type-h1 text-text-primary">Faces</h1>
         <p className="type-body text-text-secondary tablet:max-w-[600px]">
           Lookalike and era faces, each a step-by-step recipe with a build to match.
         </p>
-        {cards.some((c) => c.sample) && <p className="type-caption text-text-muted tablet:max-w-[600px]">{DEMO_NOTE}</p>}
+        {cards.length > 0 && (
+          <p className="type-caption text-text-muted tablet:max-w-[600px]">{cards.some((c) => c.sample) ? DEMO_NOTE : CREDIT_NOTE}</p>
+        )}
       </header>
-      <div className="flex flex-col gap-5 tablet:flex-row-reverse tablet:items-center tablet:gap-6">
-        <FaceSearch value={query} onChange={search} />
+      <div className="flex items-center gap-4">
         {/* A sideways-scrolling row also clips up and down: 4 px of padding (cancelled by -4 px margin) keeps each
-            chip's 44 px tap area and its focus ring (2 px outline, 2 px offset); 6 px of scroll padding keeps the ring
-            in view when focus scrolls a chip to the row's edge (4 px for the ring, 2 for rounding: chips are fractional
-            widths, the scroll lands on whole pixels). On phone it runs to the screen's edges, as Figma's
-            chips run off the frame. */}
-        <div className="rail -mx-5 -my-1 flex scroll-px-1.5 overflow-x-auto px-5 py-1 tablet:-mx-1 tablet:min-w-0 tablet:flex-1 tablet:px-1">
+            chip's 44 px tap area and its focus ring; 6 px of scroll padding keeps the ring in view when focus scrolls a
+            chip to the row's edge. On phone it runs to the screen's left edge. */}
+        <div className="rail -my-1 -ml-5 flex min-w-0 flex-1 scroll-px-1.5 overflow-x-auto py-1 pl-5 tablet:-ml-1 tablet:pl-1">
           <PillRow
             selected={FACE_FILTERS.findIndex((f) => f.value === filter)}
-            className="flex w-max shrink-0 gap-2"
+            className="flex w-max shrink-0 gap-2 pr-1"
             chips={(pill) =>
               FACE_FILTERS.map((f, i) => (
                 <FilterChip
@@ -109,35 +98,35 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
             ))}
           />
         </div>
+        {/* Magnific's "New character": the one filled button in the row, and the page's only way to ask for a face
+            (D-142). Its icon alone on a phone, where the chips need the room; its label still names it. */}
+        {requests && (
+          <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
+            <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
+              <span className="max-tablet:sr-only">Request a face</span>
+            </ButtonLabel>
+          </Link>
+        )}
       </div>
       {shown.length > 0 ? (
-        <div ref={flipList} className="flex flex-col gap-4 tablet:gap-6">
+        <div ref={flipList}>
           {/* The old grid fades out in the layer over the new one (Smooth tab, useSmoothTab). */}
           <div className="relative">
             <div ref={leave} aria-hidden="true" inert className="pointer-events-none absolute inset-x-0 top-0 z-1" />
             <ul
               ref={grid}
               data-testid="face-grid"
-              data-look={look}
-              className="grid grid-cols-2 gap-x-3 gap-y-4 tablet:grid-cols-3 tablet:gap-x-6 tablet:gap-y-8 desktop:grid-cols-4"
+              className="grid grid-cols-2 gap-x-3 gap-y-5 tablet:grid-cols-3 tablet:gap-x-4 tablet:gap-y-6 desktop:grid-cols-5 desktop:gap-x-5"
             >
-              {shown.map((card, i) => {
-                const at = place.get(card.id) ?? 0;
-                const eager = i === 0 ? "first" : i < 2;
-                if (look === "a") return <PosterCard key={card.id} card={card} place={at} eager={eager} />;
-                if (look === "c") return <CollectibleCard key={card.id} card={card} place={at} eager={eager} />;
-                // The spotlight goes to the first face of the whole library, not of a filtered or searched list.
-                const featured = i === 0 && filter === "all" && query.trim() === "";
-                return <SpotlightCard key={card.id} card={card} place={at} eager={eager} featured={featured} />;
-              })}
+              {shown.map((card, i) => (
+                <FaceTile key={card.id} card={card} place={place.get(card.id) ?? 0} eager={i === 0 ? "first" : i < 4} />
+              ))}
             </ul>
           </div>
-          <RequestPanel />
         </div>
       ) : (
-        <NoFaces enter={query !== ""} />
+        <NoFaces enter={query !== ""} requests={requests} />
       )}
-      <LookPicker look={look} onPick={choose} />
       {/* Cards a search drops fade out in this layer (useFlip); outside the grid, so they still fade when a search
           leaves nothing and the grid gives way to the no-results card. */}
       <div ref={flipLayer} aria-hidden="true" inert className="pointer-events-none absolute inset-0 z-1" />
@@ -145,45 +134,54 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
   );
 }
 
-/** Preview only, until Chime picks one (D-135): the three looks, fixed at the foot of the screen above the nav. */
-function LookPicker({ look, onPick }: { look: FaceLook; onPick: (look: FaceLook) => void }) {
+/**
+ * Magnific's tile: a square portrait with soft corners, the name under it and the kind beside it in the muted colour.
+ * The face is framed a little above centre (the pictures are tight head crops, eyes in the upper half). Hover (pointer
+ * only, D-121 (1)): the picture eases 3 % larger in its frame and its hairline brightens; the name turns primary.
+ * Press 0.98. A draft that isn't a sample shows its Draft tag in the corner (D-113).
+ */
+function FaceTile({ card, place, eager }: { card: FaceCardView; place: number; eager: boolean | "first" }) {
   return (
-    <div
-      role="group"
-      aria-label="Faces look, for review"
-      className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] left-1/2 z-20 flex -translate-x-1/2 gap-1 rounded-full border border-border-strong bg-bg-raised p-1 shadow-elevation-3 tablet:bottom-6"
-    >
-      {FACE_LOOKS.map((l) => (
-        <button
-          key={l.look}
-          type="button"
-          aria-pressed={look === l.look}
-          onClick={() => onPick(l.look)}
-          className={`type-caption h-9 rounded-full px-3 whitespace-nowrap ${look === l.look ? "bg-accent-fill text-accent-on-fill" : "text-text-secondary hover:text-text-primary"}`}
+    <li data-flip={card.id}>
+      <Link href={card.href} prefetch={false} data-testid={`face-card-${place}`} className="group flex flex-col gap-2.5 active:scale-[0.98] motion-reduce:active:scale-100">
+        <div
+          data-testid="face-picture"
+          className={`relative aspect-square overflow-hidden rounded-md border border-border-subtle bg-bg-surface group-hover:border-border-strong ${STATE_TRANSITION}`}
         >
-          {l.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Figma "Request a face panel" (427:10078): stacked on phone; text and a 240 px button in one row from tablet up. */
-function RequestPanel() {
-  return (
-    <PromptPanel
-      id="request-face"
-      title="Who should we make next?"
-      line="Ask for a face, or vote for one someone already asked for"
-      href={REQUEST_FACE_HREF}
-      action="Request a face"
-      testId="request-face-link"
-    />
+          {card.picture ? (
+            // eslint-disable-next-line @next/next/no-img-element -- static export; our own sized capture
+            <img
+              src={card.picture.src}
+              alt=""
+              width={360}
+              height={450}
+              loading={eager ? "eager" : "lazy"}
+              fetchPriority={eager === "first" ? "high" : "auto"}
+              decoding="async"
+              className="absolute inset-0 size-full object-cover object-[50%_35%] transition-[scale] duration-(--dur-base) ease-(--ease-out) group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+            />
+          ) : (
+            <span aria-hidden="true" className="type-caption absolute inset-0 flex items-center justify-center text-text-muted">
+              In-game screenshot
+            </span>
+          )}
+          {card.draft && !card.sample && (
+            <span className="absolute top-2 left-2">
+              <DraftTag />
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 items-baseline justify-between gap-2">
+          <h2 className={`type-label min-w-0 truncate text-text-secondary group-hover:text-text-primary ${STATE_TRANSITION}`}>{card.title}</h2>
+          <span className="type-caption shrink-0 text-text-muted">{card.kindLabel}</span>
+        </div>
+      </Link>
+    </li>
   );
 }
 
 /** Figma "Empty" (372:1935): the face icon, "No faces here yet" and Request a face (Medium), centred. */
-function NoFaces({ enter }: { enter: boolean }) {
+function NoFaces({ enter, requests }: { enter: boolean; requests: boolean }) {
   // A search that leaves nothing fades the card in (--dur-base) instead of swapping it in at once.
   const fade = enter ? "animate-[fade-in_var(--dur-base)_var(--ease-out)_both]" : "";
   return (
@@ -194,10 +192,16 @@ function NoFaces({ enter }: { enter: boolean }) {
       <h2 className="type-h3 text-text-primary">No faces here yet</h2>
       {/* Figma sets this line on one line at 393, running 3 px into the card's 24 px padding: -4 px each side allows
           that, and it still wraps, balanced, on narrower phones. */}
-      <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
-      <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
-        <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
-      </Link>
+      {requests ? (
+        <>
+          <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
+          <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
+            <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
+          </Link>
+        </>
+      ) : (
+        <p className="type-body -mx-1 text-balance text-text-secondary">Check the spelling, or try another name</p>
+      )}
     </div>
   );
 }

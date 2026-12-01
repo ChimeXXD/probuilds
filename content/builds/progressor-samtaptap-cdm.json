@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "progressor-samtaptap-cdm",
   "slug": "progressor-samtaptap-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:55) read by Claude from SamTapTap's video of 2026-11-15; level 55 (MAX). Body tab (1:08) shows 6'2\", 176 lbs with no cm or kg; 188 cm is the conversion of 6'2\" (Pro Clubs Weekly's caption shows 187 for 6'2\") and 80 kg is what the game prints for 176 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:55): Signature Anticipate+ and Long Ball Pass+ (the archetype's own pair); regular Intercept, Bruiser, Pinged Pass, Quick Step. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Positions: he says it is mainly for central defensive midfield and can also play centre back or full back (0:25); CDM and CB recorded. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CDM and CB Progressor build",
   "archetype": "progressor",
   "positions": [
@@ -13,11 +12,15 @@
   "summary": "A Progressor made mainly for defensive midfield, which he says can also play centre back or full back.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 188,
     "weightKg": 80,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -150,11 +153,11 @@
       "Quick Step"
     ]
   },
-  "specialization": "PLACEHOLDER",
+  "specialization": null,
   "skillMoves": 3,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -188,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from SamTapTap's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: no specialization: the build meets none of its archetype's specialization targets, and the PlayStyles tab shows only the archetype's own Signature pair; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

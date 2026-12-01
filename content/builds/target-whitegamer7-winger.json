@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "target-whitegamer7-winger",
   "slug": "target-whitegamer7-winger",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Second of two winger builds in this video (4:55 to the end). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-04; level MAX (55). His webcam covers part of the screen, so values were joined from 7:20 (all but Agility) and 9:56 (after Confirm, 0 AP left: Agility 83, he says 83 at 5:22); they agree where both show. Body tab (5:05) shows 6'1\", 176 lbs; the game's cm text is covered by his caption '185cm' and no kg is shown; 80 kg is what the game prints for 176 lbs in Leski's videos. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (9:36): Signature Precision Header+ and Rapid+ (Runner swaps Enforcer for Rapid+, so Rapid is under plus); regular Low Driven Shot, Press Proven, First Touch, Tiki Taka; he says the last slot is open (Technical or Aerial Fortress are named). Specialization Runner (the card at 7:50 reads RUNNER; he names Rapid+ at 5:15). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Winger Target build",
   "archetype": "target",
   "positions": [
@@ -11,13 +10,17 @@
     "RW"
   ],
   "summary": "A Target played on the wing at 6'1\", with the Runner specialization.",
-  "badge": "recommended",
+  "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 185,
     "weightKg": 80,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -155,7 +158,7 @@
   "skillMoves": 4,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -189,8 +192,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

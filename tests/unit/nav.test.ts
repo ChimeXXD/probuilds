@@ -15,8 +15,9 @@ describe("nav", () => {
 
   // Audit #2 (29 Nov): probuilds.club linked to Faces, Builds, Submit and Search, which are built on the preview only.
   it("links only to pages the live site builds, and to every section on the preview", () => {
-    expect(navSections(false).map((s) => s.label)).toEqual(["Home", "Changelog"]);
-    expect(footerLinks(false).map((l) => l.label)).toEqual(["About", "Changelog", "Takedown"]);
+    // Faces, Builds and Submit launched with D-144: the live site links to every section now.
+    expect(navSections(false).map((s) => s.label)).toEqual(["Home", "Faces", "Builds", "Changelog", "Submit"]);
+    expect(footerLinks(false).map((l) => l.label)).toEqual(["About", "Changelog", "Submit", "Takedown"]);
     expect(navSections(true)).toEqual(SECTIONS);
     expect(footerLinks(true)).toEqual(FOOTER_LINKS);
     // Each live link has a page.tsx (built everywhere), not only a page.preview.tsx.

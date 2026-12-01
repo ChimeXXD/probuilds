@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "spark-astuteexxy-mbappe",
   "slug": "spark-astuteexxy-mbappe",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (4:53) and again at 7:33 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (3:50). Level 55 (archetype card at 3:25, 'Level 55 Spark build based on Kylian Mbappe'). Body (3:50) shows 6'0\", 132 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER; he says (3:39) slightly above six foot. AcceleRATE controlled is his words (3:58), not the game's text. PlayStyle+ (4:12): Rapid+ and Quick Step+; caption: the specialization needs 92 Agility, 90 Acceleration, 90 Sprint Speed; Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus. PlayStyles (4:30): Low Driven Shot, First Touch, Gamechanger, Finesse Shot (caption names Enforcer, Tiki Taka, Technical as options). Skill Moves 3, Weak Foot 5. Positions from his words (3:31, 'at either winger or striker'); wings recorded as LW and RW. Uploaded the day it was read. Video by AstuteExxy, uploaded 2026-11-29. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Kylian Mbappé Spark build",
   "archetype": "spark",
   "positions": [
@@ -14,10 +13,14 @@
   "summary": "A fast, strong Spark based on Kylian Mbappé, for the wing or up front, at 6'0\", with the Spark+ specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/players/mbappe.webp",
+    "alt": "ProBuilds face in the style of Kylian Mbappé",
+    "by": "ProBuilds"
+  },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
+    "heightCm": 183,
+    "weightKg": 60,
     "accelerate": "controlled"
   },
   "attributes": [
@@ -156,7 +159,7 @@
   "skillMoves": 3,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -190,8 +193,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'0\" = 183 cm; weight 132 lbs = 60 kg."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

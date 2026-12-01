@@ -9,7 +9,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/validate-content.mjs",
     "build": "next build",
-    "postbuild": "node scripts/strip-samples.mjs",
+    "postbuild": "node scripts/strip-samples.mjs && node scripts/preview-home.mjs",
     "lint": "eslint . && node scripts/check-tokens.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

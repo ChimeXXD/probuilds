@@ -1,0 +1,2937 @@
+{
+  "schemaVersion": 1,
+  "id": "james-rodriguez",
+  "slug": "james-rodriguez",
+  "status": "published",
+  "place": 18,
+  "subject": {
+    "name": "James Rodríguez",
+    "kind": "footballer",
+    "living": true
+  },
+  "era": {
+    "label": "Today",
+    "note": null
+  },
+  "title": "James Rodríguez",
+  "target": {
+    "look": "matchday"
+  },
+  "timeMinutes": null,
+  "preset": {
+    "number": null,
+    "picture": {
+      "file": "faces/james-rodriguez-preset-console.webp",
+      "alt": "The photo preset to start from: a man with short, swept-back blond hair",
+      "by": "Chime"
+    }
+  },
+  "parts": [
+    {
+      "tab": "skin",
+      "steps": [
+        {
+          "control": "skin-tone",
+          "label": "Skin Tone",
+          "value": {
+            "kind": "position",
+            "percent": 29
+          },
+          "tip": null
+        },
+        {
+          "control": "complexion",
+          "label": "Complexion",
+          "value": {
+            "kind": "item",
+            "number": 2
+          },
+          "tip": null
+        },
+        {
+          "control": "skin-surface",
+          "label": "Skin Surface",
+          "value": {
+            "kind": "item",
+            "number": 21
+          },
+          "tip": null
+        },
+        {
+          "control": "freckles",
+          "label": "Freckles",
+          "value": {
+            "kind": "item",
+            "number": 13
+          },
+          "tip": null
+        }
+      ]
+    },
+    {
+      "tab": "hair",
+      "steps": [
+        {
+          "control": "hair-colour",
+          "label": "Hair Colour",
+          "value": {
+            "kind": "named",
+            "name": "Warm Black"
+          },
+          "tip": null
+        },
+        {
+          "control": "hair-style",
+          "label": "Hair Style",
+          "value": {
+            "kind": "item",
+            "number": 65
+          },
+          "tip": "Hair Style 65 is under Short."
+        },
+        {
+          "control": "eyebrow-facial-hair-colour",
+          "label": "Eyebrow & Facial Hair Colour",
+          "value": {
+            "kind": "named",
+            "name": "Warm Black"
+          },
+          "tip": null
+        },
+        {
+          "control": "eyebrows",
+          "label": "Eyebrows",
+          "value": {
+            "kind": "item",
+            "number": 24
+          },
+          "tip": "Eyebrows 24, then Straight and Low Arch."
+        },
+        {
+          "control": "facial-hair",
+          "label": "Facial Hair",
+          "value": {
+            "kind": "named",
+            "name": "None"
+          },
+          "tip": null
+        }
+      ]
+    }
+  ],
+  "sculpt": {
+    "symmetry": true,
+    "steps": [
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Head",
+        "subRegion": "Skull",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Forward",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 95
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 70
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Head",
+        "subRegion": "Skull Crown",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Round",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 45
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Head",
+        "subRegion": "Skull Back",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 30
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Head",
+        "subRegion": "Temples",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 95
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Head",
+        "subRegion": "Temples",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 95
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Head",
+        "subRegion": "Upper Neck",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 80
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Forehead",
+        "subRegion": "Lower Forehead",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Forehead",
+        "subRegion": "Upper Forehead",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 75
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 69
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Forehead",
+        "subRegion": "Forehead Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 31
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Forehead",
+        "subRegion": "Forehead Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Brow Ridge",
+        "subRegion": "Eyebrows",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Brow Ridge",
+        "subRegion": "Eyebrows Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 45
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Brow Ridge",
+        "subRegion": "Eyebrows Outside Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 87
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Brow Ridge",
+        "subRegion": "Eyebrows Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Brow Ridge",
+        "subRegion": "Eyebrow Gap",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 25
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Eyes",
+        "subRegion": "Eyes",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 64
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Eyes",
+        "subRegion": "Eye Sockets",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 59
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 79
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eye Corner Inner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 30
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Fold Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 85
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 85
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Fold Outer",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Fold Inner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 30
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Lower Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Lower Outer",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Lower Inner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 100
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Upper Outer",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 85
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 75
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eyelid Upper Inner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 35
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Eyes",
+        "subRegion": "Eye Corner Outer",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Eyes",
+        "subRegion": "Under-Eye Lower",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Eyes",
+        "subRegion": "Eyelid Upper",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Eyes",
+        "subRegion": "Eyelid Lower",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Ears",
+        "subRegion": "Ears",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 15
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Larger",
+            "high": "Smaller",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 51
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Tragus",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Outside Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 10
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Outside Middle",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 30
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Outside Bottom",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Inside Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 75
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Ear Inside Bottom",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 20
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Ears",
+        "subRegion": "Earlobe",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 70
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Ears",
+        "subRegion": "Ear Outside Bottom",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Ears",
+        "subRegion": "Ear Outside Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Nose",
+        "subRegion": "Nose Bridge Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 15
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Nose",
+        "subRegion": "Nose Bridge Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Nose",
+        "subRegion": "Nose Bridge Upper",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Nose",
+        "subRegion": "Nose",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nostril Outside Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nose Tip Upper",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 85
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 75
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nose Tip Under",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 75
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nose Tip Lower",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 57
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nostril Upper",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 10
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nostril Upper Outer",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nostril Upper Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Nose",
+        "subRegion": "Nostril Lower",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Nose",
+        "subRegion": "Nose",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Cheeks",
+        "subRegion": "Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Lower Inside Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 25
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Upper Outside Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Upper Inside Eyes",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Upper Inside Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Lower Outside Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 30
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Cheeks",
+        "subRegion": "Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 20
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Cheeks",
+        "subRegion": "Upper Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Cheeks",
+        "subRegion": "Lower Cheeks",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 25
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Cheeks",
+        "subRegion": "Jowl",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Cheeks",
+        "subRegion": "Cheeks Inside Upper",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 35
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Cheeks",
+        "subRegion": "Temples",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Mouth",
+        "subRegion": "Mouth Outside Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Mouth",
+        "subRegion": "Mouth",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 100
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 25
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Mouth Corner Grooves",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Mouth Corner",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Mouth Corners",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Lip Gap Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 85
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Top Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 70
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Top Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 75
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Top Corners",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 60
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Bottom Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Bottom Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 45
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Upper Lip Fullness",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 25
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Philtrum",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 70
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Lower Lip Fullness",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 90
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Lower Lip Top Center",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Lower Lip Bottom Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 70
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Mouth",
+        "subRegion": "Lower Lip Bottom Corners",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 15
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Mouth",
+        "subRegion": "Lower Lip",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 20
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Mouth",
+        "subRegion": "Mouth Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 55
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Mouth",
+        "subRegion": "Upper Lip",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 45
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Teeth",
+        "subRegion": "Canines",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Narrow",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Chin",
+        "subRegion": "Chin",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 35
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 90
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 85
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 15
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 36
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Chin",
+        "subRegion": "Upper Chin",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 35
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Chin",
+        "subRegion": "Chin Sides",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Neutral",
+            "high": "Less",
+            "value": 10
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Chin",
+        "subRegion": "Chin Cleft",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 10
+          },
+          {
+            "kind": "slider",
+            "low": "Shift Left",
+            "high": "Shift Right",
+            "value": 65
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Chin",
+        "subRegion": "Under Chin",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 55
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 40
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Chin",
+        "subRegion": "Chin",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 20
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Jaw",
+        "subRegion": "Jaw",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 0
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 30
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 0
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Jaw",
+        "subRegion": "Inside Jaw Top",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 5
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 75
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 50
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 45
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "skeletal",
+        "region": "Jaw",
+        "subRegion": "Inside Jaw Bottom",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Narrow",
+            "high": "Widen",
+            "value": 65
+          },
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 40
+          },
+          {
+            "kind": "slider",
+            "low": "Back",
+            "high": "Forward",
+            "value": 60
+          },
+          {
+            "kind": "slider",
+            "low": "Round",
+            "high": "Angular",
+            "value": 100
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "flesh",
+        "region": "Jaw",
+        "subRegion": "Jaw",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 50
+          }
+        ],
+        "tip": null
+      },
+      {
+        "mode": "shape",
+        "layer": "fat",
+        "region": "Jaw",
+        "subRegion": "Jaw",
+        "sliders": [
+          {
+            "kind": "slider",
+            "low": "Down",
+            "high": "Up",
+            "value": 79
+          },
+          {
+            "kind": "slider",
+            "low": "Less",
+            "high": "More",
+            "value": 25
+          }
+        ],
+        "tip": null
+      }
+    ]
+  },
+  "visualAge": null,
+  "limits": [],
+  "pairedBuild": "creator-leski-cam",
+  "screenshots": [
+    {
+      "file": "faces/james-rodriguez-1.webp",
+      "alt": "James Rodríguez in FC 27, front view, from CodeName Max's tutorial",
+      "by": "CodeName Max"
+    }
+  ],
+  "turn": {
+    "folder": "faces/james-rodriguez/turn",
+    "frames": 36,
+    "by": "CodeName Max",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=ItNMno17XG8",
+      "title": "How to Make JAMES RODRIGUEZ in EA FC 27",
+      "channel": "CodeName Max"
+    }
+  },
+  "embeds": [
+    {
+      "provider": "youtube",
+      "videoId": "ItNMno17XG8",
+      "title": "How to Make JAMES RODRIGUEZ in EA FC 27",
+      "channel": "CodeName Max",
+      "creatorId": null
+    }
+  ],
+  "version": 2,
+  "versionTag": {
+    "game": "fc27",
+    "season": 2,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=ItNMno17XG8",
+      "creatorId": null
+    },
+    {
+      "role": "tutorial",
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=ItNMno17XG8",
+      "creatorId": null
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-01",
+      "note": "Added from CodeName Max's video (ItNMno17XG8) with its 360° turn and every value: 2 part screens and 97 Sculpt sub-regions (D-141)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
+    }
+  ],
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01"
+}

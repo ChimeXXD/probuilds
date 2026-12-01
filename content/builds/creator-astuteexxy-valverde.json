@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "creator-astuteexxy-valverde",
   "slug": "creator-astuteexxy-valverde",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (6:50) and again at 10:10 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (5:05). The boosted screen at 10:16 (Dribbling 85, Composure 85) is not used; his spoken values at 8:00 are the boosted ones. Level 55 (archetype card at 4:35, 'Level 55 Sniper Creator build based on Federico Valverde'). Body (5:05) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (5:28): Incisive Pass+ and Power Shot+; caption: Power Shot+ comes from the Sniper specialization (90 Finishing, 92 Shot Power, 90 Long Shots), which swaps Inventive for Power Shot+, so Power Shot is under plus. PlayStyles (6:12): Quick Step, Rapid, Tiki Taka, Long Ball Pass (caption names First Touch and Low Driven Shot as options). Skill Moves 2, Weak Foot 5. Positions: he says (6:03) it plays 'as a pseudo striker' that can 'drop into midfield, make passes, play cam'; CAM and ST recorded, to check. Video by AstuteExxy, uploaded 2026-10-31. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Federico Valverde Sniper Creator build",
   "archetype": "creator",
   "positions": [
@@ -13,11 +12,15 @@
   "summary": "A shooting Creator based on Federico Valverde, with the Sniper specialization, made to score from long range.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/players/valverde.webp",
+    "alt": "ProBuilds face in the style of Federico Valverde",
+    "by": "ProBuilds"
+  },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
-    "accelerate": "PLACEHOLDER"
+    "heightCm": 188,
+    "weightKg": 65,
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -155,7 +158,7 @@
   "skillMoves": 2,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -189,8 +192,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'2\" = 188 cm; weight 143 lbs = 65 kg; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

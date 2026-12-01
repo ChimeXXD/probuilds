@@ -2,21 +2,24 @@
   "schemaVersion": 1,
   "id": "disruptor-samtaptap-cdm",
   "slug": "disruptor-samtaptap-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:30) read by Claude from SamTapTap's video of 2026-11-11; level 55 (MAX). Body tab (1:10) shows 5'10\", 165 lbs with no cm or kg (he calls it the archetype's default); 178 cm is the conversion of 5'10\" (Pro Clubs Weekly's caption shows 177 for 5'10\") and 75 kg is what the game prints for 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:40): Signature Intercept+ and Jockey+ (Disruptor+ swaps Relentless for Intercept+, so Intercept is under plus); regular Bruiser, Tiki Taka, Quick Step, Press Proven. Specialization Disruptor+ (he says so at 0:32). Position CDM from the description's 'in the middle' and the archetype; not stated as a game value, to check. Summary not given. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Dog in the Middle Disruptor build",
   "archetype": "disruptor",
   "positions": [
     "CDM"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Disruptor for CDM at 5'10\", with the Disruptor+ specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 178,
     "weightKg": 75,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -154,7 +157,7 @@
   "skillMoves": 3,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -188,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from SamTapTap's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

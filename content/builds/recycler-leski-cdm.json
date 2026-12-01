@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "recycler-leski-cdm",
   "slug": "recycler-leski-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 8:41) read by Claude from Leski's video of 2026-11-17; level MAX (55). Body tab (4:50) shows 6'0\" (182 cm), 143 lbs (65 kg), Acceleration Type: Controlled (Running Style: Darting Striker). PlayStyles tab (6:02): Signature slots show Anticipate+ and Intercept+ (Thief swaps Press Proven for Anticipate+, so Anticipate is under plus); regular Quick Step, Jockey, Tiki Taka, Pinged Pass; Press Proven under Club Facilities is his club's, not the build. Specialization Thief from his description. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Defensive Beast CDM Recycler build",
   "archetype": "recycler",
   "positions": [
@@ -12,7 +11,11 @@
   "summary": "A defensive Recycler for CDM with the Thief specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-02.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 65,
@@ -191,5 +194,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

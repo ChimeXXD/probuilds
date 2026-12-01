@@ -1,0 +1,23 @@
+{
+  "face": "Jude Bellingham",
+  "slug": "jude-bellingham",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=6S22Z2WM2E0",
+    "id": "6S22Z2WM2E0",
+    "title": "How to Make JUDE BELLINGHAM in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 694.93,
+    "end": 698.2,
+    "frontAt": 698.33,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

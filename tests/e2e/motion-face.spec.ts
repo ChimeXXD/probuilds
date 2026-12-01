@@ -1,11 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // The face page's motion (motion-bookmarks #9 Step progress, #10 Checkbox list, #23 Morph popover;
-// docs/design/motion-placement.md "Face page"). Preview only: Figma's sample recipe draws steps 1, 2 and 9 of 18.
+// docs/design/motion-placement.md "Face page"). Preview only: 2008 Ronaldo walks Xaiiros's 60 steps.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const URL = "/faces/cristiano-ronaldo-2008";
-const KEY = "face:cristiano-ronaldo-2008:v1";
+const KEY = "face:cristiano-ronaldo-2008:v2"; // version 2 since it was published (D-143)
 
 /** Each running animation under `selector`: its keyframe properties or transition property, and its CSS name. */
 const animations = (page: Page, selector: string) =>
@@ -34,13 +34,13 @@ test("Done, next: the step number rolls and the finished section pops; the secti
   // Timed from the motion tokens as the minified CSS writes them (--dur-base: .22s), so 220 ms, not 0.22.
   const pop = await page.getByTestId("section-bar").evaluate((el) => el.children[0]?.getAnimations()[0]?.effect?.getComputedTiming());
   expect(pop).toMatchObject({ duration: 220, delay: 150 });
-  await expect(page.getByTestId("face-progress")).toContainText("Step 2 of 18 · Skin");
+  await expect(page.getByTestId("face-progress")).toContainText("Step 2 of 60 · Skin");
 });
 
 test("arriving on a stored step: nothing rolls or pops", async ({ page }) => {
   await page.addInitScript(([key]) => localStorage.setItem(key as string, JSON.stringify({ step: 9 })), [KEY]);
   await page.goto(URL);
-  await expect(page.getByTestId("face-progress")).toContainText("Step 9 of 18 · Sculpt");
+  await expect(page.getByTestId("face-progress")).toContainText("Step 9 of 60 · Sculpt");
   const label = await animations(page, '[data-testid="face-progress"] p');
   expect(label).toEqual([]);
   const pops = (await animations(page, '[data-testid="section-bar"]')).filter((a) => a.props.includes("transform") && a.on === "span");
@@ -101,7 +101,7 @@ test("Task list: each section shows its done count; a tapped open brings the row
   await page.goto(URL);
   await page.getByRole("button", { name: "All steps" }).click();
   const dialog = page.getByRole("dialog", { name: "All steps" });
-  // Figma's sample draws steps 1 (Preset), 2 (Skin) and 9 (Sculpt): one label per section drawn, with its count.
+  // One label per section, with its count.
   await expect(dialog.getByTestId("step-section-Preset")).toHaveText("Preset0 of 1");
   await expect(dialog.getByTestId("step-section-Sculpt")).toContainText("of");
   const lines = await dialog.locator("ol > li").evaluateAll((els) =>

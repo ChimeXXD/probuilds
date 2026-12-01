@@ -1,0 +1,23 @@
+{
+  "face": "2020 Neymar Jr",
+  "slug": "neymar-jr-2020",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=dZQCgwkLztY",
+    "id": "dZQCgwkLztY",
+    "title": "How to Make 2020 NEYMAR JR in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 689.33,
+    "end": 692.63,
+    "frontAt": 692.77,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

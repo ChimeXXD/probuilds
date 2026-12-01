@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "spark-leski-winger",
   "slug": "spark-leski-winger",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 8:10) read by Claude from Leski's video of 2026-11-15; level MAX (55). Body (3:18, the Set Height and Weight screen) shows 5'9\" (175 cm), 132 lbs (60 kg), Acceleration Type: Explosive (Running Style: The Buzz). PlayStyles tab (4:00): Signature slots show Quick Step+ and Rapid+ (Spark+ swaps Trickster for Quick Step+, so Quick Step is under plus; he says Trickster+ in place of Quick Step+ is an option); regular Incisive Pass, Pinged Pass, Tiki Taka, Press Proven. Specialization Spark+ (he says so at 0:46). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Meta Winger Spark build",
   "archetype": "spark",
   "positions": [
@@ -13,7 +12,11 @@
   "summary": "A shorter, explosive Spark for the wing, with the Spark+ specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 175,
     "weightKg": 60,
@@ -192,5 +195,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

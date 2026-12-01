@@ -35,6 +35,8 @@
   --color-hover-fill: color-mix(in srgb, var(--color-bg-surface), var(--color-text-primary) 2%);
   --color-hover-fill-raised: color-mix(in srgb, var(--color-bg-raised), var(--color-text-primary) 2%);
   --color-hover-fill-page: color-mix(in srgb, var(--color-bg-page), var(--color-text-primary) 1%);
+  /* See-through, for a hover on the gradient ground (PageGround), where a solid page fill shows as a dark block. */
+  --color-hover-veil: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
 }
 
 /* The room the floating bottom nav takes at the foot of a phone screen, for what must stay clear of it (the page's
@@ -300,4 +302,24 @@
     text-wrap: balance;
   }
 
+}
+
+/* The landing's ground behind the page (Chime, 30 Nov: bring the pages closer to the landing without changing their
+   cards): a faint sideways gradient from the surface green into the page green, with grain (PageGround). Light mode
+   runs from the page cream into a little of the text colour, as the landing's light ground does. Tokens only. */
+.page-ground {
+  background: linear-gradient(268deg, var(--color-bg-surface) 4%, var(--color-bg-page) 98%);
+}
+:root[data-theme="light"] .page-ground {
+  background: linear-gradient(268deg, var(--color-bg-page) 4%, color-mix(in srgb, var(--color-bg-page) 94%, var(--color-text-primary)) 98%);
+}
+
+/* The landing's small-caps label: section names and the line over a page title. */
+@utility type-overline {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

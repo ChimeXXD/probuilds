@@ -5,21 +5,23 @@ import type { LoadedFace } from "./content/load.ts";
 import { faceRecipe } from "./face-page.ts";
 import type { SubjectKind } from "./content/types.ts";
 
-/** Footballers, Athletes, Musicians (D-68). */
+/** Footballers, Athletes, Musicians (D-68); Managers and Film & TV (D-141). */
 export type FaceKind = SubjectKind;
 export type FaceFilter = "all" | FaceKind;
 
-export const KIND_LABEL = { footballer: "Footballer", athlete: "Athlete", musician: "Musician" } as const satisfies Record<FaceKind, string>;
+export const KIND_LABEL = { footballer: "Footballer", athlete: "Athlete", musician: "Musician", manager: "Manager", screen: "Film & TV" } as const satisfies Record<FaceKind, string>;
 
 export const FACE_FILTERS: readonly { value: FaceFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "footballer", label: "Footballers" },
   { value: "athlete", label: "Athletes" },
   { value: "musician", label: "Musicians" },
+  { value: "manager", label: "Managers" },
+  { value: "screen", label: "Film & TV" },
 ];
 
-// Request a face is Submit's second tab (D-121 (5)); the Faces library's "Who should we make next?" panel opens it
-// (its "Missing a face?" tile is gone, D-130). /faces/request redirects there (public/_redirects). The page waits on Supabase
+// Request a face is Submit's second tab (D-121 (5)); the Faces library's "Request a face" button opens it (the
+// "Missing a face?" tile went in D-130, the "Who should we make next?" panel in D-142). /faces/request redirects there (public/_redirects). The page waits on Supabase
 // (D-84, D-96): preview only for now.
 export const REQUEST_FACE_HREF = "/submit/request";
 
@@ -42,8 +44,8 @@ export interface FaceCardView {
   steps: number;
   /** The face turns 360° on its page (D-131). */
   turns: boolean;
-  /** The archetype of the build it is paired with (D-79), for the card's line. */
-  archetype: { id: string; name: string };
+  /** The archetype of the build it is paired with (D-79), for the card's line; null with no paired build (D-143). */
+  archetype: { id: string; name: string } | null;
 }
 
 /**
@@ -65,13 +67,13 @@ export function faceCardView(face: LoadedFace, pictureExists: (file: string) => 
     steps: faceRecipe(face).total,
     // As the face page decides (face-view.ts): samples draw the badge.
     turns: face.sample !== undefined || faceTurn(face, pictureExists) !== null,
-    archetype: { id: face.pairedBuild.archetype.id, name: face.pairedBuild.archetype.name },
+    archetype: face.pairedBuild ? { id: face.pairedBuild.archetype.id, name: face.pairedBuild.archetype.name } : null,
   };
 }
 
 /** The library's cards: Figma's sample faces first, in the places it draws them, then the others in content order. */
 export function faceCards(faces: LoadedFace[], pictureExists: (file: string) => boolean): FaceCardView[] {
-  const place = (f: LoadedFace) => f.sample?.place ?? Infinity;
+  const place = (f: LoadedFace) => f.place ?? f.sample?.place ?? Infinity;
   // Array sort is stable, so faces of equal place (all the non-samples) keep the content's order.
   const byPlace = (a: LoadedFace, b: LoadedFace) => (place(a) === place(b) ? 0 : place(a) < place(b) ? -1 : 1);
   return [...faces].sort(byPlace).map((f) => faceCardView(f, pictureExists));
@@ -120,7 +122,7 @@ export function matchesSearch(card: FaceCardView, query: string): boolean {
 
 /** Each chip's count: the faces of that kind the search leaves. */
 export function filterCounts(cards: FaceCardView[], query: string): Record<FaceFilter, number> {
-  const counts: Record<FaceFilter, number> = { all: 0, footballer: 0, athlete: 0, musician: 0 };
+  const counts: Record<FaceFilter, number> = { all: 0, footballer: 0, athlete: 0, musician: 0, manager: 0, screen: 0 };
   for (const card of cards) {
     if (!matchesSearch(card, query)) continue;
     counts.all += 1;

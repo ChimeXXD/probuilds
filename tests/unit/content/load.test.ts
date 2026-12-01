@@ -126,7 +126,7 @@ describe("loadContent fails the build on a broken link, naming the file and fiel
     const sample = (id: string) => ({ ...draft, id, slug: id, sample: { place: 1 } });
     writeFileSync(join(dir, "faces", "test-draft-face.json"), JSON.stringify(sample(draft.id)));
     writeFileSync(join(dir, "faces", "test-sample-b.json"), JSON.stringify(sample("test-sample-b")));
-    expect(failures(dir)).toEqual(["faces/test-sample-b.json sample.place: place 1 is used by another sample face"]);
+    expect(failures(dir)).toEqual(["faces/test-sample-b.json sample.place: place 1 is used by another face"]);
   });
 
   it("puts every problem in the error message, one per line", () => {
@@ -177,7 +177,8 @@ describe("loadContent with drafts, for the preview site", () => {
   it("loads the real drafts: the sample build, its face and the changelog entries", () => {
     const content = loadContent(join(import.meta.dirname, "..", "..", "..", "content"), { includeDrafts: true });
     expect(content.builds.map((b) => b.id)).toContain("spark-2008-winger");
-    expect(content.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.pairedBuild.id).toBe("spark-2008-winger");
+    // 2008 Ronaldo is published (D-143) and leads to a published winger build.
+    expect(content.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.pairedBuild?.id).toBe("spark-leski-winger");
     expect(content.changelog.map((e) => e.id)).toEqual(
       expect.arrayContaining(["2026-09-25-launch", "2026-10-22-archetype-update", "2026-11-10-title-update-1-2-0"]),
     );

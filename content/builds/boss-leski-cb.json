@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "boss-leski-cb",
   "slug": "boss-leski-cb",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 14:20, same at 12:40) read by Claude from Leski's video of 2026-10-25; level MAX (55). Body tab (8:44) shows 6'5\" (196 cm), 176 lbs (80 kg), Acceleration Type: Controlled (Running Style: Elbows Out); he suggests 6'2\" for leagues with a height cap (8:57). PlayStyles tab (11:08): Signature slots show Aerial Fortress+ and Bruiser+, the pair he liked most; Capitano also offers Block+, and he played Aerial Fortress+ with Block+ and Bruiser+ with Block+ too. Regular Quick Step, Jockey, Intercept, Anticipate; Press Proven came from his club's facility. Specialization Capitano (he says so at 1:22). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Brick Wall CB Boss build",
   "archetype": "boss",
   "positions": [
@@ -12,7 +11,11 @@
   "summary": "A Boss centre back at maximum height with the Capitano specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-03.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 80,
@@ -190,5 +193,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

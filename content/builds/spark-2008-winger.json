@@ -13,7 +13,11 @@
   "summary": "PLACEHOLDER",
   "badge": null,
   "level": "PLACEHOLDER",
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/players/ronaldo-2008.webp",
+    "alt": "ProBuilds face in the style of Cristiano Ronaldo in 2008",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": "PLACEHOLDER",
     "weightKg": "PLACEHOLDER",

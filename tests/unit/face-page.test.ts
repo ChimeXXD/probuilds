@@ -1,3 +1,4 @@
+import figmaRecipe from "./fixtures/figma-sample-recipe.json";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
@@ -16,9 +17,12 @@ import {
 // The face page's rules (`/faces/[slug]`, Figma "Phase 2 · Faces": 353:1410, 353:1524, 353:1648, 372:1984, 372:2108;
 // D-71 to D-74, D-79). One step is one game screen, in the game's order; the section bar weighs each section by its
 // values; ticks live in the browser under face:<id>:v<version> (A-07).
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
+const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
-const ronaldo = content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace;
+const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace);
 const fixture = fixtures.faces.find((f) => f.id === "test-footballer-2010") as LoadedFace;
 
 describe("Figma's sample recipe (D-107)", () => {
@@ -126,7 +130,7 @@ describe("a recorded recipe, read from the face's parts, sculpt and Visual Age",
     expect(screenAt(recipe, 1)?.values).toEqual([{ label: "Preset", value: "7", position: null }]);
     expect(screenAt(recipe, 2)).toMatchObject({ where: "Customize › Skin", hint: "Set them top to bottom, as the game lists them" });
     // Skin Tone has no number: a drawn track at the knob's place (FORMAT §Value).
-    expect(screenAt(recipe, 2)?.values[0]).toEqual({ label: "Skin Tone", value: null, position: 40 });
+    expect(screenAt(recipe, 2)?.values[0]).toEqual({ label: "Skin Tone", value: null, position: 40, track: "skin" });
     expect(screenAt(recipe, 2)?.values[1]).toEqual({ label: "Complexion", value: "4", position: null });
     // A step's own tip is the screen's hint.
     expect(screenAt(recipe, 4)).toMatchObject({ where: "Customize › Hair", values: [{ label: "Hair colour", value: "Warm Black" }], hint: "Test tip." });

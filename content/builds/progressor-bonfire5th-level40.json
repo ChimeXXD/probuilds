@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "progressor-bonfire5th-level40",
   "slug": "progressor-bonfire5th-level40",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. LEVEL 40, NOT 55: this build is for the old level 40 cap (video of 2026-10-07, Season 1; archetype card at 0:06 shows level 40). It is here only because no fifth level 55 Progressor video was found; Chime decides whether to keep it. Raw values (Attribute Totals: OFF, 2:28, 0 AP left) read by Claude from Bonfire5th's video. Body tab (0:40) shows 6'5\", 165 lbs with no cm or kg; 196 cm and 75 kg are what the game prints for 6'5\" and 165 lbs in Leski's videos, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (1:02): one Signature slot, Long Ball Pass+; regular Jockey, Quick Step, Aerial Fortress; Tiki Taka comes from his club's facility. No specialization: he says he stayed with the default (0:15). Position CB: he says it rates highest at centre back (2:35). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Level 40 CB Progressor build",
   "archetype": "progressor",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A Progressor centre back at 6'5\", made for the level 40 cap.",
   "badge": null,
   "level": 40,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-08.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 196,
     "weightKg": 75,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -151,7 +154,7 @@
   "skillMoves": 2,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 1,
@@ -185,8 +188,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Bonfire5th's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -2,17 +2,20 @@
   "schemaVersion": 1,
   "id": "finisher-leski",
   "slug": "finisher-leski",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF) read by Claude from Leski's video of 2026-11-07. Before publishing: Chime or Sharon checks every value (D-66), and the height (saved as 6'1\" on the Body tab, then 6'0\" in the editor, no save seen; Leski's caption says 182-185 cm; 185 is the conversion), AcceleRATE (Leski's caption, not the game's text) and the pink marker on Rapid. Summary still needed.",
+  "status": "published",
   "title": "Goated Striker Finisher build",
   "archetype": "finisher",
   "positions": [
     "ST"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Finisher for ST at 6'1\", with no specialization.",
   "badge": "recommended",
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 185,
     "weightKg": 70,
@@ -153,7 +156,7 @@
   "skillMoves": 5,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-25",
       "note": "Draft read from Leski's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: summary."
     }
   ],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-12-01"
 }

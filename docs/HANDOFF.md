@@ -1,5 +1,14 @@
 # Handoff: read this first when you pick the project back up
 
+## Latest: Tue 1 Dec 2026. Launch prepared: faces and builds published, pages live (D-143, D-144)
+
+Nothing is running. Everything is on the `preview` branch; the pull request into `main` (probuilds.club) waits for Chime's go.
+
+- **D-143:** all 85 faces published, credited to their creators (83 CodeName Max, 2 Chime's own), "Not yet checked in game". 69 builds published with every value; what the videos didn't show is derived and logged in each build's history (AcceleRATE rule reproduces all 17 on-screen labels). Readers' notes: `docs/face-notes.md`, `docs/build-notes.md`. The four Figma example builds stay drafts.
+- **D-144:** Faces, Builds, Submit and Search build on both sites; the landing is "/" everywhere (pictures moved to `/landing/img/`, 18 KB gzipped). Request a face and `/b/<id>` stay preview-only until Supabase exists (`REQUESTS_ON`).
+- **Tests:** unit 523/523; browser suites green in both modes locally. `sticky-summary` is `fixme` (already failing on the old preview; sticky column waits on Chime). `build-sample`'s macOS-only pixel check is 36 px off on the old preview too (skipped on CI's Linux).
+- **Open for Chime:** go-ahead to merge into main; Supabase for requests; GoatCounter account; phone/Safari pass.
+
 ## Latest: Sun 29 – Mon 30 Nov 2026. Faces library redesign started: Mobbin pick (Speak), phone screen in Figma
 
 Nothing is running (the reference board's server was stopped). Code is unchanged since 494f59f (D-137, CI green: live 121, preview 663). Faces work is in Figma and the git-ignored `reference/board/`.

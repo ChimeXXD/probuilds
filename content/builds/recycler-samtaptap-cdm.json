@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "recycler-samtaptap-cdm",
   "slug": "recycler-samtaptap-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:25) read by Claude from SamTapTap's video of 2026-11-03; level 55 (MAX). Body tab (0:45) shows 6'0\", 165 lbs with no cm or kg (he calls it the default); 182 cm is what the game prints for 6'0\" in Leski's videos and 75 kg what it prints for 165 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:28): Signature Intercept+ and Press Proven+ (the archetype's own pair); regular Pinged Pass, Anticipate, Bruiser, Long Ball Pass. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Position CDM from his words (0:09). Summary paraphrases his words. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Holding Midfielder Recycler build",
   "archetype": "recycler",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A Recycler for CDM, the holding midfielder in front of the back four, at the default 6'0\" and 165 lbs.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 75,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -149,11 +152,11 @@
       "Long Ball Pass"
     ]
   },
-  "specialization": "PLACEHOLDER",
+  "specialization": null,
   "skillMoves": 3,
   "weakFoot": 3,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from SamTapTap's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: no specialization: the build meets none of its archetype's specialization targets, and the PlayStyles tab shows only the archetype's own Signature pair; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -33,7 +33,7 @@ export interface HomeView {
 export function homeView(content: Content, pictureExists: (file: string) => boolean): HomeView | null {
   const cards = faceCards(content.faces, pictureExists);
   // TODO(Chime): the rule that picks the face of the week (HANDOFF); today it is the one Figma draws.
-  const weekFace = content.faces.find((f) => f.sample?.faceOfTheWeek);
+  const weekFace = content.faces.find((f) => f.faceOfTheWeek ?? f.sample?.faceOfTheWeek);
   const faces = cards.filter((c) => c.id !== weekFace?.id).slice(0, FACES_SHOWN);
   // Each line's Meta pick, else its Recommended build (D-124): Home never shows an unbadged build, so an untitled draft
   // can't stand in for a line. A line with neither is left out rather than shown as an empty "not recorded yet" card,

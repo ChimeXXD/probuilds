@@ -17,7 +17,9 @@ const groupOf = new Map(ATTRIBUTE_GROUPS.flatMap((g) => g.attributes.map((a) => 
 describe("demo values for drafts (D-126)", () => {
   it("leaves no PLACEHOLDER in any build or face a preview shows", () => {
     expect(values(preview.builds)).not.toContain("PLACEHOLDER");
+    // Every face is published (D-143): a preset the game doesn't number is null, not a placeholder.
     expect(values(preview.faces)).not.toContain("PLACEHOLDER");
+    expect(preview.faces.find((f) => f.id === "cristiano-ronaldo-2008")?.preset.number).toBeNull();
     // The raw load still carries them: the demo is a view of the draft, not a change to it.
     expect(values(raw.builds)).toContain("PLACEHOLDER");
   });
@@ -69,7 +71,8 @@ describe("demo values for drafts (D-126)", () => {
   });
 
   it("gives a draft with no sample figures demo key stats, each its group's average; a sample keeps its own", () => {
-    for (const id of ["spark-2008-winger", "maestro-leski", "finisher-leski"]) {
+    // maestro-leski and finisher-leski were published with every value on 1 Dec (D-143); the example draft remains.
+    for (const id of ["spark-2008-winger"]) {
       const b = preview.builds.find((x) => x.id === id)!;
       expect(b.sample).toBeUndefined();
       for (const g of ATTRIBUTE_GROUPS.slice(0, 6)) {

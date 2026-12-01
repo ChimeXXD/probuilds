@@ -1,0 +1,23 @@
+{
+  "face": "Eden Hazard",
+  "slug": "eden-hazard",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=12pQVEAR7MY",
+    "id": "12pQVEAR7MY",
+    "title": "How to Make EDEN HAZARD in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": 683.73,
+    "end": 686.9,
+    "frontAt": 687.03,
+    "frames": 36,
+    "degreesPerFrame": 10,
+    "files": "01.webp to 36.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video (D-141)",
+  "recipe": "Recorded from this same video."
+}

@@ -1,3 +1,4 @@
+import figmaRecipe from "./fixtures/figma-sample-recipe.json";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
@@ -7,9 +8,13 @@ import { buildPreviewView } from "@/lib/build-preview";
 // What the face page shows around the steps (Figma 353:1410 / 427:8649 / 427:8767 and 372:1984): kind, plain title,
 // version tag (rule 4), credit line (rule 5), the sample note, the limits callout, the tutorial facade and the matching
 // build card (D-79).
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
+// sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
+const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
-const face = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
+const found = (id: string) => content.faces.find((f) => f.id === id) as LoadedFace;
+const face = (id: string) => (id === "cristiano-ronaldo-2008" ? withFigmaRecipe(found(id)) : found(id));
 const always = () => true;
 
 describe("facePageView", () => {
@@ -28,11 +33,11 @@ describe("facePageView", () => {
       embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
       rotate: true,
-      storage: { id: "cristiano-ronaldo-2008", version: 1 },
+      storage: { id: "cristiano-ronaldo-2008", version: 2 },
     });
   });
 
-  it("gives every sample face its own tutorial and Figma's sample recipe", () => {
+  it("gives every sample face its own tutorial and the video's recipe", () => {
     for (const [id, title] of <[string, string][]>[
       ["neymar-jr-mohawk", "How to Make SANTOS NEYMAR JR in EA FC 27 (MOHAWK)"],
       ["lamine-yamal", "How to Make LAMINE YAMAL (New Look) in EA FC 27"],
@@ -44,9 +49,19 @@ describe("facePageView", () => {
       const view = facePageView(face(id), always);
       expect(view.embed?.title).toBe(title);
       expect(view.tutorial?.label).toBe("Tutorial by CodeName Max");
-      expect(view.recipe.total).toBe(18);
-      // Figma's samples other than 2008 Ronaldo weren't made by anyone (faces-library-audit item 18): no maker line (D-115).
-      expect(view.madeBy).toBeNull();
+      // Every face here carries CodeName Max's real values (Michael Jackson since 30 Nov, the other five since 1 Dec):
+      // the preset, one screen per part tab, and one per Sculpt sub-region the video sets.
+      const totals: Record<string, number> = {
+        "michael-jackson": 99,
+        "lebron-james": 105,
+        "neymar-jr-mohawk": 103,
+        "zinedine-zidane": 105,
+        "michael-olise": 103,
+        "lamine-yamal": 106,
+      };
+      expect(view.recipe.total).toBe(totals[id]);
+      // Published with the creator credited (D-143): CodeName Max made each in game; Michael Jackson Chime made too.
+      expect(view.madeBy).toBe(id === "michael-jackson" ? "Made by Chime in game" : "Made by CodeName Max in game");
     }
   });
 
@@ -69,33 +84,36 @@ describe("facePageView turntables (D-123)", () => {
   it("turns the five faces with frames, crediting each turn's own video", () => {
     for (const [id, channel, videoId] of <[string, string, string][]>[
       ["neymar-jr-mohawk", "CodeName Max", "UOrV95yMy50"],
-      ["lebron-james", "JaxStash", "aJez-2ttA3I"],
+      ["lebron-james", "CodeName Max", "eV2G-DOTAQI"],
       ["lamine-yamal", "CodeName Max", "IYBrT2yBauQ"],
       ["zinedine-zidane", "CodeName Max", "LlCyI-Fqpr0"],
       ["michael-olise", "CodeName Max", "s1KBQuNvRJc"],
     ]) {
       const view = facePageView(face(id), always);
-      expect(view.turn).toEqual({ folder: `sample/faces/${id}/turn`, frames: 36 });
+      // LeBron's turn was re-cut on 1 Dec from CodeName Max's video at 60 frames (straight on, centred).
+      // Published with the face since D-143, under its own faces/<slug>/ folder.
+      expect(view.turn).toEqual({ folder: `faces/${id}/turn`, frames: id === "lebron-james" ? 60 : 36 });
       expect(view.turnCredit).toEqual({ label: `360° turn from ${channel}'s video`, url: video(videoId) });
       expect(view.rotate).toBe(true);
     }
   });
 
-  it("keeps LeBron's picture and tutorial CodeName Max's while his turn is JaxStash's, each credited for what it is", () => {
+  it("takes LeBron's picture, turn and tutorial from the same CodeName Max video, each credited", () => {
     const view = facePageView(face("lebron-james"), always);
-    expect(view.picture?.src).toBe("/sample/faces/lebron-james.webp");
+    expect(view.picture?.src).toBe("/faces/lebron-james-1.webp");
     expect(view.tutorial).toEqual({ label: "Tutorial by CodeName Max", url: video("eV2G-DOTAQI") });
-    expect(view.turnCredit?.label).toBe("360° turn from JaxStash's video");
+    expect(view.turnCredit).toEqual({ label: "360° turn from CodeName Max's video", url: video("eV2G-DOTAQI") });
   });
 
-  it("words the two new sample faces: Footballers, plain titles, frame 1 as the picture", () => {
+  it("words two of CodeName Max's faces: Footballers, plain titles, his maker line, frame 1 as the picture", () => {
     for (const [id, title] of <[string, string][]>[
       ["zinedine-zidane", "Zinedine Zidane"],
       ["michael-olise", "Michael Olise"],
     ]) {
       const view = facePageView(face(id), always);
-      expect(view).toMatchObject({ title, kindLabel: "Footballer", madeBy: null, picture: { src: `/sample/faces/${id}.webp` } });
-      expect(view.sampleNote).toBe("Sample recipe: values are placeholders until Chime records this recipe.");
+      expect(view).toMatchObject({ title, kindLabel: "Footballer", madeBy: "Made by CodeName Max in game", picture: { src: `/faces/${id}-1.webp` } });
+      // Their values are CodeName Max's real ones since 1 Dec, so the sample note is gone.
+      expect(view.sampleNote).toBeNull();
     }
   });
 
@@ -104,7 +122,7 @@ describe("facePageView turntables (D-123)", () => {
     // turn stands in for the case.
     expect(facePageView({ ...face("michael-jackson"), turn: null }, always)).toMatchObject({ turn: null, turnCredit: null });
     const missing = facePageView(face("neymar-jr-mohawk"), (file) => !file.includes("/turn/"));
-    expect(missing).toMatchObject({ turn: null, turnCredit: null, picture: { src: "/sample/faces/neymar-jr-mohawk.webp" } });
+    expect(missing).toMatchObject({ turn: null, turnCredit: null, picture: { src: "/faces/neymar-jr-mohawk-1.webp" } });
     const noPicture = facePageView(face("neymar-jr-mohawk"), (file) => file.includes("/turn/"));
     expect(noPicture).toMatchObject({ picture: null, turn: null, turnCredit: null });
   });

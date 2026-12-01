@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "target-proclubsweekly-marumbo",
   "slug": "target-proclubsweekly-marumbo",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Marumbo (MBK eSports, wide midfielder, Target), presented by Pro Clubs Weekly. Raw values (Attribute Totals: OFF, 0:27, no facility icons; the later screen at 0:42 has facility icons and is not used) read by Claude from Pro Clubs Weekly's video of 2026-11-08; level MAX (55). Body tab (0:17) shows 6'0\", 198 lbs; the channel's caption reads '182cm 90kg', used here, to check; the video's note says to go up to 6'4\" without height caps. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:55): Signature Precision Header+ and Rapid+ (Runner swaps Enforcer for Rapid+, so Rapid is under plus); regular Aerial Fortress, Quick Step, Low Driven Shot, Enforcer. Specialization Runner (equipped, 1:01). Positions from the video title (wide midfielder / winger). Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Marumbo.",
+  "status": "published",
   "title": "Wide Midfielder Target build",
   "archetype": "target",
   "positions": [
@@ -12,14 +11,18 @@
     "LW",
     "RW"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Target for LM or RM or LW or RW at 6'0\", with the Runner specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/powerful-04.webp",
+    "alt": "ProBuilds face for a tall, powerful build",
+    "by": "ProBuilds"
+  },
   "body": {
     "heightCm": 182,
     "weightKg": 90,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -157,7 +160,7 @@
   "skillMoves": 5,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +194,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

@@ -38,7 +38,8 @@ export interface FacePageView {
   limits: string[];
   embed: { videoId: string; title: string; channel: string } | null;
   recipe: Recipe;
-  paired: BuildPreviewView;
+  /** The matching build, or null when the face has none (D-143). */
+  paired: BuildPreviewView | null;
   storage: { id: string; version: number };
 }
 
@@ -72,7 +73,7 @@ export function facePageView(face: LoadedFace, pictureExists: (file: string) => 
     limits: face.limits.map((limit) => `${LIMIT_PREFIX}${limit}`),
     embed: embed ? { videoId: embed.videoId, title: embed.title, channel: embed.channel } : null,
     recipe: faceRecipe(face),
-    paired: buildPreviewView(face.pairedBuild, { sample }),
+    paired: face.pairedBuild ? buildPreviewView(face.pairedBuild, { sample }) : null,
     storage: { id: face.id, version: face.version },
   };
 }

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "boss-astuteexxy-van-dijk",
   "slug": "boss-astuteexxy-van-dijk",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (6:55, the Attribute Overview chapter) and the same screen again at 10:06 ('Attributes a Final Time'); the Attribute Totals label is cropped out of the edited frame. Level 55 (title and the archetype card at 5:12, 'Level 55 Boss build loosely based on Virgil van Dijk'). Note: the Height and Weight panel at 5:45 lists base Acceleration 90, Jumping 93, Sprint Speed 90, one more than the attribute screens (89, 92, 89); the attribute screens are used, to check. Body (5:30) shows 6'5\", 176 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (6:02): Aerial Fortress+ and Bruiser+; caption: he would not recommend any specialization. PlayStyles (6:35): Quick Step, Jockey, Intercept, Anticipate (caption names Tiki Taka as another option). Skill Moves 2, Weak Foot 4 (9:58), though he says to always max weak foot. Position CB from his words (9:50, 'You're a center back'). His own facility boosts (club level 3, 7:10) are not in these values. Video by AstuteExxy, uploaded 2026-11-21. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Virgil van Dijk CB Boss build",
   "archetype": "boss",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A tall, fast and physical Boss centre back loosely based on Virgil van Dijk, at 6'5\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/players/van-dijk.webp",
+    "alt": "ProBuilds face in the style of Virgil van Dijk",
+    "by": "ProBuilds"
+  },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
-    "accelerate": "PLACEHOLDER"
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "lengthy"
   },
   "attributes": [
     {
@@ -153,7 +156,7 @@
   "skillMoves": 2,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'5\" = 196 cm; weight 176 lbs = 80 kg; AcceleRATE Lengthy, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

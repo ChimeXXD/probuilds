@@ -1,0 +1,25 @@
+{
+  "face": "LeBron James",
+  "slug": "lebron-james",
+  "status": "preview stand-in (O-23)",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=eV2G-DOTAQI",
+    "id": "eV2G-DOTAQI",
+    "title": "How to Make LEBRON JAMES in EA FC 27",
+    "channel": "CodeName Max",
+    "game": "FC 27"
+  },
+  "turn": {
+    "start": "11:36.7",
+    "end": "11:40.2",
+    "startSeconds": 696.7,
+    "endSeconds": 700.2,
+    "frames": 60,
+    "degreesPerFrame": 6,
+    "files": "01.webp to 60.webp, 520 x 640, front first"
+  },
+  "capturedOn": "2026-12-01",
+  "capturedBy": "Merlin, from the downloaded 1080p video, frame by frame",
+  "recipe": "Recorded from this same video (CodeName Max), so the values match these frames.",
+  "note": "Replaces the JaxStash turn (aJez-2ttA3I), which was off-centre, slightly turned and cropped the top of the head. Front frame is the settled straight-on pose after the turn; each frame follows the head middle so the head stays centred."
+}

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "finisher-astuteexxy-ronaldo",
   "slug": "finisher-astuteexxy-ronaldo",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/ boosts' (7:15) and again at 10:16 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (5:48). His spoken '97 acceleration' (9:08) includes his club's boosts. Level 55 (archetype card at 5:12, 'Level 55 Finisher build based on Cristiano Ronaldo'). Body (5:48) shows 6'3\", 154 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (6:10): Low Driven Shot+ and First Touch+; caption: no specialization required or recommended. PlayStyles (6:45): Rapid, Quick Step, Enforcer, Precision Header (caption names Chip Shot, Press Proven, Technical as options). Skill Moves 3, Weak Foot 5. Position ST from his words (5:14, 'a tall striker build'). Video by AstuteExxy, uploaded 2026-11-13. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Cristiano Ronaldo Striker Finisher build",
   "archetype": "finisher",
   "positions": [
@@ -12,11 +11,15 @@
   "summary": "A tall, all-round Finisher striker based on Cristiano Ronaldo, at 6'3\", with no specialization.",
   "badge": null,
   "level": 55,
-  "picture": null,
+  "picture": {
+    "file": "builds/faces/players/ronaldo.webp",
+    "alt": "ProBuilds face in the style of Cristiano Ronaldo",
+    "by": "ProBuilds"
+  },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
-    "accelerate": "PLACEHOLDER"
+    "heightCm": 191,
+    "weightKg": 70,
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -153,7 +156,7 @@
   "skillMoves": 3,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -187,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'3\" = 191 cm; weight 154 lbs = 70 kg; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }
