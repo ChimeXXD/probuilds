@@ -1,19 +1,19 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // The Faces library (Figma 333:1139 / 345:1310 / 345:1391; no results 372:1853 / 427:9875 / 427:9960; D-68, D-70,
-// D-97 (5)). On both builds since launch (D-144): 85 published faces read from creators' tutorials and credited
+// D-97 (5)). On both builds since launch (D-144): 86 published faces read from creators' tutorials and credited
 // (D-143). Request a face is on the preview only until its database exists (REQUESTS_ON).
 const PREVIEW = process.env.PROBUILDS_DRAFTS === "1";
 const NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 /** The first seven faces, in the order the library draws them: slug, kind, title. */
 const DRAWN = [
   ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
+  ["cristiano-ronaldo", "Footballer", "Cristiano Ronaldo"],
   ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
   ["lamine-yamal", "Footballer", "Lamine Yamal"],
   ["lebron-james", "Athlete", "LeBron James"],
   ["michael-jackson", "Musician", "Michael Jackson"],
   ["zinedine-zidane", "Footballer", "Zinedine Zidane"],
-  ["michael-olise", "Footballer", "Michael Olise"],
 ] as const;
 
 const chip = (page: Page, n: number) => page.getByTestId(`filter-chip-${n}`);
@@ -26,7 +26,7 @@ test("faces: the first seven faces, each with its kind, name, page and picture; 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Faces");
   await expect(page.getByText(NOTE)).toBeVisible();
   await expect(page.getByTestId("bottom-nav").getByRole("link", { name: "Faces" })).toHaveAttribute("aria-current", "page");
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(85);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(86);
   for (const [i, [slug, kind, title]] of DRAWN.entries()) {
     const card = page.getByTestId(`face-card-${i + 1}`);
     await expect(card).toHaveAttribute("href", `/faces/${slug}`);
@@ -84,7 +84,7 @@ const shownTitles = (page: Page) => page.locator('[data-testid^="face-card-"] h2
 
 test("faces: chips show the counts and filter by kind", async ({ page }) => {
   await page.goto("/faces");
-  expect(await counts(page)).toEqual(["85", "76", "2", "1"]);
+  expect(await counts(page)).toEqual(["86", "77", "2", "1"]);
   await expect(chip(page, 1)).toHaveAttribute("aria-pressed", "true");
   await chip(page, 3).click();
   await expect(chip(page, 3)).toHaveAttribute("aria-pressed", "true");
@@ -93,9 +93,9 @@ test("faces: chips show the counts and filter by kind", async ({ page }) => {
   await chip(page, 4).click();
   await expect.poll(() => shownTitles(page)).toEqual(["Michael Jackson"]);
   await chip(page, 2).click();
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(76);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(77);
   await chip(page, 1).click();
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(85);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(86);
 });
 
 test("faces: search filters by name, the chips count what it leaves, and Clear brings everything back", async ({ page }) => {
@@ -103,8 +103,8 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   const search = page.getByTestId("search-input");
   await expect(search).toHaveAttribute("placeholder", "Search faces by name");
   await search.fill("ronaldo");
-  expect(await shownCards(page)).toEqual(["face-card-1"]);
-  expect(await counts(page)).toEqual(["1", "1", "0", "0"]);
+  expect(await shownCards(page)).toEqual(["face-card-1", "face-card-2"]);
+  expect(await counts(page)).toEqual(["2", "2", "0", "0"]);
   await search.fill("Mbappe");
   await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(0);
   // Figma's no-results state (372:1853 / 427:9875 / 427:9960): every chip at 0, the card, no grid, tile or panel.
@@ -126,8 +126,8 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   await page.getByRole("button", { name: "Clear search" }).click();
   await expect(search).toHaveValue("");
   await expect(search).toBeFocused();
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(85);
-  expect(await counts(page)).toEqual(["85", "76", "2", "1"]);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(86);
+  expect(await counts(page)).toEqual(["86", "77", "2", "1"]);
 });
 
 test("faces: Request a face on the chips' row opens Submit's Request tab (D-121 (5)); no tile (D-130) or panel (D-142)", async ({ page }) => {

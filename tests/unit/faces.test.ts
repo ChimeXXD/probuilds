@@ -83,12 +83,12 @@ describe("faces library data", () => {
     const list = faceCards(content.faces, inPublic).slice(0, 7);
     expect(list.map((c) => [c.title, c.kindLabel])).toEqual([
       ["2008 Ronaldo", "Footballer"],
+      ["Cristiano Ronaldo", "Footballer"],
       ["Neymar Jr (Mohawk)", "Footballer"],
       ["Lamine Yamal", "Footballer"],
       ["LeBron James", "Athlete"],
       ["Michael Jackson", "Musician"],
       ["Zinedine Zidane", "Footballer"],
-      ["Michael Olise", "Footballer"],
     ]);
     // Every one is published with its picture under /faces/ (D-143): Chime's own captures for 2008 Ronaldo and
     // Michael Jackson (D-131), CodeName Max's front frame for the rest.

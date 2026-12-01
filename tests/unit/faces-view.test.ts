@@ -42,8 +42,8 @@ describe("FacesView", () => {
   it("has the six kind chips with counts, All pressed (D-68, D-141)", () => {
     const chip = (n: number, label: string, count: number, pressed: boolean) =>
       new RegExp(`<button[^>]*data-testid="filter-chip-${n}"[^>]*aria-pressed="${pressed}"[^>]*>.*?${label}.*?>${count}<`);
-    expect(html).toMatch(chip(1, "All", 85, true));
-    expect(html).toMatch(chip(2, "Footballers", 76, false));
+    expect(html).toMatch(chip(1, "All", 86, true));
+    expect(html).toMatch(chip(2, "Footballers", 77, false));
     expect(html).toMatch(chip(3, "Athletes", 2, false));
     expect(html).toMatch(chip(4, "Musicians", 1, false));
     expect(html).toMatch(chip(5, "Managers", 3, false));
@@ -53,12 +53,12 @@ describe("FacesView", () => {
   it("shows the first seven faces in their order: kind, plain title, page, picture, no Draft tag", () => {
     const drawn = [
       ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
+      ["cristiano-ronaldo", "Footballer", "Cristiano Ronaldo"],
       ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
       ["lamine-yamal", "Footballer", "Lamine Yamal"],
       ["lebron-james", "Athlete", "LeBron James"],
       ["michael-jackson", "Musician", "Michael Jackson"],
       ["zinedine-zidane", "Footballer", "Zinedine Zidane"],
-      ["michael-olise", "Footballer", "Michael Olise"],
     ];
     drawn.forEach(([slug, kind, title], i) => {
       const card = html.match(new RegExp(`<a[^>]*data-testid="face-card-${i + 1}"[^>]*>.*?</a>`))?.[0] ?? "";

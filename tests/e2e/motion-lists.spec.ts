@@ -31,7 +31,7 @@ test("Faces search: typing glides the cards that stay, fades the ones that drop 
   await page.getByTestId("search-input").fill("");
   expect(await moving(results)).toContain("opacity,scale"); // the faces coming back fade in
   await settle(page);
-  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(85);
+  await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(86);
   // The copies are gone once they have faded: nothing extra is left on the page.
   expect(await results.locator("[aria-hidden=true] [data-flip]").count()).toBe(0);
 });
