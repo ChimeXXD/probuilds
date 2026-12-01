@@ -2,7 +2,6 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import { FacesView } from "@/components/faces/FacesView";
-import { PageGround } from "@/components/ui/PageGround";
 import { siteContent } from "@/lib/content/site-content";
 import { REQUESTS_ON } from "@/lib/drafts";
 import { faceCards } from "@/lib/faces";
@@ -18,7 +17,6 @@ export default function FacesPage() {
   const cards = faceCards(siteContent().faces, (file) => existsSync(join(publicDir, file)));
   return (
     <>
-      <PageGround />
       <FacesView cards={cards} requests={REQUESTS_ON} />
     </>
   );

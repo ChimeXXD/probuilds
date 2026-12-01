@@ -11,7 +11,7 @@
 <style>@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(/landing/fonts/barlow-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(/landing/fonts/barlow-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(/landing/fonts/barlow-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/landing/fonts/barlow-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/landing/fonts/barlow-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/landing/fonts/barlow-condensed-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>/* ProBuilds landing · hero (round 3, after rollups.com).
    What makes Rollups read premium, carried over in ProBuilds' own tokens: a hairline frame the whole page sits in,
-   one tinted ground with a faint sideways gradient and grain, a calm two-column split, a single line diagram that
+   one tinted ground with a faint sideways gradient (no grain since 1 Dec: it cost phones a full-screen filter), a calm two-column split, a single line diagram that
    explains the product, small caps for UI labels, and a lot of air. No shadows, no tilted cards, no decoration. */
 :root {
   --page: #01261b; --surface: #0b3d2e; --raised: #194738;
@@ -48,8 +48,6 @@ html { -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: v
 body { margin: 0; min-height: 100vh; color: var(--t1); font: 500 17px/26px var(--text); background: var(--page);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .ground { position: fixed; inset: 0; z-index: -1; background: var(--ground); pointer-events: none; }
-.grain { position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay; }
-[data-theme="light"] .grain { opacity: .22; mix-blend-mode: multiply; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
@@ -321,9 +319,13 @@ ul { padding: 0; list-style: none; }
 .foot-mark .mark-flag { stroke: var(--t3); stroke-width: .07; }
 .foot-mark .mark-slash { stroke: var(--accent); stroke-width: .08; fill: var(--accent); fill-opacity: 0; }
 [data-theme="light"] .foot-mark .mark-slash { stroke: #2c5748; fill: #2c5748; }
-.foot.in .foot-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 2400ms cubic-bezier(.65, 0, .35, 1); }
-.foot.in .foot-mark .echo path { transition-delay: calc(var(--k) * 140ms + 200ms); }
-.foot.in .foot-mark .mark-slash { fill-opacity: .1; transition: stroke-dashoffset 1400ms cubic-bezier(.65, 0, .35, 1) 1100ms, fill-opacity 900ms var(--ease-out) 2300ms; }
+/* Starts as the footer enters (see the script) and finishes in about 1.6 s, so the mark is drawn by the time you reach it.
+   The mark paints on its own layer, so redrawing its lines never repaints the rest of the page. */
+.foot-in { contain: paint; }
+.foot-mark { will-change: transform; }
+.foot.in .foot-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.33, 1, .68, 1); }
+.foot.in .foot-mark .echo path { transition-delay: calc(var(--k) * 70ms + 80ms); }
+.foot.in .foot-mark .mark-slash { fill-opacity: .1; transition: stroke-dashoffset 700ms cubic-bezier(.33, 1, .68, 1) 450ms, fill-opacity 500ms var(--ease-out) 1000ms; }
 .foot-side { position: absolute; right: var(--pad); bottom: 40px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 20px; }
 .foot-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .foot-nav a { font: 500 15px/20px var(--text); color: var(--t2); padding: 4px 0; transition: color var(--dur-fast) var(--ease-out); }
@@ -339,6 +341,8 @@ ul { padding: 0; list-style: none; }
 .band-item b { color: var(--t1); font-weight: 800; }
 .band-rule { width: 72px; height: 1px; background: var(--rule-strong); }
 .band:hover .band-track { animation-play-state: paused; }
+/* Runs only while it is on screen (the script marks it), so a phone isn't animating it the whole visit */
+.js .band:not(.on) .band-track { animation-play-state: paused; }
 @keyframes band { to { transform: translateX(-50%); } }
 
 /* Sections rise in once as they reach the screen (only when the script runs) */
@@ -407,7 +411,7 @@ ul { padding: 0; list-style: none; }
 <body>
 <a class="skip" href="#q">Skip to face search</a>
 
-<div class="ground" aria-hidden="true"><svg class="grain" width="100%" height="100%"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .97  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+<div class="ground" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="frame bar-in">
@@ -834,10 +838,13 @@ ul { padding: 0; list-style: none; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .2 });
     document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
     const foot = document.querySelector(".foot");
-    if (foot) { const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { foot.classList.add("in"); fo.disconnect(); } }, { threshold: .3 }); fo.observe(foot); }
+    if (foot) { const fo = new IntersectionObserver((es) => { if (es[0].isIntersecting) { foot.classList.add("in"); fo.disconnect(); } }, { rootMargin: "0px 0px 20% 0px" }); fo.observe(foot); }
+    const band = document.querySelector(".band");
+    if (band) new IntersectionObserver((es) => band.classList.toggle("on", es[0].isIntersecting)).observe(band);
   } else {
     document.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-in"));
     document.querySelector(".foot")?.classList.add("in");
+    document.querySelector(".band")?.classList.add("on");
   }
 })();
 </script>

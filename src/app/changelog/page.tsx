@@ -5,7 +5,6 @@ import type { ChangelogItem } from "@/lib/changelog";
 import { siteContent } from "@/lib/content/site-content";
 import { CURRENT_SEASON } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
-import { PageGround } from "@/components/ui/PageGround";
 
 export const metadata: Metadata = pageMeta("Changelog", "Every change to the FC 27 Pro Clubs meta and to our builds and faces, with the source for each.");
 
@@ -25,7 +24,6 @@ export default function ChangelogPage() {
   }));
   return (
     <PageContent>
-      <PageGround />
       <ChangelogView items={items} currentSeason={CURRENT_SEASON} />
     </PageContent>
   );
