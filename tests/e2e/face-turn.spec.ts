@@ -7,7 +7,7 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const TURNS = [
   ["neymar-jr-mohawk", "CodeName Max", "UOrV95yMy50"],
-  ["lebron-james", "JaxStash", "aJez-2ttA3I"],
+  ["lebron-james", "CodeName Max", "eV2G-DOTAQI"],
   ["lamine-yamal", "CodeName Max", "IYBrT2yBauQ"],
   ["zinedine-zidane", "CodeName Max", "LlCyI-Fqpr0"],
   ["michael-olise", "CodeName Max", "s1KBQuNvRJc"],
@@ -32,8 +32,10 @@ for (const [slug, channel, videoId] of TURNS) {
     const img = page.getByTestId("face-picture-hero").locator("img");
     await expect(img).toHaveAttribute("src", `/sample/faces/${slug}.webp`);
     await drag(page, 80);
-    // 8 px a frame: 80 px to the right is 10 frames on from the front (frame 01), so frame 11.
-    await expect(img).toHaveAttribute("src", `/sample/faces/${slug}/turn/11.webp`);
+    // 8 px a frame: 80 px to the right is 10 frames on from the front (frame 01), so frame 11. LeBron's turn has 60
+    // frames since 1 Dec (4.8 px a frame), so the same drag settles on frame 18, as on Chime's own turns.
+    const frame = slug === "lebron-james" ? "18" : "11";
+    await expect(img).toHaveAttribute("src", `/sample/faces/${slug}/turn/${frame}.webp`);
     // Frames are cut to the picture's framing and shape, 520 × 640 (D-126).
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(520);
     const credit = page.getByTestId("credit-line").getByRole("link", { name: `360° turn from ${channel}'s video` });
@@ -42,12 +44,12 @@ for (const [slug, channel, videoId] of TURNS) {
   });
 }
 
-test("LeBron: the tutorial stays CodeName Max's while the turn is JaxStash's, each credited for what it is", async ({ page }) => {
+test("LeBron: the tutorial and the turn are both CodeName Max's, each credited", async ({ page }) => {
   await page.goto("/faces/lebron-james");
   const credit = page.getByTestId("credit-line");
   await expect(credit.getByRole("link", { name: "Tutorial by CodeName Max" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=eV2G-DOTAQI");
-  await expect(credit.getByRole("link", { name: "360° turn from JaxStash's video" })).toBeVisible();
-  await expect(credit).toHaveText(/^Tutorial by CodeName Max\s*360° turn from JaxStash.s video$/);
+  await expect(credit.getByRole("link", { name: "360° turn from CodeName Max's video" })).toBeVisible();
+  await expect(credit).toHaveText(/^Tutorial by CodeName Max\s*360° turn from CodeName Max.s video$/);
 });
 
 // Chime's own turns (D-131, D-132): 60 frames, a full turn still a 288 px drag (4.8 px a frame), and no video to credit.

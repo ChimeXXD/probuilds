@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 // instead of the Draft tag.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
-const DEMO_NOTE = "Demo: stand-in faces from CodeName Max's and JaxStash's YouTube tutorials. Each real card shows our own in-game recreation.";
+const DEMO_NOTE = "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
 /** The seven sample faces, in the order the library draws them: slug, kind, title. */
 const DRAWN = [
   ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],

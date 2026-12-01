@@ -28,7 +28,7 @@ import { FaceSearch } from "./FaceSearch";
 // the page (PageGround in page.preview.tsx). Content: 16 / 20 / 32 px on phone (top / gaps / bottom), 24 / 24 / 64 on
 // tablet and desktop. Nothing matching shows the no-results card instead of the grid and panel.
 const DEMO_NOTE =
-  "Demo: stand-in faces from CodeName Max's and JaxStash's YouTube tutorials. Each real card shows our own in-game recreation.";
+  "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
 
 export function FacesView({ cards }: { cards: FaceCardView[] }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
