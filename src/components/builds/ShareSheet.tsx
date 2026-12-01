@@ -51,8 +51,9 @@ export const pageUrl = async () => `${window.location.origin}${window.location.p
 // red toast over the sheet.
 export const ShareSheet = forwardRef<
   ShareSheetHandle,
-  { title: string; share: ShareCardsView; linkUrl?: () => Promise<string | null>; linkFailed?: string }
->(function ShareSheet({ title, share, linkUrl = pageUrl, linkFailed }, ref) {
+  // `noLink`: there's no link to give (Submit with no database): only Save images, and Share via shares the pictures.
+  { title: string; share: ShareCardsView; linkUrl?: () => Promise<string | null>; linkFailed?: string; noLink?: boolean }
+>(function ShareSheet({ title, share, linkUrl = pageUrl, linkFailed, noLink = false }, ref) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(0);
@@ -223,12 +224,14 @@ export const ShareSheet = forwardRef<
                 <ActionIcon icon="download" state={save?.state === "saving" ? "busy" : saved ? "done" : "idle"} busy={<Spinner />} draw />
                 Save images
               </button>
-              <button type="button" className={`${SECONDARY} flex-1 max-[359px]:flex-none tablet:flex-none`} onClick={copyLink}>
-                <ActionIcon icon="copy" state={linkCopied ? "done" : "idle"} />
-                Copy link
-              </button>
+              {!noLink && (
+                <button type="button" className={`${SECONDARY} flex-1 max-[359px]:flex-none tablet:flex-none`} onClick={copyLink}>
+                  <ActionIcon icon="copy" state={linkCopied ? "done" : "idle"} />
+                  Copy link
+                </button>
+              )}
             </div>
-            {canShare && (
+            {canShare && !noLink && (
               <>
                 <button type="button" className={`${SECONDARY} tablet:hidden`} onClick={shareVia}>
                   <ButtonLabel icon="share" iconSide="left">

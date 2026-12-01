@@ -59,7 +59,10 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   const submission = useMemo(() => toSubmission(draft, file, today()), [draft, file]);
   const key = useMemo(() => JSON.stringify(submission.document), [submission]);
   const shareId = link?.key === key ? link.id : null;
-  const cards = useMemo(() => submitShareCards(draft, file, { link: shareId, picture }), [draft, file, shareId, picture]);
+  // Links and listing need the database (D-99); with none (the live site until Supabase is set up) they are left out
+  // rather than failing, and the card prints the site's address. The preview has its stand-in.
+  const stored = Boolean(SUPABASE) || preview;
+  const cards = useMemo(() => submitShareCards(draft, file, { link: shareId, picture, stored }), [draft, file, shareId, picture, stored]);
   const change = (next: Partial<SubmitDraft> | ((d: SubmitDraft) => SubmitDraft)) =>
     setDraft((d) => (typeof next === "function" ? next(d) : { ...d, ...next }));
 
@@ -144,7 +147,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   // From the keyboard (a click with detail 0) the sheet appears at once (D-120 (2)).
   const share = (from: HTMLElement | null, byKey = false) => {
     sheet.current?.open(from, byKey);
-    makeLink().catch((error) => console.warn("Share link wasn't made", error));
+    if (stored) makeLink().catch((error) => console.warn("Share link wasn't made", error));
   };
   // Fan cards (#2): Your card opens the sheet like Share card, and a pointer's tap lifts the card into it.
   // The sheet's reset to the card's front (setCard(0)) is committed first, so the lift measures and copies that card.
@@ -252,6 +255,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
               onLift={lift}
               onCopy={copy}
               onSend={sendIt}
+              stored={stored}
             />
           )}
           {step === "sent" && <SentForListing onShare={share} onAnother={another} />}
@@ -266,7 +270,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
           {step === 3 && <ActionsBar back={(e) => go(2, e)} next={{ label: "Review", onPress: (e) => go(4, e) }} />}
         </div>
       )}
-      <ShareSheet ref={sheet} title={titleOf(draft, archetype)} share={cards} linkUrl={makeLink} linkFailed={FAILED} />
+      <ShareSheet ref={sheet} title={titleOf(draft, archetype)} share={cards} linkUrl={stored ? makeLink : undefined} linkFailed={FAILED} noLink={!stored} />
       <Toast id={toast?.id} message={toast?.message ?? null} tone={toast?.tone} />
     </main>
   );
