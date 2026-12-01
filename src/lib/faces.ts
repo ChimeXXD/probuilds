@@ -44,8 +44,8 @@ export interface FaceCardView {
   steps: number;
   /** The face turns 360° on its page (D-131). */
   turns: boolean;
-  /** The archetype of the build it is paired with (D-79), for the card's line. */
-  archetype: { id: string; name: string };
+  /** The archetype of the build it is paired with (D-79), for the card's line; null with no paired build (D-143). */
+  archetype: { id: string; name: string } | null;
 }
 
 /**
@@ -67,13 +67,13 @@ export function faceCardView(face: LoadedFace, pictureExists: (file: string) => 
     steps: faceRecipe(face).total,
     // As the face page decides (face-view.ts): samples draw the badge.
     turns: face.sample !== undefined || faceTurn(face, pictureExists) !== null,
-    archetype: { id: face.pairedBuild.archetype.id, name: face.pairedBuild.archetype.name },
+    archetype: face.pairedBuild ? { id: face.pairedBuild.archetype.id, name: face.pairedBuild.archetype.name } : null,
   };
 }
 
 /** The library's cards: Figma's sample faces first, in the places it draws them, then the others in content order. */
 export function faceCards(faces: LoadedFace[], pictureExists: (file: string) => boolean): FaceCardView[] {
-  const place = (f: LoadedFace) => f.sample?.place ?? Infinity;
+  const place = (f: LoadedFace) => f.place ?? f.sample?.place ?? Infinity;
   // Array sort is stable, so faces of equal place (all the non-samples) keep the content's order.
   const byPlace = (a: LoadedFace, b: LoadedFace) => (place(a) === place(b) ? 0 : place(a) < place(b) ? -1 : 1);
   return [...faces].sort(byPlace).map((f) => faceCardView(f, pictureExists));

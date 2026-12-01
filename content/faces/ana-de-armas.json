@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "ana-de-armas",
   "slug": "ana-de-armas",
-  "status": "draft",
-  "_example": "A sample face added with its creator's turn (D-141): picture and 36-frame turn cut from the end of CodeName Max's FC 27 video (rFSoE0Fl_s4), and every value read frame by frame from the same video on 1 Dec 2026. Still PLACEHOLDER: the preset number, era note and time. Not yet checked in game. The preset is one of the women's photo presets, which Chime hasn't captured: the picture is the tile cut from the video.",
-  "sample": {
-    "place": 57
-  },
+  "status": "published",
+  "place": 57,
   "subject": {
     "name": "Ana de Armas",
     "kind": "screen",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Ana de Armas",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/ana-de-armas-preset-console.webp",
       "alt": "The photo preset to start from: a woman with short auburn hair, tied back",
@@ -3093,16 +3090,16 @@
   },
   "visualAge": null,
   "limits": [],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": null,
   "screenshots": [
     {
-      "file": "sample/faces/ana-de-armas.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Ana de Armas, front view",
+      "file": "faces/ana-de-armas-1.webp",
+      "alt": "Ana de Armas in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/ana-de-armas/turn",
+    "folder": "faces/ana-de-armas/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -3120,7 +3117,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -3131,8 +3128,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=rFSoE0Fl_s4",
       "creatorId": null
     },
     {
@@ -3147,6 +3144,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Added from CodeName Max's video (rFSoE0Fl_s4) with its 360° turn and every value: 2 part screens and 103 Sculpt sub-regions (D-141)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-12-01",

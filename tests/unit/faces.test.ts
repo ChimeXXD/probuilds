@@ -14,8 +14,8 @@ import {
 } from "@/lib/faces";
 
 // The Faces library's rules (`/faces`, Figma 333:1139 / 345:1310 / 345:1391; D-68, D-69, D-70, D-97 (5)), read from
-// the real content with drafts on, as the preview builds it. Today the faces are Figma's five sample faces (D-107,
-// D-108), drafts whose pictures are Figma's stand-ins under public/sample/faces/.
+// the real content with drafts on, as the preview builds it. Every face is published since D-143, read from a
+// creator's tutorial and credited, with its picture under public/faces/.
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const draft = content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace;
 const none = () => false;
@@ -58,7 +58,7 @@ describe("faces library data", () => {
     expect(FACE_FILTERS.map((f) => f.value)).toEqual(["all", "footballer", "athlete", "musician", "manager", "screen"]);
   });
 
-  it("words a face for its card: plain title as written, the kind, its page, draft and sample marked (D-69, D-107)", () => {
+  it("words a face for its card: plain title as written, the kind, its page, draft and sample marked (D-69, D-107, D-143)", () => {
     expect(faceCardView(draft, inPublic)).toEqual({
       id: "cristiano-ronaldo-2008",
       href: "/faces/cristiano-ronaldo-2008",
@@ -66,18 +66,19 @@ describe("faces library data", () => {
       name: "Cristiano Ronaldo",
       kind: "footballer",
       kindLabel: "Footballer",
-      draft: true,
-      sample: true,
+      draft: false,
+      sample: false,
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp", alt: "Chime's Pro in FC 27, front view" },
       // The richer cards' facts (D-135): the recipe's screens, the 360° turn, and the paired build's archetype.
       steps: 60,
       turns: true,
       archetype: { id: "spark", name: "Spark" },
     });
-    expect(faceCardView(withoutSample(draft), inPublic).sample).toBe(false);
+    expect(faceCardView({ ...draft, sample: { place: 1 } }, inPublic).sample).toBe(true);
+    expect(faceCardView({ ...draft, status: "draft" }, inPublic).draft).toBe(true);
   });
 
-  it("lists the sample faces as the library draws them: titles, kinds, order, each with its picture (D-107, D-108, D-123)", () => {
+  it("lists the first seven faces in the places the library drew them: titles, kinds, order, each with its picture (D-107, D-143)", () => {
     // The first seven are Figma's and the first creator turns; the D-141 faces follow them (places 8 on).
     const list = faceCards(content.faces, inPublic).slice(0, 7);
     expect(list.map((c) => [c.title, c.kindLabel])).toEqual([
@@ -89,16 +90,15 @@ describe("faces library data", () => {
       ["Zinedine Zidane", "Footballer"],
       ["Michael Olise", "Footballer"],
     ]);
-    // Every one has a picture: Figma's stand-ins under /sample/faces/, and Chime's own captures for 2008 Ronaldo and
-    // Michael Jackson, whose turns Chime recorded (D-131).
-    expect(list.every((c) => c.sample && c.draft && c.picture !== null)).toBe(true);
-    const own = new Set(["cristiano-ronaldo-2008", "michael-jackson"]);
-    for (const c of list) expect(c.picture?.src.startsWith(own.has(c.id) ? `/faces/${c.id}-1.` : "/sample/faces/")).toBe(true);
+    // Every one is published with its picture under /faces/ (D-143): Chime's own captures for 2008 Ronaldo and
+    // Michael Jackson (D-131), CodeName Max's front frame for the rest.
+    expect(list.every((c) => !c.sample && !c.draft && c.picture !== null)).toBe(true);
+    for (const c of list) expect(c.picture?.src).toBe(`/faces/${c.id}-1.webp`);
     expect(filterCounts(list, "")).toEqual({ all: 7, footballer: 5, athlete: 1, musician: 1, manager: 0, screen: 0 });
   });
 
-  it("puts samples first by their place, then other faces in the content's order", () => {
-    const at = (id: string, place?: number): LoadedFace => ({ ...withoutSample(draft), id, slug: id, ...(place ? { sample: { place } } : {}) });
+  it("puts faces with a place first by it, then other faces in the content's order", () => {
+    const at = (id: string, place?: number): LoadedFace => ({ ...withoutSample(draft), place: undefined, id, slug: id, ...(place ? { sample: { place } } : {}) });
     const list = faceCards([at("a"), at("b", 2), at("c"), at("d", 1)], none);
     expect(ids(list)).toEqual(["d", "b", "a", "c"]);
   });
@@ -117,7 +117,9 @@ describe("faces library data", () => {
       src: "/faces/cristiano-ronaldo-2008-1.webp",
       alt: "Chime's Pro in FC 27, front view",
     });
-    expect(seen).toEqual(["faces/cristiano-ronaldo-2008-1.webp"]);
+    // The card also asks whether the turn's frames are there (the 360° fact, D-135).
+    expect(seen).toContain("faces/cristiano-ronaldo-2008-1.webp");
+    expect(seen).not.toContain("faces/cristiano-ronaldo-2008-2.webp");
     expect(faceCardView(withShot, none).picture).toBeNull();
     expect(faceCardView({ ...draft, screenshots: [] }, () => true).picture).toBeNull();
   });

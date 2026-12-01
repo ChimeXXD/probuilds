@@ -18,7 +18,8 @@ import { QUERY_MAX, resultsLine, type SearchIndex, searchResults } from "@/lib/s
 // Empty and nothing-found (audit #9, D-134; no Figma frame yet, built first and mirrored to Figma after): empty offers
 // a few names and archetypes to try and the two libraries; nothing found says so, then the two libraries and Request
 // a face. TODO(Chime): the wording of both.
-export function SearchView({ index }: { index: SearchIndex }) {
+/** `requests`: Request a face is on (REQUESTS_ON, D-144); off, "nothing found" doesn't offer it. */
+export function SearchView({ index, requests = true }: { index: SearchIndex; requests?: boolean }) {
   const [query, setQuery] = useState("");
   // Whether the address's query has been read: until then the empty state would flash before a shared search's results.
   const [read, setRead] = useState(false);
@@ -50,7 +51,7 @@ export function SearchView({ index }: { index: SearchIndex }) {
         </p>
       )}
       {read && !searched && <Suggestions suggestions={index.suggestions} onPick={change} />}
-      {searched && results.faces.length + results.builds.length === 0 && <NothingFound />}
+      {searched && results.faces.length + results.builds.length === 0 && <NothingFound requests={requests} />}
       {results.faces.length > 0 && (
         <Group id="search-faces" title="Faces" count={results.faces.length}>
           <ul className="grid grid-cols-2 gap-6 tablet:grid-cols-3 desktop:grid-cols-4">
@@ -102,12 +103,12 @@ function Suggestions({ suggestions, onPick }: { suggestions: string[]; onPick: (
   );
 }
 
-function NothingFound() {
+function NothingFound({ requests }: { requests: boolean }) {
   return (
     <section data-testid="search-none" className="flex flex-col gap-4">
       <p className="type-body text-text-secondary">Check the spelling, or try a name, an archetype or a position.</p>
       <div className="flex flex-wrap gap-3">
-        {[...LIBRARIES, { href: "/submit/request", label: "Request a face" }].map((l) => (
+        {[...LIBRARIES, ...(requests ? [{ href: "/submit/request", label: "Request a face" }] : [])].map((l) => (
           <Link key={l.href} href={l.href} className={buttonClass("secondary", "", "medium")}>
             {l.label}
           </Link>

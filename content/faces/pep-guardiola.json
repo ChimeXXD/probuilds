@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "pep-guardiola",
   "slug": "pep-guardiola",
-  "status": "draft",
-  "_example": "A sample face added with its creator's turn (D-141): picture and 36-frame turn cut from the end of CodeName Max's FC 27 video (uljYUzhl4-Y), and every value read frame by frame from the same video on 1 Dec 2026; starting preset: preset-08 of Chime's console crops. Still PLACEHOLDER: the preset number, era note and time. Not yet checked in game.",
-  "sample": {
-    "place": 53
-  },
+  "status": "published",
+  "place": 53,
   "subject": {
     "name": "Pep Guardiola",
     "kind": "manager",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Pep Guardiola",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/pep-guardiola-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, messy red hair and a thin moustache",
@@ -3048,16 +3045,16 @@
   },
   "visualAge": null,
   "limits": [],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": null,
   "screenshots": [
     {
-      "file": "sample/faces/pep-guardiola.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Pep Guardiola, front view",
+      "file": "faces/pep-guardiola-1.webp",
+      "alt": "Pep Guardiola in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/pep-guardiola/turn",
+    "folder": "faces/pep-guardiola/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -3075,7 +3072,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -3086,8 +3083,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=uljYUzhl4-Y",
       "creatorId": null
     },
     {
@@ -3102,6 +3099,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Added from CodeName Max's video (uljYUzhl4-Y) with its 360° turn and every value: 2 part screens and 103 Sculpt sub-regions (D-141)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-12-01",

@@ -5,6 +5,7 @@ import { PlayStyleInfoProvider } from "@/components/builds/PlayStyleInfo";
 import { SearchView } from "@/components/search/SearchView";
 import { infosFor, plusUses } from "@/lib/content/playstyles";
 import { siteContent } from "@/lib/content/site-content";
+import { REQUESTS_ON } from "@/lib/drafts";
 import { searchIndex } from "@/lib/search";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -20,12 +21,15 @@ export default function SearchPage() {
   // The found builds' PlayStyle+ badges open what each does (D-121 (4)).
   return (
     <PlayStyleInfoProvider infos={infosFor(siteContent().playStyles, plusUses(index.builds))}>
-      <SearchView index={index} />
+      <SearchView index={index} requests={REQUESTS_ON} />
       {/* Search runs in the browser (audit #31): without JavaScript, say so and point to the two libraries.
           TODO(Chime): this line's wording is drafted, not yet in D-134's list for your OK. */}
       <noscript>
         <p className="type-body px-5 pb-12 text-text-secondary tablet:px-10 desktop:mx-auto desktop:max-w-(--layout-content-max) desktop:px-0">
+          {/* Plain links: this shows only without JavaScript, where Link can't route. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           Search needs JavaScript. You can still browse <a href="/faces" className="text-accent-text underline">faces</a> and{" "}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/builds" className="text-accent-text underline">builds</a>.
         </p>
       </noscript>

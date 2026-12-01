@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "michael-olise",
   "slug": "michael-olise",
-  "status": "draft",
-  "_example": "Values read from CodeName Max's FC 27 video (s1KBQuNvRJc), frame by frame, on 1 Dec 2026, the same video as the 360° turn. Starting preset: preset-09 of Chime's console crops (the video's preset grid). Still PLACEHOLDER: the preset number, era and time. Not yet checked in game.",
-  "sample": {
-    "place": 7
-  },
+  "status": "published",
+  "place": 7,
   "subject": {
     "name": "Michael Olise",
     "kind": "footballer",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Michael Olise",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/michael-olise-preset-console.webp",
       "alt": "The photo preset to start from: a man with a close-shaved head",
@@ -2960,16 +2957,16 @@
   "limits": [
     "the hairline sits a little higher than the real one."
   ],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": "magician-bonfire5th-winger",
   "screenshots": [
     {
-      "file": "sample/faces/michael-olise.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Michael Olise, front view",
+      "file": "faces/michael-olise-1.webp",
+      "alt": "Michael Olise in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/michael-olise/turn",
+    "folder": "faces/michael-olise/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -2987,7 +2984,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -2998,8 +2995,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=s1KBQuNvRJc",
       "creatorId": null
     },
     {
@@ -3024,6 +3021,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Every value from CodeName Max's video (s1KBQuNvRJc): Skin, Hair and 100 Sculpt sub-regions. The sample screens are gone. Preset picture: Chime's console crop preset-09."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-11-28",

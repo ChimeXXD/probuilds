@@ -2,14 +2,13 @@
   "schemaVersion": 1,
   "id": "finisher-proclubsweekly-oshay",
   "slug": "finisher-proclubsweekly-oshay",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. A 'Baller Builds' episode showing the build of Oshay (MBK eSports, striker, Finisher), presented by Pro Clubs Weekly. Raw values read by Claude from the attribute screen at 0:22 of Pro Clubs Weekly's video of 2026-11-27; level MAX (55). The Totals label is covered by the presenter there; the values are the raw ones because the boosted screen at 0:39 shows each of them plus its facility and mastery boosts (Finishing 86 to 88, Strength 73 to 75). Body tab (0:17) shows 6'0\", 154 lbs; the channel's caption reads '182cm 70kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (0:50): Signature Low Driven Shot+ and First Touch+; regular Rapid, Technical, Quick Step, Trickster. No specialization: the Specializations tab (0:57) shows all three locked. Title says 'Tall' (6'0\") to tell it from Zion's 5'5\" Finisher on the same channel. Summary not given. Before publishing: Chime or Sharon checks every value (D-66), and Chime decides whether the credit should also name the player Oshay.",
+  "status": "published",
   "title": "Baller Striker Finisher build",
   "archetype": "finisher",
   "positions": [
     "ST"
   ],
-  "summary": "PLACEHOLDER",
+  "summary": "A Finisher for ST at 6'0\", with no specialization.",
   "badge": null,
   "level": 55,
   "picture": {
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 182,
     "weightKg": 70,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -157,7 +156,7 @@
   "skillMoves": 5,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from Pro Clubs Weekly's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17); summary."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

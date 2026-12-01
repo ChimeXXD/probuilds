@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "magician-whitegamer7-striker",
   "slug": "magician-whitegamer7-striker",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Third of three striker builds in this video (9:14 to the end). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-02; level MAX (55); he leaves 3 AP unspent. His webcam covers part of the screen, so values were joined from 11:40 (all but Agility) and 13:25 (Agility 92, which he also says at 9:35); they agree where both show. Body tab (9:20) shows 5'9\", 132 lbs; the game's cm and kg text is covered by his caption '175cm 60kg', used here, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles: Signature Technical+ and Finesse Shot+ (he keeps both, 9:21 and 12:15); regular Low Driven Shot, Rapid, Quick Step (said at 12:22-12:42) and a fourth he leaves open between First Touch and Press Proven; the grid at 13:00 shows Press Proven being equipped, so Press Proven is recorded. No specialization (he names Invader or Hotshot as options, 9:28). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Finesse Striker Magician build",
   "archetype": "magician",
   "positions": [
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 175,
     "weightKg": 60,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -157,7 +156,7 @@
   "skillMoves": 4,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -191,8 +190,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

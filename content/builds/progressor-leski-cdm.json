@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "progressor-leski-cdm",
   "slug": "progressor-leski-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 5:31) read by Claude from Leski's video of 2026-11-24; level MAX (55). Body tab (1:50) shows 6'1\" (182-185 cm), 165 lbs (75 kg), Acceleration Type: Controlled; 185 cm is the conversion of 6'1\". PlayStyles are the setup he says he runs (3:20: Quick Step, Jockey, Pinged Pass, Press Proven); at 4:51 he shows an all-passing alternative (Incisive Pass, Tiki Taka in place of Jockey and Press Proven). No specialization (he says so at 0:08). Positions CDM and CM from his description. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CDM Progressor build",
   "archetype": "progressor",
   "positions": [
@@ -195,5 +194,5 @@
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

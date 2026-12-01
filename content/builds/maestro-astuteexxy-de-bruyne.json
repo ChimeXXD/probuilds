@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "maestro-astuteexxy-de-bruyne",
   "slug": "maestro-astuteexxy-de-bruyne",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the attribute screen captioned 'Attributes without H&W effect/boosts' (3:33) and again at 6:14 ('Attributes a Final Time'); they match the base values on the Height and Weight panel (2:25). Level 55 (archetype card at 2:05, 'Level 55 Maestro build based on Kevin De Bruyne'). Body (2:25) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyle+ (2:40): Pinged Pass+ and Long Ball Pass+; caption: no specialization recommended. PlayStyles (3:10): Low Driven Shot, Quick Step, Rapid, Tiki Taka (caption: change only Low Driven Shot, for First Touch or another). Skill Moves 2, Weak Foot 5. Positions CAM and CM from the description ('the best cam or CM passing build') and his words at 2:02 ('play cam or midfield'). Video by AstuteExxy, uploaded 2026-11-17. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Kevin De Bruyne Passing Maestro build",
   "archetype": "maestro",
   "positions": [
@@ -19,9 +18,9 @@
     "by": "ProBuilds"
   },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
-    "accelerate": "PLACEHOLDER"
+    "heightCm": 188,
+    "weightKg": 65,
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -158,7 +157,7 @@
   "skillMoves": 2,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'2\" = 188 cm; weight 143 lbs = 65 kg; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

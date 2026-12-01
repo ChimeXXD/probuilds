@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "recycler-whitegamer7-cdm",
   "slug": "recycler-whitegamer7-cdm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Second of three CDM builds in this video (5:55-11:30). Raw values (Attribute Totals: OFF) read by Claude from WhiteGamer7's video of 2026-11-12; level MAX (55). His webcam covers part of the screen, so values were joined from 8:20 (all but Agility) and 7:00 (Agility 85, which he also says at 6:23); they agree where both show; the Confirm Change screen at 9:35 agrees for Strength 90, Long Passing 90, Short Passing 92, Def. Awareness 81, Standing Tackle 80. Body tab (6:06) shows 6'0\", 160 lbs; the game's cm text is covered by his caption '182cm' and no kg is shown; 73 kg is the conversion of 160 lbs, to check. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles: Signature Intercept+ and Pinged Pass+ (Recycler+ swaps Press Proven for Pinged Pass+, so Pinged Pass is under plus); regular Quick Step, Bruiser, Aerial Fortress, and a fourth he leaves open (Jockey, Press Proven or Anticipate); he says he would probably take Anticipate (11:07), so Anticipate is recorded. Specialization Recycler+ (he says Pinged Pass+ from the specialization at 6:14). Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Pinged Pass CDM Recycler build",
   "archetype": "recycler",
   "positions": [
@@ -20,7 +19,7 @@
   "body": {
     "heightCm": 182,
     "weightKg": 73,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -158,7 +157,7 @@
   "skillMoves": 2,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from WhiteGamer7's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

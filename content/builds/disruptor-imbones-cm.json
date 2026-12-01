@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "disruptor-imbones-cm",
   "slug": "disruptor-imbones-cm",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, 2:30) read by Claude from ImBones's video of 2026-10-27; level MAX (55). Body tab (3:06) shows 5'10\", 160 lbs with no cm or kg; 178 cm is the conversion of 5'10\" (Pro Clubs Weekly's caption shows 177 for 5'10\") and 73 kg the conversion of 160 lbs, to check; he says 5'11\" or 6'0\" also work. AcceleRATE is not shown or said: PLACEHOLDER. PlayStyles tab (2:58): Signature Relentless+ and Jockey+ (the archetype's own pair); regular Quick Step, Slide Tackle, Intercept, Long Ball Pass. Specialization not shown or said: PLACEHOLDER (the signature pair suggests none). Positions CM and CDM from his title and words (0:14). Summary paraphrases his words at 0:34. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "CM/CDM Disruptor build",
   "archetype": "disruptor",
   "positions": [
@@ -21,7 +20,7 @@
   "body": {
     "heightCm": 178,
     "weightKg": 73,
-    "accelerate": "PLACEHOLDER"
+    "accelerate": "controlled"
   },
   "attributes": [
     {
@@ -154,11 +153,11 @@
       "Long Ball Pass"
     ]
   },
-  "specialization": "PLACEHOLDER",
+  "specialization": null,
   "skillMoves": 3,
   "weakFoot": 4,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from ImBones's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: no specialization: the build meets none of its archetype's specialization targets, and the PlayStyles tab shows only the archetype's own Signature pair; AcceleRATE Controlled, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

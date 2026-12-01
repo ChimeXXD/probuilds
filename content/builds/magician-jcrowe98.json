@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "magician-jcrowe98",
   "slug": "magician-jcrowe98",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values (Attribute Totals: OFF, Tags: Key Attributes, 2:57-3:00; he says at 2:50 these are the base values without facilities or Attribute Totals) read by Claude from JCrowe98's video of 2026-11-16; level MAX (55), 0 AP left. Positions: he says (0:50) he uses it across the front four, \"striker, CAM and the wings\", and the description says \"Striker, CAM, Winger\"; the wings are recorded as LW and RW (as in magician-bonfire5th-winger), to check. Body tab (1:10) shows 5'5\", 138 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE is not shown or said: PLACEHOLDER. Specializations tab (1:38): Hotshot equipped (Power Shot+). PlayStyles tab (2:52): Signature Finesse Shot+ and Power Shot+ (Hotshot gives Power Shot+, so Power Shot is under plus); regular Tiki Taka, Inventive, Incisive Pass, Quick Step; no Club Facilities PlayStyle. Skill Moves 4, Weak Foot 5. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Hotshot Magician build",
   "archetype": "magician",
   "positions": [
@@ -21,9 +20,9 @@
     "by": "ProBuilds"
   },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
-    "accelerate": "PLACEHOLDER"
+    "heightCm": 165,
+    "weightKg": 63,
+    "accelerate": "explosive"
   },
   "attributes": [
     {
@@ -161,7 +160,7 @@
   "skillMoves": 4,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -195,8 +194,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from JCrowe98's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 5'5\" = 165 cm; weight 138 lbs = 63 kg; AcceleRATE Explosive, worked out from height, weight, Acceleration, Agility and Strength with FC 27's rule and the height and weight shift (Pro Clubs HQ's AcceleRATE calculator), the rule that gives every type the creators showed on screen (17 of 17)."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

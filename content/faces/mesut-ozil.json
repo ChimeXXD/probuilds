@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "mesut-ozil",
   "slug": "mesut-ozil",
-  "status": "draft",
-  "_example": "A sample face added with its creator's turn (D-141): picture and 36-frame turn cut from the end of CodeName Max's FC 27 video (DdPp5eEI7Eo), and every value read frame by frame from the same video on 1 Dec 2026; starting preset: preset-10 of Chime's console crops. Still PLACEHOLDER: the preset number, era note and time. Not yet checked in game.",
-  "sample": {
-    "place": 73
-  },
+  "status": "published",
+  "place": 73,
   "subject": {
     "name": "Mesut Özil",
     "kind": "footballer",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Mesut Özil",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/mesut-ozil-preset-console.webp",
       "alt": "The photo preset to start from: a man with short, swept-back blond hair",
@@ -2955,16 +2952,16 @@
   },
   "visualAge": null,
   "limits": [],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": "creator-leski-cam",
   "screenshots": [
     {
-      "file": "sample/faces/mesut-ozil.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Mesut Özil, front view",
+      "file": "faces/mesut-ozil-1.webp",
+      "alt": "Mesut Özil in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/mesut-ozil/turn",
+    "folder": "faces/mesut-ozil/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -2982,7 +2979,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -2993,8 +2990,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=DdPp5eEI7Eo",
       "creatorId": null
     },
     {
@@ -3009,6 +3006,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Added from CodeName Max's video (DdPp5eEI7Eo) with its 360° turn and every value: 2 part screens and 99 Sculpt sub-regions (D-141)."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-12-01",

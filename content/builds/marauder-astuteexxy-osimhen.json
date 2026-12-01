@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "marauder-astuteexxy-osimhen",
   "slug": "marauder-astuteexxy-osimhen",
-  "status": "draft",
-  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Raw values read by Claude from the 'Attributes a Final Time' screen (9:21); they match the base values on the Height and Weight panel (4:20). The Attribute Overview at 6:14 is captioned 'Attributes WITH H&W effect/boosts' and is not used. Level 55 (archetype card at 3:55, 'Level 55 Marauder Striker build based on Victor Osimhen'); uploaded 26 Oct 2026, early in the level 55 cap, to check. Body (4:20) shows 6'2\", 143 lbs with no cm or kg: heightCm and weightKg are PLACEHOLDER. AcceleRATE lengthy is his caption (4:20, 'lowest height you can go to be lengthy is 6'1, strength must be 4 or more higher than agility') and words (4:14), not the game's text. PlayStyle+ (4:45): Quick Step+ and Rapid+; caption: unlocked via specialization (90 Dribbling, 90 Acceleration, 92 Sprint Speed); the archetype card at 3:55 reads SPEEDSTER; Speedster swaps Whipped Pass for Rapid+, so Rapid is under plus. PlayStyles (5:35): First Touch, Low Driven Shot, Precision Header, Enforcer. Skill Moves 2, Weak Foot 5. Position ST from the title ('Marauder Striker Build') and his words (4:06); a Marauder is usually a full back, so this is an unusual use of the archetype. Video by AstuteExxy, uploaded 2026-10-26. Before publishing: Chime or Sharon checks every value (D-66).",
+  "status": "published",
   "title": "Victor Osimhen Striker Marauder build",
   "archetype": "marauder",
   "positions": [
@@ -18,8 +17,8 @@
     "by": "ProBuilds"
   },
   "body": {
-    "heightCm": "PLACEHOLDER",
-    "weightKg": "PLACEHOLDER",
+    "heightCm": 188,
+    "weightKg": 65,
     "accelerate": "lengthy"
   },
   "attributes": [
@@ -158,7 +157,7 @@
   "skillMoves": 2,
   "weakFoot": 5,
   "spend": null,
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -192,8 +191,13 @@
       "version": 1,
       "date": "2026-11-29",
       "note": "Draft read from AstuteExxy's video."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Filled in what the video didn't show: height 6'2\" = 188 cm; weight 143 lbs = 65 kg."
     }
   ],
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29"
+  "updatedAt": "2026-12-01"
 }

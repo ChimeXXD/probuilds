@@ -8,24 +8,26 @@ import { loadContent } from "@/lib/content/load";
 import { faceCards, type FaceCardView } from "@/lib/faces";
 
 // The Faces library as the static export renders it (Figma 333:1139 / 345:1310 / 345:1391, no results 372:1853 /
-// 427:9875 / 427:9960), from the real content with drafts on (the preview): Figma's five sample faces with their
-// stand-in pictures (D-107, D-108), then Zidane and Olise, sample faces added for their creators' turns (D-123).
+// 427:9875 / 427:9960), from the real content with drafts on (the preview). Every face is published since D-143, read
+// from a creator's tutorial and credited; the first seven keep the places Figma's library drew them in.
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const cards = faceCards(content.faces, (file) => existsSync(join(process.cwd(), "public", file)));
 const DEMO_NOTE = "Demo: stand-in faces from CodeName Max&#x27;s YouTube tutorials. Each real card shows our own in-game recreation.";
+const CREDIT_NOTE = "Recipes are read from creators&#x27; FC 27 tutorials and credited on each face.";
 /** A draft that isn't one of Figma's samples: Chime's own face before it is published. */
-const ownDraft: FaceCardView = { ...(cards[0] as FaceCardView), id: "own", href: "/faces/own", sample: false, picture: null };
+const ownDraft: FaceCardView = { ...(cards[0] as FaceCardView), id: "own", href: "/faces/own", draft: true, sample: false, picture: null };
 const render = (list: FaceCardView[]) => renderToStaticMarkup(createElement(FacesView, { cards: list }));
 const html = render(cards);
 const empty = render([]);
 
 describe("FacesView", () => {
-  it("has the header from the design, with Figma's demo note while sample faces are listed (D-108)", () => {
+  it("has the header from the design; the credit note, or Figma's demo note while sample faces are listed (D-108, D-143)", () => {
     expect(html).toMatch(/<h1[^>]*>Faces<\/h1>/);
     expect(html).toContain("Lookalike and era faces, each a step-by-step recipe with a build to match.");
-    expect(html).toContain(`>${DEMO_NOTE}<`);
-    // Our own faces only: no stand-ins, so no note.
-    expect(render([ownDraft])).not.toContain("Demo:");
+    expect(html).toContain(`>${CREDIT_NOTE}<`);
+    expect(html).not.toContain("Demo:");
+    expect(render([{ ...(cards[0] as FaceCardView), sample: true }])).toContain(`>${DEMO_NOTE}<`);
+    expect(empty).not.toContain(CREDIT_NOTE);
   });
 
   it("has the search field, labelled, with the design's placeholder", () => {
@@ -48,7 +50,7 @@ describe("FacesView", () => {
     expect(html).toMatch(chip(6, "Film &amp; TV", 3, false));
   });
 
-  it("shows the seven sample faces in their order: kind, plain title, page, picture, no Draft tag", () => {
+  it("shows the first seven faces in their order: kind, plain title, page, picture, no Draft tag", () => {
     const drawn = [
       ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
       ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
@@ -61,13 +63,13 @@ describe("FacesView", () => {
     drawn.forEach(([slug, kind, title], i) => {
       const card = html.match(new RegExp(`<a[^>]*data-testid="face-card-${i + 1}"[^>]*>.*?</a>`))?.[0] ?? "";
       expect(card).toContain(`href="/faces/${slug}"`);
-      // Chime's own captures for the two faces Chime turned (D-131), Figma's stand-ins for the rest.
-      const src = slug === "cristiano-ronaldo-2008" || slug === "michael-jackson" ? `/faces/${slug}-1.webp` : `/sample/faces/${slug}.webp`;
+      // Chime's own captures for the two faces Chime turned (D-131), CodeName Max's front frame for the rest (D-143).
+      const src = `/faces/${slug}-1.webp`;
       expect(card).toMatch(new RegExp(`<img[^>]*src="${src}"`));
       expect(card).toContain(`>${kind}<`);
       expect(card).toContain(`>${title}<`);
     });
-    // The demo note marks the samples; Figma draws no Draft tag on them (D-113, amending D-104 (2)).
+    // All published (D-143), so no Draft tag.
     expect(html).not.toContain(">Draft<");
     expect(html).not.toContain("In-game screenshot");
   });

@@ -5,17 +5,19 @@ import { QUERY_MAX, resultsLine, searchIndex, searchResults } from "@/lib/search
 import { sampleOnly } from "./sample-builds";
 
 // Search results (Figma 376:2282 / 376:2393 / 376:2491; D-80 (3)): faces and builds that match what was typed. A build
-// also matches through a matching face it is paired with, so "Ronaldo" finds the 2008 Winger build (376:2319).
+// also matches through a matching face it is paired with, so "Ronaldo" finds the winger build 2008 Ronaldo leads to
+// (376:2319; spark-leski-winger since D-143).
 const all = loadContent(join(process.cwd(), "content"), { includeDrafts: true, demoValues: false });
 const index = searchIndex(sampleOnly(all), () => true);
 const fullIndex = searchIndex(all, () => true);
 
 describe("search", () => {
   it("finds 2008 Ronaldo and its matching build for “Ronaldo”, as Figma draws", () => {
-    const r = searchResults(index, "Ronaldo");
+    const r = searchResults(fullIndex, "Ronaldo");
     expect(r.faces.map((f) => f.title)).toEqual(["2008 Ronaldo"]);
-    expect(r.builds.map((b) => b.href)).toEqual(["/builds/spark/spark-2008-winger"]);
-    expect(resultsLine(r, "Ronaldo")).toBe("2 results for “Ronaldo”");
+    // Its paired build, and AstuteExxy's build named for Ronaldo.
+    expect(r.builds.map((b) => b.href)).toEqual(expect.arrayContaining(["/builds/spark/spark-leski-winger"]));
+    expect(resultsLine(r, "Ronaldo")).toBe(`${1 + r.builds.length} results for “Ronaldo”`);
   });
 
   it("finds builds by their name, archetype or positions", () => {

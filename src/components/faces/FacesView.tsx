@@ -30,8 +30,12 @@ import { FaceSearch } from "./FaceSearch";
 // and desktop. Nothing matching shows the no-results card instead of the grid.
 const DEMO_NOTE =
   "Demo: stand-in faces from CodeName Max's YouTube tutorials. Each real card shows our own in-game recreation.";
+// Published faces read from creators' tutorials (D-143): the page says where the recipes come from; each face credits
+// and links its creator.
+const CREDIT_NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
 
-export function FacesView({ cards }: { cards: FaceCardView[] }) {
+/** `requests`: Request a face is on (REQUESTS_ON, D-144); off, the page has no Request button. */
+export function FacesView({ cards, requests = true }: { cards: FaceCardView[]; requests?: boolean }) {
   const [filter, setFilter] = useState<FaceFilter>("all");
   const [query, setQuery] = useState("");
   const counts = filterCounts(cards, query);
@@ -64,7 +68,9 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
         <p className="type-body text-text-secondary tablet:max-w-[600px]">
           Lookalike and era faces, each a step-by-step recipe with a build to match.
         </p>
-        {cards.some((c) => c.sample) && <p className="type-caption text-text-muted tablet:max-w-[600px]">{DEMO_NOTE}</p>}
+        {cards.length > 0 && (
+          <p className="type-caption text-text-muted tablet:max-w-[600px]">{cards.some((c) => c.sample) ? DEMO_NOTE : CREDIT_NOTE}</p>
+        )}
       </header>
       <div className="flex items-center gap-4">
         {/* A sideways-scrolling row also clips up and down: 4 px of padding (cancelled by -4 px margin) keeps each
@@ -94,11 +100,13 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
         </div>
         {/* Magnific's "New character": the one filled button in the row, and the page's only way to ask for a face
             (D-142). Its icon alone on a phone, where the chips need the room; its label still names it. */}
-        <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
-          <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
-            <span className="max-tablet:sr-only">Request a face</span>
-          </ButtonLabel>
-        </Link>
+        {requests && (
+          <Link href={REQUEST_FACE_HREF} data-testid="request-face-top" aria-label="Request a face" className={buttonClass("primary", "shrink-0 max-tablet:w-11 max-tablet:px-0", "small")}>
+            <ButtonLabel icon="plus" iconSide="left" iconSize={16}>
+              <span className="max-tablet:sr-only">Request a face</span>
+            </ButtonLabel>
+          </Link>
+        )}
       </div>
       {shown.length > 0 ? (
         <div ref={flipList}>
@@ -117,7 +125,7 @@ export function FacesView({ cards }: { cards: FaceCardView[] }) {
           </div>
         </div>
       ) : (
-        <NoFaces enter={query !== ""} />
+        <NoFaces enter={query !== ""} requests={requests} />
       )}
       {/* Cards a search drops fade out in this layer (useFlip); outside the grid, so they still fade when a search
           leaves nothing and the grid gives way to the no-results card. */}
@@ -173,7 +181,7 @@ function FaceTile({ card, place, eager }: { card: FaceCardView; place: number; e
 }
 
 /** Figma "Empty" (372:1935): the face icon, "No faces here yet" and Request a face (Medium), centred. */
-function NoFaces({ enter }: { enter: boolean }) {
+function NoFaces({ enter, requests }: { enter: boolean; requests: boolean }) {
   // A search that leaves nothing fades the card in (--dur-base) instead of swapping it in at once.
   const fade = enter ? "animate-[fade-in_var(--dur-base)_var(--ease-out)_both]" : "";
   return (
@@ -184,10 +192,16 @@ function NoFaces({ enter }: { enter: boolean }) {
       <h2 className="type-h3 text-text-primary">No faces here yet</h2>
       {/* Figma sets this line on one line at 393, running 3 px into the card's 24 px padding: -4 px each side allows
           that, and it still wraps, balanced, on narrower phones. */}
-      <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
-      <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
-        <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
-      </Link>
+      {requests ? (
+        <>
+          <p className="type-body -mx-1 text-balance text-text-secondary">Ask for it, and vote for what we make next</p>
+          <Link href={REQUEST_FACE_HREF} className={buttonClass("secondary", "", "medium", "surface")}>
+            <ButtonLabel icon="arrow-right">Request a face</ButtonLabel>
+          </Link>
+        </>
+      ) : (
+        <p className="type-body -mx-1 text-balance text-text-secondary">Check the spelling, or try another name</p>
+      )}
     </div>
   );
 }

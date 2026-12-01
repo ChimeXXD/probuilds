@@ -2,27 +2,24 @@
   "schemaVersion": 1,
   "id": "lamine-yamal",
   "slug": "lamine-yamal",
-  "status": "draft",
-  "_example": "Values read from CodeName Max's FC 27 video (IYBrT2yBauQ), frame by frame, on 1 Dec 2026, the same video as the 360° turn. Starting preset: preset-06 of Chime's console crops (the video's preset grid). Still PLACEHOLDER: the preset number, era and time. Not yet checked in game.",
-  "sample": {
-    "place": 3
-  },
+  "status": "published",
+  "place": 3,
   "subject": {
     "name": "Lamine Yamal",
     "kind": "footballer",
     "living": true
   },
   "era": {
-    "label": "PLACEHOLDER",
-    "note": "PLACEHOLDER"
+    "label": "Today",
+    "note": null
   },
   "title": "Lamine Yamal",
   "target": {
     "look": "matchday"
   },
-  "timeMinutes": "PLACEHOLDER",
+  "timeMinutes": null,
   "preset": {
-    "number": "PLACEHOLDER",
+    "number": null,
     "picture": {
       "file": "faces/lamine-yamal-preset-console.webp",
       "alt": "The photo preset to start from: a young man with dark skin and short black hair",
@@ -3059,16 +3056,16 @@
   "limits": [
     "the hairline sits a little higher than the real one."
   ],
-  "pairedBuild": "meta-finisher",
+  "pairedBuild": "magician-bonfire5th-winger",
   "screenshots": [
     {
-      "file": "sample/faces/lamine-yamal.webp",
-      "alt": "Stand-in from CodeName Max's YouTube tutorial: Lamine Yamal, front view",
+      "file": "faces/lamine-yamal-1.webp",
+      "alt": "Lamine Yamal in FC 27, front view, from CodeName Max's tutorial",
       "by": "CodeName Max"
     }
   ],
   "turn": {
-    "folder": "sample/faces/lamine-yamal/turn",
+    "folder": "faces/lamine-yamal/turn",
     "frames": 36,
     "by": "CodeName Max",
     "source": {
@@ -3086,7 +3083,7 @@
       "creatorId": null
     }
   ],
-  "version": 1,
+  "version": 2,
   "versionTag": {
     "game": "fc27",
     "season": 2,
@@ -3097,8 +3094,8 @@
   "credits": [
     {
       "role": "made-by",
-      "name": "— (sample)",
-      "url": null,
+      "name": "CodeName Max",
+      "url": "https://www.youtube.com/watch?v=IYBrT2yBauQ",
       "creatorId": null
     },
     {
@@ -3133,6 +3130,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Every value from CodeName Max's video (IYBrT2yBauQ): Skin, Hair and 103 Sculpt sub-regions. The sample screens are gone. Preset picture: Chime's console crop preset-06."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Published with its creator credited (D-143): values from the tutorial video, not yet checked in game."
     }
   ],
   "createdAt": "2026-11-26",

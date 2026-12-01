@@ -8,3 +8,10 @@ export function showDrafts(env: Record<string, string | undefined>): boolean {
 }
 
 export const SHOW_DRAFTS = showDrafts(process.env);
+
+/**
+ * Whether Request a face (and its links) is on. It waits on its database (D-96): until the Supabase project exists, the
+ * page would show only a "not available" state, so probuilds.club leaves it and every link to it out (D-144). When the
+ * project is set up: rename submit/request/page.preview.tsx to page.tsx and make this `true`.
+ */
+export const REQUESTS_ON = SHOW_DRAFTS;
