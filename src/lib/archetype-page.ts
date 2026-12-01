@@ -4,6 +4,7 @@
 import { playStylePlusIcon } from "./builds.ts";
 import { KEY_STATS } from "./content/attributes.ts";
 import { keyStatsOf } from "./content/demo.ts";
+import { cardStats, isKeeperBuild } from "./content/key-stats.ts";
 import type { LoadedBuild, ResolvedCredit } from "./content/load.ts";
 import type { Badge, KeyStatCode, Position } from "./content/types.ts";
 import { versionWording } from "./content/version.ts";
@@ -90,9 +91,10 @@ export function buildCardView(build: LoadedBuild, currentSeason?: number): Build
     picture: build.picture ? { src: `/${build.picture.file}`, alt: build.picture.alt } : null,
     positions: build.positions,
     body: bodyLine(build),
-    // Figma's sample has its own (D-107). TODO(Chime): how a recorded build's six key stats are worked out (A-18;
-    // Sharon's PR #8 records them per build).
-    keyStats: KEY_STATS.map((code) => ({ code, value: keyStatsOf(build)?.[code as KeyStatCode]?.toString() ?? null })),
+    // Figma's sample has its own (D-107); a recorded build's are worked out from its attributes (content/key-stats.ts).
+    keyStats: keyStatsOf(build)
+      ? KEY_STATS.map((code) => ({ code, value: keyStatsOf(build)?.[code as KeyStatCode]?.toString() ?? null }))
+      : cardStats(build.attributes, isKeeperBuild(build.positions)).map((s) => ({ code: s.code, value: s.value === null ? null : String(s.value) })),
     // Signature PlayStyles are PlayStyle+ in game; a specialization's PlayStyle+ may replace one (D-87).
     playStylesPlus: plus.map((name) => ({ name, icon: playStylePlusIcon(name) })),
     versionTag: version.tag,

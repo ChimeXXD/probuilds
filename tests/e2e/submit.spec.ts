@@ -80,9 +80,15 @@ test("PlayStyles: PlayStyle+ only from the archetype, picked per slot, and chips
   await menu.getByRole("button", { name: /Gamechanger\+/ }).click();
   await expect(page.getByTestId("plus-slot").nth(1)).toContainText("Gamechanger+Hunter");
   await expect(page.getByTestId("playstyle-chip").and(page.locator("[data-state=plus]"))).toHaveText(["Low Driven Shot+", "Gamechanger+"]);
-  await expect(page.getByText("5PlayStyles")).toBeVisible();
-  await page.getByTestId("playstyle-chip").filter({ hasText: "Dead Ball" }).click();
-  await expect(page.getByText("6PlayStyles")).toBeVisible();
+  // Level 44 has 3 PlayStyle slots (5, 15, 40; the 4th at 55): the sample's five are cut to three, the rest locked.
+  await expect(page.getByText("3 of 3PlayStyles")).toBeVisible();
+  await expect(page.getByTestId("playstyle-slots")).toHaveText(/All 3 slots used at level 44\. Level 55 opens one more\./);
+  const deadBall = page.getByTestId("playstyle-chip").filter({ hasText: "Dead Ball" });
+  await expect(deadBall).toBeDisabled();
+  await page.getByTestId("playstyle-chip").filter({ hasText: "Finesse Shot" }).click();
+  await expect(page.getByText("2 of 3PlayStyles")).toBeVisible();
+  await deadBall.click();
+  await expect(page.getByText("3 of 3PlayStyles")).toBeVisible();
   await expect(next(page)).toHaveText("Review");
 });
 

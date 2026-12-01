@@ -15,7 +15,7 @@ import { useLevelValues } from "./useLevelValues";
 // change at once (D-120 (2)), and with reduced motion the bars don't slide.
 
 export function BuildAttributes({ groups, mastery, levels }: { groups: AttributeGroupView[]; mastery: BuildPageView["mastery"]; levels: LevelsView | null }) {
-  const { valueOf, ratingOf, still } = useLevelValues(levels);
+  const { valueOf, statOf, still } = useLevelValues(levels);
   return (
     <section aria-labelledby="attributes" className="flex flex-col pt-12 pb-4 tablet:pt-4">
       <h2 id="attributes" className="type-h3 text-text-primary">
@@ -42,7 +42,8 @@ export function BuildAttributes({ groups, mastery, levels }: { groups: Attribute
               <h3 id={`group-${g.code}`} className={`${NUMBER_SM} text-text-primary uppercase`}>
                 {g.name}
               </h3>
-              <Gauge value={g.value === null ? null : ratingOf(g.value, g.attributes.map((a) => a.name))} still={still} />
+              {/* Goalkeeping has no single rating in game, so its group shows no gauge rather than a dash. */}
+              {g.value !== null && <Gauge value={statOf(g.code, g.value, g.attributes.map((a) => a.name))} still={still} />}
             </div>
             <ul className="flex flex-col pt-2">
               {g.attributes.map((a) => {

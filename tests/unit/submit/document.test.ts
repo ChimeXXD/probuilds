@@ -23,7 +23,7 @@ describe("toSubmission", () => {
       level: 44,
       body: { heightCm: 185, weightKg: 80, accelerate: null },
       // The specialization chosen and the signature it replaces (D-87, D-99 (3)): First Touch is the one left out.
-      playStyles: { signature: ["Low Driven Shot"], plus: ["Chip Shot"], regular: ["Finesse Shot", "Power Shot", "Technical", "Rapid", "Quick Step"] },
+      playStyles: { signature: ["Low Driven Shot"], plus: ["Chip Shot"], regular: ["Finesse Shot", "Power Shot", "Technical"] }, // level 44: 3 slots
       specialization: "Finisher+",
       skillMoves: 4,
       weakFoot: 4,
@@ -49,7 +49,8 @@ describe("toSubmission", () => {
 
   it("leaves a PlayStyle picked as PlayStyle+ out of the regular ones, in the document and on the card", () => {
     // Chip Shot was ticked as a regular PlayStyle before it went into a PlayStyle+ slot.
-    const draft = { ...SAMPLE_DRAFT, regular: [...SAMPLE_DRAFT.regular, "Chip Shot"] };
+    // At level 55, where both slots are PlayStyle+ (at 44 the second is still a Signature PlayStyle, listed as one).
+    const draft = { ...SAMPLE_DRAFT, level: 55, regular: [...SAMPLE_DRAFT.regular, "Chip Shot"] };
     const { document } = toSubmission(draft, archetypeFile, "2026-11-27");
     expect((document.playStyles as { regular: string[] }).regular).not.toContain("Chip Shot");
     const cards = submitShareCards(draft, archetypeFile, { link: null, picture: null });
@@ -74,8 +75,9 @@ describe("submitShareCards (the player's card)", () => {
       footer: "Made by you. Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.",
       picture: null,
     });
-    expect(cards.overview.plus.map((p) => p.name)).toEqual(["Low Driven Shot", "Chip Shot"]);
-    expect(cards.overview.regular.map((p) => p.name)).toEqual(["Finesse Shot", "Power Shot", "Technical", "Rapid", "Quick Step"]);
+    // Level 44: one PlayStyle+ (the second at 55), so Chip Shot is still a Signature PlayStyle; 3 PlayStyle slots.
+    expect(cards.overview.plus.map((p) => p.name)).toEqual(["Low Driven Shot"]);
+    expect(cards.overview.regular.map((p) => p.name)).toEqual(["Chip Shot", "Finesse Shot", "Power Shot", "Technical"]);
   });
 
   it("marks height and weight on the attributes card (413:3113, D-90 (3))", () => {

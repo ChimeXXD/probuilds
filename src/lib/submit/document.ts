@@ -18,6 +18,7 @@ import {
   EDITOR_GROUPS,
   groupAverage,
   plusOptions,
+  plusAtLevel,
   regularOf,
   slugOf,
   type SubmitDraft,
@@ -83,7 +84,7 @@ export function toSubmission(draft: SubmitDraft, file: ArchetypeFile, today: str
 export function submitShareCards(
   draft: SubmitDraft,
   file: ArchetypeFile,
-  { link, picture }: { link: string | null; picture: string | null },
+  { link, picture, stored = true }: { link: string | null; picture: string | null; stored?: boolean },
 ): ShareCardsView {
   const archetype = archetypeOf(draft, file);
   const title = titleOf(draft, archetype);
@@ -112,9 +113,11 @@ export function submitShareCards(
       height: `${draft.heightCm} cm`,
       weight: `${draft.weightKg} kg`,
       versionTag: versionWording({ game: "fc27", season: CURRENT_SEASON, verifiedOn: null, verifiedBy: null, platform: null }).tag,
-      plus: draft.plus.map((name) => ({ name, icon: plus.some((o) => o.name === name) ? playStylePlusIcon(name) : null })),
-      regular: regularOf(draft).map((name) => ({ name, icon: playStyleBadge(name) })),
-      link: `${SITE_DOMAIN}/b/${link ?? slugOf(title)}`,
+      // As the level has them: a Signature PlayStyle not yet upgraded is listed with the PlayStyles (it takes no slot).
+      plus: plusAtLevel(draft).plus.map((name) => ({ name, icon: plus.some((o) => o.name === name) ? playStylePlusIcon(name) : null })),
+      regular: [...plusAtLevel(draft).signatures, ...regularOf(draft)].map((name) => ({ name, icon: playStyleBadge(name) })),
+      // No database, no short link: the site's address rather than a /b/ link that wouldn't open.
+      link: stored ? `${SITE_DOMAIN}/b/${link ?? slugOf(title)}` : SITE_DOMAIN,
       footer: `Made by ${credit || "you"}. ${NOTICE}`,
       picture,
     },

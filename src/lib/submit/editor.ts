@@ -190,8 +190,31 @@ export function pickPlus(plus: SubmitDraft["plus"], archetype: Archetype, slot: 
   return next;
 }
 
-/** The regular PlayStyles, without the two PlayStyle+ (a PlayStyle picked as one stops being a regular one). */
-export const regularOf = (draft: Pick<SubmitDraft, "plus" | "regular">) => draft.regular.filter((r) => !draft.plus.includes(r));
+// Level rewards, FC 27 Season 2 (Pro Clubs HQ's level rewards, read from the game, 22 Oct; RESEARCH §1): a PlayStyle
+// slot at levels 5, 15, 40 and 55, and the archetype's two Signature PlayStyles become PlayStyle+ at 20 and 55.
+// Amps can add PlayStyles for a while, but they aren't part of a build.
+export const PLAYSTYLE_SLOT_LEVELS = [5, 15, 40, 55] as const;
+export const PLUS_LEVELS = [20, 55] as const;
+const reached = (levels: readonly number[], level: number) => levels.filter((l) => level >= l).length;
+/** How many regular PlayStyles a Pro at this level can equip (0 to 4). */
+export const playStyleSlots = (level: number) => reached(PLAYSTYLE_SLOT_LEVELS, level);
+/** How many of the two Signature PlayStyles are PlayStyle+ at this level (0 to 2). */
+export const plusSlots = (level: number) => reached(PLUS_LEVELS, level);
+/** The level that opens the next one, or null at the last. */
+export const nextUnlock = (levels: readonly number[], level: number): number | null => levels.find((l) => l > level) ?? null;
+
+/**
+ * The regular PlayStyles, without the two PlayStyle+ (a PlayStyle picked as one stops being a regular one), and no
+ * more than the level's slots: lowering the level drops the last ones picked.
+ */
+export const regularOf = (draft: Pick<SubmitDraft, "plus" | "regular" | "level">) =>
+  draft.regular.filter((r) => !draft.plus.includes(r)).slice(0, playStyleSlots(draft.level));
+
+/** The slots' PlayStyle+ the level has upgraded (slot 1 first), and the rest, still Signature PlayStyles. */
+export function plusAtLevel(draft: Pick<SubmitDraft, "plus" | "level">): { plus: string[]; signatures: string[] } {
+  const n = plusSlots(draft.level);
+  return { plus: draft.plus.slice(0, n), signatures: draft.plus.slice(n) };
+}
 
 /** The specialization the slots pick, or null when both are signatures. */
 export function chosenSpecialization(plus: SubmitDraft["plus"], archetype: Archetype): string | null {

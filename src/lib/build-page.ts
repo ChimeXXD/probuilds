@@ -9,6 +9,7 @@ import type { PricesFile } from "./content/prices.ts";
 import { GROUPS, playStylePlusIcon, playStyleSlug } from "./builds.ts";
 import { ATTRIBUTE_GROUPS } from "./content/attributes.ts";
 import { keyStatsOf } from "./content/demo.ts";
+import { groupStats } from "./content/key-stats.ts";
 import type { LoadedBuild } from "./content/load.ts";
 import type { AcceleRate, Archetype, ArchetypeFile } from "./content/types.ts";
 import { shareCardsView, type ShareCardsView } from "./share-cards.ts";
@@ -132,7 +133,7 @@ export function attributeGroups(
       if (value === undefined) return [];
       return [{ name, value, mastery: mastery.includes(name), percent: isNumber(value) ? value : 0 }];
     });
-    // The gauges show the six key stats: the sample's (D-107); how a recorded build's are worked out is open (A-18).
+    // The gauges show the six key stats: the sample's (D-107), else worked out from the attributes (content/key-stats.ts).
     return rows.length > 0 ? [{ code: g.code, name: g.name, value: keyStats?.[g.code] ?? null, attributes: rows }] : [];
   });
 }
@@ -241,7 +242,7 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
     groupLabel: GROUPS.find((g) => g.group === build.archetype.positionGroup)?.label ?? build.archetype.positionGroup,
   };
   const playStyles = build.playStyles.regular.map((name) => ({ name, icon: playStyleBadge(name) }));
-  const groups = attributeGroups(build.attributes, build.archetype.masteryAttributes?.attributes ?? [], keyStatsOf(build));
+  const groups = attributeGroups(build.attributes, build.archetype.masteryAttributes?.attributes ?? [], keyStatsOf(build) ?? groupStats(build.attributes));
   return {
     ...card,
     archetype,

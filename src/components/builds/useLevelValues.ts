@@ -1,6 +1,7 @@
 "use client";
 
 import type { LevelsView } from "@/lib/build-level";
+import { statFormula, statValue } from "@/lib/content/key-stats";
 import { useChosenLevel } from "./ChosenLevel";
 
 // The level guide's values at the level picked on the switch (D-136 (2)), for the attributes, gauges and key stats.
@@ -24,5 +25,18 @@ export function useLevelValues(levels: LevelsView | null) {
     const base = sum(own);
     return base > 0 ? Math.round((rating * sum(row)) / base) : rating;
   };
-  return { valueOf, ratingOf, still, guided: values !== null };
+  /**
+   * A card stat or group gauge at the picked level: the build's own rating moved by what the game's formula
+   * (content/key-stats.ts) gains or loses from the build's own level to this one. A recorded build's own rating is the
+   * formula's, so it reads exactly; a sample's Figma figure moves with it. Without a formula, scaled as above.
+   */
+  const statOf = (code: string, rating: number, attributes: readonly string[]): number => {
+    if (!row || !own || row === own) return rating;
+    const formula = statFormula(code);
+    const at = (r: number[]) => (formula ? statValue(formula, (name) => (index(name) >= 0 ? r[index(name)] : undefined)) : null);
+    const now = at(row);
+    const base = at(own);
+    return now !== null && base !== null ? rating + now - base : ratingOf(rating, attributes);
+  };
+  return { valueOf, ratingOf, statOf, still, guided: values !== null };
 }

@@ -37,6 +37,7 @@ export function StepNameShare({
   onLift,
   onCopy,
   onSend,
+  stored = true,
 }: {
   draft: SubmitDraft;
   cards: ShareCardsView;
@@ -54,6 +55,8 @@ export function StepNameShare({
   onCopy: () => Promise<boolean>;
   /** Resolves false when the build didn't go through. */
   onSend: () => Promise<boolean>;
+  /** False with no database: Copy link and Send for listing are left out rather than failing. */
+  stored?: boolean;
 }) {
   // Copy button (#20): the copy icon turns into a check for 2 s after the link is copied (the toast still says so).
   const [copiedAt, setCopiedAt] = useState(0);
@@ -125,37 +128,41 @@ export function StepNameShare({
               Share card
             </ButtonLabel>
           </button>
-          <button type="button" data-testid="copy-link" className={buttonClass("secondary", "w-full")} onClick={copy}>
-            <ActionIcon icon="copy" state={copied ? "done" : "idle"} />
-            Copy link
-          </button>
-        </div>
-        <section aria-labelledby="listing" className="mt-6 flex flex-col gap-2.5 rounded-lg bg-bg-surface p-4">
-          <h2 id="listing" className="type-label text-text-primary">
-            Want it listed on ProBuilds?
-          </h2>
-          <p className="type-caption text-text-secondary">Chime plays it in game first. Until then it&apos;s yours to share, marked “Not yet checked in game”.</p>
-          {failed && (
-            <p role="alert" data-testid="send-failed" className="type-caption flex items-center gap-2.5 rounded-md bg-status-danger-bg py-3 pr-3.5 pl-3 text-text-primary">
-              <span className="flex text-status-danger">
-                <Icon name="error" size={20} />
-              </span>
-              <span className="min-w-0 flex-1">Couldn&apos;t send. Check your connection and try again. Your build is still here.</span>
-            </p>
+          {stored && (
+            <button type="button" data-testid="copy-link" className={buttonClass("secondary", "w-full")} onClick={copy}>
+              <ActionIcon icon="copy" state={copied ? "done" : "idle"} />
+              Copy link
+            </button>
           )}
-          <button
-            ref={sendButton}
-            type="button"
-            data-testid="submit-listing"
-            aria-busy={sending || undefined}
-            disabled={sending || sent}
-            className={buttonClass("secondary", "w-full border-transparent", "large", "surface")}
-            onClick={send}
-          >
-            {failed ? "Try again" : "Send for listing"}
-            <ActionIcon icon="arrow-right" state={sending ? "busy" : sent ? "done" : "idle"} busy={<Spinner />} draw />
-          </button>
-        </section>
+        </div>
+        {stored && (
+          <section aria-labelledby="listing" className="mt-6 flex flex-col gap-2.5 rounded-lg bg-bg-surface p-4">
+            <h2 id="listing" className="type-label text-text-primary">
+              Want it listed on ProBuilds?
+            </h2>
+            <p className="type-caption text-text-secondary">Chime plays it in game first. Until then it&apos;s yours to share, marked “Not yet checked in game”.</p>
+            {failed && (
+              <p role="alert" data-testid="send-failed" className="type-caption flex items-center gap-2.5 rounded-md bg-status-danger-bg py-3 pr-3.5 pl-3 text-text-primary">
+                <span className="flex text-status-danger">
+                  <Icon name="error" size={20} />
+                </span>
+                <span className="min-w-0 flex-1">Couldn&apos;t send. Check your connection and try again. Your build is still here.</span>
+              </p>
+            )}
+            <button
+              ref={sendButton}
+              type="button"
+              data-testid="submit-listing"
+              aria-busy={sending || undefined}
+              disabled={sending || sent}
+              className={buttonClass("secondary", "w-full border-transparent", "large", "surface")}
+              onClick={send}
+            >
+              {failed ? "Try again" : "Send for listing"}
+              <ActionIcon icon="arrow-right" state={sending ? "busy" : sent ? "done" : "idle"} busy={<Spinner />} draw />
+            </button>
+          </section>
+        )}
       </div>
     </div>
   );

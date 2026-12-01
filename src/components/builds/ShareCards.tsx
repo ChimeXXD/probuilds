@@ -47,34 +47,49 @@ function Heading({ title, count }: { title: string; count: number }) {
   );
 }
 
-function Badges({ items, plus }: { items: Overview["plus"]; plus: boolean }) {
+function Badges({ items, plus, compact = false, more = 0 }: { items: Overview["plus"]; plus: boolean; compact?: boolean; more?: number }) {
+  const icon = compact ? "size-4.5" : "size-5.5";
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+    <ul className={`grid grid-cols-2 gap-x-4 ${compact ? "gap-y-1" : "gap-y-2.5"}`}>
       {items.map((p) => (
-        <li key={p.name} className="flex h-6 items-center gap-2">
+        <li key={p.name} className={`flex min-w-0 items-center gap-2 ${compact ? "h-5" : "h-6"}`}>
           {!p.icon ? (
-            <span aria-hidden="true" className="size-5.5 shrink-0" />
+            <span aria-hidden="true" className={`${icon} shrink-0`} />
           ) : plus ? (
             // eslint-disable-next-line @next/next/no-img-element -- static export, files already sized
-            <img src={p.icon} alt="" width={22} height={22} className="size-5.5 shrink-0" />
+            <img src={p.icon} alt="" width={22} height={22} className={`${icon} shrink-0`} />
           ) : (
-            <PlayStyleArt src={p.icon} className="size-5.5" />
+            <PlayStyleArt src={p.icon} className={icon} />
           )}
-          <span className={`font-text text-[14px] leading-5 ${plus ? "font-semibold text-text-primary" : "font-medium text-text-secondary"}`}>{p.name}</span>
+          <span
+            className={`truncate font-text ${compact ? "text-[13px] leading-4.5" : "text-[14px] leading-5"} ${plus ? "font-semibold text-text-primary" : "font-medium text-text-secondary"}`}
+          >
+            {p.name}
+          </span>
         </li>
       ))}
+      {more > 0 && (
+        <li className={`flex items-center font-text font-semibold text-accent-text ${compact ? "h-5 text-[13px] leading-4.5" : "h-6 text-[14px] leading-5"}`}>{`+${more} more`}</li>
+      )}
     </ul>
   );
 }
+
+// The card is a fixed 360 × 640 picture: up to 6 PlayStyles in the usual rows, 7 or 8 in tighter ones, and past 8 the
+// first 7 and "+N more", so the link and credit at the foot always fit (a 12-PlayStyle build pushed them off the card).
+const ROOMY = 6;
+const FITS = 8;
 
 /** Card 1 of 2: the face, name, archetype, positions, level, height and weight, version tag and PlayStyles. */
 export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: string | null }) {
   const fact = (label: string, value: string) => (
     <div className="flex min-w-0 flex-1 basis-0 flex-col gap-1 border-l border-border-subtle pl-3.5">
       <p className={LABEL}>{label}</p>
-      <p className="font-display text-[22px] leading-6 font-extrabold text-text-primary">{value}</p>
+      <p className="font-display text-[22px] leading-6 font-extrabold whitespace-nowrap text-text-primary">{value}</p>
     </div>
   );
+  const compact = card.regular.length > ROOMY;
+  const shown = card.regular.length > FITS ? card.regular.slice(0, FITS - 1) : card.regular;
   return (
     <Card page={page}>
       <div className="flex items-center gap-4 pt-5.5">
@@ -100,9 +115,11 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
         </div>
       </div>
       <div className="mt-5.5 flex border-y border-border-subtle py-3">
-        <div className="flex min-w-0 flex-1 basis-0 flex-col gap-1">
-          <p className={LABEL}>Positions</p>
-          <div className="flex gap-1">
+        {/* Positions take the width their chips need, two to a row (a build has up to 4), so a third chip wraps instead
+            of running under LEVEL, and the facts keep room for "183 cm" on one line. */}
+        <div className="flex max-w-[100px] shrink-0 flex-col gap-1 pr-3.5">
+          <p className={LABEL}>{card.positions.length === 1 ? "Position" : "Positions"}</p>
+          <div className="flex flex-wrap gap-1">
             {card.positions.map((p) => (
               <span key={p} className={`rounded-xs bg-accent-fill px-1.5 py-px font-text text-[14px] leading-5 font-semibold text-accent-on-fill ${LIME_RING}`}>
                 {p}
@@ -115,13 +132,13 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
         {fact("Weight", card.weight)}
       </div>
       <p className="pt-2.5 font-text text-[13px] leading-4.5 font-semibold text-accent-text">{card.versionTag}</p>
-      <div className="flex flex-col gap-2.5 pt-6.5">
+      <div className={`flex flex-col gap-2.5 ${compact ? "pt-4" : "pt-6.5"}`}>
         <Heading title="PlayStyles+" count={card.plus.length} />
-        <Badges items={card.plus} plus />
+        <Badges items={card.plus} plus compact={compact} />
       </div>
-      <div className="flex flex-col gap-2.5 pt-5.5">
+      <div className={`flex flex-col gap-2.5 ${compact ? "pt-4" : "pt-5.5"}`}>
         <Heading title="PlayStyles" count={card.regular.length} />
-        <Badges items={card.regular} plus={false} />
+        <Badges items={shown} plus={false} compact={compact} more={card.regular.length - shown.length} />
       </div>
       <div className="flex-1" />
       <Footer link={card.link} footer={card.footer} />
