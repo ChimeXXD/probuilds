@@ -7,22 +7,22 @@ import { faceOgView, OG_SIZE, tokenColour } from "@/lib/face-og";
 
 // The face's link preview (Figma 430:7306, "Link preview · face · 1200×630", drawn at 600×315; D-97 (1)): the in-game
 // face on the left; the Face tag, the name, "<kind> · <steps> steps · matching build", the domain and the version tag.
-// Figma's sample recipe (D-107): Ronaldo's file now holds CodeName Max's real values (1 Dec), so the tests of the
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
 // sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
 const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
-const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo") as LoadedFace);
+const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace);
 
 describe("faceOgView", () => {
-  it("words Ronaldo's preview as Figma draws it", () => {
+  it("words 2008 Ronaldo's preview as Figma draws it", () => {
     expect(faceOgView(ronaldo, (file) => existsSync(join(process.cwd(), "public", file)))).toEqual({
-      title: "Cristiano Ronaldo",
+      title: "2008 Ronaldo",
       tag: "Face",
       facts: "Footballer · 18 steps · matching build",
       domain: "probuilds.club",
       versionTag: "FC 27 · Season 2",
-      picture: "faces/cristiano-ronaldo-1.jpg",
-      alt: "Cristiano Ronaldo: Footballer · 18 steps · matching build",
+      picture: "faces/cristiano-ronaldo-2008-1.jpg",
+      alt: "2008 Ronaldo: Footballer · 18 steps · matching build",
     });
   });
 

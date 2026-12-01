@@ -17,12 +17,12 @@ import {
 // The face page's rules (`/faces/[slug]`, Figma "Phase 2 · Faces": 353:1410, 353:1524, 353:1648, 372:1984, 372:2108;
 // D-71 to D-74, D-79). One step is one game screen, in the game's order; the section bar weighs each section by its
 // values; ticks live in the browser under face:<id>:v<version> (A-07).
-// Figma's sample recipe (D-107): Ronaldo's file now holds CodeName Max's real values (1 Dec), so the tests of the
+// Figma's sample recipe (D-107): 2008 Ronaldo's file now holds Xaiiros's real values (30 Nov), so the tests of the
 // sample-recipe path give the face back the recipe Figma drew, kept in fixtures/figma-sample-recipe.json.
 const withFigmaRecipe = (f: LoadedFace): LoadedFace => ({ ...f, sample: { place: f.sample?.place ?? 1, recipe: figmaRecipe } }) as LoadedFace;
 const content = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
 const fixtures = loadContent(join(import.meta.dirname, "fixtures", "content", "good"), { includeDrafts: true });
-const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo") as LoadedFace);
+const ronaldo = withFigmaRecipe(content.faces.find((f) => f.id === "cristiano-ronaldo-2008") as LoadedFace);
 const fixture = fixtures.faces.find((f) => f.id === "test-footballer-2010") as LoadedFace;
 
 describe("Figma's sample recipe (D-107)", () => {
@@ -170,33 +170,33 @@ function memory(entries: Record<string, string> = {}) {
 
 describe("ticks in the browser (A-07, SPEC flow 2)", () => {
   const recipe = faceRecipe(ronaldo);
-  const key = progressKey("cristiano-ronaldo", 1);
+  const key = progressKey("cristiano-ronaldo-2008", 1);
 
   it("keys ticks by the face's id and version", () => {
-    expect(key).toBe("face:cristiano-ronaldo:v1");
+    expect(key).toBe("face:cristiano-ronaldo-2008:v1");
   });
 
   it("starts at step 1 with nothing stored", () => {
-    expect(readProgress(memory(), "cristiano-ronaldo", 1, recipe)).toEqual({ step: 1, resumed: false, reset: false });
+    expect(readProgress(memory(), "cristiano-ronaldo-2008", 1, recipe)).toEqual({ step: 1, resumed: false, reset: false });
   });
 
   it("continues from the stored step (Figma 353:1648)", () => {
-    expect(readProgress(memory({ [key]: '{"step":9}' }), "cristiano-ronaldo", 1, recipe)).toEqual({ step: 9, resumed: true, reset: false });
+    expect(readProgress(memory({ [key]: '{"step":9}' }), "cristiano-ronaldo-2008", 1, recipe)).toEqual({ step: 9, resumed: true, reset: false });
   });
 
   it("opens finished when every step was done, without the resume line", () => {
-    expect(readProgress(memory({ [key]: '{"step":19}' }), "cristiano-ronaldo", 1, recipe)).toEqual({ step: 19, resumed: false, reset: false });
+    expect(readProgress(memory({ [key]: '{"step":19}' }), "cristiano-ronaldo-2008", 1, recipe)).toEqual({ step: 19, resumed: false, reset: false });
   });
 
   it("ignores a stored step that isn't one of the recipe's screens, or isn't JSON", () => {
     for (const bad of ['{"step":5}', '{"step":"9"}', "nine", '{"step":40}']) {
-      expect(readProgress(memory({ [key]: bad }), "cristiano-ronaldo", 1, recipe).step).toBe(1);
+      expect(readProgress(memory({ [key]: bad }), "cristiano-ronaldo-2008", 1, recipe).step).toBe(1);
     }
   });
 
   it("starts fresh and says so when the face was updated, and drops the old ticks (Figma 372:2108)", () => {
-    const store = memory({ "face:cristiano-ronaldo:v0": '{"step":9}', "face:other:v1": '{"step":2}' });
-    expect(readProgress(store, "cristiano-ronaldo", 1, recipe)).toEqual({ step: 1, resumed: false, reset: true });
+    const store = memory({ "face:cristiano-ronaldo-2008:v0": '{"step":9}', "face:other:v1": '{"step":2}' });
+    expect(readProgress(store, "cristiano-ronaldo-2008", 1, recipe)).toEqual({ step: 1, resumed: false, reset: true });
     expect([...store.map.keys()]).toEqual(["face:other:v1"]);
   });
 });

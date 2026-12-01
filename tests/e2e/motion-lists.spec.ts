@@ -21,7 +21,7 @@ const settle = (page: Page) => page.evaluate(() => Promise.all(document.getAnima
 test("Faces search: typing glides the cards that stay, fades the ones that drop out and those that come back", async ({ page }) => {
   await page.goto("/faces");
   const results = page.locator("main");
-  // "neymar" keeps eight faces, from the second card on, so they glide up (Ronaldo is first, so it wouldn't move).
+  // "neymar" keeps eight faces, from the second card on, so they glide up (2008 Ronaldo is first, so it wouldn't move).
   await page.getByTestId("search-input").fill("neymar");
   const out = await moving(results);
   // The cards that left fade (and shrink a little) in the layer; the ones that stayed glide (translate).
