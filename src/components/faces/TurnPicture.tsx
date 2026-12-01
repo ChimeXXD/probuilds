@@ -22,6 +22,9 @@ import { flingAt, flingTarget, pxPerFrame, SETTLE_MS, turnAt } from "@/lib/turn"
 // stays on screen. Touching it again catches a turn mid-flight. Frames are written straight to the canvas, never
 // through React state, so a fast drag re-renders nothing. Reduced motion keeps the drag (the player makes that motion),
 // drops the flick and lands on the nearest frame at once.
+const DECODE_BATCH = 4;
+const SAFARI_WAIT_MS = 1500;
+
 export function TurnPicture({ turn, alt, poster }: { turn: { folder: string; frames: number }; alt: string; poster: string }) {
   const n = turn.frames;
   const box = useRef<HTMLDivElement>(null);
@@ -75,15 +78,22 @@ export function TurnPicture({ turn, alt, poster }: { turn: { folder: string; fra
   };
   const stop = () => cancelAnimationFrame(flight.current);
 
+  // A few frames at a time, not all at once (Chime, 1 Dec: the site lagged on phones): 36 downloads and decodes in
+  // one go held an iPhone's decoder and network while the page was still sliding in and being scrolled.
   const load = () => {
-    loading.current ??= Promise.all(
-      Array.from({ length: n }, (_, k) => {
-        const im = new Image();
-        im.decoding = "async";
-        im.src = src(k);
-        return im.decode().then(() => im);
-      }),
-    )
+    loading.current ??= (async () => {
+      const frames: HTMLImageElement[] = [];
+      for (let k = 0; k < n; k += DECODE_BATCH) {
+        const batch = Array.from({ length: Math.min(DECODE_BATCH, n - k) }, (_, i) => {
+          const im = new Image();
+          im.decoding = "async";
+          im.src = src(k + i);
+          return im.decode().then(() => im);
+        });
+        frames.push(...(await Promise.all(batch)));
+      }
+      return frames;
+    })()
       .then((frames) => {
         decoded.current = frames;
         if (!drag.current && !flight.current) draw(at.current);
@@ -105,9 +115,10 @@ export function TurnPicture({ turn, alt, poster }: { turn: { folder: string; fra
       if (!entries.some((e) => e.isIntersecting)) return;
       seen.disconnect();
       if (saveData) return;
-      // Safari has no requestIdleCallback: a short wait stands in.
-      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(() => void load());
-      else wait = window.setTimeout(() => void load(), 300);
+      // Safari has no requestIdleCallback: a wait stands in, long enough for the page change to finish and the first
+      // scroll to start, so the frames don't load under either. A touch on the picture loads them at once.
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(() => void load(), { timeout: 3000 });
+      else wait = window.setTimeout(() => void load(), SAFARI_WAIT_MS);
     });
     seen.observe(el);
     // A resized picture redraws at its new size.

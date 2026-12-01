@@ -305,7 +305,7 @@
 }
 
 /* The landing's ground behind the page (Chime, 30 Nov: bring the pages closer to the landing without changing their
-   cards): a faint sideways gradient from the surface green into the page green, with grain (PageGround). Light mode
+   cards): a faint sideways gradient from the surface green into the page green (PageGround; no grain since 1 Dec). Light mode
    runs from the page cream into a little of the text colour, as the landing's light ground does. Tokens only. */
 .page-ground {
   background: linear-gradient(268deg, var(--color-bg-surface) 4%, var(--color-bg-page) 98%);

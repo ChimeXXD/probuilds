@@ -6,6 +6,7 @@ import { PreviewBar } from "@/components/shell/PreviewBar";
 import { ShellSymbols } from "@/components/shell/ShellSymbols";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { TopBar } from "@/components/shell/TopBar";
+import { PageGround } from "@/components/ui/PageGround";
 import { SHOW_DRAFTS } from "@/lib/drafts";
 import { siteOrigin } from "@/lib/link-preview";
 import { tokenColour } from "@/lib/og/tokens";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <PageGround />
         <TopBar drafts={SHOW_DRAFTS} />
         <PreviewBar />
         {/* Each page is one View Transition group, so a page change eases in (PageMotion, globals.css). */}
