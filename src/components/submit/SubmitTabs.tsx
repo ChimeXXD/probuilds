@@ -24,7 +24,8 @@ export function SubmitTabs() {
     <nav
       aria-label="Submit"
       data-testid="submit-tabs"
-      className="px-5 pt-4 [view-transition-name:page-tabs] tablet:px-10 tablet:pt-6 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0"
+      data-page-tabs=""
+      className="px-5 pt-4 tablet:px-10 tablet:pt-6 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0"
     >
       <PillRow
         selected={selected === -1 ? null : selected}

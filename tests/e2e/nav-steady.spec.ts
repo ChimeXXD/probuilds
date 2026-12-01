@@ -1,8 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 
-// D-125 (2): the bottom nav stays put and visible through every page change. The page change is a View Transition
-// (D-121 (2)); the new page's snapshot used to paint over the nav while it faded in, so the nav sank under the page
-// and popped back when the slide ended. The page change is slowed to a tenth of its speed and the nav's last icon
+// D-125 (2): the bottom nav stays put and visible through every page change. The page change was a View Transition
+// (D-121 (2)), whose new-page snapshot once painted over the nav while it faded in; since 1 Dec it is PageMotion's
+// animation of the page's own box (Safari froze on View Transitions), and the nav must still hold. The page change is slowed to a tenth of its speed and the nav's last icon
 // (Submit, the last, which stays put while the pill goes between Home and Changelog: pages the live site has too) is compared, mid-change, with the same icon at rest:
 // covered, about 70–90 % of its pixels change; held, under 5 % (the icon shifts a fraction of a pixel in the FLIP).
 
@@ -32,14 +32,12 @@ async function diff(page: Page, a: Buffer, b: Buffer): Promise<number> {
   );
 }
 
-const inTransition = (page: Page) => page.evaluate(() => !!(document as Document & { activeViewTransition?: unknown }).activeViewTransition);
+const inTransition = (page: Page) => page.evaluate(() => ([...(document.getElementById("content")?.children ?? [])].some((c) => c.getAnimations().length > 0) ? 1 : 0) > 0);
 
 async function sampleNav(page: Page, from: string, tab: string, how: "tap" | "click" = "tap") {
   // Submit, the icon compared, is on the preview build only (audit #2).
   test.skip(process.env.PROBUILDS_DRAFTS !== "1", "the full nav is on the preview build");
   await page.goto(from);
-  // The samples are taken while a View Transition runs, which only a browser that names it can say.
-  test.skip(!(await page.evaluate(() => "activeViewTransition" in document)), "no document.activeViewTransition");
   // What covered the nav was whatever the page had at its height (a face grid, a build card): here the page is painted
   // solid and a screen tall, so every change tests the same thing, whatever the page holds there.
   await page.addStyleTag({ content: "[data-testid=page]{background:#c00;min-height:100vh}" });

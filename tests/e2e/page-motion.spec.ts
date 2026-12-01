@@ -1,40 +1,46 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // D-121 (2), DESIGN.md Motion: a page change slides the new page 40 px in from the side it came from over --dur-page
-// (300 ms), --ease-out, as a View Transition (PageMotion). None on a key press; a short fade with reduced motion.
+// (300 ms), --ease-out (PageMotion: an animation of the page's box, not a View Transition, since Safari froze on those,
+// 1 Dec). None on a key press; a short fade with reduced motion.
 
-type Anim = { pseudo: string; duration: number; easing: string; from: string; opacity: string };
+type Anim = { target: string; duration: number; easing: string; from: string; opacity: string };
 
-/** Records each view transition's animations once it is ready. */
+/** Records each page change's entrance: the animations PageMotion starts on the page's box. */
 async function record(page: Page) {
   await page.addInitScript(() => {
     const seen: unknown[][] = [];
     Object.assign(window, { transitions: seen });
-    const start = document.startViewTransition?.bind(document);
-    if (!start) return;
-    document.startViewTransition = ((arg: Parameters<typeof start>[0]) => {
-      const t = start(arg);
-      t.ready.then(() =>
-        seen.push(
-          document.documentElement.getAnimations({ subtree: true }).map((a) => {
-            const effect = a.effect as KeyframeEffect;
-            const first = (effect.getKeyframes()[0] ?? {}) as Record<string, unknown>;
-            return {
-              pseudo: effect.pseudoElement ?? "",
-              duration: Number(effect.getTiming().duration),
-              easing: String(first.easing ?? effect.getTiming().easing),
-              from: String(first.translate ?? ""),
-              opacity: String(first.opacity ?? ""),
-            };
-          }),
-        ),
-      );
-      return t;
-    }) as typeof document.startViewTransition;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (this: Element, keyframes, options) {
+      const content = document.getElementById("content");
+      if (content && this.parentElement === content && Array.isArray(keyframes)) {
+        const first = (keyframes[0] ?? {}) as Record<string, unknown>;
+        const o = (typeof options === "object" ? options : { duration: options }) as KeyframeAnimationOptions;
+        const entry = {
+          target: "page",
+          duration: Number(o.duration),
+          easing: String(o.easing ?? ""),
+          from: String(first.translate ?? ""),
+          opacity: String(first.opacity ?? ""),
+        };
+        // One page change starts its animations in one frame: group them.
+        const last = seen[seen.length - 1] as (typeof entry & { at: number })[] | undefined;
+        const now = performance.now();
+        if (last && now - (last[0]?.at ?? 0) < 16) last.push({ ...entry, at: now });
+        else seen.push([{ ...entry, at: now }]);
+      }
+      return animate.call(this, keyframes, options);
+    };
   });
 }
 const transitions = (page: Page) => page.evaluate(() => (window as unknown as { transitions: Anim[][] }).transitions);
-const pageIn = (anims: Anim[]) => anims.filter((a) => a.pseudo === "::view-transition-new(page)");
+/** The page's entrance: every part of the page moves the same way, so one stands for all. */
+const pageIn = (anims: Anim[]) => {
+  const parts = anims.filter((a) => a.target === "page");
+  for (const p of parts) expect([p.duration, p.from, p.opacity]).toEqual([parts[0]!.duration, parts[0]!.from, parts[0]!.opacity]);
+  return parts.slice(0, 1);
+};
 
 test.describe("computer", () => {
   test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false });
@@ -50,10 +56,10 @@ test.describe("computer", () => {
     await expect(page).toHaveURL(/\/changelog\/?$/);
     await expect.poll(async () => (await transitions(page)).length).toBe(2);
     const [toAbout, toChangelog] = await transitions(page);
-    expect(pageIn(toAbout!)).toEqual([expect.objectContaining({ duration: 300, easing: "cubic-bezier(0.23, 1, 0.32, 1)", from: "40px", opacity: "0" })]);
-    expect(pageIn(toChangelog!)).toEqual([expect.objectContaining({ duration: 300, from: "-40px" })]);
-    // The shell doesn't crossfade or move.
-    expect(toAbout!.map((a) => a.pseudo)).not.toContain("::view-transition-old(root)");
+    expect(pageIn(toAbout!)).toEqual([expect.objectContaining({ duration: 300, easing: expect.stringMatching(/cubic-bezier\(0?\.23, ?1, ?0?\.32, ?1\)/), from: "40px 0", opacity: "0" })]);
+    expect(pageIn(toChangelog!)).toEqual([expect.objectContaining({ duration: 300, from: "-40px 0" })]);
+    // Only the page moves: no View Transition photographs the screen.
+    expect(await page.evaluate(() => "activeViewTransition" in document && (document as { activeViewTransition?: unknown }).activeViewTransition)).toBeFalsy();
   });
 
   test("a link opened from the keyboard changes the page at once", async ({ page }) => {
@@ -77,7 +83,7 @@ test.describe("computer", () => {
     expect(pageIn(t!)).toEqual([expect.objectContaining({ duration: 150, from: "", opacity: "0" })]);
   });
 
-  test("without View Transitions the page simply opens", async ({ page }) => {
+  test("a browser without View Transitions still opens the page", async ({ page }) => {
     await page.addInitScript(() => {
       delete (Document.prototype as { startViewTransition?: unknown }).startViewTransition;
     });
@@ -96,5 +102,5 @@ test("phone: a tab tapped in the bottom nav slides its page in from its side", a
   await expect(page).toHaveURL(/\/faces\/?$/);
   await expect.poll(async () => (await transitions(page)).length).toBe(1);
   const [t] = await transitions(page);
-  expect(pageIn(t!)).toEqual([expect.objectContaining({ duration: 300, from: "-40px" })]);
+  expect(pageIn(t!)).toEqual([expect.objectContaining({ duration: 300, from: "-40px 0" })]);
 });
