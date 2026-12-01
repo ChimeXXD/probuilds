@@ -92,8 +92,11 @@ export function BottomNav({ drafts }: { drafts: boolean }) {
           : ready
             ? `${PICKED_GEOMETRY} ${idle}`
             : `${PICKED_GEOMETRY} bg-accent-fill text-accent-on-fill light:ring-1 light:ring-accent-on-fill light:ring-inset`;
+        const Go = s.href === "/" ? "a" : Link;
         return (
-          <Link
+          // Home is the landing, a page of its own with no app data (scripts/preview-home.mjs): a plain link loads it,
+          // where Next's would prefetch data that isn't there (a 404 on every page) and then load it anyway.
+          <Go
             key={s.href}
             href={s.href}
             aria-label={s.label}
@@ -106,7 +109,7 @@ export function BottomNav({ drafts }: { drafts: boolean }) {
           >
             <Icon name={s.icon} size={24} />
             {picked && <span className={`type-button-sm ${ready ? "opacity-0" : ""}`}>{s.label}</span>}
-          </Link>
+          </Go>
         );
       })}
       {ready && (
