@@ -73,7 +73,8 @@ test("the Build page's PlayStyles and PlayStyles+ open their sheets", async ({ p
 
 test("Submit: chips have no info buttons; each category's What these do lists its PlayStyles in EA's words (D-122 (5))", async ({ page }) => {
   await page.goto("/submit?state=playstyles");
-  // The chips are Figma's size again and a tap still picks.
+  // The chips are Figma's size again and a tap still picks (after freeing a slot: level 44 has 3, all in use).
+  await page.getByTestId("playstyle-chip").filter({ hasText: "Finesse Shot" }).click();
   const chip = page.getByTestId("playstyle-chip").filter({ hasText: "Dead Ball" });
   await expect(chip).toHaveAttribute("aria-pressed", "false");
   await chip.click();

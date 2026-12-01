@@ -30,7 +30,8 @@ export function useLevelValues(levels: LevelsView | null) {
    * else the build's own rating scaled as above.
    */
   const statOf = (code: string, rating: number, attributes: readonly string[]): number => {
-    if (!row) return rating;
+    // At the build's own level, its own rating (a sample's is Figma's figure; a recorded build's is the formula's).
+    if (!row || row === own) return rating;
     const formula = statFormula(code);
     return (formula && statValue(formula, valueOf)) ?? ratingOf(rating, attributes);
   };
