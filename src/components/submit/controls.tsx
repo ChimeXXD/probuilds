@@ -84,7 +84,8 @@ export function RoundButton({
  * (pb-nav-clear), so the nav floats on it and the page never shows between the two (D-125 (2); Figma 400:3219 drew the
  * bar in the nav's place, which read as the nav vanishing). The caller makes it sticky. Tablet and desktop: under the
  * content, on the right (Back 140, next 280). On a phone 700 px tall or less the nav steps aside on the steps with Back
- * (data-nav-aside, BottomNav; audit #16), so the bar keeps only 12 px and the home indicator under it.
+ * (data-nav-aside, BottomNav; audit #16), so the bar keeps only 12 px and the home indicator under it. From tablet the bar
+ * has no fill of its own, so it sits on the page's gradient (Chime, 3 Dec: its bg/page read as a dark frame).
  */
 export function ActionsBar({
   back,
@@ -100,7 +101,7 @@ export function ActionsBar({
   return (
     <div
       data-testid="submit-actions"
-      className={`flex gap-3 border-t border-system-divider bg-bg-page px-5 pt-3 pb-nav-clear max-tablet:[@media(max-height:700px)]:[:root[data-nav-aside]_&]:pb-[calc(12px+env(safe-area-inset-bottom))] tablet:justify-end tablet:border-0 tablet:px-0 tablet:pb-0 ${gap}`}
+      className={`flex gap-3 border-t border-system-divider bg-bg-page px-5 pt-3 pb-nav-clear max-tablet:[@media(max-height:700px)]:[:root[data-nav-aside]_&]:pb-[calc(12px+env(safe-area-inset-bottom))] tablet:justify-end tablet:border-0 tablet:bg-transparent tablet:px-0 tablet:pb-0 ${gap}`}
     >
       {back && (
         <button type="button" onClick={back} className={buttonClass("secondary", "w-29.25 shrink-0 tablet:w-35")}>

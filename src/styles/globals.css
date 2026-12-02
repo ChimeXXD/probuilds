@@ -265,6 +265,16 @@
   background: linear-gradient(268deg, var(--color-bg-page) 4%, color-mix(in srgb, var(--color-bg-page) 94%, var(--color-text-primary)) 98%);
 }
 
+/* The ground's gradient on a bar that has to hide what scrolls under it (Submit's sticky step headers from tablet up;
+   Chime, 3 Dec: a plain bg/page there read as a dark frame on the gradient). Fixed to the screen like .page-ground, so
+   it lines up with the ground around it. */
+@utility ground-fill {
+  background: linear-gradient(268deg, var(--color-bg-surface) 4%, var(--color-bg-page) 98%) fixed;
+  :root[data-theme="light"] & {
+    background: linear-gradient(268deg, var(--color-bg-page) 4%, color-mix(in srgb, var(--color-bg-page) 94%, var(--color-text-primary)) 98%) fixed;
+  }
+}
+
 /* The landing's small-caps label: section names and the line over a page title. */
 @utility type-overline {
   font-family: var(--font-display);

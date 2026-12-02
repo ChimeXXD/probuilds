@@ -76,7 +76,7 @@ export function StepPlayStyles({
   const sourceOf = (name: string) => options.find((o) => o.name === name);
 
   const header = (
-    <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 border-b border-system-divider bg-bg-page px-5 pt-4 pb-3.5 tablet:mx-0 tablet:border-0 tablet:px-0 tablet:pt-0 desktop:static">
+    <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 border-b border-system-divider bg-bg-page px-5 pt-4 tablet:ground-fill pb-3.5 tablet:mx-0 tablet:border-0 tablet:px-0 tablet:pt-0 desktop:static">
       <StepLine label={stepLine(draft, archetype, "PlayStyles")} step={3} />
       <div className="flex gap-2">
         <Count value={`${plusCount} of 2`} label="PlayStyle+" tone="text-text-primary" />

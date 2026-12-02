@@ -48,7 +48,7 @@ export function StepAttributes({
   };
 
   const header = (
-    <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 border-b border-system-divider bg-bg-page px-5 pt-4 pb-3 tablet:mx-0 tablet:px-0 desktop:static desktop:border-0 desktop:pt-0">
+    <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 border-b border-system-divider bg-bg-page px-5 pt-4 tablet:ground-fill pb-3 tablet:mx-0 tablet:px-0 desktop:static desktop:border-0 desktop:pt-0">
       <StepLine label={stepLine(draft, archetype, "Attributes")} step={2} />
       <div data-testid="ap-counter" className="flex items-center gap-3.5 rounded-[14px] bg-bg-surface px-4 py-3">
         <div className="flex flex-col">
