@@ -46,3 +46,10 @@ test("the landing's face search knows every face and stays on this site; nothing
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/faces\/pep-guardiola\/?$/);
 });
+
+test("the FPC community link opens the landing at its own address, canonical to the home page (2 Dec)", async ({ page }) => {
+  const response = await page.goto("/fpc");
+  expect(response?.status()).toBe(200);
+  expect(new URL(page.url()).pathname).toBe("/fpc");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://probuilds.club/");
+});

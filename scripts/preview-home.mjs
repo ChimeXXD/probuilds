@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { showDrafts } from "../src/lib/drafts.ts";
 
 const OUT = join(import.meta.dirname, "..", "out");
+/** probuilds.club/<path> for a community we share the site with; fpc = Fantasy Pro Clubs. */
+const COMMUNITY_LINKS = ["fpc"];
 const landing = join(OUT, "landing", "index.html");
 if (existsSync(landing)) {
   let html = readFileSync(landing, "utf8");
@@ -24,6 +26,9 @@ if (existsSync(landing)) {
   // The preview stays out of search results, as the app's pages do (layout.tsx).
   if (showDrafts(process.env)) html = html.replace("<head>", '<head>\n<meta name="robots" content="noindex">');
   writeFileSync(join(OUT, "index.html"), html);
+  // Community links (Chime, 2 Dec): the same landing at its own address, so Web Analytics counts its visits by path.
+  // The canonical stays probuilds.club/, so search engines treat it as the home page.
+  for (const path of COMMUNITY_LINKS) writeFileSync(join(OUT, `${path}.html`), html);
   for (const f of readdirSync(OUT)) if (f === "index.txt" || /^__next\._(index|full|tree|head)/.test(f)) rmSync(join(OUT, f), { force: true });
   console.log("preview-home: the landing page is the home page");
 }
