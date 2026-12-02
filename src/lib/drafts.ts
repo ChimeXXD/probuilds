@@ -10,8 +10,14 @@ export function showDrafts(env: Record<string, string | undefined>): boolean {
 export const SHOW_DRAFTS = showDrafts(process.env);
 
 /**
- * Whether Request a face (and its links) is on. It waits on its database (D-96): until the Supabase project exists, the
- * page would show only a "not available" state, so probuilds.club leaves it and every link to it out (D-144). When the
- * project is set up: rename submit/request/page.preview.tsx to page.tsx and make this `true`.
+ * Whether this build has its database (D-96): probuilds.club's Cloudflare build sets NEXT_PUBLIC_SUPABASE_URL and
+ * NEXT_PUBLIC_SUPABASE_ANON_KEY (the project's publishable key) for Production only (Chime, 2 Dec). The preview and CI
+ * builds leave them unset and use the stand-ins, so no test writes to the real database.
  */
-export const REQUESTS_ON = SHOW_DRAFTS;
+export const DATABASE_ON = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+
+/**
+ * Whether Request a face (and its links) is on: on the preview (stand-ins) and on a build with its database. Without
+ * one the page would show only a "not available" state, so the links stay out (D-144).
+ */
+export const REQUESTS_ON = SHOW_DRAFTS || DATABASE_ON;

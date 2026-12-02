@@ -9,8 +9,8 @@ import { SAMPLE_SHARE_ID, SHARED, sampleSharedBuild, sharedBuildPageView } from 
 
 // A player's shared build, probuilds.club/b/<id> (Figma 439:8847 / 439:9404 / 439:9925 and, for a link that doesn't
 // load, 440:8514 / 440:8634 / 440:8734; D-99 (2), D-100). One static page: public/_redirects rewrites /b/* here and
-// the browser loads the build. Preview only (D-105) until the Supabase project exists (D-96) and Submit can share
-// builds: rename this file to page.tsx then. The preview opens Figma's sample at /b/k7x2m9.
+// the browser loads the build. On both builds since the Supabase project exists (D-96, 2 Dec); Submit shares
+// builds through it. The preview opens Figma's sample at /b/k7x2m9.
 // Every shared link shows the one generic preview image (D-99 (2)): a picture per unlisted build needs a server.
 export const metadata: Metadata = pageMeta("Shared build", SHARED.line, { url: sharedPreviewPath, alt: SHARED.tag });
 
