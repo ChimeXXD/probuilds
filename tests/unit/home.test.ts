@@ -14,8 +14,10 @@ const always = () => true;
 describe("homeView", () => {
   const view = homeView(preview, always);
 
-  it("is null on the live site, where no published face can be the face of the week yet", () => {
-    expect(homeView(live, always)).toBeNull();
+  // Since the changelog went live (Chime, 2 Dec), the live content fills every section too; the landing still replaces
+  // Home at "/" after the build (scripts/preview-home.mjs).
+  it("fills every section on the live site too, now the changelog is published", () => {
+    expect(homeView(live, always)?.changes.every((c) => !c.draft)).toBe(true);
   });
 
   it("shows four faces in the library's order, leaving out the face of the week (D-77)", () => {
@@ -51,11 +53,11 @@ describe("homeView", () => {
     expect(homeView(full, always)?.builds.map((b) => b.title)).toEqual(lines);
   });
 
-  it("lists the three latest changes, newest first, as date · kind and title, a draft marked so (D-113)", () => {
+  it("lists the three latest changes, newest first, as date · kind and title, none a draft since 2 Dec (D-113)", () => {
     expect(view?.changes).toEqual([
-      { id: "2026-11-10-title-update-1-2-0", line: "10 Nov 2026 · Title update", title: "Title Update 1.2.0", draft: true },
-      { id: "2026-10-22-archetype-update", line: "22 Oct 2026 · Archetype update", title: "Archetype costs re-priced, every build reset", draft: true },
-      { id: "2026-09-25-launch", line: "25 Sep 2026 · Season", title: "FC 27 launches; Clubs moves into The Grounds", draft: true },
+      { id: "2026-11-10-title-update-1-2-0", line: "10 Nov 2026 · Title update", title: "Title Update 1.2.0", draft: false },
+      { id: "2026-10-22-archetype-update", line: "22 Oct 2026 · Archetype update", title: "Archetype costs re-priced, attribute points reset", draft: false },
+      { id: "2026-09-25-launch", line: "25 Sep 2026 · Season", title: "FC 27 launches, and Clubs moves into The Grounds", draft: false },
     ]);
   });
 });
