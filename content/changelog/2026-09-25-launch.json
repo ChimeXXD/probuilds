@@ -1,26 +1,27 @@
 {
   "schemaVersion": 1,
   "id": "2026-09-25-launch",
-  "status": "draft",
+  "status": "published",
   "date": "2026-09-25",
   "kind": "season",
   "game": "fc27",
   "season": 1,
-  "title": "FC 27 launches; Clubs moves into The Grounds",
+  "title": "FC 27 launches, and Clubs moves into The Grounds",
   "changes": [
-    "Clubs is reached through the Clubhouse inside The Grounds.",
-    "13 archetypes, all unlocked from the start; Disruptor is new and Engine is gone.",
-    "Resets are free and single attributes can be changed.",
-    "Masteries and Amps are new."
+    "Clubs now lives in The Grounds: walk into your Clubhouse to play.",
+    "All 13 archetypes are unlocked from the start.",
+    "Archetype resets are free, and you can fine-tune single attributes.",
+    "Amps are new: items that boost your Pro's attributes.",
+    "Club Objectives and Clubs Live Tournaments are new; Leagues and Playoffs return."
   ],
   "source": {
-    "title": "EA, Pitch Notes: The Grounds deep dive",
+    "title": "EA, The Grounds & Clubs Deep Dive",
     "url": "https://www.ea.com/en/games/ea-sports-fc/fc-27/news/pitch-notes-fc27-the-grounds-deep-dive",
-    "accessed": "2026-11-18"
+    "accessed": "2026-12-02"
   },
   "affects": {
     "builds": [],
     "faces": []
   },
-  "siteNote": "Engine's removal is from Pro Clubs HQ and Skycoach, not EA's page. Launch date is from the project brief, not an opened page."
+  "siteNote": "Launch date (25 Sep 2026) is from EA's editions and release dates page. The archetype count is from the Mastery table on the source page."
 }

@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "id": "2026-10-22-archetype-update",
-  "status": "draft",
+  "status": "published",
   "date": "2026-10-22",
   "kind": "archetype-update",
   "game": "fc27",
   "season": 2,
-  "title": "Archetype costs re-priced, every build reset",
+  "title": "Archetype costs re-priced, attribute points reset",
   "changes": [
-    "58 attribute costs went up and 29 went down across all 13 archetypes.",
-    "Attacking Positioning is no longer a specialization requirement.",
-    "Every Pro's attribute points were reset; levels and totals were kept.",
-    "Players with a Pro got 5,000 Club Coins and a 1.75x AXP boost for 6 matches."
+    "Attribute costs changed on all 13 archetypes: 58 went up and 29 went down.",
+    "Attacking Positioning is no longer needed for Specializations.",
+    "Attribute points were reset on every archetype; your level and AP total stay the same.",
+    "Anyone who had made a Pro got 5,000 Club Coins and a 1.75x AXP boost for 6 matches."
   ],
   "source": {
-    "title": "EA, The Grounds developer archetypes update",
+    "title": "EA, The Grounds Developer Archetypes Update",
     "url": "https://ea.com/games/ea-sports-fc/fc-27/news/fc-27-the-grounds-developer-archetypes-update",
-    "accessed": "2026-11-18"
+    "accessed": "2026-12-02"
   },
   "affects": {
     "builds": [],
     "faces": []
   },
-  "siteNote": "Pro Clubs HQ reports the level cap rose from 40 to 55 the same day; EA's page doesn't say (O-02)."
+  "siteNote": "The 58 and 29 totals are counted from EA's per-archetype lists. EA set the update for 22 Oct, 2 a.m. Pacific. The level cap rise (40 to 55) is from Pro Clubs HQ; EA's page doesn't say."
 }

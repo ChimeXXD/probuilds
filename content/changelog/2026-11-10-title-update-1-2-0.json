@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "2026-11-10-title-update-1-2-0",
-  "status": "draft",
+  "status": "published",
   "date": "2026-11-10",
   "kind": "title-update",
   "game": "fc27",
@@ -9,14 +9,16 @@
   "title": "Title Update 1.2.0",
   "changes": [
     "Clubs Friendlies now give the same end-of-match AXP as League matches.",
-    "Amp attribute boosts were wrong and are fixed.",
-    "Very high defensive lines drop off sooner (live tuning).",
-    "Fullbacks no longer drop too deep; kick-off defending changed."
+    "Fixed Amps giving the wrong attribute boosts.",
+    "Very high defensive lines now drop off sooner (live tuning).",
+    "Fewer cases of fullbacks dropping too deep.",
+    "After a kick-off, the defensive line no longer drops as deep, and one defender lines up more centrally.",
+    "Fixed Clubs teams ending up with more than one keeper after a tactics change mid-match."
   ],
   "source": {
-    "title": "EA, FC 27 Title Update 1.2.0",
+    "title": "EA, Title Update v1.2.0",
     "url": "https://www.ea.com/en/games/ea-sports-fc/fc-27/news/fc27-title-update-v1-2-0",
-    "accessed": "2026-11-18"
+    "accessed": "2026-12-02"
   },
   "affects": {
     "builds": [],
