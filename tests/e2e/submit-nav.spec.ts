@@ -50,3 +50,34 @@ for (const width of [360, 390, 430]) {
     });
   });
 }
+
+// Chime, 3 Dec: from tablet the actions bar and the step headers showed as dark boxes on the page's gradient (a solid
+// bg/page). The bar has no fill there; the sticky headers carry the gradient itself.
+for (const width of [834, 1512]) {
+  test.describe(`${width} px`, () => {
+    test.use({ viewport: { width, height: 900 } });
+
+    test("no solid page-colour box behind the actions bar or the step headers", async ({ page }) => {
+      const fill = (testId: string) =>
+        page.getByTestId(testId).evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { color: s.backgroundColor, image: s.backgroundImage };
+        });
+      const header = () =>
+        page.locator("[data-step] .sticky").first().evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { color: s.backgroundColor, image: s.backgroundImage };
+        });
+      await page.goto("/submit");
+      expect(await fill("submit-actions")).toEqual({ color: "rgba(0, 0, 0, 0)", image: "none" });
+      for (const step of [2, 3]) {
+        await page.getByTestId("submit-next").click();
+        await expect(page.locator(`[data-step='${step}']`)).toBeVisible();
+        expect(await fill("submit-actions")).toEqual({ color: "rgba(0, 0, 0, 0)", image: "none" });
+        const h = await header();
+        expect(h.color).toBe("rgba(0, 0, 0, 0)");
+        expect(h.image).toContain("linear-gradient");
+      }
+    });
+  });
+}
