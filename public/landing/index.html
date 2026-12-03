@@ -126,7 +126,9 @@ ul { padding: 0; list-style: none; }
 .lede { margin-top: 20px; max-width: 30em; font: 500 19px/28px var(--text); color: var(--t2); text-wrap: pretty; }
 
 /* Search + action in one control, as Rollups' email + Get started */
-.find { margin-top: 32px; max-width: 480px; }
+/* Its own layer above the lines that follow: their entrance animations make them layers too, and they painted over
+   the open suggestions (Sharon's review, 3 Dec) */
+.find { position: relative; z-index: 5; margin-top: 32px; max-width: 480px; }
 .combo { position: relative; display: flex; align-items: center; height: 56px; padding: 4px; border: 1px solid var(--field-border); border-radius: 8px;
   background: var(--field-bg); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .combo:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
@@ -291,7 +293,9 @@ ul { padding: 0; list-style: none; }
 .arch[aria-checked="true"] .emb { opacity: 1; }
 .arch:active { scale: .96; }
 @media (hover: hover) and (pointer: fine) { .arch:hover { border-color: var(--rule-strong); background: var(--tint); } .arch:hover .emb { opacity: .9; } }
-.pick-foot { margin-top: auto; padding-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* Name over button at every width, so the button keeps its place whichever archetype is picked (it used to wrap
+   under long names and sit beside short ones; Sharon's review, 3 Dec) */
+.pick-foot { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .pick-name { display: flex; align-items: baseline; gap: 12px; }
 .pick-arch { font: 800 32px/32px var(--display); text-transform: uppercase; }
 .pick-count { font: 500 15px/20px var(--text); color: var(--t3); }
@@ -637,7 +641,7 @@ ul { padding: 0; list-style: none; }
     let drag = null;
     box.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
-      load(); cancelSpin();
+      touched = true; load(); cancelSpin();
       drag = { id: e.pointerId, x: e.clientX, from: at };
       box.setPointerCapture(e.pointerId); box.classList.add("dragging");
       const hint = box.querySelector(".hint"); if (hint) hint.classList.add("gone");
@@ -649,8 +653,9 @@ ul { padding: 0; list-style: none; }
     const end = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       drag = null; box.classList.remove("dragging");
-      // Settle on the nearest whole frame
+      // Settle on the nearest whole frame, then head back to the front
       show(Math.round(at));
+      goHomeSoon();
     };
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     // Keyboard: arrows turn it a step
@@ -658,14 +663,40 @@ ul { padding: 0; list-style: none; }
       box.tabIndex = 0;
       box.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        e.preventDefault(); load(); cancelSpin(); show(at + (e.key === "ArrowRight" ? -1 : 1));
+        e.preventDefault(); touched = true; load(); cancelSpin(); show(at + (e.key === "ArrowRight" ? -1 : 1));
       });
     }
 
     // One full turn once, after the cards are dealt, so the visitor sees it is a real 3D face
     let spinRaf = 0;
-    const cancelSpin = () => { cancelAnimationFrame(spinRaf); spinRaf = 0; };
+    let homeTimer = 0;
+    let touched = false; // once someone has turned it, the intro turn never takes over
+    const cancelSpin = () => { cancelAnimationFrame(spinRaf); spinRaf = 0; clearTimeout(homeTimer); homeTimer = 0; };
+
+    // After a drag, a short pause, then a slow turn back to the front the short way round, so the labelled view is
+    // always there again without turning it back by hand (Sharon, 3 Dec). A new touch stops it. Keys don't trigger it:
+    // someone stepping with the arrows keeps the view they chose. Reduced motion: it returns without turning.
+    const HOME_DELAY = 1200;
+    const goHomeSoon = () => {
+      clearTimeout(homeTimer);
+      homeTimer = setTimeout(() => {
+        homeTimer = 0;
+        const from = at, to = Math.round(at / n) * n;
+        if (from === to) return;
+        if (reduce) { show(0); return; }
+        const ms = Math.min(1400, Math.max(600, Math.abs(to - from) * 70));
+        const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / ms);
+          show(from + (to - from) * ease(k));
+          if (k < 1) spinRaf = requestAnimationFrame(step); else { spinRaf = 0; show(0); }
+        };
+        spinRaf = requestAnimationFrame(step);
+      }, HOME_DELAY);
+    };
     const spin = (ms) => load().then(() => {
+      if (touched) return;
       const t0 = performance.now();
       const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const step = (t) => {
@@ -826,6 +857,7 @@ ul { padding: 0; list-style: none; }
     const radios = [...document.querySelectorAll(".arch")];
     const cap = document.querySelector(".chart-cap"), nameEl = document.querySelector(".pick-arch"),
       countEl = document.querySelector(".pick-count"), cta = document.getElementById("pick-cta");
+    let picked = false; // a pick made before the section's first view isn't undone by it
     const select = (btn, focus) => {
       const b = B[btn.dataset.arch]; if (!b) return;
       radios.forEach((r) => { const on = r === btn; r.setAttribute("aria-checked", String(on)); r.tabIndex = on ? 0 : -1; });
@@ -837,15 +869,15 @@ ul { padding: 0; list-style: none; }
       morph(b.stats, 520);
     };
     radios.forEach((r, i) => {
-      r.addEventListener("click", () => select(r));
+      r.addEventListener("click", () => { picked = true; select(r); });
       r.addEventListener("keydown", (e) => {
         const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!d) return; e.preventDefault(); select(radios[(i + d + radios.length) % radios.length], true);
+        if (!d) return; e.preventDefault(); picked = true; select(radios[(i + d + radios.length) % radios.length], true);
       });
     });
     // The chart grows from the centre the first time it is seen
     const first = radios.find((r) => r.getAttribute("aria-checked") === "true") || radios[0];
-    const start = () => select(first);
+    const start = () => { if (!picked) select(first); };
     if ("IntersectionObserver" in window && !reduce) {
       draw(cur);
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { threshold: .35 });
