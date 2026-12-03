@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Create: My builds and Club pages (Thu 3 Dec 2026, D-146)
+
+- **Chime:** save many custom builds, share them, and give FPC club owners a private page of builds for their members; keep four tabs. Chime agreed to Merlin's plan ("I agree with you on everything, start").
+- **Built:** Submit is Create (/create) with New build, My builds and Club pages tabs; Request a face back under Faces; /submit redirects. Save to My builds and Save changes in the builder (localStorage). My builds page (cards, Link, Copy, Delete). Club pages: make, name and note, add, update and remove builds from My builds, members' link, edit link, new link, delete. Members' page /c/<slug> (noindex) with Save to My builds, and each build as the Build page (/c/<slug>/<n>). Database script docs/supabase-club-pages.sql (parsed with the Postgres parser; not run).
+- **Checks:** lint, typecheck, unit 602, preview build, new e2e (create, create-tabs); full preview suite 668 of 669 (build-sample.spec.ts:107 fails on macOS only, same on preview before this change); live-mode suite passes; screenshots at 390, 834 and 1440, dark and light. **Not verified:** the SQL on the real project (Chime runs it), Chime's iPhone.
+- **Next:** Chime runs the SQL in Supabase, then the change can merge to main. TODO(Chime): Figma has no frames for My builds, Club pages or the members' page.
+
 ## Faces library: Mobbin references, Chime picks Speak, phone screen in Figma (Sun 29 – Mon 30 Nov 2026)
 
 - 24 Mobbin references on the board (refs-faces.js); Chime loved Speak's Favorites for its layout. Layout drafts made before the pick were a mistake (Chime corrected it; memory updated).

@@ -42,3 +42,29 @@ export function draftCard(draft: SubmitDraft, file: ArchetypeFile, href: string,
     sample: false,
   };
 }
+
+/**
+ * A club page's build back as an editor draft, so a member can save it to My builds and make it theirs; null when the
+ * document doesn't hold everything the editor needs. The two PlayStyle+ slots come back signatures first.
+ */
+export function documentDraft(document: Record<string, unknown>, file: ArchetypeFile): SubmitDraft | null {
+  const build = asSharedBuild(document, file);
+  if (!build || typeof build.level !== "number" || !build.body) return null;
+  const plus = [...build.playStyles.signature, ...build.playStyles.plus];
+  if (plus.length !== 2 || typeof build.skillMoves !== "number" || typeof build.weakFoot !== "number") return null;
+  const credit = build.credits.find((c) => c.role === "made-by")?.name ?? "";
+  return {
+    archetype: build.archetype.id,
+    positions: [...build.positions],
+    level: build.level,
+    heightCm: build.body.heightCm,
+    weightKg: build.body.weightKg,
+    attributes: build.attributes.map((a) => ({ name: a.name, value: a.value })),
+    skillMoves: build.skillMoves,
+    weakFoot: build.weakFoot,
+    plus: [plus[0]!, plus[1]!],
+    regular: [...build.playStyles.regular],
+    title: build.title.slice(0, 40),
+    credit: credit === "a player" ? "" : credit.slice(0, 40),
+  };
+}

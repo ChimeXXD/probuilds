@@ -11,6 +11,11 @@ export interface OwnedClub {
   slug: string;
   name: string;
   addedAt: string;
+  /**
+   * Which saved build (My builds id) each of the page's builds came from, in the page's order ("" when unknown), so
+   * the owner can update one after changing it in My builds. Kept on this device only.
+   */
+  sources?: string[];
 }
 
 export const PAGE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -29,7 +34,8 @@ const isOwned = (v: unknown): v is OwnedClub => {
     CLUB_SLUG.test(o.slug) &&
     typeof o.name === "string" &&
     o.name.length <= 80 &&
-    typeof o.addedAt === "string"
+    typeof o.addedAt === "string" &&
+    (o.sources === undefined || (Array.isArray(o.sources) && o.sources.length <= 20 && o.sources.every((s) => typeof s === "string" && s.length <= 8)))
   );
 };
 
