@@ -34,12 +34,24 @@ test("start: Figma's sample, the level fills in its AP, and the actions bar sits
   await expect(next(page)).toHaveText("Attributes");
 });
 
-test("start: another group and archetype bring their own positions and body range", async ({ page }) => {
+test("start: another group and archetype bring their own positions and body range (D-147)", async ({ page }) => {
   await page.goto("/create");
+  const picked = page.getByTestId("archetype-tile").and(page.locator("[aria-pressed=true]"));
+  const on = page.getByTestId("submit-position").and(page.locator("[aria-pressed=true]"));
+  // Each line shows its own positions and picks its first archetype, on that archetype's main position.
+  await page.getByTestId("submit-group").filter({ hasText: "Keeper" }).click();
+  await expect(page.getByTestId("submit-position")).toHaveText(["GK"]);
+  await expect(picked).toContainText("Shot Stopper");
+  await page.getByTestId("submit-group").filter({ hasText: "Midfielder" }).click();
+  await expect(page.getByTestId("submit-position")).toHaveText(["CDM", "CM", "CAM"]);
+  await expect(picked).toContainText("Disruptor");
+  await expect(on).toHaveText(["CDM"]);
+  await page.getByTestId("archetype-tile").filter({ hasText: "Creator" }).click();
+  await expect(on).toHaveText(["CAM"]);
   await page.getByTestId("submit-group").filter({ hasText: "Defender" }).click();
   await expect(page.getByTestId("archetype-tile")).toHaveText([/Progressor/, /Boss/, /Marauder/]);
   await page.getByTestId("archetype-tile").filter({ hasText: "Boss" }).click();
-  await expect(page.getByTestId("submit-position")).toHaveText(["CB", "LB", "RB", "LWB", "RWB", "CDM"]);
+  await expect(page.getByTestId("submit-position")).toHaveText(["CB", "LB", "RB", "CDM"]);
   await expect(page.getByTestId("submit-body")).toContainText("5'11\"Boss range6'5\"");
   // A build keeps at least one position.
   await page.getByTestId("submit-position").filter({ hasText: "CB" }).click();

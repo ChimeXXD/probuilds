@@ -323,6 +323,27 @@ The hint is half right: Disruptor is Stamina and Interceptions (confirmed). Magi
 - **Cost is path-independent** (10.5), so a build's spend order decides only which attributes a lower level can fund, never what they cost.
 - **The cheap route to prices:** if the four community tiers use the same price curve on every archetype, Chime needs about four curves (one attribute per tier, each band) plus one price reading per archetype and attribute to place it in a tier. If tiers differ by archetype, full curves for 13 archetypes and about 34 attributes are needed, which is not practical by hand. Check 3 below tests this first.
 
+### 10.8 Positions by archetype (for D-147, opened 3 Dec 2026)
+
+EA lists each archetype's line, not its positions, so the builder's position chips combine two sources: the positions our creators play each archetype in (`content/builds`, 69 builds), and the FC 27 position guides from [RealSport101](https://realsport101.com/article/fc-27-clubs-the-grounds-best-archetypes-for-every-position) and [Dexerto](https://www.dexerto.com/wikis/ea-fc-27/best-archetypes-for-every-position/). A position counts when two or more builds or a guide names it.
+
+| Archetype | Builds (count) | Guides | Positions |
+|---|---|---|---|
+| Shot Stopper, Sweeper Keeper | GK 3 each | GK | GK |
+| Progressor | CB 4, CDM 2, CM 1 | "modern centre-back" | CB, CDM |
+| Boss | CB 6 | CB; LB/RB (RealSport101) | CB, LB, RB |
+| Marauder | LB 5, RB 5, LM 1, RM 1, ST 1 | LB/RB (RealSport101) | LB, RB |
+| Disruptor | CDM 5, CM 1 | none | CDM |
+| Recycler | CDM 5 | CDM (RealSport101), "deeper positions" (Dexerto) | CDM |
+| Maestro | CAM 3, CM 3, CDM 3 | CAM, CM, CDM (RealSport101) | CM, CDM, CAM |
+| Creator | CAM 6, ST 1 | none | CAM |
+| Spark | LW 5, RW 5, ST 3 | Winger (Dexerto) | LW, RW, ST |
+| Magician | ST 3, CAM 2, LW 2, RW 2 | Winger, LM/RM (RealSport101) | ST, CAM, LW, RW, LM, RM |
+| Finisher | ST 8, CF 2, LW 1, RW 1 | Striker (both) | ST, CF |
+| Target | ST 3, LW 2, RW 2, LM 1, RM 1 | Striker (RealSport101) | ST, LW, RW, LM, RM |
+
+By line: Keeper GK; Defender CB, LB, RB, CDM; Midfielder CDM, CM, CAM; Forward ST, CF, LW, RW, CAM, LM, RM. No source places an archetype at LWB or RWB. Not checked in game.
+
 ### For Chime to check in game
 
 Screens: Clubs → Archetypes → pick the archetype → **Set as active** (Attribute totals shows the active archetype's values; seen as a bug) → **View level rewards**, **Edit → Attributes** with **Attribute totals (L2) off**, and **More info → Specializations**. Screenshots stay in `reference/`.

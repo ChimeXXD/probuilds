@@ -132,14 +132,36 @@ export const stepLine = (draft: SubmitDraft, archetype: Archetype, step: string)
 /** The archetype picker's groups (Figma "Groups" chips), in the game's order. */
 export const archetypesIn = (file: ArchetypeFile, group: PositionGroup) => file.archetypes.filter((a) => a.positionGroup === group);
 
-// "Tap all you play". Figma draws the forward list; the others are the positions of each line.
-// TODO(Chime): Figma draws only Forward (ST CF LW RW CAM LM RM); check the other groups' lists.
+// "Tap all you play" (D-147). Each line lists every position its archetypes are played in, combined: our creators'
+// builds (content/builds) plus RealSport101's and Dexerto's FC 27 position guides (RESEARCH §10.8). Forward keeps
+// Figma's order. No source puts an archetype at LWB or RWB, so they're left out until one does.
 export const POSITIONS_BY_GROUP: Record<PositionGroup, Position[]> = {
   goalkeeper: ["GK"],
-  defender: ["CB", "LB", "RB", "LWB", "RWB", "CDM"],
-  midfielder: ["CDM", "CM", "CAM", "LM", "RM"],
+  defender: ["CB", "LB", "RB", "CDM"],
+  midfielder: ["CDM", "CM", "CAM"],
   attacker: ["ST", "CF", "LW", "RW", "CAM", "LM", "RM"],
 };
+
+/** Where each archetype is mostly played (same sources): a new pick starts on the first. */
+export const POSITIONS_BY_ARCHETYPE: Record<string, Position[]> = {
+  "shot-stopper": ["GK"],
+  "sweeper-keeper": ["GK"],
+  progressor: ["CB", "CDM"],
+  boss: ["CB", "LB", "RB"],
+  marauder: ["LB", "RB"],
+  disruptor: ["CDM"],
+  recycler: ["CDM"],
+  maestro: ["CM", "CDM", "CAM"],
+  creator: ["CAM"],
+  spark: ["LW", "RW", "ST"],
+  magician: ["ST", "CAM", "LW", "RW", "LM", "RM"],
+  finisher: ["ST", "CF"],
+  target: ["ST", "LW", "RW", "LM", "RM"],
+};
+
+/** The position a new pick of this archetype starts on. */
+export const firstPosition = (archetype: Archetype): Position =>
+  POSITIONS_BY_ARCHETYPE[archetype.id]?.[0] ?? (POSITIONS_BY_GROUP[archetype.positionGroup][0] as Position);
 
 /** The regular PlayStyles by category, in Figma's order (406:3024). */
 export const PLAYSTYLE_CATEGORIES: readonly { name: string; playStyles: readonly string[] }[] = [
@@ -228,7 +250,7 @@ export function withArchetype(draft: SubmitDraft, archetype: Archetype): SubmitD
   return {
     ...draft,
     archetype: archetype.id,
-    positions: [POSITIONS_BY_GROUP[archetype.positionGroup][0] as Position],
+    positions: [firstPosition(archetype)],
     plus: defaultPlus(archetype),
     heightCm: middle(range.height),
     weightKg: middle(range.weight),

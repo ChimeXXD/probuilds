@@ -60,7 +60,7 @@ export function StepStart({
       if (on && d.positions.length === 1) return d;
       return { ...d, positions: on ? d.positions.filter((x) => x !== p) : [...d.positions, p] };
     });
-  const positions = archetype ? POSITIONS_BY_GROUP[archetype.positionGroup] : [];
+  const positions = POSITIONS_BY_GROUP[group];
   return (
     <div className="flex flex-col">
       <StepLine label={useContext(FlowName)} step={1} />
@@ -76,6 +76,10 @@ export function StepStart({
                 onGroup={(g, still) => {
                   setEnterGroup(still ? null : g);
                   onGroup(g);
+                  // Another line picks its first archetype, so the positions, PlayStyle+ and body below are that
+                  // line's, never the last line's (D-147: Keeper showed ST and CF).
+                  const first = archetypesIn(file, g)[0];
+                  if (first && archetype?.positionGroup !== g) onChange((d) => withArchetype(d, first));
                 }}
               />
               <div className="grid grid-cols-2 gap-3 tablet:grid-cols-4 desktop:grid-cols-2">
