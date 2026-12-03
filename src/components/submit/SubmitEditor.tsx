@@ -18,6 +18,7 @@ import { hasAttributeError, StepAttributes } from "./StepAttributes";
 import { StepNameShare } from "./StepNameShare";
 import { StepPlayStyles } from "./StepPlayStyles";
 import { StepStart } from "./StepStart";
+import { useClubTarget } from "./useClubTarget";
 import { useSaveDraft } from "./useSaveDraft";
 
 // Submit a build (D-85 to D-90, D-99, D-100): four steps and "Sent for listing", all on /submit. On a phone the bottom
@@ -75,6 +76,8 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
     },
     onToast: (message, tone) => setToast({ id: Date.now(), message, tone }),
   });
+  // A new build for a club page (D-147, /create?club=<id>): Add to <club> on the last step.
+  const target = useClubTarget({ draft, file, preview, editing, onToast: (message, tone) => setToast({ id: Date.now(), message, tone }) });
 
   /** One of Figma's states, opened from the address on the preview (?state=). */
   const openState = (state: string | null) => {
@@ -248,7 +251,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
                 : "pt-10 pb-8 tablet:pt-16 tablet:pb-0"
         }`}
       >
-        <FlowName.Provider value={editing ? "Edit build" : "New build"}>
+        <FlowName.Provider value={target.club ? `For ${target.club.name}` : editing ? "Edit build" : "New build"}>
           <StepFrom.Provider value={from}>
             {step === 1 && <StepStart file={file} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
             {step === 2 && <StepAttributes draft={draft} archetype={archetype} active={active} onActive={setActive} onChange={change} />}
@@ -270,6 +273,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
                 stored={stored}
                 onSave={save}
                 editing={editing !== null}
+                club={target.club && { name: target.club.name, adding: target.adding, onAdd: target.add }}
               />
             )}
             {step === "sent" && <SentForListing onShare={share} onAnother={another} />}

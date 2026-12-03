@@ -1,11 +1,14 @@
 import { expect, type Page, test } from "@playwright/test";
 
-// Create (D-146, 3 Dec): save builds to My builds, change them, and put them on a club's private page that members
-// open by its link. Preview only: with no database the club pages live in the stand-in in this browser's storage.
+// Create (D-146, D-147): save builds to My builds, change them, and put them on a club's private page, its own page at
+// /c/<slug>: the owner's tools on the device that made it, the members' page anywhere else. Preview only: with no
+// database the club pages live in the stand-in in this browser's storage.
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview pages");
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
+// An 8×8 lime PNG, as a club's logo.
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAE0lEQVR4nGM48d/mPz7MMDIUAABMlcCBtwgQiQAAAABJRU5ErkJggg==", "base64");
 
 async function saveBuild(page: Page, name: string) {
   await page.goto("/create?state=name");
@@ -14,7 +17,22 @@ async function saveBuild(page: Page, name: string) {
   await expect(page.getByText("Saved to My builds.")).toBeVisible();
 }
 
-test("My builds: save from the last step, then edit it from its card (Save changes)", async ({ page }) => {
+/** Makes a club page from Create → Club pages; resolves on its owner view. */
+async function makeClub(page: Page, name: string, { note = "", logo = false } = {}) {
+  await page.goto("/create/clubs");
+  await page.getByTestId("new-club").click();
+  await page.getByTestId("club-name").fill(name);
+  if (note) await page.getByTestId("club-note").fill(note);
+  if (logo) {
+    await page.getByTestId("club-logo-input").setInputFiles({ name: "crest.png", mimeType: "image/png", buffer: PNG });
+    await expect(page.getByTestId("new-club-form").getByTestId("club-crest").locator("img")).toBeVisible();
+  }
+  await page.getByTestId("club-form-save").click();
+  await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}$/);
+  await expect(page.getByTestId("club-owner")).toBeVisible();
+}
+
+test("My builds: save from the last step, edit it from its card, duplicate and delete under More", async ({ page }) => {
   await page.goto("/create/builds");
   await expect(page.getByTestId("my-builds-empty")).toBeVisible();
   await saveBuild(page, "Pace Finisher");
@@ -22,71 +40,115 @@ test("My builds: save from the last step, then edit it from its card (Save chang
   await expect(page.getByTestId("save-build")).toHaveText(/Save changes/);
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(1);
+  await expect(page.getByTestId("my-builds-count")).toHaveText("1");
   await expect(page.getByTestId("saved-build").getByRole("heading", { name: "Pace Finisher" })).toBeVisible();
   // The card opens the build in the builder, as "Edit build".
   await page.getByTestId("saved-build").getByRole("link").first().click();
   await expect(page).toHaveURL(/\/create\?edit=/);
   await expect(page.getByText("Edit build")).toBeVisible();
-  // Copy, then Delete (asked twice).
+  // More: Duplicate, then Delete (asked twice).
   await page.goto("/create/builds");
+  await page.getByTestId("saved-more").click();
   await page.getByTestId("saved-duplicate").click();
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Pace Finisher (copy)" })).toBeVisible();
+  await page.getByTestId("saved-more").first().click();
   await page.getByTestId("saved-delete").first().click();
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await page.getByTestId("saved-delete").first().click();
   await expect(page.getByTestId("saved-build")).toHaveCount(1);
+  // With no club page yet, To club says to make one.
+  await page.getByTestId("saved-to-club").click();
+  await expect(page.getByTestId("saved-club-list")).toContainText("No club pages yet.");
 });
 
-test("Club pages: make one, add builds, members open it by its link; a new link stops the old one", async ({ page }) => {
+test("Club page: made with a logo, it opens as its own page; add a saved build and a new one from the builder", async ({ page }) => {
   await saveBuild(page, "Pace Finisher");
   await page.goto("/create/clubs");
-  await expect(page.getByTestId("club-pages-empty")).toBeVisible();
-  await page.getByTestId("new-club").click();
-  await page.getByTestId("new-club-name").fill("Protégé FC");
-  await page.getByTestId("new-club-note").fill("Use these on Friday.");
-  await page.getByTestId("make-club").click();
-  await expect(page.getByTestId("club-editor")).toBeVisible();
-  await expect(page.getByTestId("club-no-builds")).toBeVisible();
+  await expect(page.getByTestId("club-pages-empty")).toContainText("How it works");
+  await makeClub(page, "Protégé FC", { note: "Use these on Friday.", logo: true });
+  await expect(page.getByText("Page made. Now add your club's builds.")).toBeVisible();
+  await expect(page.getByTestId("club-header").getByTestId("club-crest").locator("img")).toHaveAttribute("src", /^data:image\/(webp|png);base64,/);
+  await expect(page.getByTestId("club-header")).toContainText("Use these on Friday.");
+  // Add a build: the panel is open on an empty page. A saved one first.
+  await expect(page.getByTestId("club-add-panel")).toBeVisible();
   await page.getByTestId("club-add-build").click();
-  await expect(page.getByTestId("club-builds").locator("li")).toHaveCount(1);
-  await expect(page.getByTestId("club-nothing-to-add")).toBeVisible();
+  await expect(page.getByTestId("club-build")).toHaveCount(1);
+  await expect(page.getByTestId("club-meta")).toContainText("1 build");
+  // Then Make a new build: the builder knows the club, and Add to Protégé FC comes back with it on the page.
+  await page.getByTestId("open-add").click();
+  await page.getByTestId("club-new-build").click();
+  await expect(page).toHaveURL(/\/create\?club=[0-9a-f-]{36}$/);
+  await expect(page.getByText("For Protégé FC").first()).toBeVisible();
+  await page.getByTestId("submit-group").filter({ hasText: "Midfielder" }).click();
+  for (const step of ["Attributes", "PlayStyles", "Review"]) await page.getByTestId("submit-next").filter({ hasText: step }).click();
+  await page.locator("#build-name").fill("Deep Recycler");
+  await page.getByTestId("add-to-club").click();
+  await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}$/);
+  await expect(page.getByText("Build added to the page.")).toBeVisible();
+  // A team sheet: Forwards, then Midfielders.
+  await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
+  // The new build is in My builds too.
+  await page.goto("/create/builds");
+  await expect(page.getByTestId("saved-build")).toHaveCount(2);
+  await expect(page.getByTestId("my-builds-line")).toHaveText(["All 2", "Forwards 1", "Midfielders 1"]);
+  // And the list shows the page with its crest and count.
+  await page.goto("/create/clubs");
+  await expect(page.getByTestId("owned-club")).toContainText("2 builds");
+  await expect(page.getByTestId("owned-club").locator("img")).toBeVisible();
+});
 
+test("members open the page by its link and save a build; a new link stops the old one", async ({ page }) => {
+  await saveBuild(page, "Pace Finisher");
+  await makeClub(page, "Protégé FC");
+  await page.getByTestId("club-add-build").click();
+  await expect(page.getByTestId("club-build")).toHaveCount(1);
+  // The owner can look at it as members do.
+  await page.getByTestId("see-as-member").click();
+  await expect(page.getByTestId("club-member-view")).toBeVisible();
+  await page.getByTestId("back-to-editing").click();
   await page.getByTestId("copy-members-link").click();
   const link = await clipboard(page);
   expect(link).toMatch(/\/c\/[a-z0-9]{10}$/);
+
+  // A member: this browser doesn't own the page.
+  const owned = await page.evaluate(() => localStorage.getItem("probuilds.my-clubs.v1"));
+  await page.evaluate(() => localStorage.removeItem("probuilds.my-clubs.v1"));
   await page.goto(link);
+  await expect(page.getByTestId("club-page")).toBeVisible();
+  await expect(page.getByTestId("club-owner")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
-  await expect(page.getByText("Use these on Friday.")).toBeVisible();
+  await expect(page.getByTestId("club-crest")).toHaveText("PF");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.getByTestId("club-build")).toHaveCount(1);
-  // A build opens as the Build page, tagged as the club's, with the way back.
   await page.getByTestId("club-build-1").getByRole("link").first().click();
   await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}\/1$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Pace Finisher" })).toBeVisible();
   await expect(page.getByText("Club build", { exact: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "Back to the club page" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
-  // A member saves it to their own My builds.
   await page.getByTestId("club-save-build").click();
   await expect(page.getByText(/Saved to My builds/)).toBeVisible();
 
-  // The owner makes a new link (asked twice): the old one stops working.
-  await page.goto("/create/clubs");
-  await page.getByTestId("owned-club").getByRole("button", { name: "Protégé FC" }).click();
+  // The owner again: a new link (asked twice) moves the page; the old link stops working.
+  await page.evaluate((v) => localStorage.setItem("probuilds.my-clubs.v1", v!), owned);
+  await page.goto(link);
+  await expect(page.getByTestId("club-owner")).toBeVisible();
   await page.getByTestId("new-club-link").click();
   await page.getByTestId("new-club-link").click();
   await expect(page.getByText("New link made. The old one no longer works.")).toBeVisible();
+  await expect(page).not.toHaveURL(link);
   await page.goto(link);
   await expect(page.getByTestId("club-missing-page")).toBeVisible();
 });
 
-test("an edit link opened on another device adds the page there; Delete removes it for everyone", async ({ page }) => {
-  await page.goto("/create/clubs");
-  await page.getByTestId("new-club").click();
-  await page.getByTestId("new-club-name").fill("Night League");
-  await page.getByTestId("make-club").click();
-  await expect(page.getByTestId("club-editor")).toBeVisible();
+test("Edit page changes the name and logo; an edit link opened elsewhere opens the page; Delete removes it", async ({ page }) => {
+  await makeClub(page, "Night League", { logo: true });
+  await page.getByTestId("edit-club").click();
+  await page.getByTestId("club-name").fill("Night League FC");
+  await page.getByTestId("club-logo-remove").click();
+  await page.getByTestId("club-form-save").click();
+  await expect(page.getByText("Page saved.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Night League FC" })).toBeVisible();
+  await expect(page.getByTestId("club-header").getByTestId("club-crest")).toHaveText("NL");
+
   await page.getByTestId("copy-edit-link").click();
   const edit = await clipboard(page);
   expect(edit).toMatch(/\/create\/clubs#edit=[0-9a-f-]{36}\.[a-z0-9]{24}$/);
@@ -94,17 +156,13 @@ test("an edit link opened on another device adds the page there; Delete removes 
   const members = await clipboard(page);
   // "Another device": this browser forgets it owns the page (the stand-in's pages stay, as the database's would).
   await page.evaluate(() => localStorage.removeItem("probuilds.my-clubs.v1"));
-  await page.goto("/create/clubs");
-  await expect(page.getByTestId("club-pages-empty")).toBeVisible();
-  // Opened fresh, as from a chat on another phone.
   await page.goto("about:blank");
   await page.goto(edit);
-  await expect(page.getByText("Night League is on this device now.")).toBeVisible();
+  await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}$/);
+  await expect(page.getByTestId("club-owner")).toBeVisible();
+  await page.getByTestId("delete-club").click();
+  await page.getByTestId("delete-club").click();
   await expect(page).toHaveURL(/\/create\/clubs$/);
-  await expect(page.getByTestId("club-editor")).toBeVisible();
-  await page.getByTestId("delete-club").click();
-  await page.getByTestId("delete-club").click();
-  await expect(page.getByText("Club page deleted.")).toBeVisible();
   await expect(page.getByTestId("club-pages-empty")).toBeVisible();
   await page.goto(members);
   await expect(page.getByTestId("club-missing-page")).toBeVisible();

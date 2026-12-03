@@ -40,6 +40,7 @@ export function StepNameShare({
   stored = true,
   onSave,
   editing = false,
+  club = null,
 }: {
   draft: SubmitDraft;
   cards: ShareCardsView;
@@ -63,6 +64,8 @@ export function StepNameShare({
   onSave: () => boolean;
   /** Opened from My builds: the button saves over it ("Save changes"). */
   editing?: boolean;
+  /** Made for a club page (D-147): Add to <club> leads, and Share card steps back to secondary. */
+  club?: { name: string; adding: boolean; onAdd: () => void } | null;
 }) {
   const flow = useContext(FlowName);
   // Save (#20's pattern): the icon turns into a check for 2 s after a save (the toast says where it went).
@@ -133,7 +136,12 @@ export function StepNameShare({
         {/* The sheet gives focus back to Share card, the keyboard's way to the same sheet. */}
         <YourCard card={cards.overview} onOpen={(button, card, e) => onLift(shareButton.current ?? button, card, e)} />
         <div className="flex flex-col gap-3 pt-7">
-          <button ref={shareButton} type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass("primary", "w-full")} onClick={(e) => onShare(e.currentTarget, e.detail === 0)}>
+          {club && (
+            <button type="button" data-testid="add-to-club" disabled={club.adding} aria-busy={club.adding || undefined} className={buttonClass("primary", "w-full")} onClick={club.onAdd}>
+              <ButtonLabel icon="plus" iconSide="left">{`Add to ${club.name}`}</ButtonLabel>
+            </button>
+          )}
+          <button ref={shareButton} type="button" data-testid="share-card" aria-haspopup="dialog" className={buttonClass(club ? "secondary" : "primary", "w-full")} onClick={(e) => onShare(e.currentTarget, e.detail === 0)}>
             <ButtonLabel icon="share" iconSide="left">
               Share card
             </ButtonLabel>

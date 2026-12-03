@@ -1,11 +1,14 @@
-// Club pages (D-146): a club owner's private page of builds, opened by members at probuilds.club/c/<slug>. Six calls
+// Club pages (D-146): a club owner's private page of builds, opened by members at probuilds.club/c/<slug>. Seven calls
 // to database functions (docs/supabase-schema.sql, "Club pages"): club_page(slug) reads one page for its members;
 // create_club_page makes one and answers its private id, edit key and members' slug; owned_club_page, update_club_page,
-// new_club_link and delete_club_page each need the id and key. The tables stay closed to the browser's anon key.
+// set_club_logo, new_club_link and delete_club_page each need the id and key. The tables stay closed to the browser's anon key.
 // With no database (the preview and CI, D-96), a stand-in keeps pages in this browser's localStorage, so the whole
 // flow can be tried on one device; ?club=fail makes it fail. The live site never has a stand-in.
 import { rpc, type SupabaseConfig, SupabaseError } from "../supabase/client.ts";
+import { isLogo } from "./logo.ts";
 import { CLUB_SLUG, EDIT_KEY, PAGE_ID } from "./owned.ts";
+
+export { isLogo, LOGO_MAX } from "./logo.ts";
 
 export const NAME_MAX = 40;
 export const NOTE_MAX = 200;
@@ -16,6 +19,7 @@ export interface ClubPage {
   slug: string;
   name: string;
   note: string;
+  logo: string;
   /** Build documents (docs/FORMAT.md §Build, drafts), checked again by asSharedBuild before one is shown. */
   builds: Record<string, unknown>[];
   updatedAt: string;
@@ -34,11 +38,13 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
 export function asClubPage(v: unknown): ClubPage | null {
   if (!isObj(v)) return null;
   const { slug, name, note, builds, updated_at: updatedAt } = v;
+  const logo = v.logo ?? "";
   if (typeof slug !== "string" || !CLUB_SLUG.test(slug)) return null;
   if (typeof name !== "string" || name.trim().length === 0 || name.length > NAME_MAX) return null;
   if (typeof note !== "string" || note.length > NOTE_MAX) return null;
   if (!Array.isArray(builds) || builds.length > CLUB_BUILDS_MAX || !builds.every(isObj)) return null;
-  return { slug, name, note, builds, updatedAt: typeof updatedAt === "string" ? updatedAt : "" };
+  if (!isLogo(logo)) return null;
+  return { slug, name, note, logo, builds, updatedAt: typeof updatedAt === "string" ? updatedAt : "" };
 }
 
 export interface NewClub {
@@ -112,6 +118,23 @@ export async function updateClub(id: string, key: string, fields: ClubFields, o:
   return page;
 }
 
+/** Puts on (or, with "", takes off) the club's logo. */
+export async function setClubLogo(id: string, key: string, logo: string, o: ClubOptions): Promise<ClubPage> {
+  if (!isLogo(logo)) throw new SupabaseError("http", "That picture can't be a logo");
+  if (!o.config) {
+    if (!o.standIn) throw new SupabaseError("network", "No database is set up for this site");
+    return standInCall(o.standIn, (db) => {
+      const page = owned(db, id, key);
+      if (!page) throw new SupabaseError("http", "not your club page", 403);
+      Object.assign(page, { logo, updatedAt: new Date().toISOString() });
+      return viewOf(page)!;
+    }, true);
+  }
+  const page = asClubPage(await rpc(o.config, "set_club_logo", { page_id: id, edit_key: key, page_logo: logo }, {}, o.fetch));
+  if (!page) throw bad("the club page");
+  return page;
+}
+
 /** A new members' link: the old one stops working at once. Answers the new slug. */
 export async function newClubLink(id: string, key: string, o: ClubOptions): Promise<string> {
   if (!o.config) {
@@ -146,6 +169,7 @@ export interface ClubStandIn {
   storage: Pick<Storage, "getItem" | "setItem">;
 }
 interface StandInPage extends ClubFields {
+  logo?: string;
   id: string;
   key: string;
   slug: string;
@@ -180,6 +204,6 @@ const owned = (db: Record<string, StandInPage>, id: string, key: string) => {
   return page && page.key === key && !page.removed ? page : undefined;
 };
 const viewOf = (page: StandInPage | undefined): ClubPage | null =>
-  page ? asClubPage({ slug: page.slug, name: page.name, note: page.note, builds: page.builds, updated_at: page.updatedAt }) : null;
+  page ? asClubPage({ slug: page.slug, name: page.name, note: page.note, logo: page.logo ?? "", builds: page.builds, updated_at: page.updatedAt }) : null;
 const clean = (f: ClubFields): ClubFields => ({ name: f.name.trim(), note: f.note.trim(), builds: f.builds });
 const randomText = (n: number) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");

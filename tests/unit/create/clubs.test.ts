@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkFields, clubStandInFrom, createClub, deleteClub, fetchClub, fetchOwnedClub, newClubLink, STAND_IN_KEY, updateClub } from "@/lib/create/clubs";
+import { checkFields, clubStandInFrom, createClub, deleteClub, fetchClub, fetchOwnedClub, isLogo, LOGO_MAX, newClubLink, setClubLogo, STAND_IN_KEY, updateClub } from "@/lib/create/clubs";
 import { SupabaseError } from "@/lib/supabase/client";
 
 // Club pages (D-146): the database functions, and the preview's stand-in that keeps them in this browser.
@@ -23,6 +23,7 @@ describe("with the database", () => {
       slug: page.slug,
       name: page.name,
       note: page.note,
+      logo: "",
       builds: page.builds,
       updatedAt: page.updated_at,
     });
@@ -74,6 +75,8 @@ describe("with no database", () => {
     const fresh = await newClubLink(made.id, made.key, o);
     expect(await fetchClub(made.slug, o)).toBeNull();
     expect((await fetchClub(fresh, o))?.note).toBe("Friday");
+    await setClubLogo(made.id, made.key, LOGO, o);
+    expect((await fetchClub(fresh, o))?.logo).toBe(LOGO);
     await deleteClub(made.id, made.key, o);
     expect(await fetchClub(fresh, o)).toBeNull();
     await expect(createClub({ name: "a", note: "", builds: [] }, { config: null, standIn: { ...standIn, fail: true } })).rejects.toBeInstanceOf(SupabaseError);
@@ -93,5 +96,24 @@ describe("checkFields", () => {
     expect(checkFields({ name: "a", note: "n".repeat(201), builds: [] })).toMatch(/200/);
     expect(checkFields({ name: "a", note: "", builds: Array(21).fill(build) })).toMatch(/20 builds/);
     expect(checkFields({ name: "Protégé", note: "", builds: [build] })).toBeNull();
+  });
+});
+
+const LOGO = "data:image/png;base64,iVBORw0KGgo=";
+describe("logos (D-147)", () => {
+  it("are small PNG, JPEG or WebP data: URLs, or none; never SVG or a web address", () => {
+    expect(isLogo("")).toBe(true);
+    expect(isLogo(LOGO)).toBe(true);
+    expect(isLogo("data:image/webp;base64,UklGRg==")).toBe(true);
+    expect(isLogo("data:image/svg+xml;base64,PHN2Zz4=")).toBe(false);
+    expect(isLogo("https://example.com/crest.png")).toBe(false);
+    expect(isLogo(`data:image/png;base64,${"A".repeat(LOGO_MAX)}`)).toBe(false);
+  });
+  it("a page whose logo isn't one isn't a page; setClubLogo sends set_club_logo with the id and key", async () => {
+    expect(await fetchClub("k7x2m9ab3d", { config, standIn: null, fetch: answer(200, { ...page, logo: "javascript:alert(1)" }) })).toBeNull();
+    const fetch = answer(200, { ...page, logo: LOGO });
+    expect((await setClubLogo(id, key, LOGO, { config, standIn: null, fetch })).logo).toBe(LOGO);
+    expect(call(fetch).body).toEqual({ page_id: id, edit_key: key, page_logo: LOGO });
+    await expect(setClubLogo(id, key, "data:image/svg+xml;base64,PHN2Zz4=", { config, standIn: null, fetch })).rejects.toBeInstanceOf(SupabaseError);
   });
 });

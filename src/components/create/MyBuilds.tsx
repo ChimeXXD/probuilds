@@ -1,47 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { COPIED } from "@/components/builds/ShareSheet";
-import { ActionIcon, useFor } from "@/components/ui/ActionIcon";
-import { BuildPreviewCard } from "@/components/ui/BuildPreviewCard";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
-import { Toast } from "@/components/ui/Toast";
-import type { ArchetypeFile } from "@/lib/content/types";
+import { SmallChip } from "@/components/ui/SmallChip";
+import type { ArchetypeFile, PositionGroup } from "@/lib/content/types";
+import { addBuildToClub } from "@/lib/create/club-owner";
 import { writeSaved } from "@/lib/create/local";
+import type { OwnedClub } from "@/lib/create/owned";
 import { duplicateSaved, newSavedId, removeSaved, type SavedBuild } from "@/lib/create/saved";
-import { draftCard, draftDocument, today } from "@/lib/create/views";
-import { SITE_DOMAIN } from "@/lib/site";
-import { makeShareLink, standInFrom } from "@/lib/submit/send";
-import { SUPABASE } from "@/lib/supabase/client";
-import { useSavedBuilds } from "./useCreateStore";
+import { byLine, draftDocument, today } from "@/lib/create/views";
+import { SavedCard } from "./SavedCard";
+import { useClubOptions } from "./useClubOptions";
+import { useOwnedClubs, useSavedBuilds } from "./useCreateStore";
+import { useToast } from "./useToast";
 
-// Create → My builds (D-146, 3 Dec): the builds saved from the builder, in this browser only (no sign-up). Each is a
-// build card that opens it in the builder to change (/create?edit=<id>), with Copy link (its own /b/ link, made as
-// Share card makes it), Copy and Delete. Delete asks once more on the same button. Club pages pick from this list.
-// TODO(Chime): Figma draws no My builds page yet; it reuses the build card and the site's buttons.
-const FAILED = "Couldn't make the link. Check your connection and try again.";
-const TOAST_MS = 4000;
-// Each toast its own id, so the same message twice shows twice.
-let toastSeq = 0;
+// Create → My builds (D-146, D-147): the builds saved from the builder, in this browser only (no sign-up), newest
+// first. A count, line chips (All, Forwards, Midfielders…) once there are builds in two lines, and a card per build
+// (SavedCard: Link, To club, More). With none yet, how it works and New build.
+// TODO(Chime): Figma has no My builds frame; it uses the build cards and the site's chips and buttons.
+const STEPS = [
+  { title: "Build it", text: "Pick the archetype, attributes and PlayStyles in New build." },
+  { title: "Save it", text: "Tap Save to My builds on the last step. It stays on this device." },
+  { title: "Use it", text: "Share its link, or put it on your club's page." },
+];
 
 export function MyBuilds({ file, preview }: { file: ArchetypeFile; preview: boolean }) {
+  const router = useRouter();
   const saved = useSavedBuilds();
-  const [toast, setToast] = useState<{ id: number; message: string; tone: "success" | "danger" } | null>(null);
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), TOAST_MS);
-    return () => clearTimeout(t);
-  }, [toast]);
-  const say = (message: string, tone: "success" | "danger" = "success") => setToast({ id: ++toastSeq, message, tone });
+  const clubs = useOwnedClubs() ?? [];
+  const options = useClubOptions(preview);
+  const { say, toast } = useToast();
+  const [line, setLine] = useState<PositionGroup | "all">("all");
   const write = (list: SavedBuild[], message: string) => (writeSaved(list) ? say(message) : say("This browser didn't let us save. Private browsing can block it.", "danger"));
 
+  const addToClub = async (b: SavedBuild, club: OwnedClub) => {
+    const { document, ok } = draftDocument(b.draft, file, today());
+    if (!ok) return say("Open this build and check it first.", "danger");
+    if (!options) return;
+    try {
+      const result = await addBuildToClub(club, document, b.id, options);
+      if (result.ok) return router.push(`/c/${result.page.slug}?added=1`);
+      say(result.reason === "full" ? `${club.name}'s page is full: 20 builds.` : `${club.name}'s page didn't load.`, "danger");
+    } catch (error) {
+      console.warn("Build wasn't added to the club page", error);
+      say("That didn't go through. Check your connection and try again.", "danger");
+    }
+  };
+
+  const lines = saved ? byLine(saved, (b) => b.draft.archetype, file) : [];
+  const shown = saved && line !== "all" ? (lines.find((l) => l.group === line)?.items.map((i) => i.item) ?? saved) : saved;
+
   return (
-    <main data-testid="my-builds" className="mx-auto flex w-full flex-col gap-6 px-5 pt-10 pb-16 tablet:px-10 tablet:pt-16 tablet:pb-30 desktop:max-w-(--layout-content-max) desktop:px-0">
+    <main data-testid="my-builds" className="mx-auto flex w-full flex-col gap-8 px-5 pt-10 pb-16 tablet:px-10 tablet:pt-16 tablet:pb-30 desktop:max-w-(--layout-content-max) desktop:px-0">
       <header className="flex flex-col gap-4 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
         <div className="flex flex-col gap-2">
-          <h1 className="type-h1 text-text-primary">My builds</h1>
-          <p className="type-body text-text-secondary">Saved on this device only. Clearing your browser&apos;s data removes them.</p>
+          <h1 className="type-h1 flex items-baseline gap-3 text-text-primary">
+            My builds
+            {saved && saved.length > 0 && <span data-testid="my-builds-count" className="type-number-md text-text-muted tabular-nums">{saved.length}</span>}
+          </h1>
+          <p className="type-body-lg text-text-secondary">Saved on this device only. Clearing your browser&apos;s data removes them.</p>
         </div>
         <Link href="/create" data-testid="new-build" className={buttonClass("primary", "w-full shrink-0 tablet:w-60")}>
           <ButtonLabel icon="plus" iconSide="left">
@@ -52,102 +71,54 @@ export function MyBuilds({ file, preview }: { file: ArchetypeFile; preview: bool
       {saved === null ? (
         <div aria-busy="true" className="min-h-40" />
       ) : saved.length === 0 ? (
-        <section data-testid="my-builds-empty" className="flex flex-col gap-2 rounded-lg bg-bg-surface p-5">
-          <h2 className="type-h4 text-text-primary">No saved builds yet</h2>
-          <p className="type-body text-text-secondary">Make a build, then tap Save to My builds on its last step.</p>
+        <section data-testid="my-builds-empty" aria-labelledby="how-builds" className="flex flex-col gap-5 rounded-xl border border-border-subtle bg-bg-surface p-5 tablet:p-8">
+          <h2 id="how-builds" className="type-h3 text-text-primary">
+            No saved builds yet
+          </h2>
+          <ol className="grid grid-cols-1 gap-4 tablet:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex gap-3 tablet:flex-col">
+                <span className="type-number-md flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-fill text-accent-on-fill">{i + 1}</span>
+                <span className="flex flex-col gap-0.5">
+                  <span className="type-label text-text-primary">{s.title}</span>
+                  <span className="type-body text-text-secondary">{s.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
       ) : (
-        <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
-          {saved.map((b) => (
-            <SavedRow
-              key={b.id}
-              saved={b}
-              file={file}
-              preview={preview}
-              onCopy={() => {
-                const d = duplicateSaved(saved, b.id, { now: new Date().toISOString(), newId: newSavedId });
-                if (d.ok) write(d.list, "Copy saved.");
-                else say("My builds is full. Delete a build to make a copy.", "danger");
-              }}
-              onDelete={() => write(removeSaved(saved, b.id), "Build deleted.")}
-              onToast={say}
-            />
-          ))}
-        </ul>
+        <div className="flex flex-col gap-5">
+          {lines.length > 1 && (
+            <div role="group" aria-label="Show" className="flex flex-wrap gap-1.5">
+              <SmallChip testId="my-builds-line" label={`All ${saved.length}`} pressed={line === "all"} onPress={() => setLine("all")} />
+              {lines.map((l) => (
+                <SmallChip key={l.group} testId="my-builds-line" label={`${l.label} ${l.items.length}`} pressed={line === l.group} onPress={() => setLine(l.group)} />
+              ))}
+            </div>
+          )}
+          <ul className="grid grid-cols-1 gap-x-4 gap-y-6 tablet:grid-cols-2 desktop:grid-cols-3">
+            {(shown ?? []).map((b) => (
+              <SavedCard
+                key={b.id}
+                saved={b}
+                file={file}
+                preview={preview}
+                clubs={clubs}
+                onDuplicate={() => {
+                  const d = duplicateSaved(saved, b.id, { now: new Date().toISOString(), newId: newSavedId });
+                  if (d.ok) write(d.list, "Copy saved.");
+                  else say("My builds is full. Delete a build to make a copy.", "danger");
+                }}
+                onDelete={() => write(removeSaved(saved, b.id), "Build deleted.")}
+                onAddToClub={(club) => addToClub(b, club)}
+                onToast={say}
+              />
+            ))}
+          </ul>
+        </div>
       )}
-      <Toast id={toast?.id} message={toast?.message ?? null} tone={toast?.tone} />
+      {toast}
     </main>
-  );
-}
-
-function SavedRow({
-  saved,
-  file,
-  preview,
-  onCopy,
-  onDelete,
-  onToast,
-}: {
-  saved: SavedBuild;
-  file: ArchetypeFile;
-  preview: boolean;
-  onCopy: () => void;
-  onDelete: () => void;
-  onToast: (message: string, tone?: "success" | "danger") => void;
-}) {
-  const card = draftCard(saved.draft, file, `/create?edit=${saved.id}`, today());
-  const [copiedAt, setCopiedAt] = useState(0);
-  const copied = useFor(copiedAt, 2000);
-  const [busy, setBusy] = useState(false);
-  // Delete asks once more on the same button, for 3 s.
-  const [askAt, setAskAt] = useState(0);
-  const asking = useFor(askAt, 3000);
-  // The link made for this version of the build, so a second tap doesn't store it twice.
-  const made = useRef<{ key: string; url: string } | null>(null);
-
-  const copyLink = async () => {
-    const { document, ok } = draftDocument(saved.draft, file, today());
-    if (!ok) return onToast("Open this build and check it before sharing.", "danger");
-    const key = JSON.stringify(document);
-    setBusy(true);
-    try {
-      if (made.current?.key !== key) {
-        const standIn = standInFrom({ drafts: preview, config: SUPABASE, search: window.location.search }, "share");
-        const id = await makeShareLink(document, { config: SUPABASE, standIn });
-        made.current = { key, url: `https://${SITE_DOMAIN}/b/${id}` };
-      }
-      await navigator.clipboard.writeText(made.current.url);
-      setCopiedAt(Date.now());
-      onToast(COPIED);
-    } catch (error) {
-      console.warn("Share link wasn't made", error);
-      onToast(FAILED, "danger");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <li data-testid="saved-build" className="flex flex-col gap-2">
-      <BuildPreviewCard build={card} testId={`saved-${saved.id}`} />
-      <div className="grid grid-cols-3 gap-2">
-        <button type="button" data-testid="saved-copy-link" aria-busy={busy || undefined} disabled={busy} className={buttonClass("secondary", "min-w-0 px-2", "small")} onClick={copyLink}>
-          <ActionIcon icon="copy" state={copied ? "done" : "idle"} />
-          Link
-        </button>
-        <button type="button" data-testid="saved-duplicate" className={buttonClass("secondary", "min-w-0 px-2", "small")} onClick={onCopy}>
-          Copy
-        </button>
-        <button
-          type="button"
-          data-testid="saved-delete"
-          aria-label={asking ? `Tap again to delete ${card.title}` : `Delete ${card.title}`}
-          className={buttonClass("secondary", `min-w-0 px-2 ${asking ? "border-status-danger text-status-danger" : ""}`, "small")}
-          onClick={() => (asking ? onDelete() : setAskAt(Date.now()))}
-        >
-          {asking ? "Sure?" : "Delete"}
-        </button>
-      </div>
-    </li>
   );
 }

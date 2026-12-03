@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent } from "@/lib/content/load";
-import { documentCard, documentDraft, draftCard, draftDocument } from "@/lib/create/views";
+import { byLine, documentCard, documentDraft, draftCard, draftDocument } from "@/lib/create/views";
 import { regularOf, SAMPLE_DRAFT } from "@/lib/submit/editor";
 
 // Create's cards (D-146): a saved draft and a club page's build as the site's build card, and a club build back as
@@ -38,5 +38,16 @@ describe("documentDraft", () => {
   });
   it("is null for anything that isn't a whole build", () => {
     expect(documentDraft({ status: "draft" }, archetypeFile)).toBeNull();
+  });
+});
+
+describe("byLine (D-147)", () => {
+  it("groups builds front to back, keeping each one's place, and leaves out empty lines", () => {
+    const list = ["boss", "finisher", "shot-stopper", "spark", "nope"].map((archetype) => ({ archetype }));
+    expect(byLine(list, (b) => b.archetype, archetypeFile).map((l) => [l.label, l.items.map((i) => i.index)])).toEqual([
+      ["Forwards", [1, 3, 4]],
+      ["Defenders", [0]],
+      ["Goalkeepers", [2]],
+    ]);
   });
 });

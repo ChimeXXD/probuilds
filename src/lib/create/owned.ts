@@ -1,6 +1,7 @@
 // The club pages this browser owns (D-146): each one's private id and edit key (the edit link's two halves), its
 // members' link and its name, so Create → Club pages can list and edit them. The key is the only proof of ownership:
 // it lives here and in the edit link, never on the members' page. Pure functions; local.ts stores the list.
+import { isLogo } from "./logo.ts";
 
 export interface OwnedClub {
   /** The page's private id (a UUID): only the owner's edit link carries it. */
@@ -16,6 +17,9 @@ export interface OwnedClub {
    * the owner can update one after changing it in My builds. Kept on this device only.
    */
   sources?: string[];
+  /** The page's logo and number of builds when this device last saw it, for the list of pages (D-147). */
+  logo?: string;
+  count?: number;
 }
 
 export const PAGE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -35,6 +39,8 @@ const isOwned = (v: unknown): v is OwnedClub => {
     typeof o.name === "string" &&
     o.name.length <= 80 &&
     typeof o.addedAt === "string" &&
+    (o.logo === undefined || isLogo(o.logo)) &&
+    (o.count === undefined || (Number.isInteger(o.count) && (o.count as number) >= 0 && (o.count as number) <= 20)) &&
     (o.sources === undefined || (Array.isArray(o.sources) && o.sources.length <= 20 && o.sources.every((s) => typeof s === "string" && s.length <= 8)))
   );
 };

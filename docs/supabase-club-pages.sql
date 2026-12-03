@@ -2,11 +2,11 @@
 -- For Chime to run once in the Supabase dashboard's SQL editor, after docs/supabase-schema.sql (it uses client_hash()
 -- and pgcrypto from there). Safe to run again. The same section is at the end of docs/supabase-schema.sql.
 --
--- How it works: the table is closed to the anon key (row-level security on, no policies). Six functions are the only
+-- How it works: the table is closed to the anon key (row-level security on, no policies). Seven functions are the only
 -- way in. club_page(slug) reads one page for its members, so nobody can list every page; the members' slug is 10
 -- characters from 32 symbols (about 10^15 links), so it can't be guessed. create_club_page makes a page and answers
 -- its private id, an edit key and the slug. Only a SHA-256 of the key is stored; owned_club_page, update_club_page,
--- new_club_link and delete_club_page each need the id and the key. new_club_link gives the page a new slug, so an old
+-- set_club_logo, new_club_link and delete_club_page each need the id and the key. new_club_link gives the page a new slug, so an old
 -- link that was passed around stops working. The site checks every build it reads against docs/FORMAT.md before
 -- showing it (CLAUDE.md rule 6); the database only checks shapes and sizes.
 --
@@ -20,6 +20,9 @@ create table if not exists public.club_pages (
   key_hash text not null,
   name text not null check (char_length(name) between 1 and 40),
   note text not null default '' check (char_length(note) <= 200),
+  -- The club's logo (D-147), or '': a small picture the browser resized to 192 px, as a data: URL (PNG, JPEG or WebP
+  -- only, never SVG), at most 150,000 characters.
+  logo text not null default '' check (logo = '' or (char_length(logo) <= 150000 and logo ~ '^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$')),
   -- Up to 20 build documents (docs/FORMAT.md §Build), each "status": "draft" with no "sample".
   builds jsonb not null default '[]'::jsonb
     check (jsonb_typeof(builds) = 'array' and jsonb_array_length(builds) <= 20 and pg_column_size(builds) <= 524288),
@@ -31,6 +34,9 @@ create table if not exists public.club_pages (
   edit_window timestamptz not null default now(),
   edit_count integer not null default 0
 );
+-- Run before the logo (D-147) was added: add it.
+alter table public.club_pages add column if not exists logo text not null default ''
+  check (logo = '' or (char_length(logo) <= 150000 and logo ~ '^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$'));
 create index if not exists club_pages_sender on public.club_pages (sender, created_at);
 create index if not exists club_pages_created on public.club_pages (created_at);
 
@@ -90,7 +96,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select jsonb_build_object('slug', slug, 'name', name, 'note', note, 'builds', builds, 'updated_at', updated_at)
+  select jsonb_build_object('slug', slug, 'name', name, 'note', note, 'logo', logo, 'builds', builds, 'updated_at', updated_at)
   from public.club_pages where slug = page_slug and removed_at is null;
 $$;
 
@@ -147,7 +153,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select jsonb_build_object('slug', p.slug, 'name', p.name, 'note', p.note, 'builds', p.builds, 'updated_at', p.updated_at)
+  select jsonb_build_object('slug', p.slug, 'name', p.name, 'note', p.note, 'logo', p.logo, 'builds', p.builds, 'updated_at', p.updated_at)
   from public.owned_club_row(page_id, edit_key) p where p.id is not null;
 $$;
 
@@ -189,6 +195,29 @@ begin
   update public.club_pages
   set name = trim(page_name), note = trim(coalesce(page_note, '')), builds = page_builds, updated_at = now()
   where id = found_id;
+  return public.owned_club_page(page_id, edit_key);
+end;
+$$;
+
+-- The club's logo (D-147): a data: URL, or '' to take it off. Its own call, so saving the name or a build doesn't
+-- send the picture again.
+create or replace function public.set_club_logo(page_id uuid, edit_key text, page_logo text)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  found_id uuid;
+begin
+  select p.id into found_id from public.owned_club_row(page_id, edit_key) p where p.id is not null;
+  if found_id is null then
+    raise exception 'not your club page' using errcode = '42501';
+  end if;
+  perform public.count_club_edit(found_id);
+  -- The table's check refuses anything that isn't a small PNG, JPEG or WebP.
+  update public.club_pages set logo = coalesce(page_logo, ''), updated_at = now() where id = found_id;
   return public.owned_club_page(page_id, edit_key);
 end;
 $$;
@@ -248,11 +277,13 @@ revoke all on function public.club_page(text) from public;
 revoke all on function public.create_club_page(text, text, jsonb) from public;
 revoke all on function public.owned_club_page(uuid, text) from public;
 revoke all on function public.update_club_page(uuid, text, text, text, jsonb) from public;
+revoke all on function public.set_club_logo(uuid, text, text) from public;
 revoke all on function public.new_club_link(uuid, text) from public;
 revoke all on function public.delete_club_page(uuid, text) from public;
 grant execute on function public.club_page(text) to anon, authenticated;
 grant execute on function public.create_club_page(text, text, jsonb) to anon, authenticated;
 grant execute on function public.owned_club_page(uuid, text) to anon, authenticated;
 grant execute on function public.update_club_page(uuid, text, text, text, jsonb) to anon, authenticated;
+grant execute on function public.set_club_logo(uuid, text, text) to anon, authenticated;
 grant execute on function public.new_club_link(uuid, text) to anon, authenticated;
 grant execute on function public.delete_club_page(uuid, text) to anon, authenticated;

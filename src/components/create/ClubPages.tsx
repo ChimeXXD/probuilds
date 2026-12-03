@@ -1,42 +1,41 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shell/Icon";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
-import { Toast } from "@/components/ui/Toast";
-import type { ArchetypeFile } from "@/lib/content/types";
-import { type ClubOptions, checkFields, createClub, fetchOwnedClub, NAME_MAX, NOTE_MAX } from "@/lib/create/clubs";
+import { checkFields, createClub, fetchOwnedClub, setClubLogo } from "@/lib/create/clubs";
 import { readOwned, writeOwned } from "@/lib/create/local";
 import { parseEditHash, upsertOwned } from "@/lib/create/owned";
-import { ClubEditor } from "./ClubEditor";
-import { AREA, FIELD } from "./fields";
+import { ClubCrest } from "./ClubCrest";
+import { ClubForm, type ClubDetails } from "./ClubForm";
 import { useClubOptions } from "./useClubOptions";
 import { useOwnedClubs } from "./useCreateStore";
+import { useToast } from "./useToast";
 
-// Create → Club pages (D-146, 3 Dec): a club owner's private pages of builds. "New club page" asks for a name and an
-// optional note; each page this device owns opens into its editor (ClubEditor). Opening an edit link
-// (/create/clubs#edit=<id>.<key>) on another device adds that page here. Members open probuilds.club/c/<slug>.
-// TODO(Chime): Figma draws no Club pages screen yet; it uses the site's fields, buttons and surfaces.
-const TOAST_MS = 4000;
-let toastSeq = 0;
+// Create → Club pages (D-146, D-147): the club pages this device owns, each a card with its crest that opens the page
+// itself (/c/<slug>), where the owner adds builds and edits it. New club page asks for the crest, name and note, makes
+// the page and opens it. An edit link (/create/clubs#edit=<id>.<key>) opened on another device adds the page here and
+// opens it. With none yet, the three steps of how it works.
+// TODO(Chime): Figma has no Club pages frame; it uses the site's cards, surfaces and type.
+const STEPS = [
+  { title: "Make the page", text: "Your club's name, a note, and your logo if you like." },
+  { title: "Add builds", text: "Make new ones for the club, or add builds you saved." },
+  { title: "Send the link", text: "Only people with the members' link can open the page." },
+];
 
-export function ClubPages({ file, preview }: { file: ArchetypeFile; preview: boolean }) {
+export function ClubPages({ preview }: { preview: boolean }) {
+  const router = useRouter();
   const options = useClubOptions(preview);
   const owned = useOwnedClubs();
-  const [open, setOpen] = useState<string | null>(null);
+  const { say, toast } = useToast();
+  const sayRef = useRef(say);
   const [making, setMaking] = useState(false);
-  const [toast, setToast] = useState<{ id: number; message: string; tone: "success" | "danger" } | null>(null);
-  const say = (message: string, tone: "success" | "danger" = "success") => setToast({ id: ++toastSeq, message, tone });
-  const sayOnce = useRef(say);
+  const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), TOAST_MS);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  // An edit link opened on this device: check it with the database, then keep the page here and open it.
-  // Also when the link is pasted into this tab's address bar (only the hash changes, so the page doesn't reload).
+  // An edit link opened on this device: check it with the database, keep the page here and open it. Also when it's
+  // pasted into this tab's address bar (only the hash changes, so the page doesn't reload).
   useEffect(() => {
     if (!options) return;
     const take = () => {
@@ -45,25 +44,47 @@ export function ClubPages({ file, preview }: { file: ArchetypeFile; preview: boo
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
       void fetchOwnedClub(link.id, link.key, options)
         .then((page) => {
-          if (!page) return sayOnce.current("That edit link doesn't work. The page may have been deleted.", "danger");
+          if (!page) return sayRef.current("That edit link doesn't work. The page may have been deleted.", "danger");
           const known = readOwned().find((c) => c.id === link.id);
-          writeOwned(upsertOwned(readOwned(), { id: link.id, key: link.key, slug: page.slug, name: page.name, addedAt: new Date().toISOString(), sources: known?.sources ?? [] }));
-          setOpen(link.id);
-          sayOnce.current(`${page.name} is on this device now.`);
+          writeOwned(upsertOwned(readOwned(), { id: link.id, key: link.key, slug: page.slug, name: page.name, logo: page.logo, count: page.builds.length, addedAt: new Date().toISOString(), sources: known?.sources ?? [] }));
+          router.push(`/c/${page.slug}`);
         })
-        .catch(() => sayOnce.current("That edit link didn't load. Check your connection and try again.", "danger"));
+        .catch(() => sayRef.current("That edit link didn't load. Check your connection and try again.", "danger"));
     };
     take();
     window.addEventListener("hashchange", take);
     return () => window.removeEventListener("hashchange", take);
-  }, [options]);
+  }, [options, router]);
+
+  const make = async (d: ClubDetails) => {
+    if (!options) return;
+    const problem = checkFields({ ...d, builds: [] });
+    if (problem) return say(problem, "danger");
+    setBusy(true);
+    try {
+      const made = await createClub({ name: d.name, note: d.note, builds: [] }, options);
+      writeOwned(upsertOwned(readOwned(), { ...made, name: d.name.trim(), logo: "", count: 0, addedAt: new Date().toISOString(), sources: [] }));
+      if (d.logo) {
+        try {
+          await setClubLogo(made.id, made.key, d.logo, options);
+        } catch (error) {
+          console.warn("Logo didn't save", error);
+        }
+      }
+      router.push(`/c/${made.slug}?made=1`);
+    } catch (error) {
+      console.warn("Club page wasn't made", error);
+      say("Couldn't make the page. Check your connection and try again.", "danger");
+      setBusy(false);
+    }
+  };
 
   return (
-    <main data-testid="club-pages" className="mx-auto flex w-full flex-col gap-6 px-5 pt-10 pb-16 tablet:px-10 tablet:pt-16 tablet:pb-30 desktop:max-w-(--layout-content-max) desktop:px-0">
+    <main data-testid="club-pages" className="mx-auto flex w-full flex-col gap-8 px-5 pt-10 pb-16 tablet:px-10 tablet:pt-16 tablet:pb-30 desktop:max-w-(--layout-content-max) desktop:px-0">
       <header className="flex flex-col gap-4 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
         <div className="flex max-w-160 flex-col gap-2">
           <h1 className="type-h1 text-text-primary">Club pages</h1>
-          <p className="type-body text-text-secondary">A private page of builds for your club. Send the link to your members: only people with it can open the page.</p>
+          <p className="type-body-lg text-text-secondary">A private page of builds for your club, with your crest. Only members with the link can open it.</p>
         </div>
         {!making && (
           <button type="button" data-testid="new-club" disabled={!options} className={buttonClass("primary", "w-full shrink-0 tablet:w-60")} onClick={() => setMaking(true)}>
@@ -73,101 +94,54 @@ export function ClubPages({ file, preview }: { file: ArchetypeFile; preview: boo
           </button>
         )}
       </header>
-      {making && options && (
-        <NewClub
-          options={options}
-          onCancel={() => setMaking(false)}
-          onMade={(id) => {
-            setMaking(false);
-            setOpen(id);
-            say("Club page made. Add builds, then copy the members' link.");
-          }}
-          onToast={say}
-        />
-      )}
+
+      {making && <ClubForm testId="new-club-form" title="New club page" submit="Make the page" initial={{ name: "", note: "", logo: "" }} busy={busy} onSubmit={make} onCancel={() => setMaking(false)} onToast={say} />}
+
       {owned === null || !options ? (
         <div aria-busy="true" className="min-h-40" />
       ) : owned.length === 0 ? (
         !making && (
-          <section data-testid="club-pages-empty" className="flex flex-col gap-2 rounded-lg bg-bg-surface p-5">
-            <h2 className="type-h4 text-text-primary">No club pages yet</h2>
-            <p className="type-body text-text-secondary">Make one for your club, add builds from My builds, and send your members the link.</p>
+          <section data-testid="club-pages-empty" aria-labelledby="how-clubs" className="flex flex-col gap-5 rounded-xl border border-border-subtle bg-bg-surface p-5 tablet:p-8">
+            <h2 id="how-clubs" className="type-h3 text-text-primary">
+              How it works
+            </h2>
+            <ol className="grid grid-cols-1 gap-4 tablet:grid-cols-3">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="flex gap-3 tablet:flex-col">
+                  <span className="type-number-md flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-fill text-accent-on-fill">{i + 1}</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="type-label text-text-primary">{s.title}</span>
+                    <span className="type-body text-text-secondary">{s.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </section>
         )
       ) : (
-        <ul className="flex flex-col gap-4">
-          {owned.map((club) => {
-            const here = open === club.id;
-            return (
-              <li key={club.id} data-testid="owned-club" className="rounded-lg bg-bg-surface">
-                <button
-                  type="button"
-                  aria-expanded={here}
-                  className="flex w-full items-center gap-3 rounded-lg p-5 text-left"
-                  onClick={() => setOpen(here ? null : club.id)}
-                >
-                  <span className="type-h4 min-w-0 flex-1 truncate text-text-primary">{club.name}</span>
-                  <span className={`flex text-text-secondary transition-transform duration-(--dur-fast) ${here ? "rotate-180" : ""}`}>
-                    <Icon name="chevron-down" size={20} />
+        <section aria-labelledby="your-clubs" className="flex flex-col gap-3">
+          <h2 id="your-clubs" className="type-h4 text-text-primary">
+            Your pages <span className="type-caption text-text-muted tabular-nums">{owned.length}</span>
+          </h2>
+          <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-3">
+            {owned.map((club) => (
+              <li key={club.id}>
+                <Link href={`/c/${club.slug}`} data-testid="owned-club" className="group flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-surface p-4 transition-colors hover:border-border-strong">
+                  <ClubCrest name={club.name} logo={club.logo ?? ""} size="medium" />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="type-h4 truncate text-text-primary uppercase">{club.name}</span>
+                    <span className="type-caption text-text-secondary">{club.count === undefined ? "Open to see its builds" : `${club.count} ${club.count === 1 ? "build" : "builds"}`}</span>
                   </span>
-                </button>
-                {here && (
-                  <div className="px-5 pb-5">
-                    <ClubEditor club={club} file={file} options={options} onToast={say} onGone={() => setOpen(null)} />
-                  </div>
-                )}
+                  <span className="flex text-text-secondary transition-transform group-hover:translate-x-0.5">
+                    <Icon name="chevron-right" size={20} />
+                  </span>
+                </Link>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </section>
       )}
-      <Toast id={toast?.id} message={toast?.message ?? null} tone={toast?.tone} />
+      {toast}
     </main>
-  );
-}
-
-function NewClub({ options, onCancel, onMade, onToast }: { options: ClubOptions; onCancel: () => void; onMade: (id: string) => void; onToast: (m: string, t?: "success" | "danger") => void }) {
-  const [name, setName] = useState("");
-  const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
-  return (
-    <form
-      data-testid="new-club-form"
-      className="flex flex-col gap-4 rounded-lg bg-bg-surface p-5"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        const fields = { name, note, builds: [] };
-        const problem = checkFields(fields);
-        if (problem) return onToast(problem, "danger");
-        setBusy(true);
-        try {
-          const made = await createClub(fields, options);
-          writeOwned(upsertOwned(readOwned(), { ...made, name: name.trim(), addedAt: new Date().toISOString(), sources: [] }));
-          onMade(made.id);
-        } catch (error) {
-          console.warn("Club page wasn't made", error);
-          onToast("Couldn't make the page. Check your connection and try again.", "danger");
-          setBusy(false);
-        }
-      }}
-    >
-      <h2 className="type-h4 text-text-primary">New club page</h2>
-      <label className="flex flex-col gap-2">
-        <span className="type-label text-text-primary">Page name</span>
-        <input data-testid="new-club-name" className={FIELD} maxLength={NAME_MAX} value={name} placeholder="Your club's name" onChange={(e) => setName(e.target.value)} autoComplete="off" autoFocus />
-      </label>
-      <label className="flex flex-col gap-2">
-        <span className="type-label text-text-primary">Note for your members</span>
-        <textarea data-testid="new-club-note" className={AREA} maxLength={NOTE_MAX} value={note} placeholder="Optional, such as when to use these builds" onChange={(e) => setNote(e.target.value)} />
-      </label>
-      <div className="flex flex-col gap-3 tablet:flex-row">
-        <button type="submit" data-testid="make-club" disabled={busy} aria-busy={busy || undefined} className={buttonClass("primary", "w-full tablet:w-60")}>
-          Make the page
-        </button>
-        <button type="button" className={buttonClass("secondary", "w-full tablet:w-40", "large", "surface")} onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
-    </form>
   );
 }

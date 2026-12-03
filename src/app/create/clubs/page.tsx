@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClubPages } from "@/components/create/ClubPages";
-import { siteContent } from "@/lib/content/site-content";
 import { CLUBS_ON, SHOW_DRAFTS } from "@/lib/drafts";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -10,5 +9,5 @@ export const metadata: Metadata = pageMeta("Club pages", "Private pages of FC 27
 
 export default function ClubPagesPage() {
   if (!CLUBS_ON) notFound();
-  return <ClubPages file={siteContent().archetypeFile} preview={SHOW_DRAFTS} />;
+  return <ClubPages preview={SHOW_DRAFTS} />;
 }

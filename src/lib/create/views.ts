@@ -2,7 +2,7 @@
 // face page's matching build (BuildPreviewCard), filled from the build document Submit makes. A document that no
 // longer passes the validator (a rule changed since it was saved) gets a plain card with its name only.
 import { buildPreviewView, type BuildPreviewView } from "../build-preview.ts";
-import type { ArchetypeFile } from "../content/types.ts";
+import type { ArchetypeFile, PositionGroup } from "../content/types.ts";
 import { asSharedBuild } from "../shared-build.ts";
 import { toSubmission } from "../submit/document.ts";
 import { type SubmitDraft, titleOf } from "../submit/editor.ts";
@@ -67,4 +67,24 @@ export function documentDraft(document: Record<string, unknown>, file: Archetype
     title: build.title.slice(0, 40),
     credit: credit === "a player" ? "" : credit.slice(0, 40),
   };
+}
+
+/** The lines in a team sheet's order, front to back (D-147): club pages and My builds group builds this way. */
+export const LINES: readonly { group: PositionGroup; label: string }[] = [
+  { group: "attacker", label: "Forwards" },
+  { group: "midfielder", label: "Midfielders" },
+  { group: "defender", label: "Defenders" },
+  { group: "goalkeeper", label: "Goalkeepers" },
+];
+
+/** The line of an archetype id, or null when the file doesn't know it. */
+export const lineOf = (archetypeId: unknown, file: ArchetypeFile): PositionGroup | null =>
+  file.archetypes.find((a) => a.id === archetypeId)?.positionGroup ?? null;
+
+/** Items by line, in LINES' order, each keeping its place in the list; lines with none are left out. */
+export function byLine<T>(items: readonly T[], archetypeOf: (item: T) => unknown, file: ArchetypeFile) {
+  return LINES.map((line) => ({
+    ...line,
+    items: items.map((item, index) => ({ item, index })).filter(({ item }) => (lineOf(archetypeOf(item), file) ?? "attacker") === line.group),
+  })).filter((line) => line.items.length > 0);
 }

@@ -12,6 +12,11 @@ describe("parseOwned", () => {
     expect(parseOwned(raw)).toEqual([club]);
     expect(parseOwned("nope")).toEqual([]);
   });
+  it("keeps a page's logo and count (D-147), and drops a record whose logo isn't one", () => {
+    const withLogo = { ...club, logo: "data:image/png;base64,iVBORw0KGgo=", count: 3 };
+    expect(parseOwned(JSON.stringify([withLogo]))).toEqual([withLogo]);
+    expect(parseOwned(JSON.stringify([{ ...club, logo: "https://x.y/z.png" }, { ...club, id: "11111111-2222-3333-4444-555555555555", count: 99 }]))).toEqual([]);
+  });
   it("adds a new page first and refreshes a known one in place", () => {
     const other = { ...club, id: "11111111-2222-3333-4444-555555555555", name: "Other" };
     const list = upsertOwned(upsertOwned([], club), other);

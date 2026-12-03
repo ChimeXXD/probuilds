@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Create, round 2: positions by line, club pages as their own page, logos, My builds (Thu 3 Dec 2026, D-147)
+
+- **Chime:** the Midfielder and Keeper lines showed forward positions; club pages were confusing and looked like a form; wanted Add a new build on the club page, a logo, and a better My builds.
+- **Built:** positions follow the line tapped, from our creators' builds plus RealSport101 and Dexerto (RESEARCH §10.8). Club page at /c/<slug> with owner tools on the owner's device; crest (logo or initials); builds by line; Add a build (new in the builder, or from My builds); Edit page; settings. Club pages list as crest cards with a how-it-works empty state. My builds with count, line chips, Link / To club / More. SQL: logo column and set_club_logo (still not run).
+- **Checks:** lint, typecheck, unit tests, unit 607; full preview e2e 670 of 671 (build-sample.spec.ts:107 is the macOS-only failure from before); live suite 173 passed, screenshots at 390, 834 and 1440, dark and light. **Not verified:** the SQL on the real project, Chime's iPhone, positions in game.
+- **Next:** Chime runs docs/supabase-club-pages.sql, then merge to main. TODO(Chime): no Figma frames for these pages.
+
 ## Create: My builds and Club pages (Thu 3 Dec 2026, D-146)
 
 - **Chime:** save many custom builds, share them, and give FPC club owners a private page of builds for their members; keep four tabs. Chime agreed to Merlin's plan ("I agree with you on everything, start").
