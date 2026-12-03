@@ -12,6 +12,7 @@ import {
 } from "@/lib/archetype-page";
 import { playStylePlusIcon } from "@/lib/builds";
 import { loadContent, type LoadedBuild } from "@/lib/content/load";
+import { BUILD_PRICES_SEASON } from "@/lib/site";
 import { sampleOnly } from "./sample-builds";
 
 // The archetype page's rules (Figma 288:1031 / 290:796 / 290:1084, D-62), read from the real content (drafts on, as
@@ -108,7 +109,8 @@ describe("archetype page data", () => {
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       versionTag: "FC 27 · Season 2",
-      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
+      // Season 3 began 3 Dec (D-152) without re-pricing anything, so a Season 2 build is still right (D-155)
+      olderSeason: null,
       credit: "Made by Chime in game",
     });
     // Signature PlayStyle+ first, then the build's own; a placeholder has no badge.
@@ -146,6 +148,11 @@ describe("archetype page data", () => {
     expect(buildCardView(recorded({ badge: "recommended" })).badge).toBe("Recommended");
     const old = buildCardView(recorded({ versionTag: { ...draft.versionTag, season: 1 } }), 2);
     expect(old.olderSeason).toBe("Made for Season 1. Values may have changed since.");
+    // By default a build warns only when made before attribute prices last changed (D-155): Season 1 builds do
+    expect(buildCardView(recorded({ versionTag: { ...draft.versionTag, season: BUILD_PRICES_SEASON - 1 } })).olderSeason).toBe(
+      `Made for Season ${BUILD_PRICES_SEASON - 1}. Values may have changed since.`,
+    );
+    expect(buildCardView(recorded({ versionTag: { ...draft.versionTag, season: BUILD_PRICES_SEASON } })).olderSeason).toBeNull();
   });
 
 });

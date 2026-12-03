@@ -53,3 +53,69 @@ test("the FPC community link opens the landing at its own address, canonical to 
   expect(new URL(page.url()).pathname).toBe("/fpc");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://probuilds.club/");
 });
+
+// Sharon's review, 3 Dec
+test("the open face suggestions cover the lines under the search, nothing shows through", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#q").fill("r");
+  const menu = page.locator("#suggest");
+  await expect(menu).toBeVisible();
+  await expect(page.locator("#suggest .opt").nth(3)).toBeVisible();
+  // The "pick a build" line sits under the menu: whatever is on top at its place must be the menu
+  const onTop = await page.evaluate(() => {
+    const alt = document.querySelector(".alt")!.getBoundingClientRect();
+    const hit = document.elementFromPoint(alt.left + 20, alt.top + alt.height / 2);
+    return Boolean(hit && hit.closest("#suggest"));
+  });
+  expect(onTop).toBe(true);
+});
+
+test("the archetype picker's button keeps its place whichever archetype is picked", async ({ page }) => {
+  await page.setViewportSize({ width: 834, height: 1112 }); // where it jumped: tablet and up (Sharon's screenshots)
+  await page.goto("/");
+  const cta = page.locator("#pick-cta");
+  const place = () => cta.evaluate((a) => {
+    const r = a.getBoundingClientRect();
+    return { x: Math.round(r.left), y: Math.round(r.top + scrollY) };
+  });
+  await page.locator('.arch[data-arch="sweeper-keeper"]').click();
+  await expect(cta).toContainText("Sweeper Keeper");
+  const long = await place();
+  await page.locator('.arch[data-arch="magician"]').click();
+  await expect(cta).toContainText("Magician");
+  expect(await place()).toEqual(long);
+});
+
+test("after a drag, the hero face turns back to the front by itself", async ({ page }) => {
+  await page.goto("/");
+  const face = page.locator(".dial .face");
+  await face.evaluate((el) => el.scrollIntoView({ block: "center" })); // clear of the phone tab bar
+  // Let the one intro turn (1.3 s in, 2.2 s long) finish, so it can't be what brings the face back
+  await page.waitForTimeout(4000);
+  const box = (await face.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width * 0.3, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.3 + 90, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(face).not.toHaveAttribute("aria-valuenow", "0");
+  await expect(face).toHaveAttribute("aria-valuetext", "Front", { timeout: 5000 });
+});
+
+// Sharon picked Drift, Tick sweep and Sheen for the hero face (4 Dec)
+test("now and then a light runs round the dial's ticks, then glances across the face", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".dial .face").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(page.locator(".dial .ticks line.lit").first()).toBeAttached({ timeout: 9000 });
+  await expect(page.locator(".dial .sheen.run")).toBeAttached({ timeout: 5000 });
+});
+
+test("with reduced motion the hero face keeps still: no light, no float", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator(".dial .face").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(7000);
+  await expect(page.locator(".dial .ticks line.lit")).toHaveCount(0);
+  await expect(page.locator(".dial .sheen.run")).toHaveCount(0);
+  expect(await page.locator(".dial .face img").evaluate((img) => getComputedStyle(img).animationName)).toBe("none");
+});

@@ -46,6 +46,7 @@
   --dur-fast: 150ms; --dur-base: 220ms; --dur-page: 300ms;
   --frame: 1264px; --pad: 32px;
   --halo: #01261b;
+  --glint: #d8ff4f; /* the light that passes round the dial's ticks */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -58,6 +59,7 @@
   --menu: #ffffff; --row-active: rgb(11 61 46 / .07);
   --ground: linear-gradient(268deg, #f7f3e6 4%, #ece7d6 98%);
   --halo: #f7f3e6;
+  --glint: #0b3d2e; /* lime on cream is near invisible (O-23); the brand green instead */
   color-scheme: light;
 }
 
@@ -126,7 +128,9 @@ ul { padding: 0; list-style: none; }
 .lede { margin-top: 20px; max-width: 30em; font: 500 19px/28px var(--text); color: var(--t2); text-wrap: pretty; }
 
 /* Search + action in one control, as Rollups' email + Get started */
-.find { margin-top: 32px; max-width: 480px; }
+/* Its own layer above the lines that follow: their entrance animations make them layers too, and they painted over
+   the open suggestions (Sharon's review, 3 Dec) */
+.find { position: relative; z-index: 5; margin-top: 32px; max-width: 480px; }
 .combo { position: relative; display: flex; align-items: center; height: 56px; padding: 4px; border: 1px solid var(--field-border); border-radius: 8px;
   background: var(--field-bg); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .combo:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
@@ -200,6 +204,23 @@ ul { padding: 0; list-style: none; }
   border-radius: 50%; overflow: hidden; background: #0b3d2e; cursor: grab; touch-action: pan-y; outline-offset: 6px; }
 .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; user-select: none; -webkit-user-drag: none; }
 .face.dragging { cursor: grabbing; }
+
+/* Idle life (Sharon picked Drift, Tick sweep and Sheen, 4 Dec): the face leans a few pixels toward the pointer (floats on
+   touch screens); now and then a light runs round the ticks, then glances across the face. Never with reduced motion. */
+.sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 40%, rgb(247 243 230 / .22) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat; }
+.sheen.run { animation: sheen 1600ms cubic-bezier(.45, .05, .35, 1); }
+@keyframes sheen { 0% { opacity: 0; background-position: 120% 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
+.ticks line { transition: stroke 500ms var(--ease-out); }
+.ticks line.lit { stroke: var(--glint); transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .face img { scale: 1.03; transition: translate 900ms var(--ease-out); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .face img { animation: float 4s ease-in-out infinite alternate; }
+  .face.dragging img { animation-play-state: paused; }
+}
+@keyframes float { to { translate: 0 -3px; } }
 .face:focus-visible { border-radius: 50%; }
 
 .caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule);
@@ -291,7 +312,9 @@ ul { padding: 0; list-style: none; }
 .arch[aria-checked="true"] .emb { opacity: 1; }
 .arch:active { scale: .96; }
 @media (hover: hover) and (pointer: fine) { .arch:hover { border-color: var(--rule-strong); background: var(--tint); } .arch:hover .emb { opacity: .9; } }
-.pick-foot { margin-top: auto; padding-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+/* Name over button at every width, so the button keeps its place whichever archetype is picked (it used to wrap
+   under long names and sit beside short ones; Sharon's review, 3 Dec) */
+.pick-foot { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .pick-name { display: flex; align-items: baseline; gap: 12px; }
 .pick-arch { font: 800 32px/32px var(--display); text-transform: uppercase; }
 .pick-count { font: 500 15px/20px var(--text); color: var(--t3); }
@@ -518,6 +541,7 @@ ul { padding: 0; list-style: none; }
       </svg>
       <div class="face pic turn" data-turn="assets/turn-duo" data-frames="30" role="slider" tabindex="0" aria-label="Turn the 2008 Ronaldo face, made in FC 27" aria-valuemin="0" aria-valuemax="348" aria-valuenow="0" aria-valuetext="Front">
         <img src="/landing/img/b96ad9ee656a.webp" alt="" width="520" height="640" draggable="false">
+        <span class="sheen" aria-hidden="true"></span>
       </div>
       <svg class="dial-calls" viewBox="0 0 760 600" aria-hidden="true">
         <g class="calls">
@@ -637,7 +661,7 @@ ul { padding: 0; list-style: none; }
     let drag = null;
     box.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
-      load(); cancelSpin();
+      touched = true; load(); cancelSpin();
       drag = { id: e.pointerId, x: e.clientX, from: at };
       box.setPointerCapture(e.pointerId); box.classList.add("dragging");
       const hint = box.querySelector(".hint"); if (hint) hint.classList.add("gone");
@@ -649,8 +673,9 @@ ul { padding: 0; list-style: none; }
     const end = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       drag = null; box.classList.remove("dragging");
-      // Settle on the nearest whole frame
+      // Settle on the nearest whole frame, then head back to the front
       show(Math.round(at));
+      goHomeSoon();
     };
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     // Keyboard: arrows turn it a step
@@ -658,14 +683,40 @@ ul { padding: 0; list-style: none; }
       box.tabIndex = 0;
       box.addEventListener("keydown", (e) => {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        e.preventDefault(); load(); cancelSpin(); show(at + (e.key === "ArrowRight" ? -1 : 1));
+        e.preventDefault(); touched = true; load(); cancelSpin(); show(at + (e.key === "ArrowRight" ? -1 : 1));
       });
     }
 
     // One full turn once, after the cards are dealt, so the visitor sees it is a real 3D face
     let spinRaf = 0;
-    const cancelSpin = () => { cancelAnimationFrame(spinRaf); spinRaf = 0; };
+    let homeTimer = 0;
+    let touched = false; // once someone has turned it, the intro turn never takes over
+    const cancelSpin = () => { cancelAnimationFrame(spinRaf); spinRaf = 0; clearTimeout(homeTimer); homeTimer = 0; };
+
+    // After a drag, a short pause, then a slow turn back to the front the short way round, so the labelled view is
+    // always there again without turning it back by hand (Sharon, 3 Dec). A new touch stops it. Keys don't trigger it:
+    // someone stepping with the arrows keeps the view they chose. Reduced motion: it returns without turning.
+    const HOME_DELAY = 1200;
+    const goHomeSoon = () => {
+      clearTimeout(homeTimer);
+      homeTimer = setTimeout(() => {
+        homeTimer = 0;
+        const from = at, to = Math.round(at / n) * n;
+        if (from === to) return;
+        if (reduce) { show(0); return; }
+        const ms = Math.min(1400, Math.max(600, Math.abs(to - from) * 70));
+        const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / ms);
+          show(from + (to - from) * ease(k));
+          if (k < 1) spinRaf = requestAnimationFrame(step); else { spinRaf = 0; show(0); }
+        };
+        spinRaf = requestAnimationFrame(step);
+      }, HOME_DELAY);
+    };
     const spin = (ms) => load().then(() => {
+      if (touched) return;
       const t0 = performance.now();
       const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const step = (t) => {
@@ -686,6 +737,48 @@ ul { padding: 0; list-style: none; }
     // Save-Data or reduced motion: no intro turn, and the frames wait for the first touch
     const saveData = navigator.connection && navigator.connection.saveData;
     if (!reduce && !saveData) setTimeout(() => tFront.spin(2200), 1300);
+    if (!reduce) idle(front);
+  }
+
+  /* ---- Idle life (Sharon, 4 Dec): Drift, then a Tick sweep followed by a Sheen every 10 s ---- */
+  function idle(face) {
+    const dial = face.closest(".dial"), img = face.querySelector("img"), sheen = face.querySelector(".sheen");
+    let inView = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; }).observe(face);
+    const resting = () => inView && !document.hidden && !face.classList.contains("dragging") && !dial.classList.contains("turned");
+    // Drift: lean toward the pointer, up to 6 px across and 4 px down (the picture is scaled 3% so no edge shows)
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let raf = 0, x = 0, y = 0;
+      addEventListener("pointermove", (e) => {
+        x = e.clientX; y = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!inView || face.classList.contains("dragging")) return;
+          const r = face.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / 500)), dy = Math.max(-1, Math.min(1, (y - (r.top + r.height / 2)) / 500));
+          img.style.translate = `${(dx * 6).toFixed(1)}px ${(dy * 4).toFixed(1)}px`;
+        });
+      }, { passive: true });
+    }
+    // Tick sweep: a light runs once round the ticks from the front, then the sheen crosses the face
+    const ticks = [...dial.querySelectorAll(".ticks line")].map((l) => {
+      const mx = (+l.getAttribute("x1") + +l.getAttribute("x2")) / 2 - 380, my = (+l.getAttribute("y1") + +l.getAttribute("y2")) / 2 - 300;
+      return { l, a: (Math.atan2(mx, -my) * 180 / Math.PI + 360) % 360 };
+    });
+    const pass = () => {
+      if (!resting()) return;
+      const t0 = performance.now(), ms = 2600;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, at = e * 360;
+        for (const o of ticks) o.l.classList.toggle("lit", k < 1 && o.a <= at && at - o.a < 14);
+        if (k < 1) requestAnimationFrame(step);
+        else { sheen.classList.remove("run"); void sheen.offsetWidth; sheen.classList.add("run"); }
+      };
+      requestAnimationFrame(step);
+    };
+    sheen.addEventListener("animationend", () => sheen.classList.remove("run"));
+    setTimeout(() => { pass(); setInterval(pass, 10000); }, 5000); // after the intro turn (1.3 s in, 2.2 s long)
   }
 
   /* ---- Theme switch (D-112): dark by default; the choice is kept on this device ---- */
@@ -826,6 +919,7 @@ ul { padding: 0; list-style: none; }
     const radios = [...document.querySelectorAll(".arch")];
     const cap = document.querySelector(".chart-cap"), nameEl = document.querySelector(".pick-arch"),
       countEl = document.querySelector(".pick-count"), cta = document.getElementById("pick-cta");
+    let picked = false; // a pick made before the section's first view isn't undone by it
     const select = (btn, focus) => {
       const b = B[btn.dataset.arch]; if (!b) return;
       radios.forEach((r) => { const on = r === btn; r.setAttribute("aria-checked", String(on)); r.tabIndex = on ? 0 : -1; });
@@ -837,15 +931,15 @@ ul { padding: 0; list-style: none; }
       morph(b.stats, 520);
     };
     radios.forEach((r, i) => {
-      r.addEventListener("click", () => select(r));
+      r.addEventListener("click", () => { picked = true; select(r); });
       r.addEventListener("keydown", (e) => {
         const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!d) return; e.preventDefault(); select(radios[(i + d + radios.length) % radios.length], true);
+        if (!d) return; e.preventDefault(); picked = true; select(radios[(i + d + radios.length) % radios.length], true);
       });
     });
     // The chart grows from the centre the first time it is seen
     const first = radios.find((r) => r.getAttribute("aria-checked") === "true") || radios[0];
-    const start = () => select(first);
+    const start = () => { if (!picked) select(first); };
     if ("IntersectionObserver" in window && !reduce) {
       draw(cur);
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { threshold: .35 });

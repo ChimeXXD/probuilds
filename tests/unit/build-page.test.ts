@@ -166,7 +166,8 @@ describe("build page data", () => {
       archetype: { id: "spark", name: "Spark", groupLabel: "Forward" },
       versionTag: "FC 27 · Season 2",
       checked: false,
-      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
+      // Season 3 began 3 Dec (D-152) without re-pricing anything, so a Season 2 build is still right (D-155)
+      olderSeason: null,
       credit: "Made by Chime in game",
       reference: null,
       uncheckedNote: null,

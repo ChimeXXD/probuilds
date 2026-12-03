@@ -8,6 +8,7 @@ import { cardStats, isKeeperBuild } from "./content/key-stats.ts";
 import type { LoadedBuild, ResolvedCredit } from "./content/load.ts";
 import type { Badge, KeyStatCode, Position } from "./content/types.ts";
 import { versionWording } from "./content/version.ts";
+import { BUILD_PRICES_SEASON } from "./site.ts";
 
 /** The six key stats the card's strip shows (D-62), in the game's order. */
 export { KEY_STATS };
@@ -77,7 +78,8 @@ export function creditLine(credits: ResolvedCredit[], sample = false): string | 
 }
 
 /** One build, worded for its card. */
-export function buildCardView(build: LoadedBuild, currentSeason?: number): BuildCardView {
+export function buildCardView(build: LoadedBuild, currentSeason: number = BUILD_PRICES_SEASON): BuildCardView {
+  // Builds warn only when made before attribute prices last changed, not on every new season (D-155)
   const version = versionWording(build.versionTag, currentSeason);
   const plus = [...new Set([...build.playStyles.signature, ...build.playStyles.plus])];
   return {

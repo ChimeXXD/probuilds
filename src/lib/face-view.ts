@@ -4,6 +4,7 @@
 import { isSampleMaker } from "./archetype-page.ts";
 import type { LoadedFace } from "./content/load.ts";
 import { versionWording } from "./content/version.ts";
+import { FACE_EDITOR_SEASON } from "./site.ts";
 import { type Recipe, faceRecipe } from "./face-page.ts";
 import { faceTurn, KIND_LABEL } from "./faces.ts";
 import { type BuildPreviewView, buildPreviewView } from "./build-preview.ts";
@@ -44,7 +45,8 @@ export interface FacePageView {
 }
 
 export function facePageView(face: LoadedFace, pictureExists: (file: string) => boolean): FacePageView {
-  const version = versionWording(face.versionTag);
+  // Faces warn only when made before the face editor last changed, not on every new season (D-154)
+  const version = versionWording(face.versionTag, FACE_EDITOR_SEASON);
   const sample = face.sample !== undefined;
   const shot = face.screenshots[0];
   const makers = face.credits.filter((c) => c.role === "made-by").map((c) => c.name);

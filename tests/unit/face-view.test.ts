@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
 import { facePageView } from "@/lib/face-view";
+import { FACE_EDITOR_SEASON } from "@/lib/site";
 import { buildPreviewView } from "@/lib/build-preview";
 
 // What the face page shows around the steps (Figma 353:1410 / 427:8649 / 427:8767 and 372:1984): kind, plain title,
@@ -28,13 +29,23 @@ describe("facePageView", () => {
       sampleNote: "Sample recipe: values are placeholders until Chime records this recipe.",
       versionTag: "FC 27 · Season 2",
       checked: false,
-      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
+      // Season 3 began 3 Dec (D-152), but no update since launch has changed the face editor, so a Season 2 face
+      // carries no warning (Sharon, 4 Dec; D-154)
+      olderSeason: null,
       limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
       embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },
       rotate: true,
       storage: { id: "cristiano-ronaldo-2008", version: 2 },
     });
+  });
+
+  it("warns on a face only when it was made before the face editor last changed (D-154)", () => {
+    const ronaldo = face("cristiano-ronaldo-2008");
+    const older = { ...ronaldo, versionTag: { ...ronaldo.versionTag, season: FACE_EDITOR_SEASON - 1 } };
+    expect(facePageView(older, always).olderSeason).toBe(`Made for Season ${FACE_EDITOR_SEASON - 1}. Values may have changed since.`);
+    const current = { ...ronaldo, versionTag: { ...ronaldo.versionTag, season: FACE_EDITOR_SEASON } };
+    expect(facePageView(current, always).olderSeason).toBeNull();
   });
 
   it("gives every sample face its own tutorial and the video's recipe", () => {
