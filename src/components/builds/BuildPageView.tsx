@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { type ReactNode, ViewTransition } from "react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Callout } from "@/components/ui/Callout";
 import { DraftTag } from "@/components/ui/DraftTag";
@@ -25,7 +25,15 @@ import { Icon } from "@/components/shell/Icon";
 // Share build comes after the face block and key stats, not under the title (audit #12, D-134; Figma draws it under the
 // credit): it was the loudest thing on the page before the build was seen. A shared build keeps Figma's order
 // (439:8862), where sharing on and making your own are the point.
-export function BuildPageView({ view }: { view: View }) {
+// `share` replaces a shared build's Share build (null: none, as on a private club page); `extra` goes under its second
+// button; `back` is the breadcrumb's parent instead of Builds (My builds' own build view).
+export interface BuildPageSlots {
+  share?: ReactNode;
+  extra?: ReactNode;
+  back?: { href: string; label: string };
+}
+
+export function BuildPageView({ view, slots = {} }: { view: View; slots?: BuildPageSlots }) {
   const raw = <p className="type-caption pt-2 text-text-secondary">{RAW_VALUES_NOTE}</p>;
   return (
     // The level switch tells Share build which level the story cards show (D-114 (3)).
@@ -33,7 +41,7 @@ export function BuildPageView({ view }: { view: View }) {
       <main className="flex flex-col px-5 pt-6 pb-8 tablet:gap-6 tablet:px-10 tablet:pb-16 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0">
         {view.shared ? (
           // Figma 439:8850: "Builds / Shared build", both in text/secondary.
-          <Breadcrumb links={[{ href: "/builds", label: "Builds" }]} current={view.shared.tag} muted />
+          <Breadcrumb links={[slots.back ?? { href: "/builds", label: "Builds" }]} current={view.shared.tag} muted />
         ) : (
           <Breadcrumb
             links={[
@@ -51,7 +59,7 @@ export function BuildPageView({ view }: { view: View }) {
                 <Callout>{view.olderSeason}</Callout>
               </div>
             )}
-            <BuildHeader view={view} />
+            <BuildHeader view={view} slots={slots} />
             {view.levels && <LevelSwitch levels={view.levels} />}
             <div className="tablet:hidden">{raw}</div>
             <BuildHero view={view} />
@@ -75,7 +83,7 @@ export function BuildPageView({ view }: { view: View }) {
 }
 
 /** The tag, name, version tag (rule 4) and credit (rule 5) (Figma 298:3653); a shared build's Share and Make your own. */
-function BuildHeader({ view }: { view: View }) {
+function BuildHeader({ view, slots }: { view: View; slots: BuildPageSlots }) {
   // Amber only for an older season: an unchecked build carries no warning (D-145).
   const tagTone = view.olderSeason ? "text-status-warning" : "text-text-secondary";
   // The sample's own line stands in for the Draft tag (D-107): Figma draws it under the badge.
@@ -144,13 +152,14 @@ function BuildHeader({ view }: { view: View }) {
         // Figma 439:8862: on a shared build the note comes first, then Share build and Make your own build (1 px border).
         <>
           {view.uncheckedNote && <Callout testId="shared-note">{view.uncheckedNote}</Callout>}
-          <ShareBuild title={view.title} share={view.share} />
+          {slots.share === undefined ? <ShareBuild title={view.title} share={view.share} /> : slots.share}
           <Link
             href={view.shared.makeYourOwn.href}
             className="type-button-lg inline-flex h-13 w-full items-center justify-center rounded-sm border border-border-strong px-8 text-text-primary transition-[background-color,border-color,scale] duration-(--dur-fast) ease-(--ease-out) hover:border-input-border-hovered hover:bg-hover-fill-page active:scale-[0.97] motion-reduce:active:scale-100"
           >
             {view.shared.makeYourOwn.label}
           </Link>
+          {slots.extra}
         </>
       ) : (
         view.uncheckedNote && <Callout testId="unchecked-note">{view.uncheckedNote}</Callout>

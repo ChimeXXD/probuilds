@@ -13,7 +13,11 @@ import { newSavedId, saveDraft } from "@/lib/create/saved";
 import { draftDocument, today } from "@/lib/create/views";
 import { SAMPLE_DRAFT, type SubmitDraft } from "@/lib/submit/editor";
 import { ClubAddPanel } from "./ClubAddPanel";
-import { AskButton, ClubForm, type ClubDetails } from "./ClubForm";
+import { ClubGuard } from "./ClubGuard";
+import { keepClubBuild, SaveToMine } from "./ClubSave";
+import { MENU_ITEM, MenuConfirm, RowMenu } from "./RowMenu";
+import Link from "next/link";
+import { ClubForm, type ClubDetails } from "./ClubForm";
 import { ClubSettings } from "./ClubSettings";
 import { SubmitEditor } from "@/components/submit/SubmitEditor";
 import { CLUB_MAIN, ClubBuilds, ClubGround, ClubHeader, PRIVATE_NOTE } from "./ClubView";
@@ -159,27 +163,30 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
 
   if (asMember)
     return (
-      <main data-testid="club-member-view" className={CLUB_MAIN}>
-        <div className="flex flex-col gap-3 rounded-lg bg-bg-raised p-4 tablet:flex-row tablet:items-center">
-          <p className="type-body min-w-0 flex-1 text-text-primary">This is what your members see.</p>
-          <button type="button" data-testid="back-to-editing" className={buttonClass("primary", "w-full tablet:w-auto", "medium")} onClick={() => setAsMember(false)}>
-            Back to editing
-          </button>
-        </div>
-        <ClubHeader page={page} />
-        <ClubBuilds page={page} file={file} actions={() => null} />
-        <p className="type-caption border-t border-system-divider pt-6 text-text-muted">{PRIVATE_NOTE}</p>
-        <ClubGround />
-      </main>
+      <ClubGuard club={page.name}>
+        <main data-testid="club-member-view" className={CLUB_MAIN}>
+          <div className="flex flex-col gap-3 rounded-lg bg-bg-raised p-4 tablet:flex-row tablet:items-center">
+            <p className="type-body min-w-0 flex-1 text-text-primary">This is what your members see.</p>
+            <button type="button" data-testid="back-to-editing" className={buttonClass("primary", "w-full tablet:w-auto", "medium")} onClick={() => setAsMember(false)}>
+              Back to editing
+            </button>
+          </div>
+          <ClubHeader page={page} file={file} />
+          <ClubBuilds page={page} file={file} actions={(i) => <SaveToMine onSave={() => keepClubBuild(page.builds[i]!, file, say)} />} />
+          <p className="type-caption border-t border-system-divider pt-6 text-text-muted">{PRIVATE_NOTE}</p>
+          {toast}
+          <ClubGround />
+        </main>
+      </ClubGuard>
     );
 
   return (
     <main data-testid="club-owner" aria-busy={busy || undefined} className={CLUB_MAIN}>
-      <div data-testid="owner-bar" className="flex flex-col gap-3 rounded-lg bg-bg-raised p-4 tablet:flex-row tablet:items-center">
+      <div data-testid="owner-bar" className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-surface px-4 py-3 tablet:flex-row tablet:items-center">
         <p className="type-body min-w-0 flex-1 text-text-primary">
-          <span className="type-label">Your club page.</span> <span className="text-text-secondary">Only this device can change it. Members see it without these tools.</span>
+          <span className="type-label">You manage this page.</span> <span className="text-text-secondary">Only this device can change it. Members see it without these tools.</span>
         </p>
-        <button type="button" data-testid="see-as-member" className={buttonClass("secondary", "w-full shrink-0 tablet:w-auto", "small", "raised")} onClick={() => setAsMember(true)}>
+        <button type="button" data-testid="see-as-member" className={buttonClass("secondary", "w-full shrink-0 tablet:w-auto", "small", "surface")} onClick={() => setAsMember(true)}>
           See it as a member
         </button>
       </div>
@@ -187,8 +194,22 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
       {editing ? (
         <ClubForm testId="club-edit-form" title="Edit page" submit="Save page" initial={{ name: page.name, note: page.note, logo: page.logo }} busy={busy} onSubmit={details} onCancel={() => setEditing(false)} onToast={say} />
       ) : (
-        <ClubHeader page={page}>
-          <button type="button" data-testid="edit-club" className={buttonClass("secondary", "w-full shrink-0 tablet:w-auto tablet:self-start", "small", "surface")} onClick={() => setEditing(true)}>
+        <ClubHeader page={page} file={file}>
+          <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "min-w-0", "medium")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
+            <ButtonLabel icon="copy" iconSide="left">
+              Members&apos; link
+            </ButtonLabel>
+          </button>
+          {!building && !full && (
+            <button type="button" data-testid="open-add" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={openAdd}>
+              {/* The plus only from tablet up: on a phone the button is half the width and the label would wrap. */}
+              <span className="hidden tablet:contents">
+                <Icon name="plus" size={20} />
+              </span>
+              Add a build
+            </button>
+          )}
+          <button type="button" data-testid="edit-club" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={() => setEditing(true)}>
             Edit page
           </button>
         </ClubHeader>
@@ -206,18 +227,6 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
         </section>
       ) : (
         <>
-          <div className="flex flex-col gap-3 tablet:flex-row">
-            <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "w-full tablet:w-auto")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
-              <ButtonLabel icon="copy" iconSide="left">
-                Copy members&apos; link
-              </ButtonLabel>
-            </button>
-            <button type="button" data-testid="open-add" className={buttonClass("secondary", "w-full tablet:w-auto")} onClick={openAdd}>
-              <ButtonLabel icon="plus" iconSide="left">
-                Add a build
-              </ButtonLabel>
-            </button>
-          </div>
           {(adding || page.builds.length === 0) && (
             <ClubAddPanel
               file={file}
@@ -237,20 +246,46 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
               actions={(i) => {
                 const next = latest(i);
                 return (
-                  <div className="flex gap-2">
-                    {next && (
-                      <button type="button" data-testid="club-update-build" disabled={busy} className={buttonClass("secondary", "min-w-0 flex-1", "small")} onClick={() => void save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.")}>
-                        Update
-                      </button>
+                  <RowMenu label="Build options" testId="club-build-more">
+                    {(close) => (
+                      <>
+                        <Link href={`/c/${page.slug}/${i + 1}`} role="menuitem" className={MENU_ITEM}>
+                          Open build
+                        </Link>
+                        {next && (
+                          <button
+                            type="button"
+                            role="menuitem"
+                            data-testid="club-update-build"
+                            disabled={busy}
+                            className={MENU_ITEM}
+                            onClick={() => {
+                              close();
+                              void save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.");
+                            }}
+                          >
+                            Update to your latest version
+                          </button>
+                        )}
+                        <MenuConfirm
+                          testId="club-remove-build"
+                          label="Remove from page"
+                          ask="Remove from page. Sure?"
+                          disabled={busy}
+                          onConfirm={() => {
+                            close();
+                            remove(i);
+                          }}
+                        />
+                      </>
                     )}
-                    <AskButton testId="club-remove-build" label="Remove" ask="Remove. Sure?" disabled={busy} className="min-w-0 flex-1" onConfirm={() => remove(i)} />
-                  </div>
+                  </RowMenu>
                 );
               }}
               extra={
                 !full && !adding ? (
-                  <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
-                    <Icon name="plus" size={24} />
+                  <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-18 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
+                    <Icon name="plus" size={20} />
                     Add a build
                   </button>
                 ) : null
