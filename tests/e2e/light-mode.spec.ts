@@ -32,7 +32,7 @@ test.describe("light mode", () => {
   });
 
   test("Submit: the level's progress, the picked archetype's ring, the AP meter, the active group and off PlayStyles", async ({ page }) => {
-    await page.goto("/submit");
+    await page.goto("/create");
     expect(await css(page.locator("[data-part=fill]").first(), "background-color")).toBe(ACCENT_TEXT);
     const picked = page.getByTestId("archetype-tile").and(page.locator("[aria-pressed=true]"));
     expect(await css(picked, "box-shadow")).toContain(ACCENT_TEXT);
@@ -63,7 +63,7 @@ test.describe("light mode", () => {
 
 test("dark mode keeps lime for the same shapes", async ({ page }) => {
   test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
-  await page.goto("/submit");
+  await page.goto("/create");
   expect(await css(page.locator("[data-part=fill]").first(), "background-color")).toBe(LIME);
 });
 
@@ -71,7 +71,7 @@ test("dark mode keeps lime for the same shapes", async ({ page }) => {
 // against the colours behind it (pictures and gradients are skipped: their contrast is checked by eye).
 // Faces, Builds and Submit are page.preview.tsx: on the live build they are the 404, so they run with PROBUILDS_DRAFTS=1.
 const PAGES = ["/", "/changelog", "/about", "/takedown", "/nope"];
-const PREVIEW_PAGES = ["/faces", "/builds", "/builds/finisher", "/submit", "/submit/request"];
+const PREVIEW_PAGES = ["/faces", "/builds", "/builds/finisher", "/create", "/faces/request"];
 for (const path of [...PAGES, ...PREVIEW_PAGES]) {
   test(`light mode: text on ${path} meets AA`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "phone-390", "one width is enough per run; the sweep checked 390 and 1440");

@@ -21,3 +21,6 @@ export const DATABASE_ON = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && proce
  * one the page would show only a "not available" state, so the links stay out (D-144).
  */
 export const REQUESTS_ON = SHOW_DRAFTS || DATABASE_ON;
+
+/** Whether Create's Club pages (D-146) are on: same rule as Request a face, since a club page lives in the database. */
+export const CLUBS_ON = SHOW_DRAFTS || DATABASE_ON;

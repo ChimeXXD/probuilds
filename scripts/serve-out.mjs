@@ -52,7 +52,7 @@ const REWRITES = RULES.filter(([from, to, status]) => from?.endsWith("/*") && to
   to,
 }));
 
-// The exact-path 301 and 302 redirects in out/_redirects ("/faces/request  /submit/request  301"), as Cloudflare
+// The exact-path 301 and 302 redirects in out/_redirects ("/submit  /create  301"), as Cloudflare
 // Pages sends them: the browser is told to go to the target, and the query goes with it.
 const REDIRECTS = new Map(
   RULES.filter(([from, to, status]) => from?.startsWith("/") && !from.includes("*") && to && (status === "301" || status === "302")).map(

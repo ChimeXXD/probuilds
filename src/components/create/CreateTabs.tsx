@@ -6,24 +6,25 @@ import { useState } from "react";
 import { chipClass, FilterChipGhost } from "@/components/ui/FilterChip";
 import { PillRow } from "@/components/ui/PillRow";
 import { isCurrent } from "@/lib/nav";
-import { SUBMIT_TABS } from "@/lib/submit/tabs";
+import { createTabs, NEW_BUILD } from "@/lib/create-tabs";
 
-// Submit's two flows as two tabs at the top (D-121 (5)): "Submit a build" (/submit) and "Request a face"
-// (/submit/request). They are links, one page each, in the Chip look (Figma Chip 200:337, Size=medium) with the site's
+// Create's tabs at the top (D-146, after D-121 (5)'s Submit tabs): New build (/create), My builds (/create/builds) and,
+// with the database, Club pages (/create/clubs). They are links, one page each, in the Chip look (Figma Chip 200:337, Size=medium) with the site's
 // one sliding pill (PillRow, motion-bookmarks #6), which starts on the tap, as the bottom nav's does, rather than when
 // the next page arrives. Between the two tabs the bar holds still while the page under it slides (its own
 // View Transition group, page-tabs, in globals.css). Each flow's own content is unchanged below it.
 // TODO(Chime): Figma draws no tab bar yet; its spacing (16 px above, 24 px from tablet) is ours, to mirror.
-export function SubmitTabs() {
+export function CreateTabs({ clubs }: { clubs: boolean }) {
+  const tabs = createTabs(clubs);
   const pathname = usePathname();
   const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
   if (tapped && tapped.from !== pathname) setTapped(null);
   const at = (href: string) => (tapped ? tapped.href === href : current(href, pathname));
-  const selected = SUBMIT_TABS.findIndex((t) => at(t.href));
+  const selected = tabs.findIndex((t) => at(t.href));
   return (
     <nav
-      aria-label="Submit"
-      data-testid="submit-tabs"
+      aria-label="Create"
+      data-testid="create-tabs"
       data-page-tabs=""
       className="px-5 pt-4 tablet:px-10 tablet:pt-6 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0"
     >
@@ -31,13 +32,13 @@ export function SubmitTabs() {
         selected={selected === -1 ? null : selected}
         className="flex flex-wrap gap-2"
         chips={(pill) =>
-          SUBMIT_TABS.map((t) => {
+          tabs.map((t) => {
             const here = current(t.href, pathname);
             return (
               <Link
                 key={t.href}
                 href={t.href}
-                data-testid="submit-tab"
+                data-testid="create-tab"
                 aria-current={here ? "page" : undefined}
                 onClick={(e) => {
                   // A new tab or window (or a link Next won't follow) leaves this page, and its pill, where they are.
@@ -51,7 +52,7 @@ export function SubmitTabs() {
             );
           })
         }
-        ghosts={SUBMIT_TABS.map((t) => (
+        ghosts={tabs.map((t) => (
           <FilterChipGhost key={t.href} label={t.label} />
         ))}
       />
@@ -59,7 +60,7 @@ export function SubmitTabs() {
   );
 }
 
-/** "/submit" is current only on itself; "/submit/request" on itself. */
+/** "/create" is current only on itself; the other tabs on themselves and the pages under them. */
 function current(href: string, pathname: string) {
-  return href === "/submit" ? pathname.replace(/\/+$/, "") === "/submit" : isCurrent(href, pathname);
+  return href === NEW_BUILD.href ? pathname.replace(/\/+$/, "") === NEW_BUILD.href : isCurrent(href, pathname);
 }

@@ -113,7 +113,7 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   // With Request a face on (the preview) the card offers it; without it (probuilds.club) it says to try another name.
   if (PREVIEW) {
     await expect(emptyState.getByText("Ask for it, and vote for what we make next")).toBeVisible();
-    await expect(emptyState.getByRole("link", { name: "Request a face" })).toHaveAttribute("href", "/submit/request");
+    await expect(emptyState.getByRole("link", { name: "Request a face" })).toHaveAttribute("href", "/faces/request");
   } else {
     await expect(emptyState.getByText("Check the spelling, or try another name")).toBeVisible();
     await expect(emptyState.getByRole("link")).toHaveCount(0);
@@ -130,7 +130,7 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   expect(await counts(page)).toEqual(["86", "77", "2", "1"]);
 });
 
-test("faces: Request a face on the chips' row opens Submit's Request tab (D-121 (5)); no tile (D-130) or panel (D-142)", async ({ page }) => {
+test("faces: Request a face on the chips' row opens Request a face under Faces (D-146); no tile (D-130) or panel (D-142)", async ({ page }) => {
   await page.goto("/faces");
   if (!PREVIEW) {
     // probuilds.club: Request a face waits on its database, so no button (D-144).
@@ -142,10 +142,10 @@ test("faces: Request a face on the chips' row opens Submit's Request tab (D-121 
   await expect(page.getByText("Who should we make next?")).toHaveCount(0);
   await expect(page.getByTestId("request-face-link")).toHaveCount(0);
   const link = page.getByTestId("request-face-top");
-  await expect(link).toHaveAttribute("href", "/submit/request");
+  await expect(link).toHaveAttribute("href", "/faces/request");
   await link.click();
-  await expect(page).toHaveURL(/\/submit\/request$/);
-  await expect(page.getByTestId("submit-tab").filter({ hasText: "Request a face" })).toHaveAttribute("aria-current", "page");
+  await expect(page).toHaveURL(/\/faces\/request$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Request a face" })).toBeVisible();
 });
 
 // Magnific's layout (Chime's pick, 30 Nov): the search across the top, then the title, then the chips with Request a

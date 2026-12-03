@@ -99,7 +99,7 @@ describe("FacesView", () => {
     expect(html).not.toContain("Who should we make next?");
     expect(html).not.toContain("Ask for a face, or vote for one someone already asked for");
     expect(html).not.toContain("request-face-link");
-    expect(html).toMatch(/<a[^>]*href="\/submit\/request"[^>]*data-testid="request-face-top"|<a[^>]*data-testid="request-face-top"[^>]*href="\/submit\/request"/);
+    expect(html).toMatch(/<a[^>]*href="\/faces\/request"[^>]*data-testid="request-face-top"|<a[^>]*data-testid="request-face-top"[^>]*href="\/faces\/request"/);
     expect(html).toContain("Request a face");
   });
 
@@ -107,7 +107,7 @@ describe("FacesView", () => {
     expect(empty).toContain('data-testid="faces-empty"');
     expect(empty).toContain("No faces here yet");
     expect(empty).toContain("Ask for it, and vote for what we make next");
-    expect(empty).toMatch(/<a[^>]*href="\/submit\/request"[^>]*>.*?Request a face/);
+    expect(empty).toMatch(/<a[^>]*href="\/faces\/request"[^>]*>.*?Request a face/);
     expect(empty).not.toContain("face-card-");
     expect(empty).not.toContain("missing-face-tile");
     expect(empty).not.toContain("Who should we make next?");

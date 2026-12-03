@@ -63,7 +63,7 @@ export function StepStart({
   const positions = archetype ? POSITIONS_BY_GROUP[archetype.positionGroup] : [];
   return (
     <div className="flex flex-col">
-      <StepLine label="Submit a build" step={1} />
+      <StepLine label="New build" step={1} />
       <h1 tabIndex={-1} className="type-h1 pt-3 text-text-primary outline-none">Your build</h1>
       <p className="type-body-lg pt-2 text-text-secondary">Archetype, positions, level, height and weight. The level fills in your AP.</p>
       <div className="flex flex-col pt-7 desktop:flex-row desktop:gap-16 desktop:pt-8">

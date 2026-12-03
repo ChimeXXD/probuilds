@@ -73,7 +73,7 @@ export function StepNameShare({
   return (
     <div className="flex flex-col tablet:flex-row tablet:items-start tablet:gap-8 desktop:gap-24">
       <div className="flex flex-col tablet:w-92.25 tablet:shrink-0 desktop:w-166">
-        <StepLine label="Submit a build" step={4} />
+        <StepLine label="New build" step={4} />
         <h1 tabIndex={-1} className="type-h1 pt-3 text-text-primary outline-none">Name it and share</h1>
         <div className="flex flex-col gap-2 pt-6">
           <label htmlFor="build-name" className="type-label text-text-primary">

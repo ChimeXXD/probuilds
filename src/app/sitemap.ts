@@ -23,8 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/builds",
     ...archetypeFile.archetypes.map((a) => `/builds/${a.id}`),
     ...pageBuilds(builds).map((b) => `/builds/${b.archetype}/${b.build}`),
-    "/submit",
+    "/create",
   ];
-  if (REQUESTS_ON) paths.push("/submit/request");
+  if (REQUESTS_ON) paths.push("/faces/request");
   return paths.map((path) => ({ url: `${origin}${path}` }));
 }

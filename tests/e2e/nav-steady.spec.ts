@@ -42,7 +42,7 @@ async function sampleNav(page: Page, from: string, tab: string, how: "tap" | "cl
   // solid and a screen tall, so every change tests the same thing, whatever the page holds there.
   await page.addStyleTag({ content: "[data-testid=page]{background:#c00;min-height:100vh}" });
   const nav = page.getByTestId("bottom-nav");
-  const icon = nav.getByRole("link", { name: "Submit" });
+  const icon = nav.getByRole("link", { name: "Create" });
   await expect(nav).toBeVisible();
   const rest = await icon.screenshot();
   const cdp = await page.context().newCDPSession(page);

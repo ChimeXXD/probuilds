@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const openAttributes = async (page: Page) => {
-  await page.goto("/submit?state=attributes");
+  await page.goto("/create?state=attributes");
   await expect(page.getByTestId("ap-counter")).toBeVisible();
 };
 

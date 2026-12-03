@@ -156,6 +156,6 @@ describe("faces library data", () => {
   });
 
   it("sends Request a face to Submit's Request tab (D-121 (5))", () => {
-    expect(REQUEST_FACE_HREF).toBe("/submit/request");
+    expect(REQUEST_FACE_HREF).toBe("/faces/request");
   });
 });

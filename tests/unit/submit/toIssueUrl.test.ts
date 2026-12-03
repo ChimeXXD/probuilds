@@ -7,7 +7,7 @@ import { FIELD_ID, MAX_ISSUE_URL_LENGTH, TEMPLATES, readIssueBody, toIssueUrl } 
 import faceGood from "../fixtures/face-good.json";
 import buildGood from "../fixtures/build-good.json";
 
-// SPEC §Acceptance: "/submit builds an issue URL whose body parses as valid JSON for the chosen kind".
+// SPEC §Acceptance: "/create builds an issue URL whose body parses as valid JSON for the chosen kind".
 const face = faceGood as unknown as Face<Placeholder>;
 const build = buildGood as unknown as Build<Placeholder>;
 const ctx: Context = {

@@ -2,6 +2,8 @@
 # A player's shared build, probuilds.club/b/<id>, is one static page that reads the id from the address (D-99 (2)).
 # 200 rewrites: the address stays /b/<id>; scripts/serve-out.mjs applies the same rule locally.
 /b/*  /b  200
-# Request a face moved into Submit as its second tab (D-121 (5)).
-/faces/request  /submit/request  301
-/faces/request/  /submit/request  301
+# Submit became Create (D-146, 3 Dec): its builder, My builds and Club pages. Request a face went back to Faces.
+/submit  /create  301
+/submit/  /create  301
+/submit/request  /faces/request  301
+/submit/request/  /faces/request  301

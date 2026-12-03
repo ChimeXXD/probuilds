@@ -16,9 +16,9 @@ test("shared build: /b/k7x2m9 opens Figma's sample with the shared header, and k
   await expect(main.getByText("Shared build", { exact: true }).nth(0)).toBeVisible();
   await expect(main.getByText("Shared by a player · not on ProBuilds' lists yet")).toBeVisible();
   await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
-  await expect(main.getByText("Shared from Submit a build")).toBeVisible();
+  await expect(main.getByText("Shared from Create")).toBeVisible();
   await expect(page.getByTestId("shared-note")).toHaveText("A player shared this build. It goes on ProBuilds' lists only after Chime plays it in game.");
-  await expect(main.getByRole("link", { name: "Make your own build" })).toHaveAttribute("href", "/submit");
+  await expect(main.getByRole("link", { name: "Make your own build" })).toHaveAttribute("href", "/create");
   await expect(main.getByText("Meta pick")).toHaveCount(0);
   // No tab is lit in the nav (D-100 (1)).
   await expect(page.getByTestId("bottom-nav").locator("[aria-current=page]")).toHaveCount(0);
@@ -45,7 +45,7 @@ test("shared build: an id with no build is the link that doesn't work, with Brow
     await expect(missing.getByText("It may have been removed, or the link was copied wrong. Ask whoever sent it for a new one.")).toBeVisible();
     await expect(missing.getByText("Build not found")).toBeVisible();
     await expect(missing.getByRole("link", { name: "Browse builds" })).toHaveAttribute("href", "/builds");
-    await expect(missing.getByRole("link", { name: "Make your own" })).toHaveAttribute("href", "/submit");
+    await expect(missing.getByRole("link", { name: "Make your own" })).toHaveAttribute("href", "/create");
   }
 });
 

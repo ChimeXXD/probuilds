@@ -20,7 +20,7 @@ const clickAndRead = <T,>(page: Page, selector: string, read: string, detail = 1
 const stepRoll = `() => [...document.querySelectorAll('[data-testid="step-count"] > span > span')].map((e) => getComputedStyle(e).animationName)`;
 
 test("step progress: the step's number rolls up going forward, down going back; a key press doesn't roll (#9)", async ({ page }) => {
-  await page.goto("/submit");
+  await page.goto("/create");
   await expect(page.getByTestId("step-count")).toHaveText("1 of 4");
   // Nothing rolls on the first step shown.
   expect(await page.evaluate(`(${stepRoll})()`)).toEqual(["none"]);
@@ -36,7 +36,7 @@ test("step progress: the step's number rolls up going forward, down going back; 
 
 test("step progress with reduced motion: the number crossfades", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/submit");
+  await page.goto("/create");
   expect(await clickAndRead<string[]>(page, '[data-testid="submit-next"]', stepRoll)).toEqual(["fade-in", "fade-out"]);
 });
 
@@ -57,9 +57,9 @@ const pillState = `() => {
 }`;
 type Pill = { picked: string; clip: string; transition: string; tiles: string[] };
 const readPill = (page: Page) => page.evaluate(`(${pillState})()`) as Promise<Pill>;
-/** Opens /submit once the script has placed the pill (the static page draws the picked chip lime by itself). */
+/** Opens /create once the script has placed the pill (the static page draws the picked chip lime by itself). */
 const openStart = async (page: Page) => {
-  await page.goto("/submit");
+  await page.goto("/create");
   await expect.poll(async () => (await readPill(page)).clip).toMatch(/^inset/);
 };
 /** Clicks a group chip by its label, with a pointer (detail 1) or as Enter does (detail 0), and reads the row. */
@@ -146,7 +146,7 @@ test("number stepper: the level rolls up on +, down on −; fast taps and key pr
 });
 
 test("number stepper: an attribute's number rolls in its box; typing shows the field itself (#12)", async ({ page }) => {
-  await page.goto("/submit?state=attributes");
+  await page.goto("/create?state=attributes");
   const row = page.getByTestId("attribute-row").filter({ hasText: "Acceleration" });
   await expect(row.getByTestId("attribute-value")).toHaveText("88");
   const sel = '[data-testid="attribute-row"]:has(#attr-acceleration)';

@@ -108,7 +108,7 @@ function NothingFound({ requests }: { requests: boolean }) {
     <section data-testid="search-none" className="flex flex-col gap-4">
       <p className="type-body text-text-secondary">Check the spelling, or try a name, an archetype or a position.</p>
       <div className="flex flex-wrap gap-3">
-        {[...LIBRARIES, ...(requests ? [{ href: "/submit/request", label: "Request a face" }] : [])].map((l) => (
+        {[...LIBRARIES, ...(requests ? [{ href: "/faces/request", label: "Request a face" }] : [])].map((l) => (
           <Link key={l.href} href={l.href} className={buttonClass("secondary", "", "medium")}>
             {l.label}
           </Link>

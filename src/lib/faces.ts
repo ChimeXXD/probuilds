@@ -23,7 +23,7 @@ export const FACE_FILTERS: readonly { value: FaceFilter; label: string }[] = [
 // Request a face is Submit's second tab (D-121 (5)); the Faces library's "Request a face" button opens it (the
 // "Missing a face?" tile went in D-130, the "Who should we make next?" panel in D-142). /faces/request redirects there (public/_redirects). The page waits on Supabase
 // (D-84, D-96): preview only for now.
-export const REQUEST_FACE_HREF = "/submit/request";
+export const REQUEST_FACE_HREF = "/faces/request";
 
 export interface FaceCardView {
   id: string;

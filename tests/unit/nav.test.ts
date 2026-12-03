@@ -6,18 +6,18 @@ import { FOOTER_LINKS, footerLinks, isCurrent, navSections, SECTIONS } from "@/l
 // The bottom nav (phone) and the top bar nav (tablet, desktop) mark one section as current (Figma 282:521, 205:407).
 describe("nav", () => {
   it("lists the five bottom-nav sections in the design's order", () => {
-    expect(SECTIONS.map((s) => s.label)).toEqual(["Home", "Faces", "Builds", "Changelog", "Submit"]);
+    expect(SECTIONS.map((s) => s.label)).toEqual(["Home", "Faces", "Builds", "Changelog", "Create"]);
   });
 
   it("lists the footer links in the design's order", () => {
-    expect(FOOTER_LINKS.map((l) => l.label)).toEqual(["About", "Changelog", "Submit", "Takedown"]);
+    expect(FOOTER_LINKS.map((l) => l.label)).toEqual(["About", "Changelog", "Create", "Takedown"]);
   });
 
   // Audit #2 (29 Nov): probuilds.club linked to Faces, Builds, Submit and Search, which are built on the preview only.
   it("links only to pages the live site builds, and to every section on the preview", () => {
     // Faces, Builds and Submit launched with D-144: the live site links to every section now.
-    expect(navSections(false).map((s) => s.label)).toEqual(["Home", "Faces", "Builds", "Changelog", "Submit"]);
-    expect(footerLinks(false).map((l) => l.label)).toEqual(["About", "Changelog", "Submit", "Takedown"]);
+    expect(navSections(false).map((s) => s.label)).toEqual(["Home", "Faces", "Builds", "Changelog", "Create"]);
+    expect(footerLinks(false).map((l) => l.label)).toEqual(["About", "Changelog", "Create", "Takedown"]);
     expect(navSections(true)).toEqual(SECTIONS);
     expect(footerLinks(true)).toEqual(FOOTER_LINKS);
     // Each live link has a page.tsx (built everywhere), not only a page.preview.tsx.
