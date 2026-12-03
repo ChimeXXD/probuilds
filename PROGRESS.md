@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Create, round 3: build inside the club page, Protégé FC demo (Thu 3 Dec 2026, D-148)
+
+- **Chime:** Make a new build should stay on the club page; Protégé FC (Chime's club) as the demo with its real logo, ten builds, and builds in My builds to present with.
+- **Built:** the builder runs inside the club page (Add to <club> on its last step, nothing navigates). Preview demo: /c/protegefc1 opens for anyone; Load the demo (or ?demo=1 on Club pages or My builds) makes this browser its owner and adds two builds to My builds. Crest from instagram.com/protege_fc (150 px, the size Instagram shows).
+- **Checks:** lint, typecheck, unit tests, Create e2e, screenshots at 390, 834 and 1440. **Not verified:** Chime's iPhone; the crest is low resolution (Chime can upload a sharper file with Edit page).
+- **Next:** Chime runs docs/supabase-club-pages.sql, then merge to main (the demo stays preview-only).
+
 ## Create, round 2: positions by line, club pages as their own page, logos, My builds (Thu 3 Dec 2026, D-147)
 
 - **Chime:** the Midfielder and Keeper lines showed forward positions; club pages were confusing and looked like a form; wanted Add a new build on the club page, a logo, and a better My builds.

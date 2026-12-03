@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PlayStyleInfoProvider } from "@/components/builds/PlayStyleInfo";
 import { ClubRoute } from "@/components/create/ClubRoute";
 import { siteContent } from "@/lib/content/site-content";
+import { previewDemo } from "@/lib/create/preview-demo";
 import { SHOW_DRAFTS } from "@/lib/drafts";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -17,7 +18,7 @@ export default function ClubPage() {
   // A club build is read in the browser, so the page carries every PlayStyle's description (as /b/ does, D-121 (4)).
   return (
     <PlayStyleInfoProvider infos={playStyles}>
-      <ClubRoute file={archetypeFile} preview={SHOW_DRAFTS} />
+      <ClubRoute file={archetypeFile} preview={SHOW_DRAFTS} demo={previewDemo()?.page ?? null} />
     </PlayStyleInfoProvider>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Icon } from "@/components/shell/Icon";
 import { Emblem } from "@/components/builds/Emblem";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
@@ -8,25 +7,25 @@ import type { ArchetypeFile } from "@/lib/content/types";
 import type { SavedBuild } from "@/lib/create/saved";
 import { draftCard, today } from "@/lib/create/views";
 
-// Add a build to a club page (D-147, Chime: "click Add a New Build, and it should start adding the build"): first
-// Make a new build, which opens the builder for this club (/create?club=<id>) and comes back here with the build
-// on the page; then the owner's saved builds not on the page yet, each with Add.
+// Add a build to a club page (D-147, D-148: "you should be able to create a build in that page"): first Make a new
+// build, which opens the builder right on the club page, then the owner's saved builds not on it yet, each with Add.
 export function ClubAddPanel({
   file,
-  clubId,
   clubName,
   saved,
   full,
   busy,
+  onNewBuild,
   onAdd,
   onClose,
 }: {
   file: ArchetypeFile;
-  clubId: string;
   clubName: string;
   saved: SavedBuild[];
   full: boolean;
   busy: boolean;
+  /** Opens the builder inside the club page (D-148). */
+  onNewBuild: () => void;
   onAdd: (savedId: string) => void;
   onClose?: () => void;
 }) {
@@ -46,11 +45,11 @@ export function ClubAddPanel({
         )}
       </div>
       {!full && (
-        <Link href={`/create?club=${clubId}`} data-testid="club-new-build" className={buttonClass("primary", "w-full tablet:w-80")}>
+        <button type="button" data-testid="club-new-build" className={buttonClass("primary", "w-full tablet:w-80")} onClick={onNewBuild}>
           <ButtonLabel icon="plus" iconSide="left">
             Make a new build
           </ButtonLabel>
-        </Link>
+        </button>
       )}
       <div className="flex flex-col gap-2">
         <h3 className="type-label text-text-primary">From My builds</h3>

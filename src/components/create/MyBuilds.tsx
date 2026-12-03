@@ -7,10 +7,12 @@ import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { SmallChip } from "@/components/ui/SmallChip";
 import type { ArchetypeFile, PositionGroup } from "@/lib/content/types";
 import { addBuildToClub } from "@/lib/create/club-owner";
+import type { Demo } from "@/lib/create/demo";
 import { writeSaved } from "@/lib/create/local";
 import type { OwnedClub } from "@/lib/create/owned";
 import { duplicateSaved, newSavedId, removeSaved, type SavedBuild } from "@/lib/create/saved";
 import { byLine, draftDocument, today } from "@/lib/create/views";
+import { LoadDemo } from "./LoadDemo";
 import { SavedCard } from "./SavedCard";
 import { useClubOptions } from "./useClubOptions";
 import { useOwnedClubs, useSavedBuilds } from "./useCreateStore";
@@ -26,7 +28,7 @@ const STEPS = [
   { title: "Use it", text: "Share its link, or put it on your club's page." },
 ];
 
-export function MyBuilds({ file, preview }: { file: ArchetypeFile; preview: boolean }) {
+export function MyBuilds({ file, preview, demo = null }: { file: ArchetypeFile; preview: boolean; demo?: Demo | null }) {
   const router = useRouter();
   const saved = useSavedBuilds();
   const clubs = useOwnedClubs() ?? [];
@@ -68,6 +70,7 @@ export function MyBuilds({ file, preview }: { file: ArchetypeFile; preview: bool
           </ButtonLabel>
         </Link>
       </header>
+      {demo && !saved?.some((b) => demo.saved.some((d) => d.id === b.id)) && <LoadDemo demo={demo} stay onToast={say} />}
       {saved === null ? (
         <div aria-busy="true" className="min-h-40" />
       ) : saved.length === 0 ? (

@@ -31,7 +31,7 @@ type State =
   | { kind: "owner"; page: ClubPage; club: OwnedClub }
   | { kind: "build"; page: ClubPage; view: View };
 
-export function ClubRoute({ file, preview }: { file: ArchetypeFile; preview: boolean }) {
+export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile; preview: boolean; demo?: ClubPage | null }) {
   const options = useClubOptions(preview);
   const [state, setState] = useState<State>({ kind: "loading" });
 
@@ -42,7 +42,9 @@ export function ClubRoute({ file, preview }: { file: ArchetypeFile; preview: boo
     const where = clubPath(window.location.pathname);
     if (!where) return void settle({ kind: "missing" });
     const club = where.index === null ? readOwned().find((c) => c.slug === where.slug) : undefined;
-    const load = club ? fetchOwnedClub(club.id, club.key, options).then((p) => p ?? fetchClub(where.slug, options)) : fetchClub(where.slug, options);
+    // The preview's demo page opens for anyone with its link, loaded or not (D-148).
+    const members = () => fetchClub(where.slug, options).then((p) => p ?? (demo && demo.slug === where.slug ? demo : null));
+    const load = club ? fetchOwnedClub(club.id, club.key, options).then((p) => p ?? members()) : members();
     load
       .then((page) => {
         if (!page) return settle({ kind: "missing" });
@@ -57,12 +59,12 @@ export function ClubRoute({ file, preview }: { file: ArchetypeFile; preview: boo
     return () => {
       live = false;
     };
-  }, [options, file]);
+  }, [options, file, demo]);
 
   if (state.kind === "loading") return <main aria-busy="true" className="min-h-[60vh]" />;
   if (state.kind === "missing") return <ClubMissing />;
   if (state.kind === "build") return <BuildPageView view={state.view} />;
-  if (state.kind === "owner" && options) return <ClubOwner initial={state.page} club={state.club} file={file} options={options} />;
+  if (state.kind === "owner" && options) return <ClubOwner initial={state.page} club={state.club} file={file} options={options} preview={preview} />;
   return <ClubMembers page={state.kind === "owner" || state.kind === "list" ? state.page : null} file={file} />;
 }
 

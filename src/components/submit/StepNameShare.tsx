@@ -60,8 +60,8 @@ export function StepNameShare({
   onSend: () => Promise<boolean>;
   /** False with no database: Copy link and Send for listing are left out rather than failing. */
   stored?: boolean;
-  /** Save to My builds (D-146): true when it went into this browser's list. */
-  onSave: () => boolean;
+  /** Save to My builds (D-146): true when it went into this browser's list. Left out inside a club page (D-148). */
+  onSave?: () => boolean;
   /** Opened from My builds: the button saves over it ("Save changes"). */
   editing?: boolean;
   /** Made for a club page (D-147): Add to <club> leads, and Share card steps back to secondary. */
@@ -146,6 +146,7 @@ export function StepNameShare({
               Share card
             </ButtonLabel>
           </button>
+          {onSave && (
           <button
             type="button"
             data-testid="save-build"
@@ -157,6 +158,7 @@ export function StepNameShare({
             <ActionIcon icon={editing ? "check" : "plus"} state={saved ? "done" : "idle"} />
             {editing ? "Save changes" : "Save to My builds"}
           </button>
+          )}
           {stored && (
             <button type="button" data-testid="copy-link" className={buttonClass("secondary", "w-full")} onClick={copy}>
               <ActionIcon icon="copy" state={copied ? "done" : "idle"} />

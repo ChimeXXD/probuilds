@@ -12,6 +12,7 @@ import { makeShareLink, sendForListing, type StandIn, standInFrom } from "@/lib/
 import { reducedMotion } from "@/lib/motion";
 import { SUPABASE } from "@/lib/supabase/client";
 import { ActionsBar, FlowName, StepFrom } from "./controls";
+import { barFrame, type EmbeddedClub, type Step, stepFrame } from "./editorFrame";
 import { liftIntoSheet } from "./liftCard";
 import { SentForListing } from "./SentForListing";
 import { hasAttributeError, StepAttributes } from "./StepAttributes";
@@ -26,7 +27,6 @@ import { useSaveDraft } from "./useSaveDraft";
 // above it (D-125 (2), ActionsBar). On the preview,
 // ?state= opens each state Figma draws (start, attributes, attributes-error, playstyles, name, share, sent,
 // send-failed), and ?send=fail / ?share=fail make the stand-in fail (src/lib/submit/send.ts).
-type Step = 1 | 2 | 3 | 4 | "sent";
 const FAILED = "Couldn't send. Check your connection and try again.";
 const TOAST_MS = 4000;
 // Loading to success (#19): after a send goes through, the button's check draws in (--dur-base) and holds a beat before
@@ -35,7 +35,8 @@ const SENT_HOLD_MS = 450;
 const today = () => new Date().toISOString().slice(0, 10);
 
 // `preview`: the build shows drafts (SHOW_DRAFTS is read on the server; the browser bundle doesn't have it).
-export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; initial: SubmitDraft; preview: boolean }) {
+// `club`: the builder inside a club page (D-148), whose last step adds the build to it.
+export function SubmitEditor({ file, initial, preview, club }: { file: ArchetypeFile; initial: SubmitDraft; preview: boolean; club?: EmbeddedClub }) {
   const [step, setStep] = useState<Step>(1);
   // The step left by the last move, for the step line's roll (#9); a move from the keyboard doesn't roll.
   const [from, setFrom] = useState<{ step: number; still: boolean } | null>(null);
@@ -77,7 +78,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
     onToast: (message, tone) => setToast({ id: Date.now(), message, tone }),
   });
   // A new build for a club page (D-147, /create?club=<id>): Add to <club> on the last step.
-  const target = useClubTarget({ draft, file, preview, editing, onToast: (message, tone) => setToast({ id: Date.now(), message, tone }) });
+  const target = useClubTarget({ draft, file, preview, editing, embedded: club, onToast: (message, tone) => setToast({ id: Date.now(), message, tone }) });
 
   /** One of Figma's states, opened from the address on the preview (?state=). */
   const openState = (state: string | null) => {
@@ -123,7 +124,8 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
     setStep(next);
     setOpen(null);
     requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+      if (club) main.current?.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
       main.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
     });
   };
@@ -229,6 +231,8 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   };
 
   const wide = step === 2 || step === 3;
+  // Inside a club page the builder is a section of that page's main.
+  const Root = club ? "section" : "main";
   // On a short phone the bottom nav steps aside while a step has Back (2 and 3; BottomNav, audit #16).
   useEffect(() => {
     const root = document.documentElement;
@@ -239,19 +243,9 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
     };
   }, [wide]);
   return (
-    <main ref={main} data-testid="submit" data-step={step} className="flex flex-col">
-      <div
-        className={`flex flex-col px-5 tablet:px-10 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0 ${
-          step === "sent"
-            ? "pt-14 pb-12 tablet:pt-18 tablet:pb-30"
-            : wide
-              ? `pb-6 tablet:pt-16 ${step === 3 ? "tablet:pb-6 desktop:pb-0" : "tablet:pb-0"}`
-              : step === 4
-                ? "pt-10 pb-8 tablet:pt-16 tablet:pb-30"
-                : "pt-10 pb-8 tablet:pt-16 tablet:pb-0"
-        }`}
-      >
-        <FlowName.Provider value={target.club ? `For ${target.club.name}` : editing ? "Edit build" : "New build"}>
+    <Root ref={main} data-testid="submit" data-step={step} className="flex scroll-mt-20 flex-col">
+      <div className={`flex flex-col ${stepFrame(step, Boolean(club))}`}>
+        <FlowName.Provider value={target.club && !club ? `For ${target.club.name}` : editing ? "Edit build" : "New build"}>
           <StepFrom.Provider value={from}>
             {step === 1 && <StepStart file={file} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
             {step === 2 && <StepAttributes draft={draft} archetype={archetype} active={active} onActive={setActive} onChange={change} />}
@@ -271,7 +265,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
                 onCopy={copy}
                 onSend={sendIt}
                 stored={stored}
-                onSave={save}
+                onSave={club ? undefined : save}
                 editing={editing !== null}
                 club={target.club && { name: target.club.name, adding: target.adding, onAdd: target.add }}
               />
@@ -281,9 +275,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
         </FlowName.Provider>
       </div>
       {typeof step === "number" && step < 4 && (
-        // Sticky on the wrapper, a child of the whole step (main), so it can stick: on the bar itself, inside a box
-        // only as tall as the bar, it never did.
-        <div className="sticky bottom-0 z-10 tablet:static tablet:px-10 tablet:pb-30 desktop:mx-auto desktop:w-full desktop:max-w-(--layout-content-max) desktop:px-0">
+        <div className={barFrame(Boolean(club))}>
           {step === 1 && <ActionsBar next={{ label: "Attributes", onPress: (e) => go(2, e) }} nextWidth="tablet:w-70 desktop:w-80" gap="tablet:pt-8 desktop:pt-10" />}
           {step === 2 && <ActionsBar back={(e) => go(1, e)} next={{ label: "PlayStyles", onPress: (e) => go(3, e), disabled: hasAttributeError(draft) }} />}
           {step === 3 && <ActionsBar back={(e) => go(2, e)} next={{ label: "Review", onPress: (e) => go(4, e) }} />}
@@ -291,6 +283,6 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
       )}
       <ShareSheet ref={sheet} title={titleOf(draft, archetype)} share={cards} linkUrl={stored ? makeLink : undefined} linkFailed={FAILED} noLink={!stored} />
       <Toast id={toast?.id} message={toast?.message ?? null} tone={toast?.tone} />
-    </main>
+    </Root>
   );
 }

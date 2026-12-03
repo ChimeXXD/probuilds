@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PlayStyleInfoProvider } from "@/components/builds/PlayStyleInfo";
 import { MyBuilds } from "@/components/create/MyBuilds";
 import { siteContent } from "@/lib/content/site-content";
+import { previewDemo } from "@/lib/create/preview-demo";
 import { SHOW_DRAFTS } from "@/lib/drafts";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -12,7 +13,7 @@ export default function MyBuildsPage() {
   const { archetypeFile, playStyles } = siteContent();
   return (
     <PlayStyleInfoProvider infos={playStyles}>
-      <MyBuilds file={archetypeFile} preview={SHOW_DRAFTS} />
+      <MyBuilds file={archetypeFile} preview={SHOW_DRAFTS} demo={previewDemo()} />
     </PlayStyleInfoProvider>
   );
 }

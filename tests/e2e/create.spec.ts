@@ -75,17 +75,21 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   await page.getByTestId("club-add-build").click();
   await expect(page.getByTestId("club-build")).toHaveCount(1);
   await expect(page.getByTestId("club-meta")).toContainText("1 build");
-  // Then Make a new build: the builder knows the club, and Add to Protégé FC comes back with it on the page.
+  // Then Make a new build: the builder opens on the club page itself (D-148); Add to Protégé FC puts it on the page.
+  const url = page.url();
   await page.getByTestId("open-add").click();
   await page.getByTestId("club-new-build").click();
-  await expect(page).toHaveURL(/\/create\?club=[0-9a-f-]{36}$/);
-  await expect(page.getByText("For Protégé FC").first()).toBeVisible();
+  await expect(page.getByTestId("club-builder")).toBeVisible();
+  await expect(page).toHaveURL(url);
+  await expect(page.getByRole("heading", { name: "New build for Protégé FC" })).toBeVisible();
   await page.getByTestId("submit-group").filter({ hasText: "Midfielder" }).click();
   for (const step of ["Attributes", "PlayStyles", "Review"]) await page.getByTestId("submit-next").filter({ hasText: step }).click();
+  await expect(page.getByTestId("save-build")).toHaveCount(0);
   await page.locator("#build-name").fill("Deep Recycler");
   await page.getByTestId("add-to-club").click();
-  await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}$/);
   await expect(page.getByText("Build added to the page.")).toBeVisible();
+  await expect(page.getByTestId("club-builder")).toHaveCount(0);
+  await expect(page).toHaveURL(url);
   // A team sheet: Forwards, then Midfielders.
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
   // The new build is in My builds too.
@@ -166,6 +170,29 @@ test("Edit page changes the name and logo; an edit link opened elsewhere opens t
   await expect(page.getByTestId("club-pages-empty")).toBeVisible();
   await page.goto(members);
   await expect(page.getByTestId("club-missing-page")).toBeVisible();
+});
+
+test("the preview's demo: Protégé FC's page with ten builds in ten archetypes, and two builds in My builds (D-148)", async ({ page }) => {
+  // Anyone with the demo link sees the members' page, loaded or not.
+  await page.goto("/c/protegefc1");
+  await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
+  await expect(page.getByTestId("club-crest").locator("img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
+  await expect(page.getByTestId("club-build")).toHaveCount(10);
+  await expect(page.getByTestId("club-line").locator("h2")).toHaveText([/^Forwards/, /^Midfielders/, /^Defenders/, /^Goalkeepers/]);
+  // Load the demo: the page opens with its owner's tools, and My builds has the two builds.
+  await page.goto("/create/clubs");
+  await page.getByTestId("load-demo-button").click();
+  await expect(page).toHaveURL(/\/c\/protegefc1$/);
+  await expect(page.getByTestId("club-owner")).toBeVisible();
+  await expect(page.getByTestId("club-build")).toHaveCount(10);
+  await page.goto("/create/builds");
+  await expect(page.getByTestId("saved-build")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Target Man" })).toBeVisible();
+  // ?demo=1 loads it from a link, once.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto("/create/builds?demo=1");
+  await expect(page.getByTestId("saved-build")).toHaveCount(2);
+  await expect(page).toHaveURL(/\/create\/builds$/);
 });
 
 test("a club link that isn't one shows the club's own 'doesn't work' page", async ({ page }) => {

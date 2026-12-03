@@ -7,23 +7,27 @@ import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import type { ArchetypeFile } from "@/lib/content/types";
 import { CLUB_BUILDS_MAX, type ClubFields, type ClubOptions, type ClubPage, checkFields, deleteClub, newClubLink, setClubLogo, updateClub } from "@/lib/create/clubs";
 import { rememberPage } from "@/lib/create/club-owner";
-import { readOwned, writeOwned } from "@/lib/create/local";
 import { type OwnedClub, removeOwned } from "@/lib/create/owned";
+import { readOwned, readSaved, writeOwned, writeSaved } from "@/lib/create/local";
+import { newSavedId, saveDraft } from "@/lib/create/saved";
 import { draftDocument, today } from "@/lib/create/views";
+import { SAMPLE_DRAFT, type SubmitDraft } from "@/lib/submit/editor";
 import { ClubAddPanel } from "./ClubAddPanel";
 import { AskButton, ClubForm, type ClubDetails } from "./ClubForm";
+import { ClubSettings } from "./ClubSettings";
+import { SubmitEditor } from "@/components/submit/SubmitEditor";
 import { CLUB_MAIN, ClubBuilds, ClubGround, ClubHeader, PRIVATE_NOTE } from "./ClubView";
 import { copyText, editLink, membersLink } from "./useClubOptions";
 import { useSavedBuilds } from "./useCreateStore";
 import { useToast } from "./useToast";
 
 // A club page on the device that owns it (D-147): the members' page (ClubView) with the owner's tools around it.
-// Edit page (crest and logo, name, note), Copy members' link, Add a build (make a new one in the builder, or pick
-// from My builds), Update or Remove under each build, See it as a member, and the page's settings: the edit link,
+// Edit page (crest and logo, name, note), Copy members' link, Add a build (make a new one right here in the builder,
+// D-148, or pick from My builds), Update or Remove under each build, See it as a member, and the page's settings: the edit link,
 // a new members' link, Delete. Every change saves at once; the database checks the page's id and edit key.
 const FAILED = "That didn't go through. Check your connection and try again.";
 
-export function ClubOwner({ initial, club: firstClub, file, options }: { initial: ClubPage; club: OwnedClub; file: ArchetypeFile; options: ClubOptions }) {
+export function ClubOwner({ initial, club: firstClub, file, options, preview }: { initial: ClubPage; club: OwnedClub; file: ArchetypeFile; options: ClubOptions; preview: boolean }) {
   const router = useRouter();
   const saved = useSavedBuilds() ?? [];
   const { say, toast } = useToast();
@@ -32,6 +36,7 @@ export function ClubOwner({ initial, club: firstClub, file, options }: { initial
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [building, setBuilding] = useState(false);
   const [asMember, setAsMember] = useState(false);
   const arrived = useRef(say);
 
@@ -50,21 +55,27 @@ export function ClubOwner({ initial, club: firstClub, file, options }: { initial
   }, []);
 
   const sources = page.builds.map((_, i) => club.sources?.[i] ?? "");
+  /** Runs one change; true when it went through. */
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
     try {
       await work();
+      return true;
     } catch (error) {
       console.warn("Club page change didn't go through", error);
       say(FAILED, "danger");
+      return false;
     } finally {
       setBusy(false);
     }
   };
-  const save = (fields: ClubFields, sourcesNext: string[], message: string) => {
+  const save = async (fields: ClubFields, sourcesNext: string[], message: string) => {
     const problem = checkFields(fields);
-    if (problem) return say(problem, "danger");
-    void run(async () => {
+    if (problem) {
+      say(problem, "danger");
+      return false;
+    }
+    return run(async () => {
       const next = await updateClub(club.id, club.key, fields, options);
       setPage(next);
       setClub(rememberPage(club, next, sourcesNext));
@@ -78,9 +89,25 @@ export function ClubOwner({ initial, club: firstClub, file, options }: { initial
     if (!b) return;
     const { document, ok } = draftDocument(b.draft, file, today());
     if (!ok) return say("Open this build in My builds and check it first.", "danger");
-    save(fields([...page.builds, document]), [...sources, savedId], "Build added to the page.");
+    void save(fields([...page.builds, document]), [...sources, savedId], "Build added to the page.");
   };
-  const remove = (i: number) => save(fields(page.builds.filter((_, n) => n !== i)), sources.filter((_, n) => n !== i), "Build removed from the page.");
+  // Make a new build, inside this page (D-148): the builder's Add to <club> saves it to My builds and puts it here.
+  const addNew = async (draft: SubmitDraft) => {
+    const { document: doc, ok } = draftDocument(draft, file, today());
+    const kept = ok && page.builds.length < CLUB_BUILDS_MAX ? saveDraft(readSaved(), draft, { now: new Date().toISOString(), newId: newSavedId }) : null;
+    if (!ok) say("Check the build's steps first: something isn't filled in.", "danger");
+    else if (!kept) say(`A page holds up to ${CLUB_BUILDS_MAX} builds.`, "danger");
+    else if (!kept.ok || !writeSaved(kept.list)) say("My builds is full, or this browser didn't let us save.", "danger");
+    if (!kept?.ok) return false;
+    const done = await save(fields([...page.builds, doc]), [...sources, kept.id], "Build added to the page.");
+    if (!done) return false;
+    const n = page.builds.length + 1;
+    setBuilding(false);
+    setAdding(false);
+    requestAnimationFrame(() => window.document.querySelector(`[data-testid="club-build-${n}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    return true;
+  };
+  const remove = (i: number) => void save(fields(page.builds.filter((_, n) => n !== i)), sources.filter((_, n) => n !== i), "Build removed from the page.");
   const latest = (i: number) => {
     const source = saved.find((s) => s.id === sources[i]);
     const now = source ? draftDocument(source.draft, file, today()) : null;
@@ -121,6 +148,10 @@ export function ClubOwner({ initial, club: firstClub, file, options }: { initial
 
   const onPage = new Set(sources.filter(Boolean));
   const full = page.builds.length >= CLUB_BUILDS_MAX;
+  const startBuilding = () => {
+    setBuilding(true);
+    requestAnimationFrame(() => window.document.getElementById("club-builder-title")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   const openAdd = () => {
     setAdding(true);
     requestAnimationFrame(() => document.getElementById("club-add")?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -163,91 +194,79 @@ export function ClubOwner({ initial, club: firstClub, file, options }: { initial
         </ClubHeader>
       )}
 
-      <div className="flex flex-col gap-3 tablet:flex-row">
-        <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "w-full tablet:w-auto")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
-          <ButtonLabel icon="copy" iconSide="left">
-            Copy members&apos; link
-          </ButtonLabel>
-        </button>
-        <button type="button" data-testid="open-add" className={buttonClass("secondary", "w-full tablet:w-auto")} onClick={openAdd}>
-          <ButtonLabel icon="plus" iconSide="left">
-            Add a build
-          </ButtonLabel>
-        </button>
-      </div>
-
-      {(adding || page.builds.length === 0) && (
-        <ClubAddPanel
-          file={file}
-          clubId={club.id}
-          clubName={page.name}
-          saved={saved.filter((s) => !onPage.has(s.id))}
-          full={full}
-          busy={busy}
-          onAdd={add}
-          onClose={page.builds.length > 0 ? () => setAdding(false) : undefined}
-        />
-      )}
-
-      {page.builds.length > 0 && (
-        <ClubBuilds
-          page={page}
-          file={file}
-          actions={(i) => {
-            const next = latest(i);
-            return (
-              <div className="flex gap-2">
-                {next && (
-                  <button type="button" data-testid="club-update-build" disabled={busy} className={buttonClass("secondary", "min-w-0 flex-1", "small")} onClick={() => save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.")}>
-                    Update
-                  </button>
-                )}
-                <AskButton testId="club-remove-build" label="Remove" ask="Remove. Sure?" disabled={busy} className="min-w-0 flex-1" onConfirm={() => remove(i)} />
-              </div>
-            );
-          }}
-          extra={
-            !full && !adding ? (
-              <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
-                <Icon name="plus" size={24} />
+      {building ? (
+        <section aria-labelledby="club-builder-title" data-testid="club-builder" className="flex flex-col border-t border-system-divider pt-6">
+          <div className="flex items-center gap-3">
+            <h2 id="club-builder-title" className="type-h3 min-w-0 flex-1 text-text-primary">{`New build for ${page.name}`}</h2>
+            <button type="button" data-testid="club-builder-cancel" className={buttonClass("secondary", "shrink-0", "small")} onClick={() => setBuilding(false)}>
+              Cancel
+            </button>
+          </div>
+          <SubmitEditor file={file} initial={SAMPLE_DRAFT} preview={preview} club={{ name: page.name, onAdd: addNew }} />
+        </section>
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 tablet:flex-row">
+            <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "w-full tablet:w-auto")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
+              <ButtonLabel icon="copy" iconSide="left">
+                Copy members&apos; link
+              </ButtonLabel>
+            </button>
+            <button type="button" data-testid="open-add" className={buttonClass("secondary", "w-full tablet:w-auto")} onClick={openAdd}>
+              <ButtonLabel icon="plus" iconSide="left">
                 Add a build
-              </button>
-            ) : null
-          }
-        />
+              </ButtonLabel>
+            </button>
+          </div>
+          {(adding || page.builds.length === 0) && (
+            <ClubAddPanel
+              file={file}
+              clubName={page.name}
+              saved={saved.filter((s) => !onPage.has(s.id))}
+              full={full}
+              busy={busy}
+              onNewBuild={startBuilding}
+              onAdd={add}
+              onClose={page.builds.length > 0 ? () => setAdding(false) : undefined}
+            />
+          )}
+          {page.builds.length > 0 && (
+            <ClubBuilds
+              page={page}
+              file={file}
+              actions={(i) => {
+                const next = latest(i);
+                return (
+                  <div className="flex gap-2">
+                    {next && (
+                      <button type="button" data-testid="club-update-build" disabled={busy} className={buttonClass("secondary", "min-w-0 flex-1", "small")} onClick={() => void save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.")}>
+                        Update
+                      </button>
+                    )}
+                    <AskButton testId="club-remove-build" label="Remove" ask="Remove. Sure?" disabled={busy} className="min-w-0 flex-1" onConfirm={() => remove(i)} />
+                  </div>
+                );
+              }}
+              extra={
+                !full && !adding ? (
+                  <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-24 w-full flex-col items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
+                    <Icon name="plus" size={24} />
+                    Add a build
+                  </button>
+                ) : null
+              }
+            />
+          )}
+          <ClubSettings
+            busy={busy}
+            onCopyEdit={() => copy(editLink(club.id, club.key), "Edit link copied. Keep it somewhere safe.")}
+            onNewLink={() => void freshLink()}
+            onDelete={() => void removePage()}
+          />
+        </>
       )}
-
-      <section aria-labelledby="club-settings" data-testid="club-settings" className="flex flex-col gap-4 border-t border-system-divider pt-6">
-        <h2 id="club-settings" className="type-h4 text-text-primary">
-          Page settings
-        </h2>
-        <Setting title="Change it from another device" text="Open your edit link there. Keep it to yourself: anyone with it can change the page.">
-          <button type="button" data-testid="copy-edit-link" className={buttonClass("secondary", "w-full tablet:w-52", "small")} onClick={() => copy(editLink(club.id, club.key), "Edit link copied. Keep it somewhere safe.")}>
-            Copy edit link
-          </button>
-        </Setting>
-        <Setting title="Link passed around?" text="Make a new members' link. The old one stops working, so send the new one to your club.">
-          <AskButton testId="new-club-link" label="Make a new link" ask="Old link stops. Sure?" disabled={busy} className="w-full tablet:w-52" onConfirm={() => void freshLink()} />
-        </Setting>
-        <Setting title="Delete this page" text="For everyone: the members' link stops working.">
-          <AskButton testId="delete-club" label="Delete page" ask="Delete for all. Sure?" disabled={busy} className="w-full tablet:w-52" onConfirm={() => void removePage()} />
-        </Setting>
-        <p className="type-caption text-text-muted">{PRIVATE_NOTE}</p>
-      </section>
       {toast}
       <ClubGround />
     </main>
-  );
-}
-
-function Setting({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-lg bg-bg-surface p-4 tablet:flex-row tablet:items-center tablet:gap-6">
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <h3 className="type-label text-text-primary">{title}</h3>
-        <p className="type-caption text-text-secondary">{text}</p>
-      </div>
-      {children}
-    </div>
   );
 }

@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shell/Icon";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { checkFields, createClub, fetchOwnedClub, setClubLogo } from "@/lib/create/clubs";
+import type { Demo } from "@/lib/create/demo";
 import { readOwned, writeOwned } from "@/lib/create/local";
 import { parseEditHash, upsertOwned } from "@/lib/create/owned";
 import { ClubCrest } from "./ClubCrest";
 import { ClubForm, type ClubDetails } from "./ClubForm";
+import { LoadDemo } from "./LoadDemo";
 import { useClubOptions } from "./useClubOptions";
 import { useOwnedClubs } from "./useCreateStore";
 import { useToast } from "./useToast";
@@ -25,7 +27,7 @@ const STEPS = [
   { title: "Send the link", text: "Only people with the members' link can open the page." },
 ];
 
-export function ClubPages({ preview }: { preview: boolean }) {
+export function ClubPages({ preview, demo = null }: { preview: boolean; demo?: Demo | null }) {
   const router = useRouter();
   const options = useClubOptions(preview);
   const owned = useOwnedClubs();
@@ -94,6 +96,8 @@ export function ClubPages({ preview }: { preview: boolean }) {
           </button>
         )}
       </header>
+
+      {demo && !making && !owned?.some((c) => c.id === demo.id) && <LoadDemo demo={demo} onToast={say} />}
 
       {making && <ClubForm testId="new-club-form" title="New club page" submit="Make the page" initial={{ name: "", note: "", logo: "" }} busy={busy} onSubmit={make} onCancel={() => setMaking(false)} onToast={say} />}
 
