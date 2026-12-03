@@ -213,6 +213,28 @@ test("Edit page changes the name and logo; an edit link opened elsewhere opens t
   await expect(page.getByTestId("club-missing-page")).toBeVisible();
 });
 
+test.describe("from tablet up", () => {
+  test.use({ viewport: { width: 1024, height: 800 } });
+
+  test("the logo buttons stand under the crest, as wide as it (Chime, 3 Dec)", async ({ page }) => {
+    const form = page.getByTestId("new-club-form");
+    const width = async (id: string) => (await form.getByTestId(id).boundingBox())!.width;
+    await page.goto("/create/clubs");
+    await page.getByTestId("new-club").click();
+    expect(await width("club-crest")).toBe(128);
+    expect(await width("club-logo-upload")).toBe(128);
+    await form.getByTestId("club-logo-input").setInputFiles({ name: "crest.png", mimeType: "image/png", buffer: PNG });
+    await expect(form.getByTestId("club-logo-upload")).toHaveText("Change logo");
+    expect(await width("club-logo-upload")).toBe(128);
+    expect(await width("club-logo-remove")).toBe(128);
+    // Under it, not beside it.
+    const crest = (await form.getByTestId("club-crest").boundingBox())!;
+    const upload = (await form.getByTestId("club-logo-upload").boundingBox())!;
+    expect(upload.x).toBe(crest.x);
+    expect(upload.y).toBeGreaterThan(crest.y + crest.height);
+  });
+});
+
 test("the preview's demo: Protégé FC's page with a whole XI (a left and a right back), and two builds in My builds (D-148)", async ({ page }) => {
   // Anyone with the demo link sees the members' page, loaded or not.
   await page.goto("/c/protegefc1");

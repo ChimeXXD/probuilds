@@ -11,7 +11,8 @@ import type { Say } from "./useToast";
 
 // The club's details (D-147): crest with Upload logo and Remove, the page's name and the note for members. Making a
 // page (Create → Club pages) and the owner's Edit page (on the club page) both use it; the crest shows the result as
-// it changes, initials until there's a logo.
+// it changes, initials until there's a logo. From tablet up the crest stands above its buttons, and they are as wide as
+// it (tablet:w-32, the large crest's tablet:size-32; Chime, 3 Dec: "the same width as the profile square").
 export interface ClubDetails {
   name: string;
   note: string;
@@ -77,11 +78,11 @@ export function ClubForm({
                 else onToast(result.message, "danger");
               }}
             />
-            <button type="button" data-testid="club-logo-upload" disabled={reading} aria-busy={reading || undefined} className={buttonClass("secondary", "w-full tablet:w-40", "small", "surface")} onClick={() => input.current?.click()}>
+            <button type="button" data-testid="club-logo-upload" disabled={reading} aria-busy={reading || undefined} className={buttonClass("secondary", "w-full tablet:w-32", "small", "surface")} onClick={() => input.current?.click()}>
               {logo ? "Change logo" : "Upload logo"}
             </button>
             {logo ? (
-              <button type="button" data-testid="club-logo-remove" className={buttonClass("secondary", "w-full border-transparent tablet:w-40", "small", "surface")} onClick={() => setLogo("")}>
+              <button type="button" data-testid="club-logo-remove" className={buttonClass("secondary", "w-full border-transparent tablet:w-32", "small", "surface")} onClick={() => setLogo("")}>
                 Remove logo
               </button>
             ) : (
