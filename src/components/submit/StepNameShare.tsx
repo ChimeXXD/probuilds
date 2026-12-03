@@ -1,6 +1,6 @@
 "use client";
 
-import { type MouseEvent, useRef, useState } from "react";
+import { type MouseEvent, useContext, useRef, useState } from "react";
 import { Spinner } from "@/components/builds/ShareSheet";
 import { Icon } from "@/components/shell/Icon";
 import { ActionIcon, shake, useFor } from "@/components/ui/ActionIcon";
@@ -8,7 +8,7 @@ import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import type { ShareCardsView } from "@/lib/share-cards";
 import type { SubmitDraft } from "@/lib/submit/editor";
 import { letterLimit } from "@/lib/submit/motion";
-import { StepLine } from "./controls";
+import { FlowName, StepLine } from "./controls";
 import { LetterLimit } from "./LetterLimit";
 import { ProFace } from "./ProFace";
 import { YourCard } from "./YourCard";
@@ -38,6 +38,8 @@ export function StepNameShare({
   onCopy,
   onSend,
   stored = true,
+  onSave,
+  editing = false,
 }: {
   draft: SubmitDraft;
   cards: ShareCardsView;
@@ -57,7 +59,15 @@ export function StepNameShare({
   onSend: () => Promise<boolean>;
   /** False with no database: Copy link and Send for listing are left out rather than failing. */
   stored?: boolean;
+  /** Save to My builds (D-146): true when it went into this browser's list. */
+  onSave: () => boolean;
+  /** Opened from My builds: the button saves over it ("Save changes"). */
+  editing?: boolean;
 }) {
+  const flow = useContext(FlowName);
+  // Save (#20's pattern): the icon turns into a check for 2 s after a save (the toast says where it went).
+  const [savedAt, setSavedAt] = useState(0);
+  const saved = useFor(savedAt, 2000);
   // Copy button (#20): the copy icon turns into a check for 2 s after the link is copied (the toast still says so).
   const [copiedAt, setCopiedAt] = useState(0);
   const copied = useFor(copiedAt, 2000);
@@ -73,7 +83,7 @@ export function StepNameShare({
   return (
     <div className="flex flex-col tablet:flex-row tablet:items-start tablet:gap-8 desktop:gap-24">
       <div className="flex flex-col tablet:w-92.25 tablet:shrink-0 desktop:w-166">
-        <StepLine label="New build" step={4} />
+        <StepLine label={flow} step={4} />
         <h1 tabIndex={-1} className="type-h1 pt-3 text-text-primary outline-none">Name it and share</h1>
         <div className="flex flex-col gap-2 pt-6">
           <label htmlFor="build-name" className="type-label text-text-primary">
@@ -127,6 +137,17 @@ export function StepNameShare({
             <ButtonLabel icon="share" iconSide="left">
               Share card
             </ButtonLabel>
+          </button>
+          <button
+            type="button"
+            data-testid="save-build"
+            className={buttonClass("secondary", "w-full")}
+            onClick={() => {
+              if (onSave()) setSavedAt(Date.now());
+            }}
+          >
+            <ActionIcon icon={editing ? "check" : "plus"} state={saved ? "done" : "idle"} />
+            {editing ? "Save changes" : "Save to My builds"}
           </button>
           {stored && (
             <button type="button" data-testid="copy-link" className={buttonClass("secondary", "w-full")} onClick={copy}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useContext, useState } from "react";
 import { Emblem } from "@/components/builds/Emblem";
 import type { Archetype, ArchetypeFile, Position, PositionGroup } from "@/lib/content/types";
 import { apAtLevel, archetypesIn, LEVEL_MAX, levelLine, POSITIONS_BY_GROUP, type SubmitDraft, withArchetype } from "@/lib/submit/editor";
@@ -8,7 +8,7 @@ import { BodyCard } from "./BodyCard";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { PRESS_CARD } from "@/components/ui/interaction";
 import { SmallChip } from "@/components/ui/SmallChip";
-import { RoundButton, SectionTitle, StepLine, useRollGate } from "./controls";
+import { FlowName, RoundButton, SectionTitle, StepLine, useRollGate } from "./controls";
 import { GroupChips } from "./GroupChips";
 import { Slider } from "./Slider";
 import { usePressVerb } from "@/components/ui/usePressVerb";
@@ -63,7 +63,7 @@ export function StepStart({
   const positions = archetype ? POSITIONS_BY_GROUP[archetype.positionGroup] : [];
   return (
     <div className="flex flex-col">
-      <StepLine label="New build" step={1} />
+      <StepLine label={useContext(FlowName)} step={1} />
       <h1 tabIndex={-1} className="type-h1 pt-3 text-text-primary outline-none">Your build</h1>
       <p className="type-body-lg pt-2 text-text-secondary">Archetype, positions, level, height and weight. The level fills in your AP.</p>
       <div className="flex flex-col pt-7 desktop:flex-row desktop:gap-16 desktop:pt-8">

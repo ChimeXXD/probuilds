@@ -11,13 +11,14 @@ import { type SubmitDraft, titleOf } from "@/lib/submit/editor";
 import { makeShareLink, sendForListing, type StandIn, standInFrom } from "@/lib/submit/send";
 import { reducedMotion } from "@/lib/motion";
 import { SUPABASE } from "@/lib/supabase/client";
-import { ActionsBar, StepFrom } from "./controls";
+import { ActionsBar, FlowName, StepFrom } from "./controls";
 import { liftIntoSheet } from "./liftCard";
 import { SentForListing } from "./SentForListing";
 import { hasAttributeError, StepAttributes } from "./StepAttributes";
 import { StepNameShare } from "./StepNameShare";
 import { StepPlayStyles } from "./StepPlayStyles";
 import { StepStart } from "./StepStart";
+import { useSaveDraft } from "./useSaveDraft";
 
 // Submit a build (D-85 to D-90, D-99, D-100): four steps and "Sent for listing", all on /submit. On a phone the bottom
 // nav stays on every step (except on phones 700 px tall or less, D-134 (9)); steps 1 to 3 dock their actions bar just
@@ -65,6 +66,15 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
   const cards = useMemo(() => submitShareCards(draft, file, { link: shareId, picture, stored }), [draft, file, shareId, picture, stored]);
   const change = (next: Partial<SubmitDraft> | ((d: SubmitDraft) => SubmitDraft)) =>
     setDraft((d) => (typeof next === "function" ? next(d) : { ...d, ...next }));
+  // Save to My builds, and a build opened from it (D-146).
+  const { editing, save, forget } = useSaveDraft({
+    draft,
+    onOpen: (saved) => {
+      setDraft(saved);
+      setGroup(file.archetypes.find((a) => a.id === saved.archetype)?.positionGroup ?? "attacker");
+    },
+    onToast: (message, tone) => setToast({ id: Date.now(), message, tone }),
+  });
 
   /** One of Figma's states, opened from the address on the preview (?state=). */
   const openState = (state: string | null) => {
@@ -211,6 +221,7 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
     setLink(null);
     making.current = null;
     setSend("idle");
+    forget();
     go(1);
   };
 
@@ -237,29 +248,33 @@ export function SubmitEditor({ file, initial, preview }: { file: ArchetypeFile; 
                 : "pt-10 pb-8 tablet:pt-16 tablet:pb-0"
         }`}
       >
-        <StepFrom.Provider value={from}>
-          {step === 1 && <StepStart file={file} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
-          {step === 2 && <StepAttributes draft={draft} archetype={archetype} active={active} onActive={setActive} onChange={change} />}
-          {step === 3 && <StepPlayStyles draft={draft} archetype={archetype} open={open} onOpen={setOpen} onChange={change} />}
-          {step === 4 && (
-            <StepNameShare
-              draft={draft}
-              cards={cards}
-              picture={picture}
-              sending={send === "sending"}
-              sent={send === "sent"}
-              failed={send === "failed"}
-              onChange={change}
-              onPicture={setPictureFile}
-              onShare={share}
-              onLift={lift}
-              onCopy={copy}
-              onSend={sendIt}
-              stored={stored}
-            />
-          )}
-          {step === "sent" && <SentForListing onShare={share} onAnother={another} />}
-        </StepFrom.Provider>
+        <FlowName.Provider value={editing ? "Edit build" : "New build"}>
+          <StepFrom.Provider value={from}>
+            {step === 1 && <StepStart file={file} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
+            {step === 2 && <StepAttributes draft={draft} archetype={archetype} active={active} onActive={setActive} onChange={change} />}
+            {step === 3 && <StepPlayStyles draft={draft} archetype={archetype} open={open} onOpen={setOpen} onChange={change} />}
+            {step === 4 && (
+              <StepNameShare
+                draft={draft}
+                cards={cards}
+                picture={picture}
+                sending={send === "sending"}
+                sent={send === "sent"}
+                failed={send === "failed"}
+                onChange={change}
+                onPicture={setPictureFile}
+                onShare={share}
+                onLift={lift}
+                onCopy={copy}
+                onSend={sendIt}
+                stored={stored}
+                onSave={save}
+                editing={editing !== null}
+              />
+            )}
+            {step === "sent" && <SentForListing onShare={share} onAnother={another} />}
+          </StepFrom.Provider>
+        </FlowName.Provider>
       </div>
       {typeof step === "number" && step < 4 && (
         // Sticky on the wrapper, a child of the whole step (main), so it can stick: on the bar itself, inside a box

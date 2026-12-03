@@ -13,6 +13,8 @@ import { skipsMotion } from "@/lib/submit/motion";
 
 /** The step the editor came from, and whether the move skips its motion (a key press); null on the first step shown. */
 export const StepFrom = createContext<{ step: number; still: boolean } | null>(null);
+/** The flow's name on the step line: "New build", or "Edit build" for a build opened from My builds (D-146). */
+export const FlowName = createContext("New build");
 
 /**
  * "Submit a build" (Label/Default, text/secondary) and "1 of 4" (Label/Caption, text/muted), 20 px tall.
