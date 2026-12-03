@@ -13,7 +13,8 @@ import { createTabs, NEW_BUILD } from "@/lib/create-tabs";
 // one sliding pill (PillRow, motion-bookmarks #6), which starts on the tap, as the bottom nav's does, rather than when
 // the next page arrives. Between the two tabs the bar holds still while the page under it slides (its own
 // View Transition group, page-tabs, in globals.css). Each flow's own content is unchanged below it. Under 390 px the
-// chips are 12 px in at the sides, not 16, so the three still fit on one row at 360.
+// chips are 8 px in at the sides, not 16, and 6 px apart, so the three fit on one row at 360 with room to spare (at
+// 12 px they took 315 of 320 px on a Mac and wrapped with Linux's wider text).
 // TODO(Chime): Figma draws no tab bar yet; its spacing (16 px above, 24 px from tablet) is ours, to mirror.
 export function CreateTabs({ clubs }: { clubs: boolean }) {
   const tabs = createTabs(clubs);
@@ -31,7 +32,7 @@ export function CreateTabs({ clubs }: { clubs: boolean }) {
     >
       <PillRow
         selected={selected === -1 ? null : selected}
-        className="flex flex-wrap gap-2 max-[389px]:[&_.pill]:[--pill-x:12px]"
+        className="flex flex-wrap gap-2 max-[389px]:gap-1.5 max-[389px]:[&_.pill]:[--pill-x:8px]"
         chips={(pill) =>
           tabs.map((t) => {
             const here = current(t.href, pathname);
