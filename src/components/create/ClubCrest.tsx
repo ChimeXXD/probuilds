@@ -7,7 +7,7 @@ const SIZES = {
   small: "size-12 rounded-md type-h4",
   medium: "size-20 rounded-lg type-h3",
   large: "size-24 rounded-xl type-h2 tablet:size-32",
-  hero: "size-28 rounded-xl type-h1 tablet:size-40",
+  hero: "size-18 rounded-lg type-h2 tablet:size-24 tablet:rounded-xl tablet:type-h1 desktop:size-28",
 } as const;
 
 /** "Protégé FC" → "PF"; "Lagos" → "LA"; up to two letters. */

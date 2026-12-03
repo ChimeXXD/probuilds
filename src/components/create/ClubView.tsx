@@ -9,17 +9,16 @@ import { BuildRow, RowList } from "./BuildRow";
 import { ClubCrest } from "./ClubCrest";
 import { LockGlyph } from "./glyphs";
 
-// A club page as its members see it (D-147; redesigned 3 Dec from Chime's "way generic… AI slop" and Mobbin's team
-// pages: FotMob's club header and squad list, Hypelist's private-list header).
-// - The header is the club's: its crest large, over a wash made from the crest itself (blurred), so every club's page
-//   takes its own colours with no colour stored; "Private club page" with a padlock, the name, the note, the count
-//   and date, and a strip with how many builds each line has (Forwards 3, Midfielders 3…).
-// - Then the builds by line, FotMob's squad list: one card per line (Forwards, Midfielders, Defenders, Goalkeepers), a
-//   row per build (BuildRow) with its positions, archetype and key stats, and line chips to show one line. Each row's
-//   actions are the viewer's (Save for a member, More for the owner). The pitch team sheet went (D-150, Chime: an admin
-//   "just want[s] to see the build of each row"; a spot only opened the build its row already opens).
+// A club page as its members see it (D-147; builds by line D-150; header redesigned 3 Dec at Chime's request to remove
+// the blurred crest background wash and tighten the club dashboard structure).
+// - The header is a framed club dossier on ProBuilds' own clean surfaces (no blurred logo gradient): a top status rail
+//   with "Private club page" on the left and the build count / date on the right; a split main body with the crest,
+//   club name and bio beside a recessed 2×2 squad breakdown on desktop (4-up strip on tablet, compact 2×2 on phone);
+//   and a dedicated owner action bar at the foot when managing the page.
+// - Then the builds by line: one card per line (Forwards, Midfielders, Defenders, Goalkeepers), a row per build
+//   (BuildRow) with its positions, archetype and key stats, and line chips to show one line.
 // The owner sees the same page with their tools around it (ClubOwner), so what they make is what members get.
-// TODO(Chime): Figma has no club page frame; built from the site's tokens, type and the references above.
+// TODO(Chime): Figma has no club page frame; built from the site's tokens and typography.
 const day = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -27,46 +26,72 @@ const day = (iso: string) => {
 
 type HeaderPage = Pick<ClubPage, "name" | "note" | "logo" | "builds" | "updatedAt">;
 
+// Hairline dividers for the 4 squad-line cells across phone (2×2), tablet (4×1) and desktop (2×2).
+const LINE_CELL_BORDER = [
+  "",
+  "border-l border-system-divider",
+  "border-t border-system-divider tablet:border-t-0 tablet:border-l desktop:border-t desktop:border-l-0",
+  "border-t border-l border-system-divider tablet:border-t-0 desktop:border-t",
+] as const;
+
 export function ClubHeader({ page, file, children }: { page: HeaderPage; file?: ArchetypeFile; children?: ReactNode }) {
   const n = page.builds.length;
   const updated = day(page.updatedAt);
   const lines = file ? byLine(page.builds, (doc) => doc.archetype, file) : [];
   return (
-    <header data-testid="club-header" className="relative isolate overflow-hidden rounded-xl border border-border-subtle bg-bg-surface">
-      {page.logo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- the crest's own data: URL, blurred into the header's wash
-        <img aria-hidden="true" alt="" src={page.logo} className="absolute inset-0 -z-1 size-full scale-125 object-cover opacity-45 blur-3xl" />
-      ) : (
-        <div aria-hidden="true" className="absolute -top-1/2 left-0 -z-1 size-full rounded-full bg-accent-fill opacity-10 blur-3xl" />
-      )}
-      <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-transparent via-transparent to-bg-surface" />
-      <div className="flex flex-col gap-5 p-5 pt-7 tablet:flex-row tablet:items-end tablet:gap-8 tablet:p-8 tablet:pt-12">
-        <ClubCrest name={page.name} logo={page.logo} size="hero" className="shadow-[0_12px_32px_-12px_var(--color-system-backdrop)]" />
-        <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
-          <p data-testid="club-private" className="type-label flex items-center gap-1.5 text-text-secondary">
-            <LockGlyph />
-            Private club page
-          </p>
-          <h1 className="type-h1 max-w-full break-words text-text-primary uppercase">{page.name}</h1>
-          {page.note && <p className="type-body-lg max-w-160 whitespace-pre-line text-text-secondary">{page.note}</p>}
-          <p data-testid="club-meta" className="type-caption text-text-muted">
-            {[`${n} ${n === 1 ? "build" : "builds"}`, updated && `Updated ${updated}`].filter(Boolean).join(" · ")}
-          </p>
+    <header data-testid="club-header" className="overflow-hidden rounded-xl border border-border-strong/55 bg-bg-surface shadow-elevation-1">
+      {/* Top status rail: privacy indicator on the left, squad total and freshness on the right. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-system-divider bg-bg-page/55 px-5 py-3 tablet:px-7 desktop:px-8">
+        <p data-testid="club-private" className="type-overline flex items-center gap-1.5 text-text-secondary">
+          <LockGlyph size={14} />
+          Private club page
+        </p>
+        <p data-testid="club-meta" className="type-caption text-text-muted tabular-nums">
+          {[`${n} ${n === 1 ? "build" : "builds"}`, updated && `Updated ${updated}`].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+
+      {/* Main dossier split: club identity on the left, recessed squad breakdown on the right on desktop. */}
+      <div className="flex flex-col desktop:flex-row">
+        <div
+          className={`grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] content-center gap-x-4 gap-y-4 p-5 tablet:gap-x-6 tablet:gap-y-2 tablet:p-7 desktop:gap-x-7 desktop:p-8 ${
+            page.note ? "items-center tablet:items-start" : "items-center"
+          }`}
+        >
+          <ClubCrest name={page.name} logo={page.logo} size="hero" className="shadow-elevation-2 ring-1 ring-border-strong/50 tablet:row-span-2" />
+          <h1 className="type-h1 min-w-0 break-words text-text-primary uppercase">{page.name}</h1>
+          {page.note && <p className="type-body col-span-2 max-w-145 whitespace-pre-line text-text-secondary tablet:col-span-1 tablet:col-start-2">{page.note}</p>}
         </div>
-        {/* The owner's buttons: on a phone the first full width, the others two to a row; a column on a tablet; a row on a computer. */}
-        {children && (
-          <div className="grid grid-cols-2 gap-2 *:w-full *:first:col-span-2 tablet:flex tablet:shrink-0 tablet:flex-col tablet:*:w-auto desktop:flex-row">{children}</div>
+
+        {lines.length > 0 && (
+          <dl
+            data-testid="club-lines"
+            className="grid shrink-0 grid-cols-2 border-t border-system-divider bg-bg-page/55 tablet:grid-cols-4 desktop:w-90 desktop:grid-cols-2 desktop:grid-rows-2 desktop:border-t-0 desktop:border-l"
+          >
+            {LINES.map((line, i) => {
+              const count = lines.find((l) => l.group === line.group)?.items.length ?? 0;
+              const share = n > 0 ? Math.round((count / n) * 100) : 0;
+              return (
+                <div key={line.group} className={`flex flex-col justify-center gap-2 px-4 py-3 tablet:px-5 tablet:py-4 ${LINE_CELL_BORDER[i]}`}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <dt className="type-caption text-text-secondary">{line.label}</dt>
+                    <dd className={`type-number-md tablet:type-number-lg leading-none ${count > 0 ? "text-text-primary" : "text-text-muted"}`}>{count}</dd>
+                  </div>
+                  <span aria-hidden="true" className="block h-1 w-full overflow-hidden rounded-full bg-border-subtle">
+                    <span className="block h-full rounded-full bg-status-success" style={{ width: `${share}%` }} />
+                  </span>
+                </div>
+              );
+            })}
+          </dl>
         )}
       </div>
-      {lines.length > 0 && (
-        <dl data-testid="club-lines" className="grid grid-cols-4 border-t border-system-divider">
-          {LINES.map((line) => (
-            <div key={line.group} className="flex flex-col-reverse items-center gap-0.5 px-1 py-3 [&+&]:border-l [&+&]:border-system-divider">
-              <dt className="type-caption text-text-secondary">{line.label}</dt>
-              <dd className="type-number-lg text-text-primary">{lines.find((l) => l.group === line.group)?.items.length ?? 0}</dd>
-            </div>
-          ))}
-        </dl>
+
+      {/* Owner action bar: kept in its own footer rail so controls never crowd the club identity. */}
+      {children && (
+        <div className="border-t border-system-divider bg-bg-surface px-5 py-3.5 tablet:px-7 desktop:px-8">
+          <div className="grid grid-cols-2 gap-2 *:w-full *:first:col-span-2 tablet:flex tablet:flex-wrap tablet:items-center tablet:gap-2.5 tablet:*:w-auto">{children}</div>
+        </div>
       )}
     </header>
   );
