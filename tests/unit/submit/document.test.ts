@@ -27,7 +27,7 @@ describe("toSubmission", () => {
       specialization: "Finisher+",
       skillMoves: 4,
       weakFoot: 4,
-      versionTag: { game: "fc27", season: 2, verifiedOn: null, verifiedBy: null, platform: null },
+      versionTag: { game: "fc27", season: 3, verifiedOn: null, verifiedBy: null, platform: null },
       credits: [{ role: "made-by", name: "Kola", url: null, creatorId: null }],
     });
     expect(doc).not.toHaveProperty("sample");
@@ -70,7 +70,7 @@ describe("submitShareCards (the player's card)", () => {
       level: "44",
       height: "185 cm",
       weight: "80 kg",
-      versionTag: "FC 27 · Season 2",
+      versionTag: "FC 27 · Season 3",
       link: "probuilds.club/b/your-finisher",
       footer: "Made by you. Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.",
       picture: null,

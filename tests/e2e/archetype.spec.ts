@@ -97,7 +97,7 @@ test("archetype: the draft build's card shows demo values in place of unrecorded
   await expect(card.getByRole("link", { name: "2008 Winger" })).toHaveAttribute("href", "/builds/spark/spark-2008-winger");
   await expect(card.getByRole("heading", { level: 2 })).toHaveText("2008 Winger");
   await expect(card.getByText("Draft", { exact: true })).toBeVisible();
-  await expect(card.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
+  await expect(card.getByText("Level 70 · 180 cm · 75 kg")).toBeVisible(); // a draft's demo level is the top level
   await expect(card.getByText("FC 27 · Season 2")).toBeVisible();
   await expect(card.getByText("Made by Chime in game")).toBeVisible();
   for (const code of ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]) await expect(card.getByText(code, { exact: true })).toBeVisible();

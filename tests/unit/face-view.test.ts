@@ -28,7 +28,7 @@ describe("facePageView", () => {
       sampleNote: "Sample recipe: values are placeholders until Chime records this recipe.",
       versionTag: "FC 27 · Season 2",
       checked: false,
-      olderSeason: null,
+      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
       limits: ["The game can't do this exactly: the hairline sits a little higher than the real one."],
       embed: { videoId: "SHmX5Z8BxFs", title: "How to create CRISTIANO RONALDO in EA FC27", channel: "Xaiiros" },
       picture: { src: "/faces/cristiano-ronaldo-2008-1.webp" },

@@ -7,9 +7,9 @@ export const NOTICE = "Not endorsed by or affiliated with EA or its licensors. N
 // The public GitHub repo (D-12, D-23; the git remote). Submissions open issues here (A-04).
 export const REPO = "ChimeXXD/probuilds";
 
-// The season the site is on (D-45). Change by hand when a season starts: Season 3 on Thu 3 Dec 2026 (D-25).
-// Content made for an earlier season shows the older-season warning (D-05).
-export const CURRENT_SEASON = 2;
+// The season the site is on (D-45). Change by hand when a season starts: Season 3 began on Thu 3 Dec 2026 (D-25,
+// D-152); Season 4 starts Thu 14 Jan 2027. Content made for an earlier season shows the older-season warning (D-05).
+export const CURRENT_SEASON = 3;
 
 // The live site (D-53). Preview builds name it so nobody takes a draft for it.
 export const SITE_DOMAIN = "probuilds.club";

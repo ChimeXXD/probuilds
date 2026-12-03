@@ -23,7 +23,7 @@ test("build: the draft shows its version tag in words, its credit and every sect
   await expect(page.getByText("Draft", { exact: true })).toBeVisible();
   await expect(page.getByTestId("version-tag")).toHaveText("FC 27 · Season 2");
   await expect(page.getByText("Made by Chime in game", { exact: true })).toBeVisible();
-  await expect(page.getByText("Level 55 · 180 cm · 75 kg")).toBeVisible();
+  await expect(page.getByText("Level 70 · 180 cm · 75 kg")).toBeVisible(); // a draft's demo level is the top level
   // Its generated face (Chime, 30 Nov), so no "No picture yet" caption.
   await expect(page.getByText("No picture yet, so it shows the ProBuilds face")).toHaveCount(0);
   for (const code of ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]) await expect(page.getByText(code, { exact: true }).first()).toBeVisible();

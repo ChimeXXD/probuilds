@@ -178,24 +178,24 @@ const sliderBox = async (page: Page, name: string) => {
   return (await slider.boundingBox())!;
 };
 
-test("exposure slider: 55 level ticks; the knob and fill settle by transform; keys move them at once (#16)", async ({ page }) => {
+test("exposure slider: 70 level ticks; the knob and fill settle by transform; keys move them at once (#16)", async ({ page }) => {
   await openStart(page);
   const track = page.locator('div:has(> input[aria-label="Level"])');
   const ticks = await track.locator('[data-part="ticks"]').evaluate((el) => {
     const t = el.getBoundingClientRect();
     return [...el.children].map((c) => (c.getBoundingClientRect().left - t.left) / t.width);
   });
-  expect(ticks).toHaveLength(55);
-  ticks.forEach((x, i) => expect(x).toBeCloseTo((i + 1) / 55, 2));
+  expect(ticks).toHaveLength(70); // Season 3's cap (D-152)
+  ticks.forEach((x, i) => expect(x).toBeCloseTo((i + 1) / 70, 2));
   // The page never scrolls sideways because of the knob.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
   await page.getByRole("button", { name: "Level up" }).click();
   const k = knob(page, "Level");
   expect(await k.evaluate((el) => [getComputedStyle(el).transitionProperty, getComputedStyle(el).transitionTimingFunction.slice(0, 7)])).toEqual(["transform, translate, scale, rotate", "linear("]);
   expect(await track.locator('[data-part="fill"]').evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("transform, translate, scale, rotate");
-  // It lands at 45 / 55 of the track, the fill scaled to the same share.
-  await expect.poll(() => k.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).e / el.parentElement!.clientWidth)).toBeCloseTo(45 / 55, 3);
-  await expect.poll(() => track.locator('[data-part="fill"]').evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(45 / 55, 3);
+  // It lands at 45 / 70 of the track, the fill scaled to the same share.
+  await expect.poll(() => k.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).e / el.parentElement!.clientWidth)).toBeCloseTo(45 / 70, 3);
+  await expect.poll(() => track.locator('[data-part="fill"]').evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(45 / 70, 3);
   await page.getByRole("slider", { name: "Level" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByTestId("level-number")).toHaveText("46");
@@ -211,9 +211,9 @@ test("exposure slider: dragging across levels gives a light haptic tick per leve
   await openStart(page);
   const box = await sliderBox(page, "Level");
   const y = box.y + box.height / 2;
-  await page.mouse.move(box.x + 10 + (box.width - 20) * (44 / 55), y);
+  await page.mouse.move(box.x + 10 + (box.width - 20) * (44 / 70), y);
   await page.mouse.down();
-  await page.mouse.move(box.x + 10 + (box.width - 20) * (40 / 55), y, { steps: 8 });
+  await page.mouse.move(box.x + 10 + (box.width - 20) * (40 / 70), y, { steps: 8 });
   await page.mouse.up();
   const level = Number(await page.getByTestId("level-number").textContent());
   expect(level).toBeLessThan(44);

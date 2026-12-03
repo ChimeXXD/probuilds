@@ -3,6 +3,7 @@
 // list in localStorage. What comes back from storage is never trusted (CLAUDE.md rule 6): anything that isn't a
 // saved build is dropped, not shown.
 import type { SubmitDraft } from "../submit/editor.ts";
+import { isPhoto } from "./photo.ts";
 
 export interface SavedBuild {
   /** Eight letters and digits, made on this device. */
@@ -47,7 +48,8 @@ export function isDraft(v: unknown): v is SubmitDraft {
     v.plus.every((p) => isText(p, 60)) &&
     isTextList(v.regular, 20) &&
     isText(v.title, 80) &&
-    isText(v.credit, 80)
+    isText(v.credit, 80) &&
+    (v.photo === undefined || isPhoto(v.photo))
   );
 }
 

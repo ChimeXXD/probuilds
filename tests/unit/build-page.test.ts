@@ -96,33 +96,37 @@ describe("build page data", () => {
   });
 
   it("groups the build's attributes in the game's order, marks mastery, and leaves out empty groups", () => {
-    const groups = attributeGroups(recorded().attributes, ["Finishing", "Composure"]);
+    const groups = attributeGroups(recorded().attributes, ["Composure", "Finishing"]);
     expect(groups.map((g) => g.name)).toEqual(["Pace", "Shooting", "Dribbling"]);
     expect(groups[1]).toEqual({
       code: "SHO",
       name: "Shooting",
       value: null,
-      attributes: [{ name: "Finishing", value: 94, mastery: true, percent: 94 }],
+      attributes: [{ name: "Finishing", value: 94, mastery: 4, percent: 94 }],
     });
     expect(groups[2]?.attributes.map((a) => a.name)).toEqual(["Reactions", "Ball Control", "Composure"]);
+    // Season 3 (D-152): the first mastery attribute gets +2 by level 55, the second +4.
+    expect(groups[2]?.attributes.map((a) => a.mastery)).toEqual([null, null, 2]);
     // The draft's placeholder values stay as written, with an empty bar.
     expect(attributeGroups(draft.attributes, [])[0]?.attributes[0]).toEqual({
       name: "Acceleration",
       value: "PLACEHOLDER",
-      mastery: false,
+      mastery: null,
       percent: 0,
     });
   });
 
   it("explains the archetype's mastery and links its source, or says nothing when no source gave it", () => {
     expect(masteryNote(finisher, sources)).toEqual({
-      note: "Mastery +2: levelling Finisher adds +1 to Finishing and Composure at level 10 and +1 more by level 55, on every Finisher build. Not included in the values below.",
-      source: { label: "EA Pitch Notes", url: "https://www.ea.com/en/games/ea-sports-fc/fc-27/news/pitch-notes-fc27-the-grounds-deep-dive" },
+      note: "Mastery: levelling Finisher to 55 adds +2 Composure and +4 Finishing (+1 to both at level 10, +2 Finishing at 30, +1 to both at 55), on every Finisher build. Not included in the values below.",
+      source: { label: "EA Season 3", url: "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen" },
     });
     expect(masteryNote({ ...draft.archetype, masteryAttributes: null }, sources)).toBeNull();
-    // A source other than EA's Pitch Notes is named by its own title, never as EA's.
+    // EA's Pitch Notes keep their short label; a source other than EA's is named by its own title, never as EA's.
     const boss = content.archetypeFile.archetypes.find((a) => a.id === "boss");
-    expect(boss && masteryNote(boss, sources)?.source).toEqual({
+    const only = (id: string) => boss && masteryNote({ ...boss, masteryAttributes: { attributes: ["Aggression", "Strength"], sourceIds: [id] } }, sources)?.source;
+    expect(only("ea-grounds-deep-dive")?.label).toBe("EA Pitch Notes");
+    expect(only("dexerto-levels")).toEqual({
       label: "Dexerto, how to level up archetypes (FC 27)",
       url: "https://www.dexerto.com/wikis/ea-fc-27/how-to-level-up-archetypes/",
     });
@@ -162,7 +166,7 @@ describe("build page data", () => {
       archetype: { id: "spark", name: "Spark", groupLabel: "Forward" },
       versionTag: "FC 27 · Season 2",
       checked: false,
-      olderSeason: null,
+      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
       credit: "Made by Chime in game",
       reference: null,
       uncheckedNote: null,
@@ -170,8 +174,8 @@ describe("build page data", () => {
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       mastery: {
-        note: "Mastery +2: levelling Spark adds +1 to Crossing and Dribbling at level 10 and +1 more by level 55, on every Spark build. Not included in the values below.",
-        source: { label: "EA Pitch Notes", url: "https://www.ea.com/en/games/ea-sports-fc/fc-27/news/pitch-notes-fc27-the-grounds-deep-dive" },
+        note: "Mastery: levelling Spark to 55 adds +2 Crossing and +4 Dribbling (+1 to both at level 10, +2 Dribbling at 30, +1 to both at 55), on every Spark build. Not included in the values below.",
+        source: { label: "EA Season 3", url: "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen" },
       },
     });
     expect(view.facts).toEqual([

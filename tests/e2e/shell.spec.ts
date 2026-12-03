@@ -11,7 +11,7 @@ test("phone: top bar with the logo, the season chip and search", async ({ page }
   expect((await bar.boundingBox())?.height).toBe(60);
   await expect(bar.getByRole("link", { name: "ProBuilds home" })).toBeVisible();
   const chip = page.getByTestId("season-chip");
-  await expect(chip).toHaveText("FC 27 · Season 2");
+  await expect(chip).toHaveText("FC 27 · Season 3");
   await expect(chip).toHaveAttribute("href", "/changelog");
   // Search is on both builds since launch (D-144).
   const search = bar.getByRole("link", { name: "Search" });

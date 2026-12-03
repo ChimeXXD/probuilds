@@ -58,18 +58,36 @@ interface CardInput {
 /** "Meta Finisher · Level 55 · Finisher", under ATTRIBUTES on card 2. */
 const attributesSubtitle = (title: string, level: string, archetype: string) => `${title} · Level ${level} · ${archetype}`;
 
+/** The level guide's figures at the picked level (the build page's useLevelValues): an attribute's value, a gauge. */
+export interface LevelFigures {
+  valueOf: (name: string) => number | undefined;
+  statOf: (code: string, rating: number, attributes: readonly string[]) => number;
+}
+
 /**
- * The cards at the level picked with the level switch (Figma 492:9586, 492:9695, D-114 (3)): only the level changes,
- * on card 1's LEVEL and card 2's subtitle. The attributes stay as built until each archetype's prices are known
- * (O-14). With no level picked, or the build's own, the cards as built.
+ * The cards at the level picked with the level switch (Figma 492:9586, 492:9695, D-114 (3)): the level on card 1's
+ * LEVEL and card 2's subtitle and, where the build has a level guide (`figures`, D-136 (2), D-153), card 2's values
+ * and gauges at that level, as the page shows them. With no level picked, or the build's own, the cards as built.
  */
-export function shareCardsAtLevel(view: ShareCardsView, level: number | null): ShareCardsView {
+export function shareCardsAtLevel(view: ShareCardsView, level: number | null, figures?: LevelFigures): ShareCardsView {
   if (level === null || String(level) === view.overview.level) return view;
   const at = String(level);
+  const columns = figures
+    ? view.attributes.columns.map((column) =>
+        column.map((g) => ({
+          ...g,
+          value: g.value === null ? null : figures.statOf(g.code, g.value, g.attributes.map((a) => a.name)),
+          attributes: g.attributes.map((a) => {
+            const value = figures.valueOf(a.name);
+            return value === undefined ? a : { ...a, value, percent: value };
+          }),
+        })),
+      )
+    : view.attributes.columns;
   return {
     ...view,
     overview: { ...view.overview, level: at },
-    attributes: { ...view.attributes, subtitle: attributesSubtitle(view.overview.title, at, view.overview.archetype.name) },
+    attributes: { ...view.attributes, subtitle: attributesSubtitle(view.overview.title, at, view.overview.archetype.name), columns },
   };
 }
 
@@ -97,8 +115,8 @@ export function shareCardsView(build: LoadedBuild, input: CardInput): ShareCards
     },
     attributes: {
       subtitle: attributesSubtitle(input.title, String(build.level), input.archetype.name),
-      // The Mastery +2 attributes reach it by level 55 (RESEARCH §10.6), the same for every archetype.
-      masteryNote: mastery ? `+2 is Mastery: levelling ${mastery} to 55 adds it. Not included in the values.` : null,
+      // The mastery attributes reach +2 and +4 by level 55 (Season 3, D-152), the same for every archetype.
+      masteryNote: mastery ? `+2 and +4 are Mastery: levelling ${mastery} to 55 adds them. Not included in the values.` : null,
       columns: [input.attributeGroups.slice(0, half), input.attributeGroups.slice(half)],
     },
     files: shareImageNames(build.slug),

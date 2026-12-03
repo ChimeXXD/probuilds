@@ -98,7 +98,7 @@ export function submitShareCards(
     attributes: (g.attributes as readonly string[]).map((name) => {
       const value = draft.attributes.find((a) => a.name === name)?.value ?? 0;
       const delta = body?.changes.find((c) => c.attribute === name)?.delta;
-      return { name, value, mastery: false, percent: value, ...(delta === undefined ? {} : { body: delta }) };
+      return { name, value, mastery: null, percent: value, ...(delta === undefined ? {} : { body: delta }) };
     }),
   }));
   const credit = draft.credit.trim();

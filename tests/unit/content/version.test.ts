@@ -63,9 +63,9 @@ describe("formatDay", () => {
 });
 
 describe("the current season", () => {
-  // One setting, changed by hand when a season starts (D-45): Season 3 on Thu 3 Dec 2026 (D-25).
+  // One setting, changed by hand when a season starts (D-45): Season 3 on Thu 3 Dec 2026 (D-25, D-152).
   it("is what versionWording compares against when no season is passed", () => {
-    expect(versionWording(tag()).olderSeason).toBeNull();
+    expect(versionWording(tag({ season: CURRENT_SEASON })).olderSeason).toBeNull();
     expect(versionWording(tag({ season: CURRENT_SEASON - 1 })).olderSeason).toBe(`Made for Season ${CURRENT_SEASON - 1}. Values may have changed since.`);
   });
 });

@@ -25,5 +25,5 @@ export const STARS = { "Skill Moves": "skillMoves", "Weak Foot": "weakFoot" } as
 export const STARS_MAX = 5;
 export const isStar = (name: unknown): name is keyof typeof STARS => typeof name === "string" && Object.hasOwn(STARS, name);
 
-/** The top level: the end of the level switch's track in Figma (298:3684), and mastery's last step (RESEARCH §10.6). */
-export const LEVEL_MAX = 55;
+/** The top level (Season 3's cap, D-152): the end of the level switch's track (Figma 298:3684 drew it at 55). */
+export const LEVEL_MAX = 70;

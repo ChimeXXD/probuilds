@@ -22,6 +22,8 @@ export interface SubmitDraft {
   regular: string[];
   title: string;
   credit: string;
+  /** The build's own photo (D-150), a small data: URL; none shows the ProBuilds mannequin. */
+  photo?: string;
 }
 
 /** The six outfield groups the editor draws (Figma 399:3121); Goalkeeping isn't drawn. */
@@ -47,13 +49,15 @@ export const SAMPLE_DRAFT: SubmitDraft = {
 /** The sample's AP spent (Figma "AP counter" 436:8511): a figure, since no prices are known (O-14). */
 const SAMPLE_SPENT = 1011;
 
-// RESEARCH §10.1: AP each level adds, level 1 to 55 (the grants add up to every total in the table).
+// RESEARCH §10.1: AP each level adds, level 1 to 70 (the grants add up to every total in the table). Season 3 raised the
+// cap from 55 to 70 on 3 Dec 2026 (D-152): 25 a level, 50 at 60, 65 and 70, 1,869 AP in all.
 const GRANTS = [100, 9, 9, 9, 19, 10, 10, 10, 10, 38, 13, 13, 13, 13, 25, 13, 13, 13, 13, 44, 19, 19, 19, 19, 38, 25, 25, 25, 25, 63,
-  25, 25, 25, 25, 38, 25, 25, 25, 25, 50, 25, 25, 25, 25, 44, 25, 25, 25, 25, 63, 25, 25, 25, 25, 50];
+  25, 25, 25, 25, 38, 25, 25, 25, 25, 50, 25, 25, 25, 25, 44, 25, 25, 25, 25, 63, 25, 25, 25, 25, 50,
+  25, 25, 25, 25, 50, 25, 25, 25, 25, 50, 25, 25, 25, 25, 50];
 export const LEVEL_MAX = GRANTS.length;
 const count = (n: number) => n.toLocaleString("en-US");
 
-/** The AP a Pro has at a level, 1 to 55. */
+/** The AP a Pro has at a level, 1 to 70. */
 export const apAtLevel = (level: number) => GRANTS.slice(0, Math.min(Math.max(level, 1), LEVEL_MAX)).reduce((a, b) => a + b, 0);
 
 /** "1,062 AP to spend" and "Level 45 adds 44 more" (400:3372); no next line at the top level. */
@@ -214,6 +218,7 @@ export function pickPlus(plus: SubmitDraft["plus"], archetype: Archetype, slot: 
 
 // Level rewards, FC 27 Season 2 (Pro Clubs HQ's level rewards, read from the game, 22 Oct; RESEARCH §1): a PlayStyle
 // slot at levels 5, 15, 40 and 55, and the archetype's two Signature PlayStyles become PlayStyle+ at 20 and 55.
+// Season 3's levels 56 to 70 add none (D-152).
 // Amps can add PlayStyles for a while, but they aren't part of a build.
 export const PLAYSTYLE_SLOT_LEVELS = [5, 15, 40, 55] as const;
 export const PLUS_LEVELS = [20, 55] as const;

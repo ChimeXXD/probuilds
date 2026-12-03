@@ -12,7 +12,7 @@ describe("level guide on the real builds", () => {
     expect(Object.keys(content.prices?.archetypes ?? {}).sort()).toEqual(content.archetypeFile.archetypes.map((a) => a.id).sort());
   });
 
-  it("guides every build from level 1 to 55: within each level's AP, never going down, and AP per level as the game gives it", () => {
+  it("guides every build from level 1 to 70: within each level's AP, never going down, and AP per level as the game gives it", () => {
     for (const build of content.builds) {
       const view = guideLevelsView(build, content.prices);
       // A value past the archetype's cap (Figma's Quick Finisher sample has Acceleration 97, cap 95) can't be bought at
@@ -22,8 +22,9 @@ describe("level guide on the real builds", () => {
       expect(view, build.id).toEqual(pastCap ? null : expect.anything());
       if (view) for (const s of view.states) expect(s.callout ?? "", `${build.id} at ${s.level}`).not.toContain("∞");
       if (!view?.values) continue;
-      expect(view.states.map((s) => s.level)).toEqual(Array.from({ length: 55 }, (_, i) => i + 1));
+      expect(view.states.map((s) => s.level)).toEqual(Array.from({ length: 70 }, (_, i) => i + 1));
       expect(view.states[54]?.ap).toBe("1,419");
+      expect(view.states[69]?.ap).toBe("1,869");
       for (let i = 1; i < view.values.byLevel.length; i++) {
         view.values.byLevel[i]!.forEach((v, j) => expect(v, `${build.id} ${view.values!.names[j]} at ${i + 1}`).toBeGreaterThanOrEqual(view.values!.byLevel[i - 1]![j]!));
       }
@@ -55,5 +56,38 @@ describe("level guide on the real builds", () => {
       const evenAt = byLevel.findIndex((vs) => goal.every((t) => t.target !== null && (vs[names.indexOf(t.attribute)] ?? 0) >= t.target)) + 1 || 99;
       expect(first.specializationAt ?? 99, build.id).toBeLessThanOrEqual(evenAt);
     }
+  });
+
+  // D-153: above a build's own level the extra AP grows it, so moving the switch to 70 gives a level-70 build.
+  it("grows every whole build past its own level: what it raised, within the archetype's max, the rest as built", () => {
+    let grew = 0;
+    for (const build of content.builds) {
+      const view = guideLevelsView(build, content.prices);
+      if (!view?.values || typeof build.level !== "number") continue;
+      const caps = content.prices!.archetypes[build.archetype.id]!.attributes;
+      const { names, byLevel } = view.values;
+      const own = byLevel[build.level - 1]!;
+      const top = byLevel[69]!;
+      const recorded = new Map(build.attributes.map((a) => [a.name, a.value as number]));
+      names.forEach((name, j) => {
+        const price = caps[name];
+        const raised = price !== undefined && recorded.get(name)! > price.start;
+        // At its own level, the build as recorded (when it all fits there); a value under the starting one reads as it.
+        const as = recorded.get(name);
+        if (view.states[build.level - 1]!.callout === null && as !== undefined) expect(own[j], `${build.id} ${name} at ${build.level}`).toBe(price ? Math.max(as, price.start) : as);
+        if (!raised) expect(top[j], `${build.id} ${name} stays`).toBe(own[j]);
+        else expect(top[j], `${build.id} ${name} within max`).toBeLessThanOrEqual(price.max);
+      });
+      if (top.some((v, j) => v > own[j]!)) grew++;
+      // The note says so above the build's level only, and only once the build is whole.
+      for (const s of view.states) expect(s.grown !== null && s.grown !== undefined, `${build.id} note at ${s.level}`).toBe(s.level > build.level && s.callout === null);
+    }
+    expect(grew).toBeGreaterThan(60);
+    // The Meta Finisher at 70: all 1,869 AP spent, Finishing 94 → 98 and pace up, Def. Awareness (never raised) at its starting 55.
+    const meta = content.builds.find((b) => b.id === "meta-finisher")!;
+    const view = guideLevelsView(meta, content.prices)!;
+    const at70 = (n: string) => view.values!.byLevel[69]![view.values!.names.indexOf(n)];
+    expect(view.states[69]).toMatchObject({ ap: "1,869", spent: "1,869", left: "0" });
+    expect([at70("Finishing"), at70("Sprint Speed"), at70("Acceleration"), at70("Def. Awareness")]).toEqual([98, 93, 90, 55]);
   });
 });

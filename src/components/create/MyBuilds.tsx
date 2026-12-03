@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { SmallChip } from "@/components/ui/SmallChip";
@@ -13,15 +13,19 @@ import type { OwnedClub } from "@/lib/create/owned";
 import { duplicateSaved, newSavedId, removeSaved, type SavedBuild } from "@/lib/create/saved";
 import { byLine, draftDocument, today } from "@/lib/create/views";
 import { LoadDemo } from "./LoadDemo";
-import { SavedCard } from "./SavedCard";
+import { RowList } from "./BuildRow";
+import { SavedBuildView } from "./SavedBuildView";
+import { type SavedActions, SavedRow } from "./SavedRow";
 import { useClubOptions } from "./useClubOptions";
 import { useOwnedClubs, useSavedBuilds } from "./useCreateStore";
 import { useToast } from "./useToast";
 
-// Create → My builds (D-146, D-147): the builds saved from the builder, in this browser only (no sign-up), newest
-// first. A count, line chips (All, Forwards, Midfielders…) once there are builds in two lines, and a card per build
-// (SavedCard: Link, To club, More). With none yet, how it works and New build.
-// TODO(Chime): Figma has no My builds frame; it uses the build cards and the site's chips and buttons.
+// Create → My builds (D-146, D-147; redesigned 3 Dec, Chime: "You did not do the My Builds section well"): the builds
+// saved from the builder, in this browser only (no sign-up), newest first. A count, line chips (All, Forwards…) once
+// there are builds in two lines, and the builds as one list of squad rows (SavedRow: share icon and More on each;
+// Mobbin: NYT's Saved, Rodeo's My Saves). Tapping a build opens it (?b=<id>, SavedBuildView) with Share build.
+// With none yet, how it works and New build.
+// TODO(Chime): Figma has no My builds frame; built from the site's tokens, type, chips and buttons.
 const STEPS = [
   { title: "Build it", text: "Pick the archetype, attributes and PlayStyles in New build." },
   { title: "Save it", text: "Tap Save to My builds on the last step. It stays on this device." },
@@ -50,6 +54,32 @@ export function MyBuilds({ file, preview, demo = null }: { file: ArchetypeFile; 
       say("That didn't go through. Check your connection and try again.", "danger");
     }
   };
+
+  const actionsFor = (b: SavedBuild, leave = false): SavedActions => ({
+    onDuplicate: () => {
+      if (!saved) return;
+      const d = duplicateSaved(saved, b.id, { now: new Date().toISOString(), newId: newSavedId });
+      if (d.ok) write(d.list, "Copy saved to My builds.");
+      else say("My builds is full. Delete a build to make a copy.", "danger");
+    },
+    onDelete: () => {
+      if (!saved) return;
+      write(removeSaved(saved, b.id), "Build deleted.");
+      if (leave) router.push("/create/builds");
+    },
+    onAddToClub: (club) => addToClub(b, club),
+  });
+
+  const open = useSearchParams().get("b");
+  const opened = open && saved ? saved.find((b) => b.id === open) : undefined;
+  if (open && saved === null) return <main aria-busy="true" className="min-h-[60vh]" />;
+  if (opened)
+    return (
+      <>
+        <SavedBuildView saved={opened} file={file} preview={preview} clubs={clubs} actions={actionsFor(opened, true)} />
+        {toast}
+      </>
+    );
 
   const lines = saved ? byLine(saved, (b) => b.draft.archetype, file) : [];
   const shown = saved && line !== "all" ? (lines.find((l) => l.group === line)?.items.map((i) => i.item) ?? saved) : saved;
@@ -100,25 +130,11 @@ export function MyBuilds({ file, preview, demo = null }: { file: ArchetypeFile; 
               ))}
             </div>
           )}
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-6 tablet:grid-cols-2 desktop:grid-cols-3">
+          <RowList label="Saved builds" testId="saved-list">
             {(shown ?? []).map((b) => (
-              <SavedCard
-                key={b.id}
-                saved={b}
-                file={file}
-                preview={preview}
-                clubs={clubs}
-                onDuplicate={() => {
-                  const d = duplicateSaved(saved, b.id, { now: new Date().toISOString(), newId: newSavedId });
-                  if (d.ok) write(d.list, "Copy saved.");
-                  else say("My builds is full. Delete a build to make a copy.", "danger");
-                }}
-                onDelete={() => write(removeSaved(saved, b.id), "Build deleted.")}
-                onAddToClub={(club) => addToClub(b, club)}
-                onToast={say}
-              />
+              <SavedRow key={b.id} saved={b} file={file} preview={preview} clubs={clubs} actions={actionsFor(b)} />
             ))}
-          </ul>
+          </RowList>
         </div>
       )}
       {toast}

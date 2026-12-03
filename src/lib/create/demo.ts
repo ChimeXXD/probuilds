@@ -1,5 +1,5 @@
 // The preview's demo (D-148, Chime 3 Dec: "use Protégé as the demo club", "10 demo builds… in case I'm presenting it"):
-// Protégé FC's club page with its crest and ten builds, each a different archetype, and two builds for My builds in
+// Protégé FC's club page with its crest and a whole XI (eleven builds, a left back and a right back), and two builds for My builds in
 // archetypes the club page doesn't use. Example data: each build's values come from one of our creators' builds
 // (content/builds) so the cards read like real ones; the names are ProBuilds' own labels, not real players. Made on
 // the server from the site's content; the preview passes it to the pages (never the live site).
@@ -23,20 +23,24 @@ export interface Demo {
   saved: SavedBuild[];
 }
 
-// [archetype, the card's name] for the club page, front to back; then My builds'.
-const CLUB: [string, string][] = [
+// [archetype, the card's name, its position when the build's own would be the wrong side] for the club page, front to
+// back: a whole XI, so the back four has a left back and a right back (Chime, 3 Dec: "there's no right back"); then
+// My builds'.
+type Pick = [archetype: string, title: string, position?: Position];
+const CLUB: Pick[] = [
   ["finisher", "Box Finisher"],
   ["spark", "Left Wing Spark"],
   ["magician", "Free Role Magician"],
   ["creator", "No. 10 Creator"],
   ["maestro", "Deep Maestro"],
   ["disruptor", "Midfield Destroyer"],
+  ["marauder", "Overlap Left-Back", "LB"],
   ["boss", "Back-Line Boss"],
   ["progressor", "Ball-Playing CB"],
-  ["marauder", "Overlap Full-Back"],
+  ["marauder", "Overlap Right-Back", "RB"],
   ["shot-stopper", "Protégé No. 1"],
 ];
-const MINE: [string, string][] = [
+const MINE: Pick[] = [
   ["target", "Target Man"],
   ["recycler", "Holding Recycler"],
 ];
@@ -66,20 +70,24 @@ export function buildDraft(build: LoadedBuild, file: ArchetypeFile): SubmitDraft
   };
 }
 
-/** The first of the archetype's builds that makes a whole draft, named and credited. */
-function pick(builds: LoadedBuild[], file: ArchetypeFile, archetype: string, title: string, credit: string, date: string): SubmitDraft | null {
-  for (const b of builds.filter((x) => x.archetype.id === archetype)) {
+/** The first of the archetype's builds not used yet that makes a whole draft, named and credited (and moved to
+ * `position`, when given). */
+function pick(builds: LoadedBuild[], file: ArchetypeFile, [archetype, title, position]: Pick, credit: string, date: string, used: Set<LoadedBuild>): SubmitDraft | null {
+  for (const b of builds.filter((x) => x.archetype.id === archetype && !used.has(x))) {
     const draft = buildDraft(b, file);
     if (!draft) continue;
-    const named = { ...draft, title, credit };
-    if (draftDocument(named, file, date).ok) return named;
+    const named = { ...draft, ...(position ? { positions: [position] } : {}), title, credit };
+    if (!draftDocument(named, file, date).ok) continue;
+    used.add(b);
+    return named;
   }
   return null;
 }
 
 export function makeDemo(builds: LoadedBuild[], file: ArchetypeFile, date: string): Demo {
-  const club = CLUB.map(([a, t]) => pick(builds, file, a, t, "Protégé FC", date)).filter((d): d is SubmitDraft => d !== null);
-  const mine = MINE.map(([a, t]) => pick(builds, file, a, t, "", date)).filter((d): d is SubmitDraft => d !== null);
+  const used = new Set<LoadedBuild>();
+  const club = CLUB.map((p) => pick(builds, file, p, "Protégé FC", date, used)).filter((d): d is SubmitDraft => d !== null);
+  const mine = MINE.map((p) => pick(builds, file, p, "", date, used)).filter((d): d is SubmitDraft => d !== null);
   return {
     id: DEMO_ID,
     key: DEMO_KEY,

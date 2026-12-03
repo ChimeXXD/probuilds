@@ -82,8 +82,8 @@ describe("validateBuild sample (D-107)", () => {
     expect(problems(over)).toEqual([["sample.levels[1].spent", "must be a whole number from 0 to 724"]]);
     const short = sampled((b) => (b.sample.levels[1].apShort = 0));
     expect(problems(short)).toEqual([["sample.levels[1].apShort", "must be a whole number of 1 or more"]]);
-    const high = sampled((b) => (b.sample.levels[1].level = 56));
-    expect(problems(high)).toEqual([["sample.levels[1].level", "must be a whole number from 1 to 55"]]);
+    const high = sampled((b) => (b.sample.levels[1].level = 71));
+    expect(problems(high)).toEqual([["sample.levels[1].level", "must be a whole number from 1 to 70"]]);
   });
 
   it("checks the specialization note, its counted target and the level it is reached from", () => {
@@ -91,7 +91,7 @@ describe("validateBuild sample (D-107)", () => {
     expect(problems(bad)).toEqual([
       ["sample.specialization.note", "must be text"],
       ["sample.specialization.target", "must be a whole number from 0 to 99"],
-      ["sample.specialization.reachedFrom", "must be a whole number from 1 to 55"],
+      ["sample.specialization.reachedFrom", "must be a whole number from 1 to 70"],
     ]);
   });
 });

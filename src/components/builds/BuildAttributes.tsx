@@ -7,7 +7,7 @@ import { NUMBER_SM } from "./number-sm";
 import { useLevelValues } from "./useLevelValues";
 
 // Figma "Section - Attributes" (298:3850, D-63 (4)): the heading, the mastery line and its source, then the build's
-// attributes by group, each with its gauge and one row per attribute: name, a "Mastery +2" pill on the archetype's
+// attributes by group, each with its gauge and one row per attribute: name, a "Mastery +2" or "+4" pill on the archetype's
 // mastery attributes, the value and a bar at value % of the track. One column on phone and tablet, two on desktop
 // (40 px apart, rows 32 px apart).
 // With the level guide (D-136 (2)) every value follows the level on the switch: the number rolls to it and the bar
@@ -30,7 +30,7 @@ export function BuildAttributes({ groups, mastery, levels }: { groups: Attribute
               <a href={mastery.source.url} target="_blank" rel="noopener noreferrer" className="tap-target underline-offset-4 hover:underline">
                 {mastery.source.label}
               </a>
-              {" (level 10); levels 30 and 55 seen in game footage, 22 Oct."}
+              {" and game footage, 3 Dec."}
             </p>
           )}
         </div>
@@ -53,8 +53,8 @@ export function BuildAttributes({ groups, mastery, levels }: { groups: Attribute
                 <li key={a.name} className="relative flex min-h-[35.297px] items-start justify-between gap-2 pt-1.75">
                   <div className="flex min-w-0 flex-wrap items-center gap-x-0.75">
                     <span className="type-caption text-text-primary">{a.name}</span>
-                    {a.mastery && (
-                      <span className="type-caption pill border border-border-strong bg-bg-raised [--pill-h:22px] [--pill-x:7px] text-text-primary">Mastery +2</span>
+                    {a.mastery !== null && (
+                      <span className="type-caption pill border border-border-strong bg-bg-raised [--pill-h:22px] [--pill-x:7px] text-text-primary">Mastery +{a.mastery}</span>
                     )}
                   </div>
                   <span className={`${NUMBER_SM} -mt-px text-text-primary tabular-nums`}>

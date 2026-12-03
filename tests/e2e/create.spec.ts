@@ -7,6 +7,8 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview pages");
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
+// A club page's build rows (BuildRow, li club-build-<n>).
+const rows = (page: Page) => page.locator('li[data-testid^="club-build-"]');
 // An 8×8 lime PNG, as a club's logo.
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAE0lEQVR4nGM48d/mPz7MMDIUAABMlcCBtwgQiQAAAABJRU5ErkJggg==", "base64");
 
@@ -32,7 +34,7 @@ async function makeClub(page: Page, name: string, { note = "", logo = false } = 
   await expect(page.getByTestId("club-owner")).toBeVisible();
 }
 
-test("My builds: save from the last step, edit it from its card, duplicate and delete under More", async ({ page }) => {
+test("My builds: save from the last step, open it to share or edit, duplicate and delete under More", async ({ page }) => {
   await page.goto("/create/builds");
   await expect(page.getByTestId("my-builds-empty")).toBeVisible();
   await saveBuild(page, "Pace Finisher");
@@ -42,10 +44,25 @@ test("My builds: save from the last step, edit it from its card, duplicate and d
   await expect(page.getByTestId("saved-build")).toHaveCount(1);
   await expect(page.getByTestId("my-builds-count")).toHaveText("1");
   await expect(page.getByTestId("saved-build").getByRole("heading", { name: "Pace Finisher" })).toBeVisible();
-  // The card opens the build in the builder, as "Edit build".
+  // The row opens the build's own page (Chime, 3 Dec: not the builder), with Share build: its sheet makes the link.
   await page.getByTestId("saved-build").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/create\/builds\?b=[a-z0-9]{8}$/);
+  await expect(page.getByTestId("saved-view")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Pace Finisher" })).toBeVisible();
+  await page.getByTestId("saved-share").click();
+  await expect(page.getByTestId("share-dialog")).toBeVisible();
+  await page.getByTestId("share-dialog").getByRole("button", { name: /Copy link/i }).click();
+  await expect.poll(() => clipboard(page)).toMatch(/\/b\/[a-z0-9]+$/);
+  await page.keyboard.press("Escape");
+  // Edit in the builder opens it there, as "Edit build".
+  await page.getByRole("link", { name: "Edit in the builder" }).click();
   await expect(page).toHaveURL(/\/create\?edit=/);
   await expect(page.getByText("Edit build")).toBeVisible();
+  // The row's share icon opens the same sheet.
+  await page.goto("/create/builds");
+  await page.getByTestId("saved-share").click();
+  await expect(page.getByTestId("share-dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
   // More: Duplicate, then Delete (asked twice).
   await page.goto("/create/builds");
   await page.getByTestId("saved-more").click();
@@ -57,7 +74,8 @@ test("My builds: save from the last step, edit it from its card, duplicate and d
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await page.getByTestId("saved-delete").first().click();
   await expect(page.getByTestId("saved-build")).toHaveCount(1);
-  // With no club page yet, To club says to make one.
+  // With no club page yet, Add to a club page says to make one.
+  await page.getByTestId("saved-more").click();
   await page.getByTestId("saved-to-club").click();
   await expect(page.getByTestId("saved-club-list")).toContainText("No club pages yet.");
 });
@@ -73,8 +91,17 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   // Add a build: the panel is open on an empty page. A saved one first.
   await expect(page.getByTestId("club-add-panel")).toBeVisible();
   await page.getByTestId("club-add-build").click();
-  await expect(page.getByTestId("club-build")).toHaveCount(1);
+  await expect(rows(page)).toHaveCount(1);
   await expect(page.getByTestId("club-meta")).toContainText("1 build");
+  // No pitch team sheet (D-150): the builds by line only.
+  await expect(page.getByTestId("club-pitch")).toHaveCount(0);
+  // The owner's page has the screenshot guard too (Chime, 3 Dec), and no watermark.
+  await expect(page.getByTestId("club-guard")).toHaveCount(1);
+  await expect(page.getByTestId("club-watermark")).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(page.getByTestId("club-away")).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(page.getByTestId("club-away")).toHaveCount(0);
   // Then Make a new build: the builder opens on the club page itself (D-148); Add to Protégé FC puts it on the page.
   const url = page.url();
   await page.getByTestId("open-add").click();
@@ -86,16 +113,22 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   for (const step of ["Attributes", "PlayStyles", "Review"]) await page.getByTestId("submit-next").filter({ hasText: step }).click();
   await expect(page.getByTestId("save-build")).toHaveCount(0);
   await page.locator("#build-name").fill("Deep Recycler");
+  // Its own photo (D-150): optional, made small and kept with the build.
+  await page.getByTestId("face-file").setInputFiles({ name: "pro.png", mimeType: "image/png", buffer: PNG });
+  await expect(page.getByTestId("pro-face")).toContainText("Your picture");
   await page.getByTestId("add-to-club").click();
   await expect(page.getByText("Build added to the page.")).toBeVisible();
   await expect(page.getByTestId("club-builder")).toHaveCount(0);
   await expect(page).toHaveURL(url);
-  // A team sheet: Forwards, then Midfielders.
+  // By line: Forwards, then Midfielders. The new build shows its photo; the other keeps the mannequin.
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
+  await expect(page.getByTestId("club-build-2").locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
+  await expect(page.getByTestId("club-build-1").locator("img").first()).toHaveAttribute("src", "/art/probuilds-face.svg");
   // The new build is in My builds too.
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await expect(page.getByTestId("my-builds-line")).toHaveText(["All 2", "Forwards 1", "Midfielders 1"]);
+  await expect(page.getByTestId("saved-build").filter({ hasText: "Deep Recycler" }).locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   // And the list shows the page with its crest and count.
   await page.goto("/create/clubs");
   await expect(page.getByTestId("owned-club")).toContainText("2 builds");
@@ -106,7 +139,7 @@ test("members open the page by its link and save a build; a new link stops the o
   await saveBuild(page, "Pace Finisher");
   await makeClub(page, "Protégé FC");
   await page.getByTestId("club-add-build").click();
-  await expect(page.getByTestId("club-build")).toHaveCount(1);
+  await expect(rows(page)).toHaveCount(1);
   // The owner can look at it as members do.
   await page.getByTestId("see-as-member").click();
   await expect(page.getByTestId("club-member-view")).toBeVisible();
@@ -124,9 +157,17 @@ test("members open the page by its link and save a build; a new link stops the o
   await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
   await expect(page.getByTestId("club-crest")).toHaveText("PF");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  // The screenshot guard: the page hidden while it isn't the window in front; no watermark (Chime, 3 Dec).
+  await expect(page.getByTestId("club-watermark")).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(page.getByTestId("club-away")).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(page.getByTestId("club-away")).toHaveCount(0);
   await page.getByTestId("club-build-1").getByRole("link").first().click();
   await expect(page).toHaveURL(/\/c\/[a-z0-9]{10}\/1$/);
   await expect(page.getByText("Club build", { exact: true }).first()).toBeVisible();
+  // A club build has no Share build: its link and images would carry it off the private page.
+  await expect(page.getByRole("button", { name: "Share build" })).toHaveCount(0);
   await page.getByRole("link", { name: "Back to the club page" }).click();
   await page.getByTestId("club-save-build").click();
   await expect(page.getByText(/Saved to My builds/)).toBeVisible();
@@ -172,19 +213,22 @@ test("Edit page changes the name and logo; an edit link opened elsewhere opens t
   await expect(page.getByTestId("club-missing-page")).toBeVisible();
 });
 
-test("the preview's demo: Protégé FC's page with ten builds in ten archetypes, and two builds in My builds (D-148)", async ({ page }) => {
+test("the preview's demo: Protégé FC's page with a whole XI (a left and a right back), and two builds in My builds (D-148)", async ({ page }) => {
   // Anyone with the demo link sees the members' page, loaded or not.
   await page.goto("/c/protegefc1");
   await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
   await expect(page.getByTestId("club-crest").locator("img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
-  await expect(page.getByTestId("club-build")).toHaveCount(10);
+  await expect(rows(page)).toHaveCount(11);
+  await expect(page.getByTestId("club-lines")).toContainText("Forwards3Midfielders3Defenders4Goalkeepers1");
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText([/^Forwards/, /^Midfielders/, /^Defenders/, /^Goalkeepers/]);
+  const back = page.getByTestId("club-line").filter({ hasText: "Defenders" });
+  for (const p of ["LB", "CB", "RB"]) await expect(back.getByText(p, { exact: true }).first()).toBeVisible();
   // Load the demo: the page opens with its owner's tools, and My builds has the two builds.
   await page.goto("/create/clubs");
   await page.getByTestId("load-demo-button").click();
   await expect(page).toHaveURL(/\/c\/protegefc1$/);
   await expect(page.getByTestId("club-owner")).toBeVisible();
-  await expect(page.getByTestId("club-build")).toHaveCount(10);
+  await expect(rows(page)).toHaveCount(11);
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Target Man" })).toBeVisible();

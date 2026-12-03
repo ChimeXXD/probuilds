@@ -47,12 +47,12 @@ test("file drop: a dropped picture fades in over the mannequin; Remove fades it 
   await openName(page);
   await drag(page, "drop");
   const face = page.getByTestId("pro-face");
-  await expect(face).toContainText("Your pictureOn your card. Swap it any time.");
+  await expect(face).toContainText("Your pictureOn this build and its card. Swap it any time.");
   const picture = face.locator('[data-part="picture"]');
-  await expect(picture).toHaveAttribute("src", /^blob:/);
+  await expect(picture).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   expect(await picture.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("opacity");
   await expect(picture).toHaveCSS("opacity", "1");
-  await expect(page.getByTestId("your-card").locator("img[src^='blob:']")).toHaveCount(1);
+  await expect(page.getByTestId("your-card").locator("img[src^='data:image/jpeg']")).toHaveCount(1);
   expect((await slotState(page)).over).toBe(false);
   await face.getByRole("button", { name: "Remove" }).click();
   await expect(face).toContainText("No picture yet");

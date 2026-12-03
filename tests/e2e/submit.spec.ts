@@ -122,12 +122,13 @@ test("name and share: the card follows the editor, Share card makes the short li
   await expect(dialog.getByRole("figure", { name: "Share card 2 of 2" })).toContainText("Kola's Finisher · Level 44 · Controlled");
 });
 
-test("name and share: a picture stays on the card only, and can be removed (412:2989)", async ({ page }) => {
+test("name and share: a picture stays with the build and its card, and can be removed (412:2989, D-150)", async ({ page }) => {
   await page.goto("/create?state=name");
-  await page.getByTestId("face-file").setInputFiles("public/art/probuilds-face.svg");
   const face = page.getByTestId("pro-face");
-  await expect(face).toContainText("Your pictureOn your card. Swap it any time.");
-  await expect(page.getByTestId("your-card").locator("img[src^='blob:']")).toHaveCount(1);
+  await expect(face).toContainText("Optional. Without one the build shows the ProBuilds face.");
+  await page.getByTestId("face-file").setInputFiles("public/art/probuilds-face.svg");
+  await expect(face).toContainText("Your pictureOn this build and its card. Swap it any time.");
+  await expect(page.getByTestId("your-card").locator("img[src^='data:image/jpeg']")).toHaveCount(1);
   await face.getByRole("button", { name: "Remove" }).click();
   await expect(face).toContainText("No picture yet");
 });
