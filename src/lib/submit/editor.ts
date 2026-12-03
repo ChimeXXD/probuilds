@@ -22,6 +22,8 @@ export interface SubmitDraft {
   regular: string[];
   title: string;
   credit: string;
+  /** The build's own photo (D-150), a small data: URL; none shows the ProBuilds mannequin. */
+  photo?: string;
 }
 
 /** The six outfield groups the editor draws (Figma 399:3121); Goalkeeping isn't drawn. */

@@ -18,6 +18,7 @@ import { ClubOwner } from "./ClubOwner";
 import { CLUB_MAIN, ClubBuilds, ClubGround, ClubHeader, PRIVATE_NOTE } from "./ClubView";
 import { useClubOptions } from "./useClubOptions";
 import { useToast } from "./useToast";
+import { photoOf, photoPicture } from "@/lib/create/photo";
 
 // The club page behind probuilds.club/c/<slug> (D-146, D-147): one static page (public/_redirects rewrites /c/* here)
 // that reads the slug in the browser. On the device that owns the page (its edit key is in this browser) it opens
@@ -79,6 +80,7 @@ export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile;
 function clubBuildView(view: View, page: ClubPage, index: number): View {
   return {
     ...view,
+    picture: photoPicture(photoOf(page.builds[index] ?? {}), view.title) ?? view.picture,
     shared: { tag: "Club build", line: `On ${page.name}'s club page`, makeYourOwn: { label: "Back to the club page", href: `/c/${page.slug}` } },
     uncheckedNote: null,
     credit: view.credit?.replace(/ · shared from Create$/, "") ?? null,

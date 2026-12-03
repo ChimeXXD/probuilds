@@ -3,8 +3,10 @@
 import { type DragEvent, useRef, useState } from "react";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 
-// "Your Pro's face" (Figma 401:3616, picture added 412:2989; D-89 (4)): a screenshot of the player's Pro that stays in
-// this browser and goes on their card only. Add a picture opens the file picker (phone and computer alike).
+// "Your Pro's face" (Figma 401:3616, picture added 412:2989; D-89 (4)): a screenshot of the player's Pro. Optional:
+// without one the build shows the ProBuilds mannequin. Since D-150 (Chime, 3 Dec) it is kept with the build, small, so
+// My builds, the card and club pages show it; share links and listings still show the mannequin. Add a picture opens
+// the file picker (phone and computer alike).
 // File drop (motion-bookmarks.pdf #27). Purpose: feedback that the slot will take the picture, then a picture that
 // arrives instead of appearing.
 // - On a computer a picture can also be dropped on the card. While a file is dragged over it, the card lifts 4 px
@@ -92,7 +94,7 @@ export function ProFace({ picture, onPicture }: { picture: string | null; onPict
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="type-label text-text-primary">{picture ? "Your picture" : "No picture yet"}</p>
-          <p className="type-caption text-text-secondary">{picture ? "On your card. Swap it any time." : "Your card uses the ProBuilds face until you add one"}</p>
+          <p className="type-caption text-text-secondary">{picture ? "On this build and its card. Swap it any time." : "Optional. Without one the build shows the ProBuilds face."}</p>
         </div>
       </div>
       <input
@@ -124,7 +126,7 @@ export function ProFace({ picture, onPicture }: { picture: string | null; onPict
           </ButtonLabel>
         </button>
       )}
-      <p className="type-caption relative text-text-muted">A screenshot of your Pro&apos;s face from the game. It goes on your card only, never on the site.</p>
+      <p className="type-caption relative text-text-muted">A screenshot of your Pro&apos;s face from the game. It stays with this build: My builds, your card and club pages you add it to. Share links show the ProBuilds face.</p>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import { asSharedBuild, sharedBuildPageView } from "@/lib/shared-build";
 import { AskButton } from "./ClubForm";
 import { type SavedActions, SavedMenu, savedDay } from "./SavedRow";
 import { SavedShare } from "./SavedShare";
+import { photoPicture } from "@/lib/create/photo";
 
 // A build in My builds, opened (Chime, 3 Dec: tapping a saved build "takes me to new build"): the Build page as any
 // build has it (face, key stats, level switch, details, attributes), tagged "My build" with when it was saved, and
@@ -40,6 +41,7 @@ export function SavedBuildView({ saved, file, preview, clubs, actions }: { saved
   const base = sharedBuildPageView(build, file.sources, saved.id);
   const view = {
     ...base,
+    picture: photoPicture(saved.draft.photo, saved.draft.title) ?? base.picture,
     shared: { tag: "My build", line: `Saved ${savedDay(saved.savedAt)} · kept on this device`, makeYourOwn: { label: "Edit in the builder", href: edit } },
     uncheckedNote: null,
     credit: base.credit?.replace(/ · shared from Create$/, "") ?? null,

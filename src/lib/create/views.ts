@@ -6,12 +6,15 @@ import type { ArchetypeFile, PositionGroup } from "../content/types.ts";
 import { asSharedBuild } from "../shared-build.ts";
 import { toSubmission } from "../submit/document.ts";
 import { type SubmitDraft, titleOf } from "../submit/editor.ts";
+import { isPhoto, photoOf, photoPicture } from "./photo.ts";
 
 export const today = () => new Date().toISOString().slice(0, 10);
 
-/** The build document for a draft (as Copy link and Send for listing send it), and whether it passes the validator. */
+/** The build document for a draft, with its photo when it has one (D-150: My builds and club pages; a share link
+ * takes the photo off, withoutPhoto), and whether it passes the validator. */
 export function draftDocument(draft: SubmitDraft, file: ArchetypeFile, date: string) {
   const { document, problems } = toSubmission(draft, file, date);
+  if (isPhoto(draft.photo)) document.photo = draft.photo;
   return { document, ok: problems.length === 0 };
 }
 
@@ -19,7 +22,8 @@ export function draftDocument(draft: SubmitDraft, file: ArchetypeFile, date: str
 export function documentCard(document: Record<string, unknown>, file: ArchetypeFile, href: string): BuildPreviewView | null {
   const build = asSharedBuild(document, file);
   if (!build) return null;
-  return { ...buildPreviewView(build, { sample: false }), href, versionTag: null };
+  const card = buildPreviewView(build, { sample: false });
+  return { ...card, picture: photoPicture(photoOf(document), card.title) ?? card.picture, href, versionTag: null };
 }
 
 /** A saved draft's card, or a plain one (its name, archetype and level) when its document doesn't pass. */
@@ -32,7 +36,7 @@ export function draftCard(draft: SubmitDraft, file: ArchetypeFile, href: string,
     href,
     title: titleOf(draft, archetype),
     tag: null,
-    picture: null,
+    picture: photoPicture(draft.photo, titleOf(draft, archetype)),
     positions: draft.positions,
     line: `${archetype.name} · Level ${draft.level}`,
     keyStats: [],
@@ -66,6 +70,7 @@ export function documentDraft(document: Record<string, unknown>, file: Archetype
     regular: [...build.playStyles.regular],
     title: build.title.slice(0, 40),
     credit: credit === "a player" ? "" : credit.slice(0, 40),
+    ...(photoOf(document) ? { photo: photoOf(document)! } : {}),
   };
 }
 

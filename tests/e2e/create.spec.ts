@@ -93,7 +93,15 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   await page.getByTestId("club-add-build").click();
   await expect(rows(page)).toHaveCount(1);
   await expect(page.getByTestId("club-meta")).toContainText("1 build");
-  await expect(page.getByTestId("club-pitch").getByTestId("pitch-spot")).toHaveCount(1);
+  // No pitch team sheet (D-150): the builds by line only.
+  await expect(page.getByTestId("club-pitch")).toHaveCount(0);
+  // The owner's page has the screenshot guard too (Chime, 3 Dec), and no watermark.
+  await expect(page.getByTestId("club-guard")).toHaveCount(1);
+  await expect(page.getByTestId("club-watermark")).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(page.getByTestId("club-away")).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(page.getByTestId("club-away")).toHaveCount(0);
   // Then Make a new build: the builder opens on the club page itself (D-148); Add to Protégé FC puts it on the page.
   const url = page.url();
   await page.getByTestId("open-add").click();
@@ -105,16 +113,22 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   for (const step of ["Attributes", "PlayStyles", "Review"]) await page.getByTestId("submit-next").filter({ hasText: step }).click();
   await expect(page.getByTestId("save-build")).toHaveCount(0);
   await page.locator("#build-name").fill("Deep Recycler");
+  // Its own photo (D-150): optional, made small and kept with the build.
+  await page.getByTestId("face-file").setInputFiles({ name: "pro.png", mimeType: "image/png", buffer: PNG });
+  await expect(page.getByTestId("pro-face")).toContainText("Your picture");
   await page.getByTestId("add-to-club").click();
   await expect(page.getByText("Build added to the page.")).toBeVisible();
   await expect(page.getByTestId("club-builder")).toHaveCount(0);
   await expect(page).toHaveURL(url);
-  // A team sheet: Forwards, then Midfielders.
+  // By line: Forwards, then Midfielders. The new build shows its photo; the other keeps the mannequin.
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
+  await expect(page.getByTestId("club-build-2").locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
+  await expect(page.getByTestId("club-build-1").locator("img").first()).toHaveAttribute("src", "/art/probuilds-face.svg");
   // The new build is in My builds too.
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await expect(page.getByTestId("my-builds-line")).toHaveText(["All 2", "Forwards 1", "Midfielders 1"]);
+  await expect(page.getByTestId("saved-build").filter({ hasText: "Deep Recycler" }).locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   // And the list shows the page with its crest and count.
   await page.goto("/create/clubs");
   await expect(page.getByTestId("owned-club")).toContainText("2 builds");
@@ -143,8 +157,8 @@ test("members open the page by its link and save a build; a new link stops the o
   await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
   await expect(page.getByTestId("club-crest")).toHaveText("PF");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  // The screenshot guard: the club's name across the page, and the page hidden while it isn't the window in front.
-  await expect(page.getByTestId("club-watermark")).toContainText("Protégé FC · Private");
+  // The screenshot guard: the page hidden while it isn't the window in front; no watermark (Chime, 3 Dec).
+  await expect(page.getByTestId("club-watermark")).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event("blur")));
   await expect(page.getByTestId("club-away")).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
@@ -199,21 +213,22 @@ test("Edit page changes the name and logo; an edit link opened elsewhere opens t
   await expect(page.getByTestId("club-missing-page")).toBeVisible();
 });
 
-test("the preview's demo: Protégé FC's page with ten builds in ten archetypes, and two builds in My builds (D-148)", async ({ page }) => {
+test("the preview's demo: Protégé FC's page with a whole XI (a left and a right back), and two builds in My builds (D-148)", async ({ page }) => {
   // Anyone with the demo link sees the members' page, loaded or not.
   await page.goto("/c/protegefc1");
   await expect(page.getByRole("heading", { level: 1, name: "Protégé FC" })).toBeVisible();
   await expect(page.getByTestId("club-crest").locator("img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
-  await expect(rows(page)).toHaveCount(10);
-  await expect(page.getByTestId("club-pitch").getByTestId("pitch-spot")).toHaveCount(10);
-  await expect(page.getByTestId("club-lines")).toContainText("Forwards3Midfielders3Defenders3Goalkeepers1");
+  await expect(rows(page)).toHaveCount(11);
+  await expect(page.getByTestId("club-lines")).toContainText("Forwards3Midfielders3Defenders4Goalkeepers1");
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText([/^Forwards/, /^Midfielders/, /^Defenders/, /^Goalkeepers/]);
+  const back = page.getByTestId("club-line").filter({ hasText: "Defenders" });
+  for (const p of ["LB", "CB", "RB"]) await expect(back.getByText(p, { exact: true }).first()).toBeVisible();
   // Load the demo: the page opens with its owner's tools, and My builds has the two builds.
   await page.goto("/create/clubs");
   await page.getByTestId("load-demo-button").click();
   await expect(page).toHaveURL(/\/c\/protegefc1$/);
   await expect(page.getByTestId("club-owner")).toBeVisible();
-  await expect(rows(page)).toHaveCount(10);
+  await expect(rows(page)).toHaveCount(11);
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Target Man" })).toBeVisible();

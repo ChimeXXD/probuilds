@@ -7,17 +7,17 @@ import type { ClubPage } from "@/lib/create/clubs";
 import { byLine, documentCard, LINES } from "@/lib/create/views";
 import { BuildRow, RowList } from "./BuildRow";
 import { ClubCrest } from "./ClubCrest";
-import { ClubPitch, type PitchSpot } from "./ClubPitch";
 import { LockGlyph } from "./glyphs";
 
 // A club page as its members see it (D-147; redesigned 3 Dec from Chime's "way generic… AI slop" and Mobbin's team
-// pages: FotMob's club header and squad list, MLS's roster pitch, Hypelist's private-list header).
+// pages: FotMob's club header and squad list, Hypelist's private-list header).
 // - The header is the club's: its crest large, over a wash made from the crest itself (blurred), so every club's page
 //   takes its own colours with no colour stored; "Private club page" with a padlock, the name, the note, the count
 //   and date, and a strip with how many builds each line has (Forwards 3, Midfielders 3…).
-// - Then the team sheet: the builds on a pitch at their positions (ClubPitch), beside the squad list on a computer and
-//   above it on a phone. The list is FotMob's: one card per line, a row per build (BuildRow), with line chips to show
-//   one line. Each row's actions are the viewer's (Save for a member, More for the owner).
+// - Then the builds by line, FotMob's squad list: one card per line (Forwards, Midfielders, Defenders, Goalkeepers), a
+//   row per build (BuildRow) with its positions, archetype and key stats, and line chips to show one line. Each row's
+//   actions are the viewer's (Save for a member, More for the owner). The pitch team sheet went (D-150, Chime: an admin
+//   "just want[s] to see the build of each row"; a spot only opened the build its row already opens).
 // The owner sees the same page with their tools around it (ClubOwner), so what they make is what members get.
 // TODO(Chime): Figma has no club page frame; built from the site's tokens, type and the references above.
 const day = (iso: string) => {
@@ -88,54 +88,40 @@ export function ClubBuilds({
   const [show, setShow] = useState<PositionGroup | "all">("all");
   const lines = byLine(page.builds, (doc) => doc.archetype, file);
   const href = (index: number) => `/c/${page.slug}/${index + 1}`;
-  const spots: PitchSpot[] = page.builds.flatMap((doc, index) => {
-    const card = documentCard(doc, file, href(index));
-    return card ? [{ index, position: card.positions[0] ?? "CM", archetype: String(doc.archetype), title: card.title, href: card.href }] : [];
-  });
   const shown = show === "all" ? lines : lines.filter((l) => l.group === show);
   return (
-    <div className="flex flex-col gap-6 tablet:grid tablet:grid-cols-[300px_minmax(0,1fr)] tablet:items-start tablet:gap-8 desktop:grid-cols-[380px_minmax(0,1fr)] desktop:gap-10">
-      {spots.length > 0 && (
-        <section aria-labelledby="club-sheet" className="flex flex-col gap-3 tablet:sticky tablet:top-24">
-          <h2 id="club-sheet" className="type-h4 text-text-primary">
-            Team sheet
-          </h2>
-          <ClubPitch spots={spots} />
-        </section>
+    <div className="flex min-w-0 flex-col gap-5">
+      {lines.length > 1 && (
+        <div role="group" aria-label="Show" className="flex flex-wrap gap-1.5">
+          <SmallChip testId="club-line-chip" label={`All ${page.builds.length}`} pressed={show === "all"} onPress={() => setShow("all")} />
+          {lines.map((l) => (
+            <SmallChip key={l.group} testId="club-line-chip" label={`${l.label} ${l.items.length}`} pressed={show === l.group} onPress={() => setShow(l.group)} />
+          ))}
+        </div>
       )}
-      <div className="flex min-w-0 flex-col gap-5">
-        {lines.length > 1 && (
-          <div role="group" aria-label="Show" className="flex flex-wrap gap-1.5">
-            <SmallChip testId="club-line-chip" label={`All ${page.builds.length}`} pressed={show === "all"} onPress={() => setShow("all")} />
-            {lines.map((l) => (
-              <SmallChip key={l.group} testId="club-line-chip" label={`${l.label} ${l.items.length}`} pressed={show === l.group} onPress={() => setShow(l.group)} />
-            ))}
-          </div>
-        )}
-        {shown.map((line) => (
-          <section key={line.group} aria-labelledby={`line-${line.group}`} data-testid="club-line" className="flex flex-col gap-2.5">
-            <h2 id={`line-${line.group}`} className="type-h4 flex items-baseline gap-2 text-text-primary">
-              {line.label}
-              <span className="type-caption text-text-muted tabular-nums">{line.items.length}</span>
-            </h2>
-            <RowList>
-              {line.items.map(({ item: doc, index }) => {
-                const card = documentCard(doc, file, href(index));
-                const archetype = file.archetypes.find((a) => a.id === doc.archetype);
-                return card && archetype ? (
-                  <BuildRow key={index} card={card} archetype={archetype} testId={`club-build-${index + 1}`} titleId={`club-build-${index + 1}-title`} actions={actions(index)} />
-                ) : (
-                  <li key={index} data-testid={`club-build-${index + 1}`} className="type-body flex items-center justify-between gap-3 p-4 text-text-secondary">
-                    This build no longer loads.
-                    {actions(index)}
-                  </li>
-                );
-              })}
-            </RowList>
-          </section>
-        ))}
-        {extra}
-      </div>
+      {shown.map((line) => (
+        <section key={line.group} aria-labelledby={`line-${line.group}`} data-testid="club-line" className="flex flex-col gap-2.5">
+          <h2 id={`line-${line.group}`} className="type-h4 flex items-baseline gap-2 text-text-primary">
+            {line.label}
+            <span className="type-caption text-text-muted tabular-nums">{line.items.length}</span>
+          </h2>
+          <RowList>
+            {line.items.map(({ item: doc, index }) => {
+              const card = documentCard(doc, file, href(index));
+              const archetype = file.archetypes.find((a) => a.id === doc.archetype);
+              return card && archetype ? (
+                <BuildRow key={index} card={card} archetype={archetype} testId={`club-build-${index + 1}`} titleId={`club-build-${index + 1}-title`} actions={actions(index)} />
+              ) : (
+                <li key={index} data-testid={`club-build-${index + 1}`} className="type-body flex items-center justify-between gap-3 p-4 text-text-secondary">
+                  This build no longer loads.
+                  {actions(index)}
+                </li>
+              );
+            })}
+          </RowList>
+        </section>
+      ))}
+      {extra}
     </div>
   );
 }

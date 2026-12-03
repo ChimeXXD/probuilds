@@ -181,127 +181,129 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
     );
 
   return (
-    <main data-testid="club-owner" aria-busy={busy || undefined} className={CLUB_MAIN}>
-      <div data-testid="owner-bar" className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-surface px-4 py-3 tablet:flex-row tablet:items-center">
-        <p className="type-body min-w-0 flex-1 text-text-primary">
-          <span className="type-label">You manage this page.</span> <span className="text-text-secondary">Only this device can change it. Members see it without these tools.</span>
-        </p>
-        <button type="button" data-testid="see-as-member" className={buttonClass("secondary", "w-full shrink-0 tablet:w-auto", "small", "surface")} onClick={() => setAsMember(true)}>
-          See it as a member
-        </button>
-      </div>
-
-      {editing ? (
-        <ClubForm testId="club-edit-form" title="Edit page" submit="Save page" initial={{ name: page.name, note: page.note, logo: page.logo }} busy={busy} onSubmit={details} onCancel={() => setEditing(false)} onToast={say} />
-      ) : (
-        <ClubHeader page={page} file={file}>
-          <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "min-w-0", "medium")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
-            <ButtonLabel icon="copy" iconSide="left">
-              Members&apos; link
-            </ButtonLabel>
+    <ClubGuard club={page.name}>
+      <main data-testid="club-owner" aria-busy={busy || undefined} className={CLUB_MAIN}>
+        <div data-testid="owner-bar" className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-bg-surface px-4 py-3 tablet:flex-row tablet:items-center">
+          <p className="type-body min-w-0 flex-1 text-text-primary">
+            <span className="type-label">You manage this page.</span> <span className="text-text-secondary">Only this device can change it. Members see it without these tools.</span>
+          </p>
+          <button type="button" data-testid="see-as-member" className={buttonClass("secondary", "w-full shrink-0 tablet:w-auto", "small", "surface")} onClick={() => setAsMember(true)}>
+            See it as a member
           </button>
-          {!building && !full && (
-            <button type="button" data-testid="open-add" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={openAdd}>
-              {/* The plus only from tablet up: on a phone the button is half the width and the label would wrap. */}
-              <span className="hidden tablet:contents">
-                <Icon name="plus" size={20} />
-              </span>
-              Add a build
-            </button>
-          )}
-          <button type="button" data-testid="edit-club" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={() => setEditing(true)}>
-            Edit page
-          </button>
-        </ClubHeader>
-      )}
+        </div>
 
-      {building ? (
-        <section aria-labelledby="club-builder-title" data-testid="club-builder" className="flex flex-col border-t border-system-divider pt-6">
-          <div className="flex items-center gap-3">
-            <h2 id="club-builder-title" className="type-h3 min-w-0 flex-1 text-text-primary">{`New build for ${page.name}`}</h2>
-            <button type="button" data-testid="club-builder-cancel" className={buttonClass("secondary", "shrink-0", "small")} onClick={() => setBuilding(false)}>
-              Cancel
+        {editing ? (
+          <ClubForm testId="club-edit-form" title="Edit page" submit="Save page" initial={{ name: page.name, note: page.note, logo: page.logo }} busy={busy} onSubmit={details} onCancel={() => setEditing(false)} onToast={say} />
+        ) : (
+          <ClubHeader page={page} file={file}>
+            <button type="button" data-testid="copy-members-link" className={buttonClass("primary", "min-w-0", "medium")} onClick={() => copy(membersLink(page.slug), "Members' link copied. Send it to your club.")}>
+              <ButtonLabel icon="copy" iconSide="left">
+                Members&apos; link
+              </ButtonLabel>
             </button>
-          </div>
-          <SubmitEditor file={file} initial={SAMPLE_DRAFT} preview={preview} club={{ name: page.name, onAdd: addNew }} />
-        </section>
-      ) : (
-        <>
-          {(adding || page.builds.length === 0) && (
-            <ClubAddPanel
-              file={file}
-              clubName={page.name}
-              saved={saved.filter((s) => !onPage.has(s.id))}
-              full={full}
-              busy={busy}
-              onNewBuild={startBuilding}
-              onAdd={add}
-              onClose={page.builds.length > 0 ? () => setAdding(false) : undefined}
-            />
-          )}
-          {page.builds.length > 0 && (
-            <ClubBuilds
-              page={page}
-              file={file}
-              actions={(i) => {
-                const next = latest(i);
-                return (
-                  <RowMenu label="Build options" testId="club-build-more">
-                    {(close) => (
-                      <>
-                        <Link href={`/c/${page.slug}/${i + 1}`} role="menuitem" className={MENU_ITEM}>
-                          Open build
-                        </Link>
-                        {next && (
-                          <button
-                            type="button"
-                            role="menuitem"
-                            data-testid="club-update-build"
+            {!building && !full && (
+              <button type="button" data-testid="open-add" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={openAdd}>
+                {/* The plus only from tablet up: on a phone the button is half the width and the label would wrap. */}
+                <span className="hidden tablet:contents">
+                  <Icon name="plus" size={20} />
+                </span>
+                Add a build
+              </button>
+            )}
+            <button type="button" data-testid="edit-club" className={buttonClass("secondary", "min-w-0", "medium", "surface")} onClick={() => setEditing(true)}>
+              Edit page
+            </button>
+          </ClubHeader>
+        )}
+
+        {building ? (
+          <section aria-labelledby="club-builder-title" data-testid="club-builder" className="flex flex-col border-t border-system-divider pt-6">
+            <div className="flex items-center gap-3">
+              <h2 id="club-builder-title" className="type-h3 min-w-0 flex-1 text-text-primary">{`New build for ${page.name}`}</h2>
+              <button type="button" data-testid="club-builder-cancel" className={buttonClass("secondary", "shrink-0", "small")} onClick={() => setBuilding(false)}>
+                Cancel
+              </button>
+            </div>
+            <SubmitEditor file={file} initial={SAMPLE_DRAFT} preview={preview} club={{ name: page.name, onAdd: addNew }} />
+          </section>
+        ) : (
+          <>
+            {(adding || page.builds.length === 0) && (
+              <ClubAddPanel
+                file={file}
+                clubName={page.name}
+                saved={saved.filter((s) => !onPage.has(s.id))}
+                full={full}
+                busy={busy}
+                onNewBuild={startBuilding}
+                onAdd={add}
+                onClose={page.builds.length > 0 ? () => setAdding(false) : undefined}
+              />
+            )}
+            {page.builds.length > 0 && (
+              <ClubBuilds
+                page={page}
+                file={file}
+                actions={(i) => {
+                  const next = latest(i);
+                  return (
+                    <RowMenu label="Build options" testId="club-build-more">
+                      {(close) => (
+                        <>
+                          <Link href={`/c/${page.slug}/${i + 1}`} role="menuitem" className={MENU_ITEM}>
+                            Open build
+                          </Link>
+                          {next && (
+                            <button
+                              type="button"
+                              role="menuitem"
+                              data-testid="club-update-build"
+                              disabled={busy}
+                              className={MENU_ITEM}
+                              onClick={() => {
+                                close();
+                                void save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.");
+                              }}
+                            >
+                              Update to your latest version
+                            </button>
+                          )}
+                          <MenuConfirm
+                            testId="club-remove-build"
+                            label="Remove from page"
+                            ask="Remove from page. Sure?"
                             disabled={busy}
-                            className={MENU_ITEM}
-                            onClick={() => {
+                            onConfirm={() => {
                               close();
-                              void save(fields(page.builds.map((d, n) => (n === i ? next : d))), sources, "Build updated on the page.");
+                              remove(i);
                             }}
-                          >
-                            Update to your latest version
-                          </button>
-                        )}
-                        <MenuConfirm
-                          testId="club-remove-build"
-                          label="Remove from page"
-                          ask="Remove from page. Sure?"
-                          disabled={busy}
-                          onConfirm={() => {
-                            close();
-                            remove(i);
-                          }}
-                        />
-                      </>
-                    )}
-                  </RowMenu>
-                );
-              }}
-              extra={
-                !full && !adding ? (
-                  <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-18 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
-                    <Icon name="plus" size={20} />
-                    Add a build
-                  </button>
-                ) : null
-              }
+                          />
+                        </>
+                      )}
+                    </RowMenu>
+                  );
+                }}
+                extra={
+                  !full && !adding ? (
+                    <button type="button" data-testid="add-tile" onClick={openAdd} className="type-label flex min-h-18 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-dashed border-border-strong text-text-secondary transition-colors hover:bg-hover-fill-page hover:text-text-primary">
+                      <Icon name="plus" size={20} />
+                      Add a build
+                    </button>
+                  ) : null
+                }
+              />
+            )}
+            <ClubSettings
+              busy={busy}
+              onCopyEdit={() => copy(editLink(club.id, club.key), "Edit link copied. Keep it somewhere safe.")}
+              onNewLink={() => void freshLink()}
+              onDelete={() => void removePage()}
             />
-          )}
-          <ClubSettings
-            busy={busy}
-            onCopyEdit={() => copy(editLink(club.id, club.key), "Edit link copied. Keep it somewhere safe.")}
-            onNewLink={() => void freshLink()}
-            onDelete={() => void removePage()}
-          />
-        </>
-      )}
-      {toast}
-      <ClubGround />
-    </main>
+          </>
+        )}
+        {toast}
+        <ClubGround />
+      </main>
+    </ClubGuard>
   );
 }

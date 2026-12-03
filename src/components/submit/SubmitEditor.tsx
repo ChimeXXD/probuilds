@@ -21,6 +21,7 @@ import { StepPlayStyles } from "./StepPlayStyles";
 import { StepStart } from "./StepStart";
 import { useClubTarget } from "./useClubTarget";
 import { useSaveDraft } from "./useSaveDraft";
+import { photoFromFile } from "./photoFile";
 
 // Submit a build (D-85 to D-90, D-99, D-100): four steps and "Sent for listing", all on /submit. On a phone the bottom
 // nav stays on every step (except on phones 700 px tall or less, D-134 (9)); steps 1 to 3 dock their actions bar just
@@ -44,7 +45,6 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
   const [group, setGroup] = useState<PositionGroup>(() => file.archetypes.find((a) => a.id === initial.archetype)?.positionGroup ?? "attacker");
   const [active, setActive] = useState("PAC");
   const [open, setOpen] = useState<0 | 1 | null>(null);
-  const [picture, setPicture] = useState<string | null>(null);
   const [link, setLink] = useState<{ key: string; id: string } | null>(null);
   const [send, setSend] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [toast, setToast] = useState<{ id: number; message: string; tone: "success" | "danger" } | null>(null);
@@ -53,8 +53,6 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
   const main = useRef<HTMLElement>(null);
   // The short link being made for a version of the build, so a second tap doesn't store it twice.
   const making = useRef<{ key: string; promise: Promise<string> } | null>(null);
-  // The picture's object URL, revoked when it is swapped or the editor goes away.
-  const pictureUrl = useRef<string | null>(null);
   // The hold between a send going through and "Sent for listing", cleared if the editor goes away first.
   const sentHold = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -62,6 +60,8 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
   const submission = useMemo(() => toSubmission(draft, file, today()), [draft, file]);
   const key = useMemo(() => JSON.stringify(submission.document), [submission]);
   const shareId = link?.key === key ? link.id : null;
+  // The build's photo (D-150): kept with the draft, so My builds and club pages show it; none is the mannequin.
+  const picture = draft.photo ?? null;
   // Links and listing need the database (D-99); with none (the live site until Supabase is set up) they are left out
   // rather than failing, and the card prints the site's address. The preview has its stand-in.
   const stored = Boolean(SUPABASE) || preview;
@@ -204,17 +204,15 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
       return false;
     }
   };
-  const setPictureFile = (f: File | null) => {
-    // The old picture's address is freed after its fade out (File drop, #27: Remove fades it back to the mannequin).
-    const old = pictureUrl.current;
-    if (old) setTimeout(() => URL.revokeObjectURL(old), 1000);
-    pictureUrl.current = f && f.type.startsWith("image/") ? URL.createObjectURL(f) : null;
-    setPicture(pictureUrl.current);
+  // A picked picture is made small here and kept with the build; Remove goes back to the mannequin (File drop, #27).
+  const setPictureFile = async (f: File | null) => {
+    if (!f) return change({ photo: undefined });
+    const made = await photoFromFile(f);
+    if (made.ok) change({ photo: made.photo });
+    else setToast({ id: Date.now(), message: made.message, tone: "danger" });
   };
   useEffect(
     () => () => {
-      if (pictureUrl.current) URL.revokeObjectURL(pictureUrl.current);
-      pictureUrl.current = null;
       if (sentHold.current) clearTimeout(sentHold.current);
     },
     [],
@@ -222,7 +220,6 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
   const another = () => {
     setDraft(initial);
     setGroup(file.archetypes.find((a) => a.id === initial.archetype)?.positionGroup ?? "attacker");
-    setPictureFile(null);
     setLink(null);
     making.current = null;
     setSend("idle");

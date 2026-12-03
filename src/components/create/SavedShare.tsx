@@ -12,6 +12,7 @@ import { submitShareCards } from "@/lib/submit/document";
 import { titleOf } from "@/lib/submit/editor";
 import { makeShareLink, standInFrom } from "@/lib/submit/send";
 import { SUPABASE } from "@/lib/supabase/client";
+import { withoutPhoto } from "@/lib/create/photo";
 
 // Share on a saved build (Chime, 3 Dec: "why is there not an option… to share the build?"): the Build page's Share
 // build sheet (ShareSheet: Copy link, Share via…, Save images), for a build in My builds. Its /b/ link is made the
@@ -25,11 +26,12 @@ export function SavedShare({ saved, file, preview, variant }: { saved: SavedBuil
   const trigger = useRef<HTMLButtonElement>(null);
   const stored = Boolean(SUPABASE) || preview;
   const archetype = file.archetypes.find((a) => a.id === saved.draft.archetype) ?? file.archetypes[0]!;
-  const key = useMemo(() => JSON.stringify(draftDocument(saved.draft, file, today()).document), [saved.draft, file]);
+  // A share link is public: its build goes without the photo (D-150); the story images still show it.
+  const key = useMemo(() => JSON.stringify(withoutPhoto(draftDocument(saved.draft, file, today()).document)), [saved.draft, file]);
   // The short id once made, so the story images print the real link (as the builder's Share card does).
   const [link, setLink] = useState<{ key: string; id: string } | null>(null);
   const shareId = link?.key === key ? link.id : null;
-  const cards = useMemo(() => submitShareCards(saved.draft, file, { link: shareId, picture: null, stored }), [saved.draft, file, shareId, stored]);
+  const cards = useMemo(() => submitShareCards(saved.draft, file, { link: shareId, picture: saved.draft.photo ?? null, stored }), [saved.draft, file, shareId, stored]);
 
   const linkUrl = async (): Promise<string> => {
     const { document, ok } = draftDocument(saved.draft, file, today());
@@ -37,7 +39,7 @@ export function SavedShare({ saved, file, preview, variant }: { saved: SavedBuil
     let entry = made.get(saved.id);
     if (entry?.key !== key) {
       const standIn = standInFrom({ drafts: preview, config: SUPABASE, search: window.location.search }, "share");
-      const id = makeShareLink(document, { config: SUPABASE, standIn });
+      const id = makeShareLink(withoutPhoto(document), { config: SUPABASE, standIn });
       entry = { key, id };
       made.set(saved.id, entry);
       // A failed try is forgotten, so the next tap tries again.
