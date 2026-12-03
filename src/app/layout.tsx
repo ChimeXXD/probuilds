@@ -8,6 +8,7 @@ import { ShellSymbols } from "@/components/shell/ShellSymbols";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { TopBar } from "@/components/shell/TopBar";
 import { PageGround } from "@/components/ui/PageGround";
+import { GOATCOUNTER_CODE, goatcounterScript } from "@/lib/analytics";
 import { SHOW_DRAFTS } from "@/lib/drafts";
 import { siteOrigin } from "@/lib/link-preview";
 import { tokenColour } from "@/lib/og/tokens";
@@ -47,6 +48,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         {/* Our own constant, no user input. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Visitor counting (D-27), only once the site has a GoatCounter code; see src/lib/analytics.ts. */}
+        {GOATCOUNTER_CODE && (
+          <script data-goatcounter={goatcounterScript(GOATCOUNTER_CODE).endpoint} async src={goatcounterScript(GOATCOUNTER_CODE).src} />
+        )}
       </head>
       <body className="flex min-h-dvh flex-col bg-bg-page text-text-primary">
         <ShellSymbols />

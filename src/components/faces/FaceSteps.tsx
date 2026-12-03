@@ -20,6 +20,7 @@ import type { BuildPreviewView } from "@/lib/build-preview";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { AllSteps } from "./AllSteps";
 import { DoneCard } from "./DoneCard";
+import { countEvent } from "@/lib/analytics";
 import { SectionBar } from "./SectionBar";
 import { StepCard } from "./StepCard";
 
@@ -68,6 +69,10 @@ export function FaceSteps({ recipe, storage, paired }: { recipe: Recipe; storage
   const screen = screenAt(recipe, step);
   const back = prevStep(recipe, step);
   const done = isDone(recipe, step);
+  // D-27's first event: a recipe finished here (not a finished one reopened from this browser's progress)
+  useEffect(() => {
+    if (done && moved) countEvent(`recipe-finished/${storage.id}`);
+  }, [done, moved, storage.id]);
   const next = nextLine(recipe, step);
   // Kept between renders so SectionBar's effect runs only when the step moves.
   const sections = useMemo(() => sectionBar(recipe, step), [recipe, step]);
@@ -119,7 +124,7 @@ export function FaceSteps({ recipe, storage, paired }: { recipe: Recipe; storage
         <SectionBar sections={sections} pop={moved} />
       </div>
       {done ? (
-        <DoneCard paired={paired} onStartOver={startOver} />
+        <DoneCard paired={paired} onStartOver={startOver} onOpenBuild={() => countEvent(`face-to-build/${storage.id}`)} />
       ) : (
         screen && <StepCard screen={screen} onBack={back === null ? null : () => go(back)} onNext={() => go(nextStep(recipe, step))} />
       )}
