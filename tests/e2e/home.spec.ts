@@ -101,3 +101,21 @@ test("after a drag, the hero face turns back to the front by itself", async ({ p
   await expect(face).not.toHaveAttribute("aria-valuenow", "0");
   await expect(face).toHaveAttribute("aria-valuetext", "Front", { timeout: 5000 });
 });
+
+// Sharon picked Drift, Tick sweep and Sheen for the hero face (4 Dec)
+test("now and then a light runs round the dial's ticks, then glances across the face", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".dial .face").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(page.locator(".dial .ticks line.lit").first()).toBeAttached({ timeout: 9000 });
+  await expect(page.locator(".dial .sheen.run")).toBeAttached({ timeout: 5000 });
+});
+
+test("with reduced motion the hero face keeps still: no light, no float", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator(".dial .face").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(7000);
+  await expect(page.locator(".dial .ticks line.lit")).toHaveCount(0);
+  await expect(page.locator(".dial .sheen.run")).toHaveCount(0);
+  expect(await page.locator(".dial .face img").evaluate((img) => getComputedStyle(img).animationName)).toBe("none");
+});

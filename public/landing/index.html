@@ -46,6 +46,7 @@
   --dur-fast: 150ms; --dur-base: 220ms; --dur-page: 300ms;
   --frame: 1264px; --pad: 32px;
   --halo: #01261b;
+  --glint: #d8ff4f; /* the light that passes round the dial's ticks */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -58,6 +59,7 @@
   --menu: #ffffff; --row-active: rgb(11 61 46 / .07);
   --ground: linear-gradient(268deg, #f7f3e6 4%, #ece7d6 98%);
   --halo: #f7f3e6;
+  --glint: #0b3d2e; /* lime on cream is near invisible (O-23); the brand green instead */
   color-scheme: light;
 }
 
@@ -202,6 +204,23 @@ ul { padding: 0; list-style: none; }
   border-radius: 50%; overflow: hidden; background: #0b3d2e; cursor: grab; touch-action: pan-y; outline-offset: 6px; }
 .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; user-select: none; -webkit-user-drag: none; }
 .face.dragging { cursor: grabbing; }
+
+/* Idle life (Sharon picked Drift, Tick sweep and Sheen, 4 Dec): the face leans a few pixels toward the pointer (floats on
+   touch screens); now and then a light runs round the ticks, then glances across the face. Never with reduced motion. */
+.sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 40%, rgb(247 243 230 / .22) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat; }
+.sheen.run { animation: sheen 1600ms cubic-bezier(.45, .05, .35, 1); }
+@keyframes sheen { 0% { opacity: 0; background-position: 120% 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; background-position: -20% 0; } }
+.ticks line { transition: stroke 500ms var(--ease-out); }
+.ticks line.lit { stroke: var(--glint); transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .face img { scale: 1.03; transition: translate 900ms var(--ease-out); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  .face img { animation: float 4s ease-in-out infinite alternate; }
+  .face.dragging img { animation-play-state: paused; }
+}
+@keyframes float { to { translate: 0 -3px; } }
 .face:focus-visible { border-radius: 50%; }
 
 .caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule);
@@ -522,6 +541,7 @@ ul { padding: 0; list-style: none; }
       </svg>
       <div class="face pic turn" data-turn="assets/turn-duo" data-frames="30" role="slider" tabindex="0" aria-label="Turn the 2008 Ronaldo face, made in FC 27" aria-valuemin="0" aria-valuemax="348" aria-valuenow="0" aria-valuetext="Front">
         <img src="/landing/img/b96ad9ee656a.webp" alt="" width="520" height="640" draggable="false">
+        <span class="sheen" aria-hidden="true"></span>
       </div>
       <svg class="dial-calls" viewBox="0 0 760 600" aria-hidden="true">
         <g class="calls">
@@ -717,6 +737,48 @@ ul { padding: 0; list-style: none; }
     // Save-Data or reduced motion: no intro turn, and the frames wait for the first touch
     const saveData = navigator.connection && navigator.connection.saveData;
     if (!reduce && !saveData) setTimeout(() => tFront.spin(2200), 1300);
+    if (!reduce) idle(front);
+  }
+
+  /* ---- Idle life (Sharon, 4 Dec): Drift, then a Tick sweep followed by a Sheen every 10 s ---- */
+  function idle(face) {
+    const dial = face.closest(".dial"), img = face.querySelector("img"), sheen = face.querySelector(".sheen");
+    let inView = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; }).observe(face);
+    const resting = () => inView && !document.hidden && !face.classList.contains("dragging") && !dial.classList.contains("turned");
+    // Drift: lean toward the pointer, up to 6 px across and 4 px down (the picture is scaled 3% so no edge shows)
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let raf = 0, x = 0, y = 0;
+      addEventListener("pointermove", (e) => {
+        x = e.clientX; y = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!inView || face.classList.contains("dragging")) return;
+          const r = face.getBoundingClientRect();
+          const dx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / 500)), dy = Math.max(-1, Math.min(1, (y - (r.top + r.height / 2)) / 500));
+          img.style.translate = `${(dx * 6).toFixed(1)}px ${(dy * 4).toFixed(1)}px`;
+        });
+      }, { passive: true });
+    }
+    // Tick sweep: a light runs once round the ticks from the front, then the sheen crosses the face
+    const ticks = [...dial.querySelectorAll(".ticks line")].map((l) => {
+      const mx = (+l.getAttribute("x1") + +l.getAttribute("x2")) / 2 - 380, my = (+l.getAttribute("y1") + +l.getAttribute("y2")) / 2 - 300;
+      return { l, a: (Math.atan2(mx, -my) * 180 / Math.PI + 360) % 360 };
+    });
+    const pass = () => {
+      if (!resting()) return;
+      const t0 = performance.now(), ms = 2600;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, at = e * 360;
+        for (const o of ticks) o.l.classList.toggle("lit", k < 1 && o.a <= at && at - o.a < 14);
+        if (k < 1) requestAnimationFrame(step);
+        else { sheen.classList.remove("run"); void sheen.offsetWidth; sheen.classList.add("run"); }
+      };
+      requestAnimationFrame(step);
+    };
+    sheen.addEventListener("animationend", () => sheen.classList.remove("run"));
+    setTimeout(() => { pass(); setInterval(pass, 10000); }, 5000); // after the intro turn (1.3 s in, 2.2 s long)
   }
 
   /* ---- Theme switch (D-112): dark by default; the choice is kept on this device ---- */
