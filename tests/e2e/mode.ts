@@ -3,9 +3,9 @@
 export const PREVIEW = process.env.PROBUILDS_DRAFTS === "1";
 /** The bottom nav's sections in this build, in order. */
 // Both builds have every section since launch (D-144).
-export const NAV = ["Home", "Faces", "Builds", "Changelog", "Submit"];
+export const NAV = ["Home", "Faces", "Builds", "Changelog", "Create"];
 /** The footer's links in this build, in order. */
-export const FOOTER = ["About", "Changelog", "Submit", "Takedown"];
+export const FOOTER = ["About", "Changelog", "Create", "Takedown"];
 
 /**
  * An app page that shows the site frame (top bar, bottom nav, footer). Home ("/") is the landing page on both builds

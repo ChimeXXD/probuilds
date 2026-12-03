@@ -32,7 +32,7 @@ export function SharedBuildMissing() {
           <Link href="/builds" className={buttonClass("primary", "min-w-0 flex-1 whitespace-nowrap")}>
             Browse builds
           </Link>
-          <Link href="/submit" className={buttonClass("secondary", "min-w-0 flex-1 whitespace-nowrap")}>
+          <Link href="/create" className={buttonClass("secondary", "min-w-0 flex-1 whitespace-nowrap")}>
             Make your own
           </Link>
         </div>

@@ -14,10 +14,12 @@ import {
   nextAttribute,
   plusOptions,
   pickPlus,
+  POSITIONS_BY_ARCHETYPE,
   POSITIONS_BY_GROUP,
   SAMPLE_DRAFT,
   stepLine,
   weightImperial,
+  withArchetype,
 } from "@/lib/submit/editor";
 
 // Submit a build, the editor's rules (D-85 to D-90) and Figma's sample (400:3219, 399:3121, 406:3024; D-107).
@@ -73,6 +75,18 @@ describe("archetypes and positions", () => {
 
   it("lists Figma's forward positions in its order", () => {
     expect(POSITIONS_BY_GROUP.attacker).toEqual(["ST", "CF", "LW", "RW", "CAM", "LM", "RM"]);
+  });
+
+  it("gives each line the positions its archetypes are played in, and each archetype's within its line (D-147)", () => {
+    expect(POSITIONS_BY_GROUP.midfielder).toEqual(["CDM", "CM", "CAM"]);
+    expect(POSITIONS_BY_GROUP.defender).toEqual(["CB", "LB", "RB", "CDM"]);
+    expect(POSITIONS_BY_GROUP.goalkeeper).toEqual(["GK"]);
+    for (const a of archetypeFile.archetypes) {
+      expect(POSITIONS_BY_ARCHETYPE[a.id]?.length, a.id).toBeGreaterThan(0);
+      for (const p of POSITIONS_BY_ARCHETYPE[a.id]!) expect(POSITIONS_BY_GROUP[a.positionGroup], `${a.id} ${p}`).toContain(p);
+    }
+    const marauder = archetypeFile.archetypes.find((a) => a.id === "marauder")!;
+    expect(withArchetype(SAMPLE_DRAFT, marauder).positions).toEqual(["LB"]);
   });
 });
 

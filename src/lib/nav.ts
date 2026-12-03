@@ -16,13 +16,13 @@ export const SECTIONS: readonly Section[] = [
   { href: "/faces", label: "Faces", icon: "faces" },
   { href: "/builds", label: "Builds", icon: "builds" },
   { href: "/changelog", label: "Changelog", icon: "changelog" },
-  { href: "/submit", label: "Submit", icon: "submit" },
+  { href: "/create", label: "Create", icon: "submit" },
 ];
 
 export const FOOTER_LINKS: readonly { href: string; label: string; preview?: true }[] = [
   { href: "/about", label: "About" },
   { href: "/changelog", label: "Changelog" },
-  { href: "/submit", label: "Submit" },
+  { href: "/create", label: "Create" },
   { href: "/takedown", label: "Takedown" },
 ];
 

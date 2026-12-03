@@ -11,7 +11,7 @@ test("home is the landing: its heading, the notice (rule 3), and links into the 
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Look like a legend.");
   await expect(page.getByText(NOTICE).first()).toBeVisible();
-  for (const href of ["/faces", "/builds", "/changelog", "/submit"]) {
+  for (const href of ["/faces", "/builds", "/changelog", "/create"]) {
     await expect(page.locator(`a[href="${href}"]`).first()).toBeAttached();
   }
 });
@@ -30,7 +30,7 @@ test("every link on the landing leads to a page this build has, and every pictur
 test("the landing doesn't offer Request a face while its database waits (D-144)", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Can I ask for a face?")).toHaveCount(0);
-  await expect(page.locator('a[href="/submit/request"]')).toHaveCount(0);
+  await expect(page.locator('a[href="/faces/request"]')).toHaveCount(0);
 });
 
 test("the landing's face search knows every face and stays on this site; nothing loads from another site", async ({ page }) => {

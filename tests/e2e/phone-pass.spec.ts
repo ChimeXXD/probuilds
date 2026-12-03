@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 // 16 px); no grey tap flash; the small links and the Request field are 44 px targets.
 const DRAFTS = process.env.PROBUILDS_DRAFTS === "1";
 const LIVE = ["/", "/changelog", "/about", "/takedown", "/no-such-page"];
-const PREVIEW = ["/faces", "/faces/cristiano-ronaldo-2008", "/builds", "/builds/finisher", "/builds/finisher/meta-finisher", "/search", "/submit", "/submit/request"];
+const PREVIEW = ["/faces", "/faces/cristiano-ronaldo-2008", "/builds", "/builds/finisher", "/builds/finisher/meta-finisher", "/search", "/create", "/faces/request"];
 const PAGES = DRAFTS ? [...LIVE, ...PREVIEW] : LIVE;
 
 for (const width of [320, 360, 390, 430]) {
@@ -44,7 +44,7 @@ test.describe("preview pages", () => {
   test.skip(!DRAFTS, "preview pages");
 
   test("every text field is 16 px or more, so iOS doesn't zoom into it", async ({ page }) => {
-    for (const path of ["/search", "/faces", "/submit/request"]) {
+    for (const path of ["/search", "/faces", "/faces/request"]) {
       await page.goto(path);
       const sizes = await page.$$eval("input:not([type=range]):not([type=file]), textarea, select", (els) =>
         els.filter((el) => (el as HTMLElement).checkVisibility()).map((el) => parseFloat(getComputedStyle(el).fontSize)),
@@ -55,7 +55,7 @@ test.describe("preview pages", () => {
   });
 
   test("a tap anywhere on the Request field puts the caret in it", async ({ page }) => {
-    await page.goto("/submit/request");
+    await page.goto("/faces/request");
     const input = page.locator("#request-name");
     const box = (await input.locator("xpath=ancestor::div[1]").boundingBox())!;
     // The search icon, at the field's left, outside the 26 px input line.

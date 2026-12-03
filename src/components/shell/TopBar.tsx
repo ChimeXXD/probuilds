@@ -14,8 +14,9 @@ import { TopSearch } from "./TopSearch";
 // 1200 px wide on desktop. The season chip links to the changelog.
 // Figma's frames are 393 and 834 wide. Narrower screens lack room for everything at full size, so the chip shows
 // "Season 2" (the game's name stays for screen readers) under 400 px and from 744 to 833 px (iPad mini), and there the
-// gaps tighten (nav 24 px, bar 12 px), keeping every control at 44 px. With the full chip those rows were full to the
-// pixel, and Linux's wider text pushed search 1 px (390) and 7 px (744) into the side padding (audit #1, 29 Nov).
+// gaps tighten (nav 20 px, bar 12 px), keeping every control at 44 px. With the full chip those rows were full to the
+// pixel, and Linux's wider text pushed search 1 px (390) and 7 px (744) into the side padding (audit #1, 29 Nov). Create
+// (D-146) is wider than Submit, which left 11.7 px between the logo and the nav at 744 on Linux; 20 px gives it room.
 // Hover (D-121 (1)): a section link turns text/primary over the page's faint fill (8 px each side, taken back by a
 // negative margin so nothing moves); the season chip's border, fill and text step up; the logo dims a little.
 // `drafts`: this build has the preview-only pages. probuilds.club links only to the sections it has (audit #2); search
@@ -32,7 +33,7 @@ export function TopBar({ drafts }: { drafts: boolean }) {
         </a>
         {/* No spacer elements: each would add two gaps, which 360 px phones and the 744 px iPad mini lack. The nav
             centres itself (mx-auto) and the actions push right on phone (ml-auto). */}
-        <nav aria-label="Sections" className="hidden gap-6 tablet:mx-auto tablet:flex min-[834px]:gap-8">
+        <nav aria-label="Sections" className="hidden gap-5 tablet:mx-auto tablet:flex min-[834px]:gap-8">
           {navSections(drafts).filter((s) => s.href !== "/").map((s) => {
             const current = isCurrent(s.href, pathname);
             return (

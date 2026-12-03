@@ -2,6 +2,27 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Create, round 3: build inside the club page, Protégé FC demo (Thu 3 Dec 2026, D-148)
+
+- **Chime:** Make a new build should stay on the club page; Protégé FC (Chime's club) as the demo with its real logo, ten builds, and builds in My builds to present with.
+- **Built:** the builder runs inside the club page (Add to <club> on its last step, nothing navigates). Preview demo: /c/protegefc1 opens for anyone; Load the demo (or ?demo=1 on Club pages or My builds) makes this browser its owner and adds two builds to My builds. Crest from instagram.com/protege_fc (150 px, the size Instagram shows).
+- **Checks:** lint, typecheck, unit tests, Create e2e, screenshots at 390, 834 and 1440. **Not verified:** Chime's iPhone; the crest is low resolution (Chime can upload a sharper file with Edit page).
+- **Next:** Chime runs docs/supabase-club-pages.sql, then merge to main (the demo stays preview-only).
+
+## Create, round 2: positions by line, club pages as their own page, logos, My builds (Thu 3 Dec 2026, D-147)
+
+- **Chime:** the Midfielder and Keeper lines showed forward positions; club pages were confusing and looked like a form; wanted Add a new build on the club page, a logo, and a better My builds.
+- **Built:** positions follow the line tapped, from our creators' builds plus RealSport101 and Dexerto (RESEARCH §10.8). Club page at /c/<slug> with owner tools on the owner's device; crest (logo or initials); builds by line; Add a build (new in the builder, or from My builds); Edit page; settings. Club pages list as crest cards with a how-it-works empty state. My builds with count, line chips, Link / To club / More. SQL: logo column and set_club_logo (still not run).
+- **Checks:** lint, typecheck, unit tests, unit 607; full preview e2e 670 of 671 (build-sample.spec.ts:107 is the macOS-only failure from before); live suite 173 passed, screenshots at 390, 834 and 1440, dark and light. **Not verified:** the SQL on the real project, Chime's iPhone, positions in game.
+- **Next:** Chime runs docs/supabase-club-pages.sql, then merge to main. TODO(Chime): no Figma frames for these pages.
+
+## Create: My builds and Club pages (Thu 3 Dec 2026, D-146)
+
+- **Chime:** save many custom builds, share them, and give FPC club owners a private page of builds for their members; keep four tabs. Chime agreed to Merlin's plan ("I agree with you on everything, start").
+- **Built:** Submit is Create (/create) with New build, My builds and Club pages tabs; Request a face back under Faces; /submit redirects. Save to My builds and Save changes in the builder (localStorage). My builds page (cards, Link, Copy, Delete). Club pages: make, name and note, add, update and remove builds from My builds, members' link, edit link, new link, delete. Members' page /c/<slug> (noindex) with Save to My builds, and each build as the Build page (/c/<slug>/<n>). Database script docs/supabase-club-pages.sql (parsed with the Postgres parser; not run).
+- **Checks:** lint, typecheck, unit 602, preview build, new e2e (create, create-tabs); full preview suite 668 of 669 (build-sample.spec.ts:107 fails on macOS only, same on preview before this change); live-mode suite passes; screenshots at 390, 834 and 1440, dark and light. **Not verified:** the SQL on the real project (Chime runs it), Chime's iPhone.
+- **Next:** Chime runs the SQL in Supabase, then the change can merge to main. TODO(Chime): Figma has no frames for My builds, Club pages or the members' page.
+
 ## Faces library: Mobbin references, Chime picks Speak, phone screen in Figma (Sun 29 – Mon 30 Nov 2026)
 
 - 24 Mobbin references on the board (refs-faces.js); Chime loved Speak's Favorites for its layout. Layout drafts made before the pick were a mistake (Chime corrected it; memory updated).

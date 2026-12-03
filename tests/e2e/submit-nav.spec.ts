@@ -24,7 +24,7 @@ for (const width of [360, 390, 430]) {
     test.use({ viewport: { width, height: 800 } });
 
     test("the nav stays on every step, and the actions bar sits above it", async ({ page }) => {
-      await page.goto("/submit");
+      await page.goto("/create");
       await expect(page.getByTestId("bottom-nav")).toBeVisible();
       await barAboveNav(page);
       // A tap on Next is a tap on Next, not on the nav (the nav is on top where they meet).
@@ -44,9 +44,9 @@ for (const width of [360, 390, 430]) {
     });
 
     test("Request a face keeps the nav too", async ({ page }) => {
-      await page.goto("/submit/request");
+      await page.goto("/faces/request");
       await expect(page.getByTestId("bottom-nav")).toBeVisible();
-      await expect(page.getByTestId("bottom-nav").getByRole("link", { name: "Submit" })).toHaveAttribute("aria-current", "page");
+      await expect(page.getByTestId("bottom-nav").getByRole("link", { name: "Faces" })).toHaveAttribute("aria-current", "page");
     });
   });
 }
@@ -68,7 +68,7 @@ for (const width of [834, 1512]) {
           const s = getComputedStyle(el);
           return { color: s.backgroundColor, image: s.backgroundImage };
         });
-      await page.goto("/submit");
+      await page.goto("/create");
       expect(await fill("submit-actions")).toEqual({ color: "rgba(0, 0, 0, 0)", image: "none" });
       for (const step of [2, 3]) {
         await page.getByTestId("submit-next").click();

@@ -296,3 +296,5 @@ revoke all on function public.vote_face_request(uuid, uuid) from public;
 grant execute on function public.face_requests() to anon, authenticated;
 grant execute on function public.request_face(text) to anon, authenticated;
 grant execute on function public.vote_face_request(uuid, uuid) to anon, authenticated;
+
+-- Club pages (D-146, 3 Dec): docs/supabase-club-pages.sql, run after this file.

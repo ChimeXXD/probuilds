@@ -5,7 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 
 const openName = async (page: Page) => {
-  await page.goto("/submit?state=name");
+  await page.goto("/create?state=name");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Name it and share");
 };
 
@@ -123,7 +123,7 @@ test("send for listing: spinner while sending, a check that draws in, then Sent 
 });
 
 test("send for listing that fails: the button shakes and the red row shows; the build is kept (#19)", async ({ page }) => {
-  await page.goto("/submit?state=name&send=fail");
+  await page.goto("/create?state=name&send=fail");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Name it and share");
   const shook = await page.evaluate(async () => {
     const button = document.querySelector<HTMLButtonElement>('[data-testid="submit-listing"]')!;

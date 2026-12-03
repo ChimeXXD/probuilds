@@ -53,11 +53,11 @@ describe("Figma's sample shared build (439:8847)", () => {
     expect(view.shared).toEqual({
       tag: "Shared build",
       line: "Shared by a player · not on ProBuilds' lists yet",
-      makeYourOwn: { label: "Make your own build", href: "/submit" },
+      makeYourOwn: { label: "Make your own build", href: "/create" },
     });
     expect(view.badge).toBeNull();
     expect(view.sampleLabel).toBeNull();
-    expect(view.credit).toBe("Shared from Submit a build");
+    expect(view.credit).toBe("Shared from Create");
     expect(view.uncheckedNote).toBe("A player shared this build. It goes on ProBuilds' lists only after Chime plays it in game.");
     expect(view.versionTag).toBe("FC 27 · Season 2");
     expect(view.share.overview.link).toBe("probuilds.club/b/k7x2m9");
@@ -74,7 +74,7 @@ describe("Figma's sample shared build (439:8847)", () => {
     expect(html).toContain("Shared by a player · not on ProBuilds&#x27; lists yet");
     expect(html).toMatch(/<h1[^>]*><span[^>]*>My Finisher<\/span><\/h1>/);
     expect(html.indexOf("A player shared this build.")).toBeLessThan(html.indexOf(">Share build</button>"));
-    expect(html).toMatch(/<a[^>]*href="\/submit"[^>]*>Make your own build<\/a>/);
+    expect(html).toMatch(/<a[^>]*href="\/create"[^>]*>Make your own build<\/a>/);
     expect(html).not.toContain("Meta pick");
     expect(html).not.toContain("Sample build · values");
   });

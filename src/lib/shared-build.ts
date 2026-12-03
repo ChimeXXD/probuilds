@@ -33,8 +33,8 @@ export const SHARED = {
   tag: "Shared build",
   line: "Shared by a player · not on ProBuilds' lists yet",
   note: "A player shared this build. It goes on ProBuilds' lists only after Chime plays it in game.",
-  credit: "shared from Submit a build",
-  makeYourOwn: { label: "Make your own build", href: "/submit" },
+  credit: "shared from Create",
+  makeYourOwn: { label: "Make your own build", href: "/create" },
 } as const;
 
 /** Figma's sample shared build (439:8847): the Meta Finisher sample as a player's "My Finisher", with no badge. */

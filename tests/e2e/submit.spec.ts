@@ -8,7 +8,7 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview page");
 const next = (page: Page) => page.getByTestId("submit-next");
 
 test("start: Figma's sample, the level fills in its AP, and the actions bar sits above the nav (400:3219, D-125 (2))", async ({ page }) => {
-  await page.goto("/submit");
+  await page.goto("/create");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your build");
   await expect(page.getByText("1 of 4")).toBeVisible();
   await expect(page.getByTestId("submit-group").and(page.locator("[aria-pressed=true]"))).toHaveText("Forward");
@@ -34,12 +34,24 @@ test("start: Figma's sample, the level fills in its AP, and the actions bar sits
   await expect(next(page)).toHaveText("Attributes");
 });
 
-test("start: another group and archetype bring their own positions and body range", async ({ page }) => {
-  await page.goto("/submit");
+test("start: another group and archetype bring their own positions and body range (D-147)", async ({ page }) => {
+  await page.goto("/create");
+  const picked = page.getByTestId("archetype-tile").and(page.locator("[aria-pressed=true]"));
+  const on = page.getByTestId("submit-position").and(page.locator("[aria-pressed=true]"));
+  // Each line shows its own positions and picks its first archetype, on that archetype's main position.
+  await page.getByTestId("submit-group").filter({ hasText: "Keeper" }).click();
+  await expect(page.getByTestId("submit-position")).toHaveText(["GK"]);
+  await expect(picked).toContainText("Shot Stopper");
+  await page.getByTestId("submit-group").filter({ hasText: "Midfielder" }).click();
+  await expect(page.getByTestId("submit-position")).toHaveText(["CDM", "CM", "CAM"]);
+  await expect(picked).toContainText("Disruptor");
+  await expect(on).toHaveText(["CDM"]);
+  await page.getByTestId("archetype-tile").filter({ hasText: "Creator" }).click();
+  await expect(on).toHaveText(["CAM"]);
   await page.getByTestId("submit-group").filter({ hasText: "Defender" }).click();
   await expect(page.getByTestId("archetype-tile")).toHaveText([/Progressor/, /Boss/, /Marauder/]);
   await page.getByTestId("archetype-tile").filter({ hasText: "Boss" }).click();
-  await expect(page.getByTestId("submit-position")).toHaveText(["CB", "LB", "RB", "LWB", "RWB", "CDM"]);
+  await expect(page.getByTestId("submit-position")).toHaveText(["CB", "LB", "RB", "CDM"]);
   await expect(page.getByTestId("submit-body")).toContainText("5'11\"Boss range6'5\"");
   // A build keeps at least one position.
   await page.getByTestId("submit-position").filter({ hasText: "CB" }).click();
@@ -47,7 +59,7 @@ test("start: another group and archetype bring their own positions and body rang
 });
 
 test("attributes: the AP counter, typing that jumps on after two digits, and the 99 limit (399:3121, 428:5513)", async ({ page }) => {
-  await page.goto("/submit");
+  await page.goto("/create");
   await next(page).click();
   await expect(page.getByText("Finisher · Level 44 · Attributes")).toBeVisible();
   await expect(page.getByTestId("ap-counter")).toHaveText("51AP left1,011 spent1,062 at level 44");
@@ -74,7 +86,7 @@ test("attributes: the AP counter, typing that jumps on after two digits, and the
 });
 
 test("PlayStyles: PlayStyle+ only from the archetype, picked per slot, and chips that tick (406:3024)", async ({ page }) => {
-  await page.goto("/submit?state=playstyles");
+  await page.goto("/create?state=playstyles");
   const menu = page.getByTestId("plus-menu");
   await expect(menu.getByRole("button")).toHaveText(["First Touch+Signature", "Chip Shot+Finisher+", "Gamechanger+Hunter", "Relentless+Presser"]);
   await menu.getByRole("button", { name: /Gamechanger\+/ }).click();
@@ -93,7 +105,7 @@ test("PlayStyles: PlayStyle+ only from the archetype, picked per slot, and chips
 });
 
 test("name and share: the card follows the editor, Share card makes the short link, the nav is back (401:3616)", async ({ page }) => {
-  await page.goto("/submit?state=name");
+  await page.goto("/create?state=name");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Name it and share");
   const card = page.getByTestId("your-card");
   await expect(card).toContainText("Your Finisher");
@@ -103,7 +115,7 @@ test("name and share: the card follows the editor, Share card makes the short li
   await page.getByLabel("Your name for the credit").fill("Kola");
   await expect(card).toContainText("Kola's Finisher");
   await expect(card).toContainText("Made by Kola.");
-  await expect(page.getByTestId("bottom-nav").locator("[aria-current=page]")).toHaveAccessibleName("Submit");
+  await expect(page.getByTestId("bottom-nav").locator("[aria-current=page]")).toHaveAccessibleName("Create");
   await page.getByTestId("share-card").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("figure", { name: "Share card 1 of 2" })).toContainText("probuilds.club/b/k7x2m9");
@@ -111,7 +123,7 @@ test("name and share: the card follows the editor, Share card makes the short li
 });
 
 test("name and share: a picture stays on the card only, and can be removed (412:2989)", async ({ page }) => {
-  await page.goto("/submit?state=name");
+  await page.goto("/create?state=name");
   await page.getByTestId("face-file").setInputFiles("public/art/probuilds-face.svg");
   const face = page.getByTestId("pro-face");
   await expect(face).toContainText("Your pictureOn your card. Swap it any time.");
@@ -121,14 +133,14 @@ test("name and share: a picture stays on the card only, and can be removed (412:
 });
 
 test("send for listing: it goes through, or says it didn't and keeps the build (429:5828, 441:8928)", async ({ page }) => {
-  await page.goto("/submit?state=name");
+  await page.goto("/create?state=name");
   await page.getByTestId("submit-listing").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sent for listing");
   await expect(page.getByRole("list", { name: "What happens next" }).getByRole("listitem")).toHaveCount(3);
   await page.getByRole("button", { name: "Submit another build" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your build");
 
-  await page.goto("/submit?state=name&send=fail");
+  await page.goto("/create?state=name&send=fail");
   await page.getByLabel("Build name").fill("Kept");
   await page.getByTestId("submit-listing").click();
   await expect(page.getByTestId("send-failed")).toHaveText("Couldn't send. Check your connection and try again. Your build is still here.");
@@ -137,14 +149,14 @@ test("send for listing: it goes through, or says it didn't and keeps the build (
 });
 
 test("phone layout: steppers and sliders are 44 px targets, inputs are 16 px or more (no iOS zoom)", async ({ page }) => {
-  await page.goto("/submit?state=attributes");
+  await page.goto("/create?state=attributes");
   for (const name of ["Finishing down", "Finishing up"]) {
     const box = await page.getByRole("button", { name }).boundingBox();
     expect(box && [box.width, box.height]).toEqual([44, 44]);
   }
   const size = await page.getByRole("textbox", { name: "Finishing", exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(size).toBeGreaterThanOrEqual(16);
-  await page.goto("/submit?state=name");
+  await page.goto("/create?state=name");
   const field = await page.getByLabel("Build name").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(field).toBeGreaterThanOrEqual(16);
 });

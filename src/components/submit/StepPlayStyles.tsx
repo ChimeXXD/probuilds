@@ -184,7 +184,7 @@ export function StepPlayStyles({
 
   return (
     <div className="flex flex-col desktop:flex-row desktop:items-start desktop:gap-16">
-      <h1 tabIndex={-1} className="sr-only">Submit a build: PlayStyles</h1>
+      <h1 tabIndex={-1} className="sr-only">New build: PlayStyles</h1>
       <div className="contents desktop:flex desktop:w-100 desktop:shrink-0 desktop:flex-col">
         {header}
         {slots}

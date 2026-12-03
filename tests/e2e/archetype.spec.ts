@@ -114,7 +114,7 @@ test("archetype: the panel under the builds asks for a build, on phone, tablet a
     await expect(page.getByTestId("submit-tile")).toHaveCount(0);
     const link = page.getByTestId("submit-build-link");
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", "/submit");
+    await expect(link).toHaveAttribute("href", "/create");
     const list = await page.getByTestId("build-card-spark-2008-winger").boundingBox();
     expect((await link.boundingBox())!.y).toBeGreaterThan(list!.y + list!.height);
   }

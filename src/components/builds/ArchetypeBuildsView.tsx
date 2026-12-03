@@ -62,8 +62,8 @@ export function ArchetypeBuildsView({ archetype, cards, prev, next }: { archetyp
           id="submit-build"
           title="Got a build that works?"
           line={`Make its card in four steps and send it in. Every ${archetype.name} build is welcome.`}
-          href="/submit"
-          action="Submit a build"
+          href="/create"
+          action="Create a build"
           testId="submit-build-link"
         />
       </div>

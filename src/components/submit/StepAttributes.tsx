@@ -108,7 +108,7 @@ export function StepAttributes({
 
   return (
     <div className="flex flex-col desktop:flex-row desktop:items-start desktop:gap-14">
-      <h1 tabIndex={-1} className="sr-only">Submit a build: attributes</h1>
+      <h1 tabIndex={-1} className="sr-only">New build: attributes</h1>
       <div className="contents desktop:sticky desktop:top-4 desktop:flex desktop:w-90 desktop:shrink-0 desktop:flex-col desktop:gap-4">
         {header}
         <div className="pt-4 desktop:pt-0">{tip}</div>

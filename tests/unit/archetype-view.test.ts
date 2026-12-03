@@ -101,7 +101,7 @@ describe("ArchetypeBuildsView", () => {
     for (const html of [spark, target]) {
       expect(html).not.toContain("submit-tile");
       expect(html).not.toContain("border-dashed");
-      expect(html).toMatch(/<a [^>]*href="\/submit"[^>]*data-testid="submit-build-link"|<a [^>]*data-testid="submit-build-link"[^>]*href="\/submit"/);
+      expect(html).toMatch(/<a [^>]*href="\/create"[^>]*data-testid="submit-build-link"|<a [^>]*data-testid="submit-build-link"[^>]*href="\/create"/);
       expect(html).toContain("Got a build that works?");
     }
   });

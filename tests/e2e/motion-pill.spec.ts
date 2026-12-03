@@ -44,7 +44,7 @@ test.describe("bottom bar", () => {
     // The copy is hidden from screen readers and can't be clicked: still five links.
     await expect(nav.getByRole("link")).toHaveCount(5);
 
-    await nav.getByRole("link", { name: "Submit" }).click();
+    await nav.getByRole("link", { name: "Create" }).click();
     const moving = await running(page);
     expect(moving.some((a) => a.props.includes("clip-path"))).toBe(true);
     expect(moving.some((a) => a.props.includes("transform"))).toBe(true); // the icons the pill pushes along
@@ -57,12 +57,12 @@ test.describe("bottom bar", () => {
     const flip = await nav.getByRole("link", { name: "Builds" }).evaluate((el) => el.getAnimations()[0]?.effect?.getComputedTiming().duration);
     expect(flip).toBe(320);
 
-    await expect(page).toHaveURL(/\/submit$/);
+    await expect(page).toHaveURL(/\/create$/);
     await settle(page);
-    const submit = nav.getByRole("link", { name: "Submit" });
+    const submit = nav.getByRole("link", { name: "Create" });
     await expect(submit).toHaveAttribute("aria-current", "page");
     expect(near(await pillBox(fill), await submit.boundingBox())).toBe(true);
-    await expect(fill.getByText("Submit")).toBeVisible();
+    await expect(fill.getByText("Create")).toBeVisible();
   });
 
   test("reduced motion: the pill fades in at the new tab instead of sliding", async ({ page }) => {
@@ -137,7 +137,7 @@ test.describe("tab pill", () => {
   });
 
   test("request a face: the kind chips (which wrap) use the same pill", async ({ page }) => {
-    await page.goto("/submit/request");
+    await page.goto("/faces/request");
     const kinds = page.getByTestId("request-kind");
     // On the same line as "All" the pill slides; on the next line of the wrapped row it fades in there instead
     // of sliding diagonally across both lines.
