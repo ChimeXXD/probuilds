@@ -4,8 +4,10 @@ import { expect, test } from "@playwright/test";
 // screen (search was pushed off it at 320 px), the footer inside its gutters; no input that makes iOS zoom (under
 // 16 px); no grey tap flash; the small links and the Request field are 44 px targets.
 const DRAFTS = process.env.PROBUILDS_DRAFTS === "1";
-const LIVE = ["/", "/changelog", "/about", "/takedown", "/no-such-page"];
-const PREVIEW = ["/faces", "/faces/cristiano-ronaldo-2008", "/builds", "/builds/finisher", "/builds/finisher/meta-finisher", "/search", "/create", "/faces/request"];
+// Faces, Builds, Create and Search are on probuilds.club since D-144 (1 Dec), so the live build is checked on them too.
+const LIVE = ["/", "/changelog", "/about", "/takedown", "/no-such-page", "/faces", "/faces/cristiano-ronaldo-2008", "/builds",
+  "/builds/finisher", "/builds/finisher/finisher-leski", "/search", "/create", "/create/builds", "/create/clubs"];
+const PREVIEW = ["/builds/finisher/meta-finisher", "/faces/request"];
 const PAGES = DRAFTS ? [...LIVE, ...PREVIEW] : LIVE;
 
 for (const width of [320, 360, 390, 430]) {
