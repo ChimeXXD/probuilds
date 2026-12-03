@@ -12,7 +12,7 @@ test("the changelog page: title, line, the season card, and every published entr
   await page.goto("/changelog");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Changelog");
   await expect(page.getByText("What changed in FC 27 Clubs, with EA's notes as the source.")).toBeVisible();
-  await expect(page.getByText("Season 3 starts Thu 3 Dec")).toBeVisible();
+  await expect(page.getByText("Season 3 started Thu 3 Dec")).toBeVisible();
   await expect(page.locator('[data-testid^="changelog-entry-"]')).toHaveCount(published);
   await expect(page.getByTestId("bottom-nav").getByRole("link", { name: "Changelog" })).toHaveAttribute("aria-current", "page");
 });

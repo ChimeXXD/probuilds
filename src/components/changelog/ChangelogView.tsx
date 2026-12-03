@@ -165,7 +165,7 @@ export function ChangelogView({
           <span className="flex flex-1 flex-col gap-0.5">
             <span className="type-label text-text-primary">{NEXT_SEASON}</span>
             <span className="type-caption text-text-secondary">
-              Every face and build is checked again that day.
+              Faces and builds made for Season 2 say so until they are checked again.
             </span>
           </span>
         </div>

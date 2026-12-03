@@ -25,8 +25,8 @@ export const KIND_LABEL: Record<ChangelogKind, string> = {
 };
 
 /** The season card's title on the Changelog and Home (Figma 383:3158, 364:2118). */
-// TODO(Chime): dated copy from the design; change it once Season 3 starts on Thu 3 Dec.
-export const NEXT_SEASON = "Season 3 starts Thu 3 Dec";
+// The design's dated copy ("Season 3 starts Thu 3 Dec"), now that it has (D-152). Season 4 starts Thu 14 Jan 2027.
+export const NEXT_SEASON = "Season 3 started Thu 3 Dec";
 
 export type Filter = "all" | ChangelogKind;
 
