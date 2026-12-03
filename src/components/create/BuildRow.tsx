@@ -4,12 +4,11 @@ import { POSITION } from "@/components/builds/BuildCard";
 import { Emblem } from "@/components/builds/Emblem";
 import type { BuildPreviewView } from "@/lib/build-preview";
 
-// One build as a squad row, in My builds (Chime, 3 Dec: the club page and My builds were "AI slop"; Mobbin: FotMob's and theScore's
+// One build as a squad row (Chime, 3 Dec: the club page and My builds were "AI slop"; Mobbin: FotMob's and theScore's
 // squad lists, NYT's Saved list). The face with the archetype's emblem on its corner, the name (H4), position chips
 // and the level line, a small line under it (when it was saved), the six key stats, and the row's own actions on the
 // right. The whole row opens the build; the actions sit above that link. In a narrow list the stats go under the name;
-// in a list 672 px or wider (a container query, so it follows the list, not the window) they sit in the row. A club
-// page shows its builds as tall cards instead (BuildTile, D-151).
+// in a list 672 px or wider (a container query, so the club page's side column and My builds agree) they sit in the row.
 const GRID =
   "grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-3 [grid-template-areas:'info_actions'_'stats_stats'] @2xl:grid-cols-[minmax(0,1fr)_auto_auto] @2xl:items-center @2xl:gap-x-6 @2xl:[grid-template-areas:'info_stats_actions']";
 

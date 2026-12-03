@@ -7,7 +7,7 @@ test.skip(process.env.PROBUILDS_DRAFTS !== "1", "preview pages");
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
-// A club page's build cards (BuildTile, li club-build-<n>).
+// A club page's build rows (BuildRow, li club-build-<n>).
 const rows = (page: Page) => page.locator('li[data-testid^="club-build-"]');
 // An 8×8 lime PNG, as a club's logo.
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAE0lEQVR4nGM48d/mPz7MMDIUAABMlcCBtwgQiQAAAABJRU5ErkJggg==", "base64");
@@ -123,7 +123,7 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   // By line: Forwards, then Midfielders. The new build shows its photo; the other keeps the mannequin.
   await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
   await expect(page.getByTestId("club-build-2").locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
-  await expect(page.getByTestId("club-build-1").locator("img").first()).toHaveAttribute("src", "/art/probuilds-face-cutout.svg");
+  await expect(page.getByTestId("club-build-1").locator("img").first()).toHaveAttribute("src", "/art/probuilds-face.svg");
   // The new build is in My builds too.
   await page.goto("/create/builds");
   await expect(page.getByTestId("saved-build")).toHaveCount(2);

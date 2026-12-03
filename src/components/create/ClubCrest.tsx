@@ -2,14 +2,12 @@
 // display face on the accent ("Protégé FC" → "PF"). The logo is drawn edge to edge (Chime, 3 Dec: the Protégé crest
 // "is not aligned properly to the frame"): a square picture with its own background, like an Instagram profile
 // picture, is the tile itself, with no second frame or gap around it. Uploads are made square (logoFile.ts), so
-// `cover` crops nothing; a transparent logo shows the raised surface through it. Five sizes.
+// `cover` crops nothing; a transparent logo shows the raised surface through it. Four sizes.
 const SIZES = {
   small: "size-12 rounded-md type-h4",
   medium: "size-20 rounded-lg type-h3",
   large: "size-24 rounded-xl type-h2 tablet:size-32",
   hero: "size-28 rounded-xl type-h1 tablet:size-40",
-  /** The club page's header (D-151): the crest is the page's centrepiece. */
-  showcase: "size-36 rounded-xl type-display tablet:size-44 desktop:size-48",
 } as const;
 
 /** "Protégé FC" → "PF"; "Lagos" → "LA"; up to two letters. */
