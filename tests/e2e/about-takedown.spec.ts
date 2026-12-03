@@ -8,7 +8,7 @@ test("about: title, the answered questions open, and the notice card", async ({ 
   await expect(page.getByText("The short answers. Free, always.")).toBeVisible();
   const first = page.getByRole("group").filter({ hasText: "What is ProBuilds?" });
   await expect(first.getByText(/^Faces and builds for EA SPORTS FC 27 Clubs\./)).toBeVisible();
-  await expect(page.getByText(/^Chime and Sharon, in game, on their own consoles\./)).toBeVisible();
+  await expect(page.getByText(/^Most faces and builds come from creators' FC 27 videos\./)).toBeVisible();
   await expect(page.getByText("Not EA, not the people named")).toBeVisible();
   // Closing a question hides its answer; the row stays a 44 px target.
   const summary = first.locator("summary");
@@ -55,13 +55,17 @@ test("takedown on desktop: the email card is the 440 px right column", async ({ 
   expect(card).toMatchObject({ x: 880, width: 440 });
 });
 
-test("about: the five questions Figma draws closed (one removed, D-145) show on the preview only, closed (416:3589, O-22 (3))", async ({ page }) => {
+test("about: the five questions Figma draws closed have answers on both sites, and open on a tap (O-22 (3), 4 Dec)", async ({ page }) => {
   await page.goto("/about");
-  const unanswered = page.getByRole("group").filter({ hasText: "Are you part of EA?" });
-  if (process.env.PROBUILDS_DRAFTS === "1") {
-    await expect(page.getByRole("group")).toHaveCount(7);
-    await expect(unanswered).not.toHaveAttribute("open");
-  } else {
-    await expect(page.getByRole("group")).toHaveCount(2);
-  }
+  // No GoatCounter code in tests, so no counting question (D-27)
+  await expect(page.getByRole("group")).toHaveCount(7);
+  await expect(page.getByText("Do you track me?")).toHaveCount(0);
+  const ea = page.getByRole("group").filter({ hasText: "Are you part of EA?" });
+  await expect(ea).not.toHaveAttribute("open");
+  await ea.locator("summary").click();
+  await expect(ea.getByText(/^No\. ProBuilds is a free fan site/)).toBeVisible();
+  const removal = page.getByRole("group").filter({ hasText: "How do I get something removed?" });
+  await removal.locator("summary").click();
+  await expect(removal).toContainText("takedown@probuilds.club");
+  await expect(removal).toContainText("72 hours");
 });
