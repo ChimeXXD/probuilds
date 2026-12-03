@@ -18,7 +18,7 @@ export default function ClubPage() {
   // A club build is read in the browser, so the page carries every PlayStyle's description (as /b/ does, D-121 (4)).
   return (
     <PlayStyleInfoProvider infos={playStyles}>
-      <ClubRoute file={archetypeFile} preview={SHOW_DRAFTS} demo={previewDemo()?.page ?? null} />
+      <ClubRoute file={archetypeFile} preview={SHOW_DRAFTS} demo={previewDemo()} />
     </PlayStyleInfoProvider>
   );
 }

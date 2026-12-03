@@ -7,6 +7,8 @@ import { buttonClass } from "@/components/ui/Button";
 import type { BuildPageView as View } from "@/lib/build-page";
 import type { ArchetypeFile } from "@/lib/content/types";
 import { type ClubPage, fetchClub, fetchOwnedClub } from "@/lib/create/clubs";
+import type { Demo } from "@/lib/create/demo";
+import { refreshDemo } from "@/lib/create/demo-seed";
 import { readOwned } from "@/lib/create/local";
 import { clubPath, type OwnedClub } from "@/lib/create/owned";
 import { asSharedBuild, sharedBuildPageView } from "@/lib/shared-build";
@@ -32,7 +34,7 @@ type State =
   | { kind: "owner"; page: ClubPage; club: OwnedClub }
   | { kind: "build"; page: ClubPage; view: View };
 
-export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile; preview: boolean; demo?: ClubPage | null }) {
+export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile; preview: boolean; demo?: Demo | null }) {
   const options = useClubOptions(preview);
   const [state, setState] = useState<State>({ kind: "loading" });
 
@@ -42,9 +44,11 @@ export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile;
     const settle = (next: State) => live && setState(next);
     const where = clubPath(window.location.pathname);
     if (!where) return void settle({ kind: "missing" });
+    // The preview's demo page, if this browser loaded an older demo, is brought up to date first.
+    if (demo) refreshDemo(demo, window.localStorage);
     const club = where.index === null ? readOwned().find((c) => c.slug === where.slug) : undefined;
     // The preview's demo page opens for anyone with its link, loaded or not (D-148).
-    const members = () => fetchClub(where.slug, options).then((p) => p ?? (demo && demo.slug === where.slug ? demo : null));
+    const members = () => fetchClub(where.slug, options).then((p) => p ?? (demo && demo.page.slug === where.slug ? demo.page : null));
     const load = club ? fetchOwnedClub(club.id, club.key, options).then((p) => p ?? members()) : members();
     load
       .then((page) => {
