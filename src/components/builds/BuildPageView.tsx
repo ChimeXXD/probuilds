@@ -66,7 +66,7 @@ export function BuildPageView({ view, slots = {} }: { view: View; slots?: BuildP
             {!view.shared && (
               // 20 px above it on phone, the gap it had under the credit, so everything below stays where Figma puts it.
               <div className="pt-5 tablet:pt-0">
-                <ShareBuild title={view.title} share={view.share} />
+                <ShareBuild title={view.title} share={view.share} levels={view.levels} />
               </div>
             )}
           </StickyColumn>
@@ -152,7 +152,7 @@ function BuildHeader({ view, slots }: { view: View; slots: BuildPageSlots }) {
         // Figma 439:8862: on a shared build the note comes first, then Share build and Make your own build (1 px border).
         <>
           {view.uncheckedNote && <Callout testId="shared-note">{view.uncheckedNote}</Callout>}
-          {slots.share === undefined ? <ShareBuild title={view.title} share={view.share} /> : slots.share}
+          {slots.share === undefined ? <ShareBuild title={view.title} share={view.share} levels={view.levels} /> : slots.share}
           <Link
             href={view.shared.makeYourOwn.href}
             className="type-button-lg inline-flex h-13 w-full items-center justify-center rounded-sm border border-border-strong px-8 text-text-primary transition-[background-color,border-color,scale] duration-(--dur-fast) ease-(--ease-out) hover:border-input-border-hovered hover:bg-hover-fill-page active:scale-[0.97] motion-reduce:active:scale-100"

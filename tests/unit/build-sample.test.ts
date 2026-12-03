@@ -103,6 +103,19 @@ describe("the sample build's page (D-107)", () => {
     expect(shareCardsAtLevel(view.share, 55)).toEqual(view.share);
   });
 
+  // D-153: with the level guide's figures, card 2 shows the values and gauges at the picked level, as the page does.
+  it("puts the level guide's values and gauges on the attributes card at the picked level", () => {
+    const figures = { valueOf: (name: string) => (name === "Finishing" ? 98 : undefined), statOf: (code: string, rating: number) => (code === "SHO" ? rating + 2 : rating) };
+    const at70 = shareCardsAtLevel(view.share, 70, figures);
+    expect(at70.attributes.subtitle).toBe("Meta Finisher · Level 70 · Finisher");
+    const shooting = at70.attributes.columns.flat().find((g) => g.code === "SHO")!;
+    expect(shooting.value).toBe(82);
+    expect(shooting.attributes.find((a) => a.name === "Finishing")).toMatchObject({ value: 98, percent: 98, mastery: 4 });
+    // What the guide doesn't move stays as built.
+    expect(shooting.attributes.find((a) => a.name === "Shot Power")).toEqual(view.share.attributes.columns.flat().find((g) => g.code === "SHO")!.attributes.find((a) => a.name === "Shot Power"));
+    expect(shareCardsAtLevel(view.share, 55, figures)).toBe(view.share);
+  });
+
   it("words the two share cards as drawn", () => {
     const { overview, attributes } = view.share;
     expect(overview).toMatchObject({

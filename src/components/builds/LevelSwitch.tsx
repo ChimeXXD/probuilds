@@ -170,6 +170,12 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
           <Callout>{state.callout}</Callout>
         </div>
       )}
+      {/* Above the build's own level: the values are the guide's, grown with the extra AP (D-153). */}
+      {state.grown && (
+        <p data-testid="level-grown" className="type-caption pt-2 text-text-secondary">
+          {state.grown}
+        </p>
+      )}
     </div>
   );
 }

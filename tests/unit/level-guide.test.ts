@@ -60,4 +60,34 @@ describe("level guide", () => {
     for (let i = 1; i < first.steps.length; i++) for (const n of Object.keys(targets)) expect(first.steps[i]!.values[n]).toBeGreaterThanOrEqual(first.steps[i - 1]!.values[n]!);
     expect(first.total).toBe(even.total);
   });
+
+  // D-153: past the build's own level, the extra AP grows what the build raised, in step, up to each max.
+  it("grows the build past its own level: only what it raised, in step, never past the max, stars as built", () => {
+    const grown = levelGuide(prices, targets, apAtLevel, 70, {}, 55);
+    const at = (level: number) => grown.steps[level - 1]!;
+    // Up to the build's level, exactly as without growing; the build is whole by 55.
+    for (let level = 1; level <= 55; level++) expect(at(level)).toEqual(guide.steps[level - 1]);
+    expect(at(55).values).toEqual({ Acceleration: 90, Finishing: 80, "Weak Foot": 5, Volleys: 70 });
+    // At 70 every point the AP allows is spent: both attributes grow, the stars and the unpriced one don't.
+    const top = at(70).values;
+    expect(top.Acceleration).toBeGreaterThan(90);
+    expect(top.Finishing).toBeGreaterThan(80);
+    expect(top["Weak Foot"]).toBe(5);
+    expect(top.Volleys).toBe(70);
+    expect(top.Acceleration).toBeLessThanOrEqual(95);
+    expect(top.Finishing).toBeLessThanOrEqual(90);
+    for (let level = 2; level <= 70; level++) {
+      expect(at(level).spent).toBeLessThanOrEqual(at(level).ap);
+      for (const n of Object.keys(targets)) expect(at(level).values[n]).toBeGreaterThanOrEqual(at(level - 1).values[n]!);
+    }
+    // Without the build's level, nothing grows past it.
+    expect(guide.steps.at(-1)!.values).toEqual(at(55).values);
+  });
+
+  it("keeps an attribute the build left at its starting value where it is", () => {
+    const left = levelGuide(prices, { Acceleration: 90, Finishing: 50 }, apAtLevel, 70, {}, 40);
+    expect(left.steps.at(-1)!.values.Finishing).toBe(50);
+    // Acceleration alone takes the extra AP, up to its max (95), and stops there.
+    expect(left.steps.at(-1)!.values.Acceleration).toBe(95);
+  });
 });

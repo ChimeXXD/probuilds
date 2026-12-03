@@ -23,6 +23,8 @@ export interface LevelState {
   share: ApShare;
   /** "At level 32 you're 695 AP short of this build. …", or null when the whole build fits. */
   callout: string | null;
+  /** Above the build's own level, where the guide spends the extra AP on it (D-153): says so; else null. */
+  grown?: string | null;
 }
 
 export interface LevelsView {
@@ -92,7 +94,7 @@ export function levelsView(build: LoadedBuild): LevelsView | null {
 /**
  * The level guide for a build whose archetype is priced (D-136 (2)): every level from 1 to 70, its AP (RESEARCH §10.1),
  * what the build spends there and has left, every attribute's value, and the level the specialization's targets are all
- * met. Null when the archetype has no prices, the build's level isn't recorded, an attribute isn't a number, or a
+ * met. Above the build's own level the extra AP grows it (D-153). Null when the archetype has no prices, the build's level isn't recorded, an attribute isn't a number, or a
  * value can't be bought at the archetype's prices (past its cap).
  */
 export function guideLevelsView(
@@ -112,7 +114,8 @@ export function guideLevelsView(
   if (typeof build.weakFoot === "number") targets["Weak Foot"] = build.weakFoot;
   // The specialization's targets first (D-137 (1)), where the page knows them.
   const first = Object.fromEntries(goal.flatMap((t) => (t.target === null ? [] : [[t.attribute, t.target]])));
-  const guide = levelGuide(table, targets, apAtLevel, LEVEL_MAX, first);
+  // Above the build's own level the extra AP grows the build (D-153), so a level-55 build reads as one at 70.
+  const guide = levelGuide(table, targets, apAtLevel, LEVEL_MAX, first, build.level);
   // A value past the archetype's cap (or a star with no price) can't be bought at any level: no guide, not "∞ AP short".
   if (!Number.isFinite(guide.total)) return null;
   const names = Object.keys(guide.steps[0]?.values ?? {});
@@ -130,6 +133,7 @@ export function guideLevelsView(
         short === null
           ? null
           : `At level ${s.level} you're ${count(short)} AP short of this build.${unlockAt && unlockAt > s.level ? ` Its specialization needs level ${unlockAt}.` : ""}`,
+      grown: s.level > build.level && short === null ? grownNote(build.level) : null,
     };
   });
   return {
@@ -142,6 +146,10 @@ export function guideLevelsView(
     unpriced: guide.unpriced,
   };
 }
+
+/** The line under the switch above the build's own level (D-153): the values there are ProBuilds', not the creator's. */
+export const grownNote = (level: number) =>
+  `Above level ${level}, ProBuilds spends the extra AP for you: the attributes this build raised keep growing in step, up to the game's max. Everything else stays as built.`;
 
 /** "All of it at level 55 · Every step of the build fits, with 9 AP to spare." from the guide, at the build's own level. */
 export function guideAllOfIt(levels: LevelsView | null): { heading: string; text: string } | null {

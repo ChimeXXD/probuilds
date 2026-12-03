@@ -221,11 +221,15 @@ test("level: − and + step one level and stop at 1 and 70; the slider runs 1 to
   await page.keyboard.press("End");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("70");
   await expect(up).toHaveAttribute("aria-disabled", "true");
-  await expect(level.getByText("AP at level 70: 1,869 · spent 1,293 · left 576")).toBeVisible();
+  // Above its own level the extra AP grows the build (D-153): all 1,869 spent, Finishing 94 → 98, and the page says so.
+  await expect(level.getByText("AP at level 70: 1,869 · spent 1,869 · left 0")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("listitem").filter({ hasText: /^Finishing/ }).filter({ visible: true }).first()).toContainText("98");
+  await expect(page.getByTestId("level-grown")).toHaveText(/^Above level 55, ProBuilds spends the extra AP for you/);
   await page.keyboard.press("ArrowLeft");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("69");
   await slider.fill("55");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("55");
+  await expect(page.getByTestId("level-grown")).toHaveCount(0);
   await down.focus();
   await page.keyboard.press("Enter");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("54");
