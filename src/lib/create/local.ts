@@ -54,7 +54,3 @@ export function subscribe(listener: () => void): () => void {
     window.removeEventListener("storage", onStorage);
   };
 }
-
-const EMPTY: never[] = [];
-/** For useSyncExternalStore's server snapshot: the static page renders with nothing saved. */
-export const emptyList = <T,>(): T[] => EMPTY;
