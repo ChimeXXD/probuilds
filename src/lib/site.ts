@@ -11,6 +11,13 @@ export const REPO = "ChimeXXD/probuilds";
 // D-152); Season 4 starts Thu 14 Jan 2027. Content made for an earlier season shows the older-season warning (D-05).
 export const CURRENT_SEASON = 3;
 
+// The season the face editor last changed (D-154). A face made in this season or later shows no older-season warning:
+// a face is the same recipe whatever the season, as long as the editor is the same (D-18, "faces are
+// season-independent"). EA's notes for every update since launch change nothing in it (each changelog entry's
+// affects.faces is empty), so it is Season 1. When a season changes the editor, set this to that season, and faces made
+// before it show the warning again until they are checked.
+export const FACE_EDITOR_SEASON = 1;
+
 // The live site (D-53). Preview builds name it so nobody takes a draft for it.
 export const SITE_DOMAIN = "probuilds.club";
 
