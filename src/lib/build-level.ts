@@ -90,7 +90,7 @@ export function levelsView(build: LoadedBuild): LevelsView | null {
 }
 
 /**
- * The level guide for a build whose archetype is priced (D-136 (2)): every level from 1 to 55, its AP (RESEARCH §10.1),
+ * The level guide for a build whose archetype is priced (D-136 (2)): every level from 1 to 70, its AP (RESEARCH §10.1),
  * what the build spends there and has left, every attribute's value, and the level the specialization's targets are all
  * met. Null when the archetype has no prices, the build's level isn't recorded, an attribute isn't a number, or a
  * value can't be bought at the archetype's prices (past its cap).

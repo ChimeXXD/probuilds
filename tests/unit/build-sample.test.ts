@@ -47,7 +47,7 @@ describe("the sample build's page (D-107)", () => {
 
   it("has the level switch at the build's level, with the drawn level-32 state", () => {
     expect(view.levels?.initial).toBe(55);
-    expect(view.levels?.max).toBe(55);
+    expect(view.levels?.max).toBe(70); // the track runs to Season 3's cap (D-152); the drawn states stay 32 and 55
     // The Exposure slider's taller tick (motion-bookmarks.pdf #16): where the specialization unlocks.
     expect(view.levels?.specializationAt).toBe(50);
     expect(view.levels?.states).toEqual([
@@ -117,7 +117,7 @@ describe("the sample build's page (D-107)", () => {
     expect(overview.regular.map((p) => p.name)).toEqual(["Finesse Shot", "Power Shot", "Rapid", "Quick Step", "Precision Header", "Acrobatic"]);
     expect(view.share.files).toEqual(["meta-finisher-1.png", "meta-finisher-2.png"]);
     expect(attributes.subtitle).toBe("Meta Finisher · Level 55 · Finisher");
-    expect(attributes.masteryNote).toBe("+2 is Mastery: levelling Finisher to 55 adds it. Not included in the values.");
+    expect(attributes.masteryNote).toBe("+2 and +4 are Mastery: levelling Finisher to 55 adds them. Not included in the values.");
     expect(attributes.columns.map((col) => col.map((g) => `${g.name} ${g.value}`))).toEqual([
       ["Pace 88", "Shooting 80", "Passing 58"],
       ["Dribbling 84", "Defending 38", "Physical 66"],

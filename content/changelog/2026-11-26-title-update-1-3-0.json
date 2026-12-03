@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-11-26-title-update-1-3-0",
+  "status": "published",
+  "date": "2026-11-26",
+  "kind": "title-update",
+  "game": "fc27",
+  "season": 2,
+  "title": "Title Update 1.3.0",
+  "changes": [
+    "Taller players dribble, trap and do skill moves more sharply: in full from 181 cm, partly from 171 to 181 cm.",
+    "Shorter players find it harder to bump a much taller player off the ball.",
+    "Keepers cover the near post better, and shots from tight angles are less accurate.",
+    "Right-stick flicks are weaker, above all chained ones, and a player is slower just after a flick-up.",
+    "Players with low defensive attributes reach less far to intercept.",
+    "Clubs AI Facilities now boost only AI clubmates, not human Pros.",
+    "The Grounds matchmaking now looks at Archetype Level.",
+    "Amps now work in 1v1, 2v2 and 3v3."
+  ],
+  "source": {
+    "title": "EA, Title Update v1.3.0",
+    "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/update-v1-3-pitch-notes",
+    "accessed": "2026-12-03"
+  },
+  "affects": {
+    "builds": [],
+    "faces": []
+  },
+  "siteNote": "EA published the notes on 25 Nov for the update on 26 Nov. A further fullback positioning fix is still to come."
+}

@@ -35,7 +35,7 @@ If the smoke test fails, Chime and Sharon decide before launch whether it leads 
 Full report with sources: `docs/RESEARCH.md`. New evidence: `docs/EVIDENCE.md`.
 
 - **The system.** 13 archetypes, Engine gone, Disruptor new. All unlocked, free resets, per-attribute respecs, Masteries, Amps ([EA Pitch Notes](https://www.ea.com/en/games/ea-sports-fc/fc-27/news/pitch-notes-fc27-the-grounds-deep-dive)).
-- **Level cap 55, 1,419 AP at the cap** (A-10). Reopen if Season 3 raises it. See "Seasons and levels" below.
+- **Level cap 55, 1,419 AP at the cap** (A-10). Reopen if Season 3 raises it. **Season 3 raised it to 70, 1,869 AP (D-152, 3 Dec).** See "Seasons and levels" below.
 - **Cadence.** Launch 25 Sept; archetype re-price 22 Oct; TU 1.2.0 on 10 Nov; **Season 3 from Thu 3 Dec; Season 4 from Thu 14 Jan 2027** (EA's Launch Rewards page, D-18). About one meta change per season.
 - **The face editor** shows exact values: numbered items ("Nose 116"), named options ("Warm Black"), 0 to 100 Sculpt sliders, and controls with no number measured by position (A-09, A-12). One head serves street and matchday looks (A-11). Chime records on PS5 (D-17).
 - **PhotoFit** (face scanning) is still unconfirmed by EA in anything opened on 20 Nov. RESEARCH cites an EA community manager placing it in Season 4. If it accepts any photo, as the old GameFace tool did, celebrity faces get easier for everyone (O-07, EVIDENCE §2.4).

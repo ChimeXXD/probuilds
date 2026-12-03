@@ -15,6 +15,9 @@ import type { AcceleRate, Archetype, ArchetypeFile } from "./content/types.ts";
 import { shareCardsView, type ShareCardsView } from "./share-cards.ts";
 
 // Copy from the Figma frames, word for word.
+/** Short labels for EA's own articles; any other source is named by its title. */
+const EA_LABELS: Record<string, string> = { "ea-season-3": "EA Season 3", "ea-grounds-deep-dive": "EA Pitch Notes" };
+
 export const RAW_VALUES_NOTE = "Raw values, as with Attribute totals off: masteries, height and weight and Amps aren't added.";
 export const PICTURE_CAPTION = "No picture yet, so it shows the ProBuilds face";
 const PLAYED_NOTE = "Played for one match before it's called meta";
@@ -37,7 +40,8 @@ export interface AttributeGroupView {
   name: string;
   /** The group's rating (the gauge): the sample's key stat, else null (how they are worked out is open, A-18). */
   value: number | null;
-  attributes: { name: string; value: number | string; mastery: boolean; percent: number; body?: number }[];
+  /** `mastery`: what the archetype's Mastery adds to it by level 55 (+2 or +4, D-152), else null. */
+  attributes: { name: string; value: number | string; mastery: number | null; percent: number; body?: number }[];
 }
 
 /** The PlayStyles a Build page shows, by tier, for its info sheet (D-121 (4)). */
@@ -118,6 +122,18 @@ export function playStyleBadge(name: string): string | null {
   return REGULAR_BADGES.has(slug) ? `/art/playstyles/${slug}.webp` : null;
 }
 
+/**
+ * What each mastery attribute adds by level 55, first then second (Season 3, D-152): +1 to both at level 10, +2 to
+ * the second at 30 and +1 to both at 55. The order is the game's (`masteryAttributes.attributes`, RESEARCH §10.6).
+ */
+export const MASTERY_BOOSTS = [2, 4] as const;
+
+/** The boost Mastery gives an attribute (+2 or +4), or null when it isn't one of the archetype's two. */
+export function masteryBoost(mastery: readonly string[], name: string): number | null {
+  const i = mastery.indexOf(name);
+  return i < 0 ? null : (MASTERY_BOOSTS[i] ?? null);
+}
+
 /** The build's attributes in the game's six groups (D-63), plus goalkeeping; groups it has none in are left out. */
 export function attributeGroups(
   attributes: LoadedBuild["attributes"],
@@ -129,7 +145,7 @@ export function attributeGroups(
     const rows = (g.attributes as readonly string[]).flatMap((name) => {
       const value = byName.get(name);
       if (value === undefined) return [];
-      return [{ name, value, mastery: mastery.includes(name), percent: isNumber(value) ? value : 0 }];
+      return [{ name, value, mastery: masteryBoost(mastery, name), percent: isNumber(value) ? value : 0 }];
     });
     // The gauges show the six key stats: the sample's (D-107), else worked out from the attributes (content/key-stats.ts).
     return rows.length > 0 ? [{ code: g.code, name: g.name, value: keyStats?.[g.code] ?? null, attributes: rows }] : [];
@@ -137,19 +153,24 @@ export function attributeGroups(
 }
 
 /**
- * The line under ATTRIBUTES (D-63 (4)), the design's wording with the archetype's mastery attributes. The levels
- * are EA's (Pitch Notes) and game footage's (RESEARCH §10.6), the same for every archetype.
+ * The line under ATTRIBUTES (D-63 (4)), with the archetype's mastery attributes and what each gets. The levels are
+ * EA's (Season 3, D-152) and game footage's (RESEARCH §10.6), the same for every archetype.
  */
 export function masteryNote(archetype: Archetype, sources: ArchetypeFile["sources"]): BuildPageView["mastery"] {
   const mastery = archetype.masteryAttributes;
   if (!mastery || mastery.attributes.length === 0) return null;
-  const names = mastery.attributes.join(" and ");
-  const source = sources.find((s) => mastery.sourceIds.includes(s.id));
+  const [first, second] = mastery.attributes;
+  const a = archetype.name;
+  const note = second
+    ? `Mastery: levelling ${a} to 55 adds +${MASTERY_BOOSTS[0]} ${first} and +${MASTERY_BOOSTS[1]} ${second} (+1 to both at level 10, +2 ${second} at 30, +1 to both at 55), on every ${a} build. Not included in the values below.`
+    : `Mastery: levelling ${a} to 55 adds +${MASTERY_BOOSTS[0]} ${first}, on every ${a} build. Not included in the values below.`;
+  // The first of the archetype's sources that content has, in its own order (EA's Season 3 article first).
+  const source = mastery.sourceIds.map((id) => sources.find((s) => s.id === id)).find((s) => s !== undefined);
   return {
-    note: `Mastery +2: levelling ${archetype.name} adds +1 to ${names} at level 10 and +1 more by level 55, on every ${archetype.name} build. Not included in the values below.`,
-    // TODO(Chime): only EA's source is in content; the footage for levels 30 and 55 (Leski, 22 Oct) isn't linked.
-    // The design's short label is for EA's Pitch Notes only; any other source is named by its own title.
-    source: source ? { label: source.id === "ea-grounds-deep-dive" ? "EA Pitch Notes" : source.title, url: source.url } : null,
+    note,
+    // TODO(Chime): the footage for levels 30 and 55 (Leski, 22 Oct; WhiteGamer7, 3 Dec) isn't linked.
+    // The design's short labels are for EA's own articles only; any other source is named by its own title.
+    source: source ? { label: EA_LABELS[source.id] ?? source.title, url: source.url } : null,
   };
 }
 

@@ -1,4 +1,5 @@
-// The level guide (D-136 (2)): for a build and any level from 1 to 55, what a Pro at that level can have, spending the
+import { LEVEL_MAX } from "./content/attributes.ts";
+// The level guide (D-136 (2)): for a build and any level from 1 to 70, what a Pro at that level can have, spending the
 // AP that level gives (RESEARCH §10.1) towards the build at the archetype's prices (Pro Clubs HQ, D-136 (1)).
 // Every attribute climbs towards the build together: each point the AP buys goes to whatever is furthest behind, as a
 // share of its own way from the archetype's starting value to the build's value, so the whole build grows as the
@@ -66,7 +67,7 @@ export interface GuideStep {
 export interface Guide {
   /** What the whole build costs from the starting values. */
   total: number;
-  /** One step per level, 1 to 55. */
+  /** One step per level, 1 to the top level. */
   steps: GuideStep[];
   /** Names the prices don't cover (left at the build's value at every level). */
   unpriced: string[];
@@ -83,7 +84,7 @@ export function levelGuide(
   prices: ArchetypePrices,
   targets: Record<string, number>,
   apAt: (level: number) => number,
-  levels = 55,
+  levels = LEVEL_MAX,
   first: Record<string, number> = {},
 ): Guide {
   const items: Item[] = [];

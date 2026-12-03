@@ -97,8 +97,8 @@ export function shareCardsView(build: LoadedBuild, input: CardInput): ShareCards
     },
     attributes: {
       subtitle: attributesSubtitle(input.title, String(build.level), input.archetype.name),
-      // The Mastery +2 attributes reach it by level 55 (RESEARCH §10.6), the same for every archetype.
-      masteryNote: mastery ? `+2 is Mastery: levelling ${mastery} to 55 adds it. Not included in the values.` : null,
+      // The mastery attributes reach +2 and +4 by level 55 (Season 3, D-152), the same for every archetype.
+      masteryNote: mastery ? `+2 and +4 are Mastery: levelling ${mastery} to 55 adds them. Not included in the values.` : null,
       columns: [input.attributeGroups.slice(0, half), input.attributeGroups.slice(half)],
     },
     files: shareImageNames(build.slug),

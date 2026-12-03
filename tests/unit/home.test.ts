@@ -55,9 +55,9 @@ describe("homeView", () => {
 
   it("lists the three latest changes, newest first, as date · kind and title, none a draft since 2 Dec (D-113)", () => {
     expect(view?.changes).toEqual([
+      { id: "2026-12-03-season-3", line: "3 Dec 2026 · Season", title: "Season 3: level cap 70 and bigger masteries", draft: false },
+      { id: "2026-11-26-title-update-1-3-0", line: "26 Nov 2026 · Title update", title: "Title Update 1.3.0", draft: false },
       { id: "2026-11-10-title-update-1-2-0", line: "10 Nov 2026 · Title update", title: "Title Update 1.2.0", draft: false },
-      { id: "2026-10-22-archetype-update", line: "22 Oct 2026 · Archetype update", title: "Archetype costs re-priced, attribute points reset", draft: false },
-      { id: "2026-09-25-launch", line: "25 Sep 2026 · Season", title: "FC 27 launches, and Clubs moves into The Grounds", draft: false },
     ]);
   });
 });

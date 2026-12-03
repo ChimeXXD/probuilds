@@ -108,7 +108,7 @@ describe("archetype page data", () => {
       positions: ["RW", "LW"],
       body: "Level PLACEHOLDER · PLACEHOLDER cm · PLACEHOLDER kg",
       versionTag: "FC 27 · Season 2",
-      olderSeason: null,
+      olderSeason: "Made for Season 2. Values may have changed since.", // Season 3 began 3 Dec (D-152)
       credit: "Made by Chime in game",
     });
     // Signature PlayStyle+ first, then the build's own; a placeholder has no badge.

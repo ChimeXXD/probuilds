@@ -10,6 +10,7 @@ import {
   bodyRange,
   groupAverage,
   heightImperial,
+  LEVEL_MAX,
   levelLine,
   nextAttribute,
   plusOptions,
@@ -34,11 +35,18 @@ describe("AP by level (RESEARCH §10.1)", () => {
     expect(apAtLevel(44)).toBe(1062);
     expect(apAtLevel(45)).toBe(1106);
     expect(apAtLevel(55)).toBe(1419);
+    // Season 3's levels 56 to 70 (D-152): 25 a level, 50 at 60, 65 and 70.
+    expect(apAtLevel(56)).toBe(1444);
+    expect(apAtLevel(60)).toBe(1569);
+    expect(apAtLevel(65)).toBe(1719);
+    expect(apAtLevel(70)).toBe(1869);
+    expect(LEVEL_MAX).toBe(70);
   });
 
   it("words the level card as Figma 400:3372 does", () => {
     expect(levelLine(44)).toEqual({ spend: "1,062 AP to spend", next: "Level 45 adds 44 more" });
-    expect(levelLine(55).next).toBeNull();
+    expect(levelLine(55).next).toBe("Level 56 adds 25 more");
+    expect(levelLine(70).next).toBeNull();
   });
 });
 

@@ -133,7 +133,7 @@ Researched 22 Nov 2026 for the level switch (D-43). FC 27, Season 2 (from 22 Oct
 
 ### 10.1 AP per level
 
-AP comes from levels only, and each archetype has its own level and AP (EA stated, 19 Oct). Every fifth level is a milestone with a bigger grant.
+AP comes from levels only, and each archetype has its own level and AP (EA stated, 19 Oct). Every fifth level is a milestone with a bigger grant. Season 3 raised the cap from 55 to 70 on 3 Dec 2026 (EA stated; D-152).
 
 | Levels | AP per level | Total at the row's last level | Status (date) |
 | --- | --- | --- | --- |
@@ -160,12 +160,18 @@ AP comes from levels only, and each archetype has its own level and AP (EA state
 | 50 | +63 | 1,269 | Seen in game footage ("level 50, you get 63 AP", Leski, 22 Oct); Sources agree (3) |
 | 51–54 | +25 | 1,369 | Sources agree (3) |
 | 55 | +50 | 1,419 | Seen in game footage ("level 55, you get 50 AP", Leski, 22 Oct); Sources agree (3) |
+| 56–59 | +25 | 1,519 | Seen in game footage ("level 56, you get 25, 57, 25, 58, 25", WhiteGamer7, 3 Dec); Sources agree (PCHQ, read from the game, 3 Dec) |
+| 60 | +50 | 1,569 | Seen in game footage (WhiteGamer7, 3 Dec), with a card upgrade; Sources agree (PCHQ) |
+| 61–64 | +25 | 1,669 | Seen in game footage (WhiteGamer7, 3 Dec); Sources agree (PCHQ) |
+| 65 | +50 | 1,719 | Seen in game footage (WhiteGamer7, 3 Dec); Sources agree (PCHQ) |
+| 66–69 | +25 | 1,819 | Seen in game footage (WhiteGamer7, 3 Dec); Sources agree (PCHQ) |
+| 70 | +50 | 1,869 | Seen in game footage ("at level 70, you get 50… 450 new attribute points", WhiteGamer7, 3 Dec); Sources agree (PCHQ: "1,869 AP at 70") |
 
-The grants add up to every total in the table (checked). Pro Clubs Builder says it read the milestone levels up to 40 in game; whether it and AOEAH are independent is unknown. Levels 1–39 are not contradicted anywhere.
+The grants add up to every total in the table (checked; `GRANTS` in `src/lib/submit/editor.ts`). Reaching 70 takes 52,000 AXP, against 32,000 for 55 (PCHQ). Levels 56 to 70 bring no new PlayStyle slot, PlayStyle+ or Perk (Seen in game footage, WhiteGamer7, 3 Dec; PCHQ agrees). Pro Clubs Builder says it read the milestone levels up to 40 in game; whether it and AOEAH are independent is unknown. Levels 1–39 are not contradicted anywhere.
 
 | Other possible AP source | Finding | Status (date) |
 | --- | --- | --- |
-| Masteries | +1 attribute boosts on top of raw values, not AP | EA stated (Pitch Notes); Sources agree (AOEAH, PCHQ) |
+| Masteries | Attribute boosts on top of raw values (+2 and +4 by level 55 since Season 3, §10.6), not AP | EA stated (Pitch Notes); Sources agree (AOEAH, PCHQ) |
 | Amps | Timed attribute boosts, PlayStyles and perks, not AP | EA stated |
 | Consumables | AXP only (levels), each with its own level cap; caps of 15 and 25 seen in the store on 22 Oct | EA stated; Seen in game footage (Leski, 22 Oct) |
 | Season Pass | EA's reward list names outfits, accessories, emotes, Amps, Consumables and Coins; no AP | EA stated |
@@ -296,9 +302,9 @@ Read in game (25 Nov). Changes from the footage table it replaces: Octopus gives
 
 ### 10.6 Masteries (all 13)
 
-EA's Pitch Notes table lists two attributes for every archetype; the earlier search missed it. Levels: +1 to both at level 10 (EA stated for Finisher; seen), +1 to one at level 30, +1 to the other at level 55, so +2 each by 55 (Seen in game footage, Leski, 22 Oct; PCHQ agrees). EA lists the level-55 attribute first in every case checked.
+EA's Pitch Notes table lists two attributes for every archetype; the earlier search missed it. **Since Season 3 (3 Dec 2026, D-152):** +1 to both at level 10, +2 to the second at level 30 (it was +1), and +1 to both at level 55 (it was +1 to the first only), so the first carries +2 and the second +4 by 55. Masteries already unlocked get the bigger boosts automatically (EA stated, Season 3 article; Seen in game footage, WhiteGamer7, 3 Dec: Marauder +4 Sprint Speed, Magician +4 Acceleration; PCHQ lists all 13 in the order below). No mastery above 55. **Season 2 (22 Oct to 2 Dec):** +1 to both at 10, +1 to the second at 30, +1 to the first at 55, so +2 each (Seen in game footage, Leski, 22 Oct; PCHQ agrees). EA lists the first attribute (the level-55 one in Season 2) first in every case checked; the table's order is the site's (`masteryAttributes.attributes`, first then second).
 
-| Archetype | Mastery attributes (EA stated) | Level 30 | Level 55 (Seen, Leski, 22 Oct) |
+| Archetype | Mastery attributes, first (+2) then second (+4) (EA stated) | Season 2: level 30 | Season 2: level 55 (Seen, Leski, 22 Oct) |
 | --- | --- | --- | --- |
 | Shot Stopper | GK Positioning, GK Reflexes | GK Reflexes (inferred) | GK Positioning |
 | Sweeper Keeper | GK Handling, GK Diving | GK Diving (inferred) | GK Handling |

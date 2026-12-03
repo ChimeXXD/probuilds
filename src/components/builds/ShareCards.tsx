@@ -158,7 +158,7 @@ export function OverviewCard({ card, page = "1 / 2" }: { card: Overview; page?: 
   );
 }
 
-/** Card 2 of 2: every attribute by group, each group with its key stat; Mastery +2 attributes marked. */
+/** Card 2 of 2: every attribute by group, each group with its key stat; Mastery attributes marked (+2, +4). */
 export function AttributesCard({ card, link, footer }: { card: Attributes; link: string; footer: string }) {
   return (
     <Card page="2 / 2">
@@ -186,12 +186,12 @@ export function AttributesCard({ card, link, footer }: { card: Attributes; link:
                 </div>
                 <ul className="flex flex-col pt-1">
                   {g.attributes.map((a) => (
-                    // One line per row: a long name shortens rather than wrapping into the row below; the +2 and body
-                    // figures and the value keep their width, so the shortening never hides them.
+                    // One line per row: a long name shortens rather than wrapping into the row below; the Mastery and
+                    // body figures and the value keep their width, so the shortening never hides them.
                     <li key={a.name} className="flex h-4.5 items-center justify-between gap-1">
                       <span className={`flex min-w-0 font-text text-[13px] leading-4.5 font-medium ${card.strongNames ? "text-text-primary" : "text-text-secondary"}`}>
                         <span className="truncate">{a.name}</span>
-                        {a.mastery && <span className="shrink-0 whitespace-pre text-accent-text"> +2</span>}
+                        {a.mastery !== null && <span className="shrink-0 whitespace-pre text-accent-text">{` +${a.mastery}`}</span>}
                         {a.body !== undefined && (
                           <span className={`shrink-0 whitespace-pre ${a.body < 0 ? "text-status-danger" : "text-accent-text"}`}>{` ${a.body < 0 ? "−" : "+"}${Math.abs(a.body)}`}</span>
                         )}

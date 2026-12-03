@@ -30,7 +30,7 @@ describe("level guide", () => {
   });
 
   it("never spends more than a level gives, and never lowers a value as the level rises", () => {
-    expect(guide.steps).toHaveLength(55);
+    expect(guide.steps).toHaveLength(70); // Season 3's cap (D-152)
     for (const [i, step] of guide.steps.entries()) {
       expect(step.ap).toBe(apAtLevel(i + 1));
       expect(step.spent).toBeLessThanOrEqual(step.ap);

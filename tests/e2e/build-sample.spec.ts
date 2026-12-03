@@ -118,7 +118,8 @@ test("sample build: the Attributes heading sits where every Build frame puts it 
   for (const [width, y, gap] of [[393, 1702.13, 48], [834, 1244.31, 40], [1440, 1093.69, 40]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL);
-    await page.addStyleTag({ content: "[data-testid=preview-bar]{display:none!important}" });
+    // Figma draws a current-season build; since Season 3 (D-152) this one tops its summary with the older-season warning.
+    await page.addStyleTag({ content: "[data-testid=preview-bar],[data-testid=older-season]{display:none!important}" });
     // Positions depend on the web fonts' metrics; measure only once they are in.
     await page.evaluate(() => document.fonts.ready);
     const rows = page.getByRole("list", { name: "Unlock targets" }).getByRole("listitem");

@@ -111,12 +111,12 @@ describe("BuildPageView", () => {
 
   it("lists attributes by group with readable names and values, Mastery marked and explained", () => {
     expect(meta).toMatch(/<h2[^>]*>Attributes<\/h2>/);
-    expect(meta).toContain("Mastery +2: levelling Finisher adds +1 to Finishing and Composure");
+    expect(meta).toContain("Mastery: levelling Finisher to 55 adds +2 Composure and +4 Finishing");
     expect(meta).toMatch(/<h3[^>]*>Shooting<\/h3>/);
     // The value rolls when the level changes (D-136 (2)), so it sits in the rolling number's spans.
-    expect(meta).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Finishing<\/span><span[^>]*>Mastery \+2<\/span><\/div><span[^>]*>(?:<span[^>]*>)*94<\/span>/);
+    expect(meta).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Finishing<\/span><span[^>]*>Mastery \+4<\/span><\/div><span[^>]*>(?:<span[^>]*>)*94<\/span>/);
     expect(page).toMatch(/<li[^>]*><div[^>]*><span[^>]*>Acceleration<\/span><\/div><span[^>]*>(?:<span[^>]*>)*PLACEHOLDER<\/span>/);
-    expect(page).toContain("Mastery +2: levelling Spark adds +1 to Crossing and Dribbling"); // a Spark attribute only
+    expect(page).toContain("Mastery: levelling Spark to 55 adds +2 Crossing and +4 Dribbling"); // a Spark attribute only
   });
 
   it("warns on an older season and on a build read from a video (D-05, D-66)", () => {

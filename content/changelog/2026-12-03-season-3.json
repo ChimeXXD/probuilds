@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-03-season-3",
+  "status": "published",
+  "date": "2026-12-03",
+  "kind": "season",
+  "game": "fc27",
+  "season": 3,
+  "title": "Season 3: level cap 70 and bigger masteries",
+  "changes": [
+    "The Grounds level cap went up from 55 to 70.",
+    "Masteries got bigger: level 30 now adds +2 (it was +1), and level 55 now adds +1 more. Masteries you already had get the bigger boost on their own.",
+    "New winter kit from Nike, Umbro and Puma, with scarves and hats.",
+    "Two holiday takeovers of The Grounds: Frozen Grounds Winter Wonderland from 11 Dec and Premier League Festive Fixtures from 18 Dec, each with themed Amps.",
+    "Pitch Pong, a new head-to-head Kickabout."
+  ],
+  "source": {
+    "title": "EA, FC 27 Season 3: Premier League Barclaysmen",
+    "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen",
+    "accessed": "2026-12-03"
+  },
+  "affects": {
+    "builds": [],
+    "faces": []
+  },
+  "siteNote": "From Pro Clubs HQ and game footage (WhiteGamer7, 3 Dec), not EA: levels 56 to 70 give 25 AP each and 50 at 60, 65 and 70, so 1,869 AP at 70; by level 55 a mastery's first attribute has +2 and its second +4; no new PlayStyle slot, PlayStyle+ or Perk. The level switch and the builder now go to 70, and every build page shows each mastery attribute's +2 or +4. Builds are still recorded at level 55 until creators post level-70 versions."
+}

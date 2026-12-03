@@ -7,8 +7,9 @@ import { type ApShare, type LevelsView, nearestLevel, stepLevel } from "@/lib/bu
 import { useChosenLevel } from "./ChosenLevel";
 
 // Figma "Section - Your level" (298:3669) and its level-32 state (371:1697): "Your level" with − / + around the
-// number, the AP line, and a slider whose knob sits at level ÷ 55 along the track. A level short of the build adds
-// the warning under the section. TODO(Chime): only the levels the sample draws (55 and 32) have figures, so the
+// number, the AP line, and a slider whose knob sits at level ÷ the top level (70 since Season 3, D-152) along the
+// track. A level short of the build adds the warning under the section.
+// TODO(Chime): only the levels the sample draws (55 and 32) have figures, so the
 // slider and − / + move between those; every other level needs the archetype's attribute prices (O-14) and the AP
 // each level gives (the level engine, Sharon's PR #7). Until then the control says so (audit #11): − and + are disabled
 // at the lowest and highest drawn levels, and the slider's range is those levels, its invisible input laid over just
@@ -183,8 +184,8 @@ function haptic() {
 }
 
 /**
- * The Exposure slider's ticks (motion-bookmarks.pdf #16): one 1 px line for every level under the track, at level ÷ 55
- * like the knob; the specialization level's tick is taller. One box per tick rather than a tiled background, so each
+ * The Exposure slider's ticks (motion-bookmarks.pdf #16): one 1 px line for every level under the track, at level ÷
+ * the top level like the knob; the specialization level's tick is taller. One box per tick rather than a tiled background, so each
  * snaps to the pixel grid on its own (WebKit rounds a tile's size, and 54 rounded tiles drift off the knob).
  * TODO(Chime): not drawn in Figma; tick length and colour are a proposal (border/subtle, 4 px; text/muted, 8 px).
  */

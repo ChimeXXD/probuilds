@@ -81,7 +81,8 @@ test("exposure slider: a tick for every level and a taller one at the specializa
   await page.goto(URL);
   // The moving knob never widens the page (a transformed box counts towards the scroll area).
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
-  // 55 ticks, one per level at level / 55 of the track (as the knob sits): the first at level 1, the last at the end.
+  // 70 ticks (Season 3's cap, D-152), one per level at level / 70 of the track (as the knob sits): the first at level 1,
+  // the last at the end.
   const ticks = await page.getByTestId("level-ticks").evaluate((el) => {
     const t = el.getBoundingClientRect();
     return [...el.children].map((c) => {
@@ -89,8 +90,8 @@ test("exposure slider: a tick for every level and a taller one at the specializa
       return { x: (r.left - t.left) / t.width, w: r.width, h: r.height, special: c.getAttribute("data-testid") === "level-tick-special" };
     });
   });
-  expect(ticks).toHaveLength(55);
-  ticks.forEach((tick, i) => expect(tick.x).toBeCloseTo((i + 1) / 55, 3));
+  expect(ticks).toHaveLength(70);
+  ticks.forEach((tick, i) => expect(tick.x).toBeCloseTo((i + 1) / 70, 3));
   expect(ticks.every((tick) => tick.w === 1)).toBe(true);
   // Only the specialization's tick is taller: level 20, where the guide reaches its targets first (D-137 (1)).
   expect(ticks.filter((tick) => tick.special).map((tick) => [ticks.indexOf(tick) + 1, tick.h])).toEqual([[20, 8]]);
@@ -99,7 +100,7 @@ test("exposure slider: a tick for every level and a taller one at the specializa
 
 test("exposure slider: the knob settles on the new level by transform, with one small overshoot", async ({ page }) => {
   await page.goto(URL);
-  expect(await knobX(page)).toBeCloseTo(1, 2);
+  expect(await knobX(page)).toBeCloseTo(55 / 70, 2); // the build's own level, 55, on a track to 70
   const knob = page.getByTestId("level-knob");
   expect(await knob.evaluate((el) => [getComputedStyle(el).transitionProperty, getComputedStyle(el).transitionTimingFunction.slice(0, 7)])).toEqual(["transform, translate, scale, rotate", "linear("]);
   // A pointer press on the track at level 32 (the slider's own change, with a pointer behind it): the knob travels there.
@@ -117,7 +118,7 @@ test("exposure slider: the knob settles on the new level by transform, with one 
     while (performance.now() - t0 < 600) { await new Promise(requestAnimationFrame); out.push(x()); }
     return out;
   });
-  const target = 32 / 55;
+  const target = 32 / 70;
   expect(frames.at(-1)).toBeCloseTo(target, 2);
   // It travelled (frames between the two levels) and overshot a little past 32 before settling.
   expect(frames.filter((f) => f < 0.95 && f > target + 0.02).length).toBeGreaterThan(2);
@@ -202,19 +203,29 @@ test("storage meter: spent from the left and left over from the right, by scaleX
   expect((await meter(page)).map((m) => m.transition)).toEqual(["none", "none"]);
 });
 
-// Audit #11 and D-136 (2): the level guide runs from 1 to 55, one level a step; − and + stop at the ends, the slider's
-// range is every level and screen readers hear "Level n of 55".
-test("level: − and + step one level and stop at 1 and 55; the slider runs 1 to 55", async ({ page }) => {
+// Audit #11 and D-136 (2): the level guide runs from 1 to 70 (D-152), one level a step; − and + stop at the ends, the
+// slider's range is every level and screen readers hear "Level n of 70".
+test("level: − and + step one level and stop at 1 and 70; the slider runs 1 to 70", async ({ page }) => {
   await page.goto(URL);
   const level = page.getByTestId("level-switch");
   const down = level.getByRole("button", { name: "Level down" });
   const up = level.getByRole("button", { name: "Level up" });
   const slider = page.getByRole("slider", { name: "Your level" });
-  await expect(up).toHaveAttribute("aria-disabled", "true");
+  // The build opens at its own level, 55: there are 15 more above it since Season 3.
+  await expect(up).not.toHaveAttribute("aria-disabled");
   await expect(down).not.toHaveAttribute("aria-disabled");
   await expect(slider).toHaveAttribute("min", "1");
-  await expect(slider).toHaveAttribute("max", "55");
-  await expect(slider).toHaveAttribute("aria-valuetext", "Level 55 of 55");
+  await expect(slider).toHaveAttribute("max", "70");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Level 55 of 70");
+  await slider.focus();
+  await page.keyboard.press("End");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("70");
+  await expect(up).toHaveAttribute("aria-disabled", "true");
+  await expect(level.getByText("AP at level 70: 1,869 · spent 1,293 · left 576")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("69");
+  await slider.fill("55");
+  await expect(level.getByLabel("Level", { exact: true })).toHaveText("55");
   await down.focus();
   await page.keyboard.press("Enter");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("54");
@@ -223,5 +234,5 @@ test("level: − and + step one level and stop at 1 and 55; the slider runs 1 to
   await page.keyboard.press("Home");
   await expect(level.getByLabel("Level", { exact: true })).toHaveText("1");
   await expect(down).toHaveAttribute("aria-disabled", "true");
-  await expect(slider).toHaveAttribute("aria-valuetext", "Level 1 of 55");
+  await expect(slider).toHaveAttribute("aria-valuetext", "Level 1 of 70");
 });

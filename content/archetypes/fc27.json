@@ -30,7 +30,9 @@
           "GK Reflexes"
         ],
         "sourceIds": [
-          "dexerto-levels"
+          "ea-season-3",
+          "dexerto-levels",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -135,7 +137,9 @@
           "GK Diving"
         ],
         "sourceIds": [
-          "dexerto-levels"
+          "ea-season-3",
+          "dexerto-levels",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -240,7 +244,9 @@
           "Standing Tackle"
         ],
         "sourceIds": [
-          "dexerto-levels"
+          "ea-season-3",
+          "dexerto-levels",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -345,7 +351,9 @@
           "Strength"
         ],
         "sourceIds": [
-          "dexerto-levels"
+          "ea-season-3",
+          "dexerto-levels",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -450,7 +458,9 @@
           "Sprint Speed"
         ],
         "sourceIds": [
-          "dexerto-levels"
+          "ea-season-3",
+          "dexerto-levels",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -555,7 +565,9 @@
           "Interceptions"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -660,7 +672,9 @@
           "Short Passing"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -765,7 +779,9 @@
           "Ball Control"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -870,7 +886,9 @@
           "Vision"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -975,7 +993,9 @@
           "Dribbling"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -1080,7 +1100,9 @@
           "Acceleration"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -1181,11 +1203,13 @@
       ],
       "masteryAttributes": {
         "attributes": [
-          "Finishing",
-          "Composure"
+          "Composure",
+          "Finishing"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -1290,7 +1314,9 @@
           "Jumping"
         ],
         "sourceIds": [
-          "ea-grounds-deep-dive"
+          "ea-season-3",
+          "ea-grounds-deep-dive",
+          "pchq-level-cap"
         ]
       },
       "apCostChange20261022": {
@@ -1372,6 +1398,12 @@
   ],
   "sources": [
     {
+      "id": "ea-season-3",
+      "title": "EA, FC 27 Season 3: Premier League Barclaysmen (3 Dec 2026)",
+      "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen",
+      "accessed": "2026-12-03"
+    },
+    {
       "id": "ea-grounds-deep-dive",
       "title": "EA, Pitch Notes: The Grounds deep dive",
       "url": "https://www.ea.com/en/games/ea-sports-fc/fc-27/news/pitch-notes-fc27-the-grounds-deep-dive",
@@ -1406,6 +1438,12 @@
       "title": "Chime's in-game check of every specialization, PS5, Season 2 (RESEARCH §10.4)",
       "url": "https://github.com/ChimeXXD/probuilds/blob/main/docs/RESEARCH.md#104-specializations",
       "accessed": "2026-11-25"
+    },
+    {
+      "id": "pchq-level-cap",
+      "title": "Pro Clubs HQ, FC 27 level cap rise (Season 3)",
+      "url": "https://proclubshq.com/blog/pro-clubs-level-cap-rise/",
+      "accessed": "2026-12-03"
     }
   ]
 }
