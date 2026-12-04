@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/shell/Icon";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Callout } from "@/components/ui/Callout";
@@ -90,6 +91,16 @@ function FaceTitle({ view }: { view: View }) {
         </p>
       )}
       {view.sampleNote && <p className="type-caption text-text-muted">{view.sampleNote}</p>}
+      {/* The matching build from the start, not only after the last step (combined audit, 4 Dec: it showed only at
+          "Face done", 60 to 106 steps in). The full card stays there. */}
+      {view.paired && (
+        <p data-testid="paired-link" className="type-caption pt-1 text-text-secondary">
+          Build to match:{" "}
+          <Link href={view.paired.href} prefetch={false} className="tap-target text-text-primary underline hover:decoration-2">
+            {view.paired.title}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

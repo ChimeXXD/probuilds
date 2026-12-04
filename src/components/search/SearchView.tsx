@@ -65,7 +65,9 @@ export function SearchView({ index, requests = true }: { index: SearchIndex; req
         <Group id="search-builds" title="Builds" count={results.builds.length}>
           <ul className="grid grid-cols-1 items-start gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
             {results.builds.map((build, i) => (
-              <li key={build.href}>
+              <li key={build.href} className="flex flex-col gap-2">
+                {/* Found through a face (combined audit, 4 Dec: "ronaldo" found "Meta Winger Spark build" with no word why). */}
+                {build.via && <p className="type-caption text-text-muted">{`The build for ${build.via}`}</p>}
                 <BuildPreviewCard build={build} testId={`build-preview-${i + 1}`} />
               </li>
             ))}

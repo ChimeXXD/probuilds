@@ -23,7 +23,10 @@ export interface SearchBuild extends BuildPreviewView {
 export interface SearchIndex {
   faces: FaceCardView[];
   builds: SearchBuild[];
-  /** What an empty search offers to try (audit #9): the first three faces' names and archetypes. */
+  /**
+   * What an empty search offers to try (audit #9): the first three footballers as the Faces library orders them and the
+   * first three forward archetypes (combined audit, 4 Dec: the alphabet's first three faces put Ana de Armas second).
+   */
   suggestions: string[];
 }
 
@@ -36,18 +39,32 @@ export function searchIndex(content: Content, pictureExists: (file: string) => b
       positionWords: build.positions.map(fold),
       faceIds: content.faces.filter((f) => f.pairedBuild?.id === build.id).map((f) => f.id),
     })),
-    suggestions: [...content.faces.slice(0, 3).map((f) => f.title), ...content.archetypeFile.archetypes.slice(0, 3).map((a) => a.name)],
+    suggestions: [
+      ...faceCards(content.faces, pictureExists)
+        .filter((f) => f.kind === "footballer")
+        .slice(0, 3)
+        .map((f) => f.title),
+      ...content.archetypeFile.archetypes
+        .filter((a) => a.positionGroup === "attacker")
+        .slice(0, 3)
+        .map((a) => a.name),
+    ],
   };
 }
 
-export function searchResults(index: SearchIndex, query: string): { faces: FaceCardView[]; builds: SearchBuild[] } {
+/** A build found through a face it is paired with names that face (`via`), so the match explains itself. */
+export type SearchBuildResult = SearchBuild & { via: string | null };
+
+export function searchResults(index: SearchIndex, query: string): { faces: FaceCardView[]; builds: SearchBuildResult[] } {
   const typed = searchWords(query);
   if (typed.length === 0) return { faces: [], builds: [] };
   const faces = index.faces.filter((f) => matchesSearch(f, query));
   const found = new Set(faces.map((f) => f.id));
   // Positions are whole words ("ST" must not find "Finisher"); names and archetypes match anywhere in a word.
   const matches = (b: SearchBuild) => typed.every((w) => wordIn(w, b.text) || b.positionWords.includes(w));
-  const builds = index.builds.filter((b) => matches(b) || b.faceIds.some((id) => found.has(id)));
+  const builds = index.builds
+    .filter((b) => matches(b) || b.faceIds.some((id) => found.has(id)))
+    .map((b) => ({ ...b, via: matches(b) ? null : (faces.find((f) => b.faceIds.includes(f.id))?.title ?? null) }));
   return { faces, builds };
 }
 
