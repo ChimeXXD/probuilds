@@ -5,7 +5,7 @@ Newest first. Each entry: what changed, what was checked, what wasn't verified, 
 ## Combined audit: Merlin and Ban's findings fixed (Fri 4 Dec 2026, D-157)
 
 - **Chime:** two separate senior audits of the whole site, combined, then Merlin fixes everything.
-- **Built:** 35 fixes (D-157): landing chart from real builds, Create level 70 and real AP counter, step 4 Back, canonical and noindex for *.pages.dev, security headers, wording on About, Faces, specializations and search, matching-build link on face pages, Takedown heading, club page markup and title, Builds on a 900 px screen.
+- **Built:** 37 fixes (D-157): landing chart from real builds, Create level 70 and real AP counter, star ratings within the archetype's range, typed values kept, step 4 Back, canonical and noindex for *.pages.dev, security headers, wording on About, Faces, specializations and search, matching-build link on face pages, Takedown heading, club page markup and title, Builds on a 900 px screen.
 - **Checks:** lint, typecheck, unit tests, preview and live e2e, the changed pages in a browser. **Not verified:** Chime's iPhone and Safari on a phone, screen readers on a device.
 - **Next:** Chime's OK to ship to probuilds.club; eight design calls listed in the combined report.
 

@@ -2,7 +2,7 @@
 
 ## Latest: Fri 4 Dec 2026. Combined audit fixed on the preview (D-157)
 
-Nothing is running. Merlin and Ban audited the whole site separately; the merged report is in the shared ProBuilds-Research folder (`combined-audit-2026-12-04.md`). 35 findings are fixed on `preview` (D-157), 15 were checked and are not bugs, eight wait for Chime (header and footer links, hero emblems as links, phone tab icons, art, the demo club's levels, the "All of it" box, build-page heading sizes, the logo's slash in light mode). probuilds.club still has the old version until Chime says ship. `build-sample`'s macOS-only pixel check is still 36 px off with the preview bar, as before.
+Nothing is running. Merlin and Ban audited the whole site separately; the merged report is in the shared ProBuilds-Research folder (`combined-audit-2026-12-04.md`). 37 findings are fixed on `preview` (D-157), 15 were checked and are not bugs, eight wait for Chime (header and footer links, hero emblems as links, phone tab icons, art, the demo club's levels, the "All of it" box, build-page heading sizes, the logo's slash in light mode). probuilds.club still has the old version until Chime says ship. `build-sample`'s macOS-only pixel check is still 36 px off with the preview bar, as before.
 
 ## Latest: Tue 1 Dec 2026. Launch prepared: faces and builds published, pages live (D-143, D-144)
 
