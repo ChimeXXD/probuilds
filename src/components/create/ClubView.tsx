@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { SmallChip } from "@/components/ui/SmallChip";
 import type { ArchetypeFile, PositionGroup } from "@/lib/content/types";
 import type { ClubPage } from "@/lib/create/clubs";
@@ -35,6 +35,14 @@ const LINE_CELL_BORDER = [
 ] as const;
 
 export function ClubHeader({ page, file, children }: { page: HeaderPage; file?: ArchetypeFile; children?: ReactNode }) {
+  // The tab and history name the club, not "Club page" (combined audit, 4 Dec); the static page can't know it.
+  useEffect(() => {
+    const before = document.title;
+    document.title = `${page.name} · ProBuilds`;
+    return () => {
+      document.title = before;
+    };
+  }, [page.name]);
   const n = page.builds.length;
   const updated = day(page.updatedAt);
   const lines = file ? byLine(page.builds, (doc) => doc.archetype, file) : [];
@@ -64,7 +72,11 @@ export function ClubHeader({ page, file, children }: { page: HeaderPage; file?: 
         </div>
 
         {lines.length > 0 && (
-          <dl
+          // A list, not a <dl>: each count sits in its own row with a bar, which a <dl> may not hold (combined audit,
+          // 4 Dec: axe's definition-list rule). role="list": Safari drops a list's role once its markers are styled away.
+          <ul
+            role="list"
+            aria-label="Builds by line"
             data-testid="club-lines"
             className="grid shrink-0 grid-cols-2 border-t border-system-divider bg-bg-page/55 tablet:grid-cols-4 desktop:w-90 desktop:grid-cols-2 desktop:grid-rows-2 desktop:border-t-0 desktop:border-l"
           >
@@ -72,18 +84,18 @@ export function ClubHeader({ page, file, children }: { page: HeaderPage; file?: 
               const count = lines.find((l) => l.group === line.group)?.items.length ?? 0;
               const share = n > 0 ? Math.round((count / n) * 100) : 0;
               return (
-                <div key={line.group} className={`flex flex-col justify-center gap-2 px-4 py-3 tablet:px-5 tablet:py-4 ${LINE_CELL_BORDER[i]}`}>
+                <li key={line.group} className={`flex flex-col justify-center gap-2 px-4 py-3 tablet:px-5 tablet:py-4 ${LINE_CELL_BORDER[i]}`}>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="type-caption text-text-secondary">{line.label}</dt>
-                    <dd className={`type-number-md tablet:type-number-lg leading-none ${count > 0 ? "text-text-primary" : "text-text-muted"}`}>{count}</dd>
+                    <span className="type-caption text-text-secondary">{line.label}</span>
+                    <span className={`type-number-md tablet:type-number-lg leading-none ${count > 0 ? "text-text-primary" : "text-text-muted"}`}>{count}</span>
                   </div>
                   <span aria-hidden="true" className="block h-1 w-full overflow-hidden rounded-full bg-border-subtle">
                     <span className="block h-full rounded-full bg-status-success" style={{ width: `${share}%` }} />
                   </span>
-                </div>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         )}
       </div>
 
@@ -126,8 +138,10 @@ export function ClubBuilds({
       )}
       {shown.map((line) => (
         <section key={line.group} aria-labelledby={`line-${line.group}`} data-testid="club-line" className="flex flex-col gap-2.5">
-          <h2 id={`line-${line.group}`} className="type-h4 flex items-baseline gap-2 text-text-primary">
+          {/* A section heading over its 22 px build titles, one step up (combined audit, 4 Dec: both were 22 px). */}
+          <h2 id={`line-${line.group}`} className="type-h3 flex items-baseline gap-2 text-text-primary">
             {line.label}
+            <span className="sr-only">, </span>
             <span className="type-caption text-text-muted tabular-nums">{line.items.length}</span>
           </h2>
           <RowList>

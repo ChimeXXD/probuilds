@@ -51,7 +51,7 @@ export function PhoneFacts({ archetype }: { archetype: ArchetypeView }) {
 /** Tablet and desktop (Figma "Facts" 279:1464 / 276:1233, D-60): beside the card. */
 export function WideFacts({ archetype }: { archetype: ArchetypeView }) {
   return (
-    <div className="hidden min-w-0 flex-1 flex-col gap-6 tablet:flex desktop:gap-7">
+    <div className="hidden min-w-0 flex-1 flex-col gap-6 tablet:flex desktop:gap-7 desktop:[@media(max-height:959px)]:gap-4">
       <div className="flex flex-col gap-1">
         <p className="type-overline text-text-muted">{`${archetype.groupLabel} · Archetype ${archetype.place} of ${archetype.total}`}</p>
         <h2 className="type-h2 text-text-primary">{archetype.name}</h2>

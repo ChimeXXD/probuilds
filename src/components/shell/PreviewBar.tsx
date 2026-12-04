@@ -8,7 +8,12 @@ export function PreviewBar() {
   return (
     <aside aria-label="Preview notice">
       <p data-testid="preview-bar" className="type-caption bg-status-warning-bg px-5 py-2 text-center text-status-warning">
-        Preview: drafts are shown and marked Draft. The live site is {SITE_DOMAIN}.
+        Preview: drafts are shown and marked Draft. The live site is{" "}
+        {/* A link to it (combined audit, 4 Dec). */}
+        <a href={`https://${SITE_DOMAIN}`} className="tap-target underline underline-offset-2 hover:decoration-2">
+          {SITE_DOMAIN}
+        </a>
+        .
       </p>
     </aside>
   );

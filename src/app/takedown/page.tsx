@@ -5,7 +5,7 @@ import { PageContent } from "@/components/ui/PageContent";
 import { TAKEDOWN_EMAIL } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = pageMeta("Takedown", "How to ask for a face, a name or a credit to come off ProBuilds. A person reads every request, and it's gone within 72 hours.");
+export const metadata: Metadata = pageMeta("Takedown", "How to ask for a face, a name or a credit to come off ProBuilds. A person reads every request, and it's gone within 72 hours.", undefined, "/takedown");
 
 // Figma Takedown, option C (D-91): the 72-hour promise (D-10), what happens, and the address. Copy is the design's.
 const STEPS = [
@@ -18,11 +18,18 @@ export default function TakedownPage() {
   return (
     <PageContent className="flex flex-col desktop:grid desktop:grid-cols-[1fr_440px] desktop:gap-x-24">
       <div>
-        <h1 className="type-label text-text-secondary">Takedown</h1>
-        <p data-testid="takedown-promise" className="mt-1 flex items-baseline gap-2.5">
-          <span className="type-number-xl text-text-primary">72</span>{" "}
-          <span className="type-h3 text-text-secondary">hours</span>
+        {/* The page's heading is its promise, drawn as Figma's big "72 hours"; "Takedown" is its small label above
+            (combined audit, 4 Dec: the 15 px label was the h1). Screen readers hear "Takedown: 72 hours". */}
+        <p aria-hidden="true" className="type-label text-text-secondary">
+          Takedown
         </p>
+        <h1 className="mt-1 flex items-baseline gap-2.5">
+          <span className="sr-only">Takedown: </span>
+          <span data-testid="takedown-promise" className="contents">
+            <span className="type-number-xl text-text-primary">72</span>{" "}
+            <span className="type-h3 text-text-secondary">hours</span>
+          </span>
+        </h1>
         <p className="type-body-lg text-text-secondary">From your email to it being gone from ProBuilds</p>
         {/* role="list": Safari stops announcing a list once its markers are styled away. */}
         <ol role="list" aria-label="What happens" className="mt-6">

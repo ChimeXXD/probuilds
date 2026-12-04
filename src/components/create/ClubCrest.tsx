@@ -29,8 +29,13 @@ export function ClubCrest({ name, logo, size = "medium", className = "" }: { nam
         // A data: URL drawn by the browser (logoFile.ts); next/image adds nothing for it.
         // eslint-disable-next-line @next/next/no-img-element
         <img src={logo} alt="" className="size-full object-cover" />
-      ) : (
+      ) : initials(name) ? (
         <span className="leading-none">{initials(name)}</span>
+      ) : (
+        // No name yet: a plain crest outline, not a "?" (combined audit, 4 Dec).
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" className="size-1/2 opacity-70">
+          <path d="M12 3 4.5 5.5v6c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5v-6L12 3Z" />
+        </svg>
       )}
       {/* The edge sits on top of the picture, so a dark logo still has a visible rim on a dark page. */}
       <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-border-subtle ring-inset" />

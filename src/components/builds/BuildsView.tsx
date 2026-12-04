@@ -61,7 +61,9 @@ export function BuildsView({ archetypes, initial }: { archetypes: ArchetypeView[
             still={still}
             onSelect={(id, byKey) => pick(archetypes.findIndex((a) => a.id === id), byKey)}
           />
-          <div className="tablet:flex tablet:gap-10 tablet:px-10 tablet:pt-6 tablet:pb-16 desktop:mx-auto desktop:max-w-(--layout-content-max) desktop:items-center desktop:gap-20 desktop:px-0 desktop:pb-20">
+          {/* On a laptop screen (900 px tall) "See … builds" sat across the bottom edge, half cut (combined audit, 4 Dec):
+              under 960 px tall the stage and the facts sit closer. */}
+          <div className="tablet:flex tablet:gap-10 tablet:px-10 tablet:pt-6 tablet:pb-16 desktop:[@media(max-height:959px)]:pt-0 desktop:mx-auto desktop:max-w-(--layout-content-max) desktop:items-center desktop:gap-20 desktop:px-0 desktop:pb-20">
             <StanceStage archetypes={archetypes} selected={selected} still={still} onSelect={pick} />
             <PhoneFacts archetype={current} />
             <WideFacts archetype={current} />

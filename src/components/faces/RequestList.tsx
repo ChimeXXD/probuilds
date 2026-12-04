@@ -56,7 +56,9 @@ export function RequestList({
         </div>
       ) : failed ? null : (
         <>
-          <div className="pt-3">
+          {/* The chips keep their room but stay hidden until the list is in, so they don't show and then vanish when
+              there are no requests (combined audit, 4 Dec). */}
+          <div className={`pt-3 ${requests === null ? "invisible" : ""}`}>
             <PillRow
               selected={REQUEST_KINDS.findIndex((k) => k.kind === kind)}
               className="flex flex-wrap gap-1.5"

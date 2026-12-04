@@ -90,6 +90,7 @@ export function MyBuilds({ file, preview, demo = null }: { file: ArchetypeFile; 
         <div className="flex flex-col gap-2">
           <h1 className="type-h1 flex items-baseline gap-3 text-text-primary">
             My builds
+            {saved && saved.length > 0 && <span className="sr-only">, </span>}
             {saved && saved.length > 0 && <span data-testid="my-builds-count" className="type-number-md text-text-muted tabular-nums">{saved.length}</span>}
           </h1>
           <p className="type-body-lg text-text-secondary">Saved on this device only. Clearing your browser&apos;s data removes them.</p>
@@ -130,6 +131,8 @@ export function MyBuilds({ file, preview, demo = null }: { file: ArchetypeFile; 
               ))}
             </div>
           )}
+          {/* The rows' titles are h3s: the list's heading, for screen readers only (combined audit, 4 Dec: h1 to h3). */}
+          <h2 className="sr-only">Saved builds</h2>
           <RowList label="Saved builds" testId="saved-list">
             {(shown ?? []).map((b) => (
               <SavedRow key={b.id} saved={b} file={file} preview={preview} clubs={clubs} actions={actionsFor(b)} />

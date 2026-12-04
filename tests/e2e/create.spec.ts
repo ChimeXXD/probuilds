@@ -121,7 +121,7 @@ test("Club page: made with a logo, it opens as its own page; add a saved build a
   await expect(page.getByTestId("club-builder")).toHaveCount(0);
   await expect(page).toHaveURL(url);
   // By line: Forwards, then Midfielders. The new build shows its photo; the other keeps the mannequin.
-  await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards1", "Midfielders1"]);
+  await expect(page.getByTestId("club-line").locator("h2")).toHaveText(["Forwards, 1", "Midfielders, 1"]);
   await expect(page.getByTestId("club-build-2").locator("img").first()).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   await expect(page.getByTestId("club-build-1").locator("img").first()).toHaveAttribute("src", "/art/probuilds-face.svg");
   // The new build is in My builds too.

@@ -58,7 +58,7 @@ export function ClubForm({
       <h2 className="type-h3 text-text-primary">{title}</h2>
       <div className="flex flex-col gap-6 tablet:flex-row tablet:gap-8">
         <div className="flex items-center gap-4 tablet:flex-col tablet:items-start">
-          <ClubCrest name={name || "?"} logo={logo} size="large" />
+          <ClubCrest name={name} logo={logo} size="large" />
           <div className="flex flex-col gap-2">
             <input
               ref={input}
