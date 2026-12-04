@@ -79,6 +79,10 @@ export function tones(cue: Cue, pitch = 0.5): Tone[] {
 
 export const FEEDBACK_KEY = "probuilds.feedback";
 
+/** Every cue's loudness: 25 % below the first pass (Chime, 4 Dec, on the Goated Striker's level slider: "it's nice,
+ * but reduce it … by 25%"). One master level, so the cues keep their balance with each other. */
+export const VOLUME = 0.75;
+
 /** What the cues reach: the browser's parts, or stand-ins in tests. */
 export interface Device {
   storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> | null;
@@ -168,7 +172,7 @@ function audioParts(): AudioParts | null {
   }
   const ctx = new AC({ latencyHint: "interactive" });
   const out = ctx.createGain();
-  out.gain.value = 1;
+  out.gain.value = VOLUME;
   out.connect(ctx.destination);
   audio = { ctx, out };
   return audio;

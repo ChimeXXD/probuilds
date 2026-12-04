@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Cue, createFeedback, type Device, FEEDBACK_KEY, IOS_TICKS, MIN_GAP_MS, tones, VIBRATION } from "@/lib/feedback";
+import { type Cue, createFeedback, type Device, FEEDBACK_KEY, IOS_TICKS, MIN_GAP_MS, tones, VIBRATION, VOLUME } from "@/lib/feedback";
 
 // Sound and vibration (D-156): which cue reaches which part of the device, the on/off choice, and the ratchet gap.
 function fake(over: Partial<Device> = {}) {
@@ -104,6 +104,8 @@ describe("feedback", () => {
         expect(t.at + t.dur).toBeLessThanOrEqual(0.3);
         expect(t.gain).toBeLessThanOrEqual(0.2);
       }
+    // Chime, 4 Dec: 25 % quieter than the first pass.
+    expect(VOLUME).toBe(0.75);
     // Vibrations stay light: no pulse over 30 ms (the odd places of a pattern are the pauses).
     for (const c of CUES) expect(Math.max(...[VIBRATION[c]].flat().filter((_, i) => i % 2 === 0))).toBeLessThanOrEqual(30);
   });
