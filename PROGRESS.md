@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Combined audit: Merlin and Ban's findings fixed (Fri 4 Dec 2026, D-157)
+
+- **Chime:** two separate senior audits of the whole site, combined, then Merlin fixes everything.
+- **Built:** 35 fixes (D-157): landing chart from real builds, Create level 70 and real AP counter, step 4 Back, canonical and noindex for *.pages.dev, security headers, wording on About, Faces, specializations and search, matching-build link on face pages, Takedown heading, club page markup and title, Builds on a 900 px screen.
+- **Checks:** lint, typecheck, unit tests, preview and live e2e, the changed pages in a browser. **Not verified:** Chime's iPhone and Safari on a phone, screen readers on a device.
+- **Next:** Chime's OK to ship to probuilds.club; six design calls listed in the combined report.
+
 ## Create, round 3: build inside the club page, Protégé FC demo (Thu 3 Dec 2026, D-148)
 
 - **Chime:** Make a new build should stay on the club page; Protégé FC (Chime's club) as the demo with its real logo, ten builds, and builds in My builds to present with.
