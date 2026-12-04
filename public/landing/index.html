@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("probuilds-theme");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProBuilds · Lookalike faces and meta builds for FC 27 Pro Clubs</title>
 <meta name="description" content="Lookalike faces and meta builds for EA SPORTS FC 27 Pro Clubs. Always free.">
@@ -175,7 +176,6 @@ ul { padding: 0; list-style: none; }
 .emblems { display: flex; flex-wrap: wrap; gap: 12px 17px; margin-top: 14px; }
 .emb { display: block; width: 24px; height: 23px; background: var(--t1); opacity: .5;
   -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: opacity var(--dur-fast) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .emb:hover { opacity: 1; } }
 
 /* ---------- The diagram ---------- */
 .dial { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 760 / 600; }
@@ -354,6 +354,8 @@ ul { padding: 0; list-style: none; }
 .foot-notice { max-width: 30ch; font: 500 13px/18px var(--text); color: var(--t3); }
 .foot-copy { font: 700 13px/16px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--t3); }
 @media (hover: hover) and (pointer: fine) { .foot-nav a:hover { color: var(--t1); } }
+/* 44 px to touch (CLAUDE.md; combined audit, 4 Dec: 28 px on a phone) */
+@media (pointer: coarse) { .foot-nav { gap: 0; } .foot-nav a { padding: 12px 0; } }
 
 /* The band: a slow line of the promise and the action, as Rollups' footer strip */
 .band { border-top: 1px solid var(--rule); overflow: hidden; }
@@ -438,7 +440,7 @@ ul { padding: 0; list-style: none; }
 
 <header class="bar">
   <div class="frame bar-in">
-    <a class="logo" href="#" aria-label="ProBuilds home">
+    <a class="logo" href="/" aria-label="ProBuilds home">
       <img class="logo-mark theme-dark-only" src="/landing/img/7a7a75378ab5.svg" alt="" width="27" height="26"><img class="logo-mark theme-light-only" src="/landing/img/ce0f499c98a6.svg" alt="" width="27" height="26">
       <img class="logo-word theme-dark-only" src="/landing/img/ad3bb47c3388.svg" alt="" width="119" height="17"><img class="logo-word theme-light-only" src="/landing/img/09227e0c8a21.svg" alt="" width="119" height="17">
     </a>
@@ -547,14 +549,14 @@ ul { padding: 0; list-style: none; }
         <g class="axes-labels"></g>
       </svg>
     </div>
-    <figcaption class="caption"><span class="chart-cap" aria-live="polite">Meta Finisher · ST CF · Level 55 · 185 cm · 80 kg</span><span class="caption-hint">Sample values · FC 27 · Season 2</span></figcaption>
+    <figcaption class="caption"><span class="chart-cap" aria-live="polite">Goated Striker Finisher build · ST · Level 55 · 185 cm · 70 kg</span><span class="caption-hint">Recommended · FC 27 · Season 2</span></figcaption>
   </figure>
   <div class="col col-pitch reveal">
     <h2 id="builds-title" class="h2"><span>Copy the build.</span> <span>Hit the same numbers.</span></h2>
     <p class="lede">Every build gives you the level, height and weight, the PlayStyles+ and each attribute to set, for the season it was made in.</p>
     <div class="picker" role="radiogroup" aria-label="Archetype"><div class="arch-group"><span class="arch-group-name">Keeper</span><div class="arch-row"><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="shot-stopper" aria-label="Shot Stopper"><span class="emb" style="--i:url(/landing/img/82f74a0e9037.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="sweeper-keeper" aria-label="Sweeper Keeper"><span class="emb" style="--i:url(/landing/img/fa62e9b52772.svg)"></span></button></div></div><div class="arch-group"><span class="arch-group-name">Defender</span><div class="arch-row"><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="progressor" aria-label="Progressor"><span class="emb" style="--i:url(/landing/img/7f869333b251.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="boss" aria-label="Boss"><span class="emb" style="--i:url(/landing/img/2f06049dd382.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="marauder" aria-label="Marauder"><span class="emb" style="--i:url(/landing/img/c938f4b37aff.svg)"></span></button></div></div><div class="arch-group"><span class="arch-group-name">Midfielder</span><div class="arch-row"><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="disruptor" aria-label="Disruptor"><span class="emb" style="--i:url(/landing/img/0fbbd653cb5d.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="recycler" aria-label="Recycler"><span class="emb" style="--i:url(/landing/img/957158ec1589.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="maestro" aria-label="Maestro"><span class="emb" style="--i:url(/landing/img/dd1a2da30c4b.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="creator" aria-label="Creator"><span class="emb" style="--i:url(/landing/img/995d31801826.svg)"></span></button></div></div><div class="arch-group"><span class="arch-group-name">Forward</span><div class="arch-row"><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="spark" aria-label="Spark"><span class="emb" style="--i:url(/landing/img/98cbb8e7de42.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="magician" aria-label="Magician"><span class="emb" style="--i:url(/landing/img/8ccfb4108849.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="true" tabindex="0" data-arch="finisher" aria-label="Finisher"><span class="emb" style="--i:url(/landing/img/bbb02ef26c37.svg)"></span></button><button type="button" class="arch" role="radio" aria-checked="false" tabindex="-1" data-arch="target" aria-label="Target"><span class="emb" style="--i:url(/landing/img/36fd711aefc2.svg)"></span></button></div></div></div>
     <div class="pick-foot">
-      <p class="pick-name"><b class="pick-arch">Finisher</b><span class="pick-count">9 builds</span></p>
+      <p class="pick-name"><b class="pick-arch">Finisher</b><span class="pick-count">6 builds</span></p>
       <a class="cta cta-link" id="pick-cta" href="/builds/finisher">See Finisher builds<i class="ico" style="--i:url(/landing/img/a3031e02c5a3.svg)" aria-hidden="true"></i></a>
     </div>
   </div>
@@ -595,15 +597,15 @@ ul { padding: 0; list-style: none; }
       <p class="foot-copy">FC 27 · Season 3 · © 2026 ProBuilds</p>
     </div>
   </div>
-  <div class="frame band" aria-hidden="false">
+  <div class="frame band">
     <a class="band-track" href="#q" aria-label="Find my face: back to the search">
-      <span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span>
+      <span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span><span class="band-item" aria-hidden="true"><span class="band-rule"></span><span>Every slider value, written down</span><b>Find my face</b></span>
     </a>
   </div>
 </footer>
 
 
-<script>window.BUILDS={"shot-stopper": {"name": "Shot Stopper", "title": "Octopus Shot Stopper", "pos": ["GK"], "cm": "192", "kg": "80", "count": "3", "stats": [68, 43, 54, 69, 47, 79], "badge": "Recommended"}, "sweeper-keeper": {"name": "Sweeper Keeper", "title": "Tall Sweeper Keeper", "pos": ["GK"], "cm": "200", "kg": "80", "count": "3", "stats": [73, 47, 53, 77, 31, 79], "badge": "Recommended"}, "progressor": {"name": "Progressor", "title": "Meta CB Progressor", "pos": ["CB"], "cm": "194", "kg": "75", "count": "5", "stats": [91, 58, 62, 78, 85, 82], "badge": "Recommended"}, "boss": {"name": "Boss", "title": "Brick Wall CB Boss", "pos": ["CB"], "cm": "196", "kg": "80", "count": "6", "stats": [89, 63, 55, 76, 84, 87], "badge": "Recommended"}, "marauder": {"name": "Marauder", "title": "Bully Ball Marauder", "pos": ["LB", "RB"], "cm": "182", "kg": "66", "count": "6", "stats": [88, 63, 68, 80, 81, 85], "badge": "Recommended"}, "disruptor": {"name": "Disruptor", "title": "Interception Disruptor", "pos": ["CDM"], "cm": "173", "kg": "65", "count": "5", "stats": [87, 64, 68, 84, 80, 77], "badge": "Recommended"}, "recycler": {"name": "Recycler", "title": "Defensive CDM Recycler", "pos": ["CDM"], "cm": "182", "kg": "65", "count": "5", "stats": [86, 65, 70, 81, 81, 78], "badge": "Recommended"}, "maestro": {"name": "Maestro", "title": "Box-to-Box CM Maestro", "pos": ["CM"], "cm": "183", "kg": "65", "count": "8", "stats": [86, 70, 81, 84, 68, 75], "badge": "Recommended"}, "creator": {"name": "Creator", "title": "Get Creative CAM Creator", "pos": ["CAM"], "cm": "170", "kg": "65", "count": "6", "stats": [86, 77, 82, 85, 54, 68], "badge": "Recommended"}, "spark": {"name": "Spark", "title": "Cheat Code Striker Spark", "pos": ["ST"], "cm": "183", "kg": "60", "count": "7", "stats": [92, 78, 73, 87, 51, 64], "badge": "Recommended"}, "magician": {"name": "Magician", "title": "CAM Magician", "pos": ["CAM"], "cm": "170", "kg": "65", "count": "5", "stats": [85, 73, 80, 85, 48, 69], "badge": "Recommended"}, "finisher": {"name": "Finisher", "title": "Meta Finisher", "pos": ["ST", "CF"], "cm": "185", "kg": "80", "count": "9", "stats": [88, 80, 58, 84, 38, 66], "badge": "Meta pick"}, "target": {"name": "Target", "title": "Most Broken Target Striker", "pos": ["ST"], "cm": "194", "kg": "80", "count": "5", "stats": [88, 78, 60, 85, 54, 83], "badge": "Recommended"}};
+<script>window.BUILDS=/*BUILDS*/{"shot-stopper":{"name":"Shot Stopper","title":"Octopus Shot Stopper build","pos":["GK"],"cm":"192","kg":"80","level":55,"count":"3","stats":[66,43,59,59,46,81],"badge":null,"season":2,"cap":"Octopus Shot Stopper build · GK · Level 55 · 192 cm · 80 kg","hint":"Top build · FC 27 · Season 2"},"sweeper-keeper":{"name":"Sweeper Keeper","title":"Tall Sweeper Keeper build","pos":["GK"],"cm":"200","kg":"80","level":55,"count":"3","stats":[72,44,56,70,55,79],"badge":null,"season":2,"cap":"Tall Sweeper Keeper build · GK · Level 55 · 200 cm · 80 kg","hint":"Top build · FC 27 · Season 2"},"progressor":{"name":"Progressor","title":"Meta CB Progressor build","pos":["CB"],"cm":"194","kg":"75","level":55,"count":"5","stats":[91,55,67,71,85,81],"badge":"Recommended","season":2,"cap":"Meta CB Progressor build · CB · Level 55 · 194 cm · 75 kg","hint":"Recommended · FC 27 · Season 2"},"boss":{"name":"Boss","title":"Brick Wall CB Boss build","pos":["CB"],"cm":"196","kg":"80","level":55,"count":"6","stats":[89,56,58,68,86,87],"badge":"Recommended","season":2,"cap":"Brick Wall CB Boss build · CB · Level 55 · 196 cm · 80 kg","hint":"Recommended · FC 27 · Season 2"},"marauder":{"name":"Marauder","title":"Bully Ball Fullback Marauder build","pos":["LB","RB"],"cm":"182","kg":"66","level":55,"count":"6","stats":[88,60,70,78,84,87],"badge":"Recommended","season":2,"cap":"Bully Ball Fullback Marauder build · LB RB · Level 55 · 182 cm · 66 kg","hint":"Recommended · FC 27 · Season 2"},"disruptor":{"name":"Disruptor","title":"Interception Beast Disruptor build","pos":["CDM"],"cm":"173","kg":"65","level":55,"count":"5","stats":[86,60,73,81,83,78],"badge":"Recommended","season":2,"cap":"Interception Beast Disruptor build · CDM · Level 55 · 173 cm · 65 kg","hint":"Recommended · FC 27 · Season 2"},"recycler":{"name":"Recycler","title":"Defensive Beast CDM Recycler build","pos":["CDM"],"cm":"182","kg":"65","level":55,"count":"5","stats":[85,62,75,80,86,82],"badge":"Recommended","season":2,"cap":"Defensive Beast CDM Recycler build · CDM · Level 55 · 182 cm · 65 kg","hint":"Recommended · FC 27 · Season 2"},"maestro":{"name":"Maestro","title":"Box-to-Box CM Maestro build","pos":["CM"],"cm":"183","kg":"65","level":55,"count":"8","stats":[86,68,82,84,74,79],"badge":"Recommended","season":2,"cap":"Box-to-Box CM Maestro build · CM · Level 55 · 183 cm · 65 kg","hint":"Recommended · FC 27 · Season 2"},"creator":{"name":"Creator","title":"Get Creative CAM Creator build","pos":["CAM"],"cm":"170","kg":"65","level":55,"count":"6","stats":[86,78,82,86,56,72],"badge":"Recommended","season":2,"cap":"Get Creative CAM Creator build · CAM · Level 55 · 170 cm · 65 kg","hint":"Recommended · FC 27 · Season 2"},"spark":{"name":"Spark","title":"Meta Winger Spark build","pos":["LW","RW"],"cm":"175","kg":"60","level":55,"count":"6","stats":[90,77,81,86,52,69],"badge":"Recommended","season":2,"cap":"Meta Winger Spark build · LW RW · Level 55 · 175 cm · 60 kg","hint":"Recommended · FC 27 · Season 2"},"magician":{"name":"Magician","title":"CAM Magician build","pos":["CAM"],"cm":"170","kg":"65","level":55,"count":"6","stats":[86,72,83,84,46,74],"badge":"Recommended","season":2,"cap":"CAM Magician build · CAM · Level 55 · 170 cm · 65 kg","hint":"Recommended · FC 27 · Season 2"},"finisher":{"name":"Finisher","title":"Goated Striker Finisher build","pos":["ST"],"cm":"185","kg":"70","level":55,"count":"6","stats":[92,79,65,84,55,76],"badge":"Recommended","season":2,"cap":"Goated Striker Finisher build · ST · Level 55 · 185 cm · 70 kg","hint":"Recommended · FC 27 · Season 2"},"target":{"name":"Target","title":"Most Broken Target Striker build","pos":["ST"],"cm":"194","kg":"80","level":55,"count":"5","stats":[88,79,63,84,51,82],"badge":"Recommended","season":2,"cap":"Most Broken Target Striker build · ST · Level 55 · 194 cm · 80 kg","hint":"Recommended · FC 27 · Season 2"}};
 </script>
 <script>window.__ASSETS={"assets/turn-duo/03.webp": "/landing/img/a0e3c1b08a2a.webp", "assets/turn-duo/15.webp": "/landing/img/b6c307645d81.webp", "assets/turn-duo/39.webp": "/landing/img/ff1f497ad053.webp", "assets/turn-duo/19.webp": "/landing/img/050443ac4389.webp", "assets/turn-duo/35.webp": "/landing/img/157235493c12.webp", "assets/turn-duo/23.webp": "/landing/img/74e3729cdfb1.webp", "assets/turn-duo/59.webp": "/landing/img/bb6129483c9b.webp", "assets/turn-duo/43.webp": "/landing/img/3231ff24dff6.webp", "assets/turn-duo/55.webp": "/landing/img/1615a6d3dd1c.webp", "assets/turn-duo/09.webp": "/landing/img/43c43462fcfd.webp", "assets/turn-duo/33.webp": "/landing/img/6f07865334f0.webp", "assets/turn-duo/25.webp": "/landing/img/640898b6cf06.webp", "assets/turn-duo/05.webp": "/landing/img/3f0f6e379714.webp", "assets/turn-duo/13.webp": "/landing/img/886ef531b3f0.webp", "assets/turn-duo/29.webp": "/landing/img/5402e47b9e53.webp", "assets/turn-duo/45.webp": "/landing/img/5087a48df196.webp", "assets/turn-duo/53.webp": "/landing/img/c218d3463c0f.webp", "assets/turn-duo/49.webp": "/landing/img/b8754f0a8a93.webp", "assets/turn-duo/27.webp": "/landing/img/818a1e15a7d3.webp", "assets/turn-duo/31.webp": "/landing/img/59c2b2e797f3.webp", "assets/turn-duo/11.webp": "/landing/img/f445448fef0c.webp", "assets/turn-duo/07.webp": "/landing/img/170e3a608d02.webp", "assets/turn-duo/51.webp": "/landing/img/9e0d7130947e.webp", "assets/turn-duo/47.webp": "/landing/img/dbf7237b1ebf.webp", "assets/turn-duo/17.webp": "/landing/img/9e4625fc452a.webp", "assets/turn-duo/01.webp": "/landing/img/b96ad9ee656a.webp", "assets/turn-duo/21.webp": "/landing/img/87b0edbd4dde.webp", "assets/turn-duo/37.webp": "/landing/img/4e213e291f3d.webp", "assets/turn-duo/57.webp": "/landing/img/eb5f34a5e71d.webp", "assets/turn-duo/41.webp": "/landing/img/859cfb6c5583.webp"}</script><script>/* ProBuilds landing · hero behaviour: the face turntable and the face search. No dependencies. */
 (() => {
@@ -697,10 +699,12 @@ ul { padding: 0; list-style: none; }
     root.dataset.theme = t;
     themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
   };
-  try { const saved = localStorage.getItem("probuilds-theme"); if (saved === "light" || saved === "dark") setTheme(saved); } catch (e) {}
+  // The same key as the app's (src/lib/theme.ts THEME_KEY), so a choice made here carries on into the site and back
+  // (combined audit, 4 Dec); the landing's old key is read once for anyone who picked a theme before.
+  try { const saved = localStorage.getItem("theme") || localStorage.getItem("probuilds-theme"); if (saved === "light" || saved === "dark") setTheme(saved); } catch (e) {}
   themeBtn.addEventListener("click", () => {
     const t = root.dataset.theme === "light" ? "dark" : "light";
-    setTheme(t); try { localStorage.setItem("probuilds-theme", t); } catch (e) {}
+    setTheme(t); try { localStorage.setItem("theme", t); localStorage.removeItem("probuilds-theme"); } catch (e) {}
   });
 
   /* ---- Face search: a combobox over the face library ---- */
@@ -826,7 +830,7 @@ ul { padding: 0; list-style: none; }
 
     // Picker: one archetype at a time (a radio group: arrows move, Enter/Space select)
     const radios = [...document.querySelectorAll(".arch")];
-    const cap = document.querySelector(".chart-cap"), nameEl = document.querySelector(".pick-arch"),
+    const cap = document.querySelector(".chart-cap"), hint = document.querySelector(".caption-hint"), nameEl = document.querySelector(".pick-arch"),
       countEl = document.querySelector(".pick-count"), cta = document.getElementById("pick-cta");
     const select = (btn, focus) => {
       const b = B[btn.dataset.arch]; if (!b) return;
@@ -835,7 +839,8 @@ ul { padding: 0; list-style: none; }
       nameEl.textContent = b.name; countEl.textContent = `${b.count} builds`;
       cta.href = `/builds/${btn.dataset.arch}`;
       cta.firstChild.textContent = `See ${b.name} builds`;
-      cap.textContent = `${b.title} · ${b.pos.join(" ")} · Level 55 · ${b.cm} cm · ${b.kg} kg`;
+      cap.textContent = b.cap;
+      if (hint) hint.textContent = b.hint;
       morph(b.stats, 520);
     };
     radios.forEach((r, i) => {
