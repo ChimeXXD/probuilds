@@ -126,7 +126,9 @@ ul { padding: 0; list-style: none; }
 .lede { margin-top: 20px; max-width: 30em; font: 500 19px/28px var(--text); color: var(--t2); text-wrap: pretty; }
 
 /* Search + action in one control, as Rollups' email + Get started */
-.find { margin-top: 32px; max-width: 480px; }
+/* Its own layer above the lines that follow: their entrance animations make them layers too, and they painted over
+   the open suggestions (Sharon's review, 3 Dec) */
+.find { position: relative; z-index: 5; margin-top: 32px; max-width: 480px; }
 .combo { position: relative; display: flex; align-items: center; height: 56px; padding: 4px; border: 1px solid var(--field-border); border-radius: 8px;
   background: var(--field-bg); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 .combo:focus-within { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
