@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { iconButtonClass } from "@/components/ui/interaction";
+import { cue } from "@/lib/feedback";
 import { reducedMotion } from "@/lib/motion";
 import { THEME_KEY, type Theme, themeLabel } from "@/lib/theme";
 import { Icon } from "./Icon";
@@ -27,6 +28,7 @@ function show(next: Theme) {
 function flip(e: MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
   const next: Theme = root.dataset.theme === "light" ? "dark" : "light";
+  cue("tap"); // D-156
   try {
     window.localStorage.setItem(THEME_KEY, next);
   } catch {

@@ -1,7 +1,8 @@
 "use client";
 
-import { type PointerEvent, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/shell/Icon";
+import { cue } from "@/lib/feedback";
 import { reducedMotion, rubberband, VelocityTracker } from "@/lib/motion";
 
 // Figma Toast (205:365): a cream pill (bg/inverse) with ink text and an icon (DESIGN.md, D-94), Elevation/3. Tones:
@@ -19,6 +20,9 @@ import { reducedMotion, rubberband, VelocityTracker } from "@/lib/motion";
 // caller clears the message. Swipe to dismiss: the front toast follows the finger 1:1 towards its edge (a rubber band
 // the other way) and leaves when pulled 20 px or flicked; otherwise it springs back. Reduced motion: the stack and the
 // dismissal only fade.
+// Sound and vibration (D-156): a new success toast ("Saved to My builds", "Link copied") plays the two-note success
+// cue, a danger toast the low error cue; info toasts ("Making your images…") stay quiet, and when one turns into its
+// result in place, the result plays.
 const PLACE = {
   page: "bottom-[calc(128px+env(safe-area-inset-bottom))] tablet:bottom-10",
   dialog: "top-[34px] tablet:top-auto tablet:bottom-10 desktop:bottom-6",
@@ -64,6 +68,12 @@ export function Toast({
     else if (message !== null) items = [...shown.items.filter((i) => i.message !== message).slice(-1), { key, message, tone, icon }];
     setShown({ change, items });
   }
+  const played = useRef<string | null>(null);
+  useEffect(() => {
+    if (message === null || change === null || played.current === change) return;
+    played.current = change;
+    if (tone !== "info") cue(tone === "danger" ? "error" : "success");
+  }, [change, message, tone]);
   const dismiss = (k: string) => setShown((s) => ({ ...s, items: s.items.filter((i) => i.key !== k) }));
   const items = shown.items;
 

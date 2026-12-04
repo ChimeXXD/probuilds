@@ -17,6 +17,7 @@ import {
   sectionBar,
 } from "@/lib/face-page";
 import type { BuildPreviewView } from "@/lib/build-preview";
+import { cue } from "@/lib/feedback";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { AllSteps } from "./AllSteps";
 import { DoneCard } from "./DoneCard";
@@ -54,6 +55,8 @@ export function FaceSteps({ recipe, storage, paired }: { recipe: Recipe; storage
   const go = (to: number) => {
     // A step no screen draws (Figma's sample) moves on to the next drawn one.
     const target = to > recipe.total || screenAt(recipe, to) ? to : nextStep(recipe, to - 1);
+    // A step plays the tap cue; the last one, the face done, plays success (D-156).
+    cue(isDone(recipe, target) ? "success" : "tap");
     setStep(target);
     setNotice(null);
     setMoved(true);

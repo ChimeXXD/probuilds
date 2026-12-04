@@ -4,6 +4,7 @@ import { type ChangeEvent, type MouseEvent, useRef, useState } from "react";
 import { Callout } from "@/components/ui/Callout";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { type ApShare, type LevelsView, nearestLevel, stepLevel } from "@/lib/build-level";
+import { cue } from "@/lib/feedback";
 import { useChosenLevel } from "./ChosenLevel";
 
 // Figma "Section - Your level" (298:3669) and its level-32 state (371:1697): "Your level" with − / + around the
@@ -43,8 +44,12 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
   const highest = Math.max(...drawn);
   const state = levels.states.find((s) => s.level === level) ?? levels.states[0];
   if (!state) return null;
+  // Sound and vibration (D-156): a tick for every level the knob crosses, higher towards the top level so the ear
+  // follows it; a firmer detent at the build's own level, where its specialization unlocks, and at either end.
+  const detents = new Set([levels.initial, levels.specializationAt, lowest, highest]);
   const setLevel = (next: number, at: number, byKey: boolean) => {
     if (next === state.level) return;
+    cue(detents.has(next) ? "detent" : "tick", next / levels.max);
     const still = byKey || at - lastChange.current < 140;
     setOwn({ level: next, still });
     lastChange.current = at;
@@ -62,7 +67,6 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
     const value = Number(e.target.value);
     const nearest = nearestLevel(drawn, value);
     const next = !held.current && nearest === state.level && value !== state.level ? stepLevel(drawn, state.level, value < state.level ? -1 : 1) : nearest;
-    if (held.current && next !== state.level) haptic();
     setLevel(next, e.timeStamp, !held.current);
   };
   // Whichever of pointerup / pointercancel comes first ends the press and removes both listeners; a key press always
@@ -178,15 +182,6 @@ export function LevelSwitch({ levels }: { levels: LevelsView }) {
       )}
     </div>
   );
-}
-
-/** A light tick on each detent where the device can (Android; iOS Safari has no vibration). */
-function haptic() {
-  try {
-    navigator.vibrate?.(5);
-  } catch {
-    // Refused (no user gesture yet, or blocked): the knob's settle is the feedback.
-  }
 }
 
 /**

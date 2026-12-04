@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { type ArchetypeView, groupViews } from "@/lib/builds";
+import { cue } from "@/lib/feedback";
 import { PhoneFacts, WideFacts } from "./ArchetypeFacts";
 import { EmblemRail } from "./EmblemRail";
 import { StanceStage } from "./StanceStage";
@@ -39,6 +40,8 @@ export function BuildsView({ archetypes, initial }: { archetypes: ArchetypeView[
   const pick = (i: number, byKey = false) => {
     const a = archetypes[i];
     if (!a) return;
+    // A new card in front plays the flick cue (D-156): a swipe, a tap on a neighbour, an arrow or the rail.
+    if (i !== selected) cue("flick");
     setSelected(i);
     setStill(byKey);
     window.history.replaceState(null, "", `#${a.id}`);
