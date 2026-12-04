@@ -8,7 +8,7 @@ import { SHOW_DRAFTS } from "@/lib/drafts";
 import { pageMeta } from "@/lib/page-meta";
 
 // Create → My builds (D-146): the builds saved in this browser.
-export const metadata: Metadata = pageMeta("My builds", "The FC 27 Pro Clubs builds you saved on this device: change them, share them, or put them on a club page.");
+export const metadata: Metadata = pageMeta("My builds", "The FC 27 Pro Clubs builds you saved on this device: change them, share them, or put them on a club page.", undefined, "/create/builds");
 
 export default function MyBuildsPage() {
   const { archetypeFile, playStyles } = siteContent();

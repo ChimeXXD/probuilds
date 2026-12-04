@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Its link preview (Figma 319:885), made at build time by src/app/og/[image]/route.preview.tsx, and the preview's
   // lines as the description: archetype and positions, then level and body.
   const title = String(build.title);
-  return pageMeta(title, `${buildPreview(build).lines.join(". ")}.`, { url: buildPreviewPath(build), alt: title });
+  return pageMeta(title, `${buildPreview(build).lines.join(". ")}.`, { url: buildPreviewPath(build), alt: title }, `/builds/${build.archetype.id}/${build.slug}`);
 }
 
 export default async function BuildPage({ params }: Props) {

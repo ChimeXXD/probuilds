@@ -9,7 +9,7 @@ import { siteContent } from "@/lib/content/site-content";
 import { faceOgView } from "@/lib/face-og";
 import { facePageView } from "@/lib/face-view";
 import { previewImages } from "@/lib/link-preview";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_DOMAIN, SITE_NAME } from "@/lib/site";
 
 // The face page (Figma "Phase 2 · Faces": 353:1410 / 427:8649 / 427:8767 and its states; D-71 to D-74, D-79). Preview
 // only (D-105) until faces are published: rename this file to page.tsx to put it on probuilds.club. Today the faces are
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...preview,
     title,
     description: og.facts,
+    alternates: { canonical: `https://${SITE_DOMAIN}/faces/${face.slug}` },
     openGraph: { ...preview.openGraph, title, description: og.facts, type: "article" },
     twitter: { ...preview.twitter, title, description: og.facts },
   };

@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const archetype = archetypeOf((await params).archetype);
   const name = archetype?.name ?? "Archetype";
-  return pageMeta(`${name} builds`, `${name} builds for FC 27 Pro Clubs: one card per build, each with its season and source.`);
+  return pageMeta(`${name} builds`, `${name} builds for FC 27 Pro Clubs: one card per build, each with its season and source.`, undefined, archetype ? `/builds/${archetype.id}` : undefined);
 }
 
 export default async function ArchetypePage({ params }: Props) {

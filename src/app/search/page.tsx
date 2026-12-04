@@ -9,7 +9,7 @@ import { REQUESTS_ON } from "@/lib/drafts";
 import { searchIndex } from "@/lib/search";
 import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = pageMeta("Search", "Search ProBuilds' faces, builds and archetypes.");
+export const metadata: Metadata = pageMeta("Search", "Search ProBuilds' faces, builds and archetypes.", undefined, "/search");
 
 // Search results (Figma 376:2282 / 376:2393 / 376:2491; D-80 (3), a Should), opened from the top bar's search button.
 // Preview only (D-105) while the faces and builds it searches are Figma's samples (D-107): rename this file to

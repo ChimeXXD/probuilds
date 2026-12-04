@@ -5,3 +5,19 @@
 # cached old sprite would leave a newly added icon blank.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+# Every page (combined audit, 4 Dec): no other site may show ProBuilds in a frame (clickjacking), browsers keep to
+# https for a year once they have seen it, and the browser features the site never uses stay off. Cloudflare already
+# sends nosniff and the referrer policy. The face pages' YouTube players are frames inside ProBuilds, which these allow.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+# The same site at Cloudflare's own addresses (probuilds.pages.dev, preview.probuilds.pages.dev and each deploy's
+# <id>.probuilds.pages.dev) stays out of search results, so only probuilds.club is listed (combined audit, 4 Dec:
+# probuilds.pages.dev answered every page with no noindex). Cloudflare's documented rule; robots.txt stays open so
+# link previews still load.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

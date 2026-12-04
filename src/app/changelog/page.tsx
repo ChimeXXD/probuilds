@@ -6,7 +6,7 @@ import { siteContent } from "@/lib/content/site-content";
 import { CURRENT_SEASON } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = pageMeta("Changelog", "Every change to the FC 27 Pro Clubs meta and to our builds and faces, with the source for each.");
+export const metadata: Metadata = pageMeta("Changelog", "Every change to the FC 27 Pro Clubs meta and to our builds and faces, with the source for each.", undefined, "/changelog");
 
 // Published entries, newest first; the preview site adds drafts, marked. Withdrawn never shows (D-06, rule 8).
 export default function ChangelogPage() {
