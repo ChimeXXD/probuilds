@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useState } from "react";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { attributeError, nextAttribute, signed } from "@/lib/submit/editor";
 import { RoundButton, useRollGate } from "./controls";
@@ -36,10 +36,9 @@ export const AttributeRow = forwardRef<
   const [text, setText] = useState(String(value));
   const [typing, setTyping] = useState(false);
   const [still, gate] = useRollGate(value);
-  // The box follows − / + and the slider while it isn't being typed in.
-  useEffect(() => {
-    if (!typing) setText(String(value));
-  }, [value, typing]);
+  // The box shows the value itself while it isn't being typed in, so it follows − / + and the slider in the same frame.
+  // (It used to copy the value a frame later: a tap into the box right after + lost its selection to that late copy, and
+  // the digits typed were added to the old number, "90" and "96" making "909"; combined audit, 4 Dec.)
   const error = attributeError(value, max, archetype);
   const next = nextAttribute(name);
   const note = error
@@ -80,18 +79,22 @@ export const AttributeRow = forwardRef<
               inputMode="numeric"
               autoComplete="off"
               maxLength={3}
-              value={text}
+              value={typing ? text : String(value)}
               aria-invalid={error ? true : undefined}
               aria-describedby={note ? `${id}-note` : undefined}
               onFocus={(e) => {
+                setText(String(value));
                 setTyping(true);
                 onFocus();
                 e.currentTarget.select();
               }}
-              onBlur={() => {
+              onBlur={(e) => {
+                // Read what is in the box, not `value`: after two digits focus jumps on before the parent re-renders,
+                // so `value` can still be the first digit alone ("9" of "95"), which would be raised to the start.
+                const digits = e.currentTarget.value.replace(/\D/g, "");
+                const typed = digits === "" ? value : Number(digits);
                 setTyping(false);
-                setText(String(Math.max(value, min)));
-                if (value < min) onChange(min);
+                if (typed < min) onChange(min);
               }}
               onChange={(e) => {
                 const digits = e.target.value.replace(/\D/g, "").slice(0, 3);

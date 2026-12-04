@@ -147,7 +147,9 @@ test("PlayStyles: under level 55 the second slot is a Signature PlayStyle, never
   const second = page.getByTestId("plus-slot").nth(1);
   await expect(second).toHaveAttribute("data-plus", "false");
   await expect(second).toHaveAccessibleName("Signature PlayStyle slot 2: Chip Shot");
-  await expect(second).not.toContainText("+");
+  // No "Chip Shot+" (the gold PlayStyle+ name); the caption under it is the specialization's own name, "Finisher+".
+  await expect(second).not.toContainText("Chip Shot+");
+  await expect(second.locator("img")).toHaveCount(0);
   await expect(page.getByTestId("plus-slot").nth(0)).toHaveAccessibleName("PlayStyle+ slot 1: Low Driven Shot+");
 });
 

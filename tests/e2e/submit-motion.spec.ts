@@ -131,18 +131,20 @@ const doubleTap = (page: Page, selector: string, read: string, gap = 40) =>
 
 test("number stepper: the level rolls up on +, down on −; fast taps and key presses don't roll (#12)", async ({ page }) => {
   await openStart(page);
-  await expect(page.getByTestId("level-number")).toHaveText("44");
-  expect(await clickAndRead<string[]>(page, 'button[aria-label="Level up"]', rollOf("level-number"))).toEqual(["roll-in-up", "roll-out-up"]);
-  await expect(page.getByTestId("level-number")).toHaveText("45");
-  await page.waitForTimeout(200);
+  // A new build starts at the cap, 70 (combined audit, 4 Dec), so the first step is down.
+  await expect(page.getByTestId("level-number")).toHaveText("70");
   expect(await clickAndRead<string[]>(page, 'button[aria-label="Level down"]', rollOf("level-number"))).toEqual(["roll-in-down", "roll-out-down"]);
+  await expect(page.getByTestId("level-number")).toHaveText("69");
   await page.waitForTimeout(200);
-  expect(await doubleTap(page, 'button[aria-label="Level up"]', rollOf("level-number"))).toEqual(["none"]);
-  await expect(page.getByTestId("level-number")).toHaveText("46");
+  expect(await clickAndRead<string[]>(page, 'button[aria-label="Level up"]', rollOf("level-number"))).toEqual(["roll-in-up", "roll-out-up"]);
+  await expect(page.getByTestId("level-number")).toHaveText("70");
   await page.waitForTimeout(200);
-  expect(await clickAndRead<string[]>(page, 'button[aria-label="Level up"]', rollOf("level-number"), 0)).toEqual(["none"]);
-  await expect(page.getByTestId("level-number")).toHaveText("47");
-  await expect(page.getByTestId("submit-ap")).toContainText("Level 48 adds");
+  expect(await doubleTap(page, 'button[aria-label="Level down"]', rollOf("level-number"))).toEqual(["none"]);
+  await expect(page.getByTestId("level-number")).toHaveText("68");
+  await page.waitForTimeout(200);
+  expect(await clickAndRead<string[]>(page, 'button[aria-label="Level down"]', rollOf("level-number"), 0)).toEqual(["none"]);
+  await expect(page.getByTestId("level-number")).toHaveText("67");
+  await expect(page.getByTestId("submit-ap")).toContainText("Level 68 adds 25 AP");
 });
 
 test("number stepper: an attribute's number rolls in its box; typing shows the field itself (#12)", async ({ page }) => {
@@ -189,16 +191,17 @@ test("exposure slider: 70 level ticks; the knob and fill settle by transform; ke
   ticks.forEach((x, i) => expect(x).toBeCloseTo((i + 1) / 70, 2));
   // The page never scrolls sideways because of the knob.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
-  await page.getByRole("button", { name: "Level up" }).click();
+  // A new build starts at 70, the top: the first step is down.
+  await page.getByRole("button", { name: "Level down" }).click();
   const k = knob(page, "Level");
   expect(await k.evaluate((el) => [getComputedStyle(el).transitionProperty, getComputedStyle(el).transitionTimingFunction.slice(0, 7)])).toEqual(["transform, translate, scale, rotate", "linear("]);
   expect(await track.locator('[data-part="fill"]').evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("transform, translate, scale, rotate");
-  // It lands at 45 / 70 of the track, the fill scaled to the same share.
-  await expect.poll(() => k.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).e / el.parentElement!.clientWidth)).toBeCloseTo(45 / 70, 3);
-  await expect.poll(() => track.locator('[data-part="fill"]').evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(45 / 70, 3);
+  // It lands at 69 / 70 of the track, the fill scaled to the same share.
+  await expect.poll(() => k.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).e / el.parentElement!.clientWidth)).toBeCloseTo(69 / 70, 3);
+  await expect.poll(() => track.locator('[data-part="fill"]').evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeCloseTo(69 / 70, 3);
   await page.getByRole("slider", { name: "Level" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByTestId("level-number")).toHaveText("46");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByTestId("level-number")).toHaveText("68");
   expect(await k.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("none");
 });
 

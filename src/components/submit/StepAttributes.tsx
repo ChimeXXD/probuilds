@@ -99,11 +99,12 @@ export function StepAttributes({
     <div className="grid grid-cols-2 gap-3">
       {(["Skill Moves", "Weak Foot"] as const).map((label) => {
         const key = label === "Skill Moves" ? "skillMoves" : "weakFoot";
+        const range = starRange(prices, key);
         return (
           <div key={label} className="flex flex-col gap-2.5 rounded-[14px] bg-bg-surface p-3.5">
             <p className="type-label text-text-primary">{label}</p>
-            {/* A star under the archetype's own rating keeps that rating: the game starts it there. */}
-            <Stars label={label} value={draft[key]} onChange={(v) => onChange({ [key]: Math.min(Math.max(v, starRange(prices, key).min), starRange(prices, key).max) })} />
+            {/* The stars under the archetype's own rating stay lit and can't be tapped: the game starts it there. */}
+            <Stars label={label} value={draft[key]} min={range.min} max={range.max} onChange={(v) => onChange({ [key]: Math.min(Math.max(v, range.min), range.max) })} />
           </div>
         );
       })}
