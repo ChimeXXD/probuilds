@@ -27,11 +27,18 @@ import { usePressVerb } from "@/components/ui/usePressVerb";
 // specialization. Then the regular PlayStyles as 44 px chips by category, ticked when on; the two PlayStyle+ show as
 // lime chips that can't be tapped. The sticky header keeps the two counts. Desktop: a 400 px side column with the
 // header and the slots, 64 px from the chips.
-const PlusArt = ({ name, size }: { name: string; size: string }) => {
+// Below level 55 slot 2 is still a Signature PlayStyle (below 20, slot 1 too): it shows the plain badge and no "+",
+// as the line above the slots says and as Step 4's card lists it (combined audit, 4 Dec).
+const PlusArt = ({ name, size, plus = true }: { name: string; size: string; plus?: boolean }) => {
+  if (!plus) {
+    const badge = playStyleBadge(name);
+    return badge ? <PlayStyleArt src={badge} className={`${size} shrink-0`} /> : <span aria-hidden="true" className={`${size} shrink-0`} />;
+  }
   const src = playStylePlusIcon(name);
   // eslint-disable-next-line @next/next/no-img-element -- static export; EA's gold PlayStyle+ badge (D-39)
   return src ? <img src={src} alt="" className={`${size} shrink-0`} /> : <span aria-hidden="true" className={`${size} shrink-0`} />;
 };
+const plusName = (name: string, plus: boolean) => (plus ? `${name}+` : name);
 
 export function StepPlayStyles({
   draft,
@@ -96,23 +103,25 @@ export function StepPlayStyles({
           const name = draft.plus[slot];
           const src = sourceOf(name);
           const isOpen = open === slot;
+          const isPlus = slot < plusCount;
           return (
             <button
               key={slot}
               type="button"
               data-testid="plus-slot"
+              data-plus={isPlus}
               aria-expanded={isOpen}
-              aria-label={`PlayStyle+ slot ${slot + 1}: ${name}+`}
+              aria-label={`${isPlus ? "PlayStyle+" : "Signature PlayStyle"} slot ${slot + 1}: ${plusName(name, isPlus)}`}
               onClick={() => onOpen(isOpen ? null : slot)}
               className={`flex min-w-0 flex-1 flex-col items-stretch gap-2 rounded-[14px] bg-bg-surface p-3 text-left hover:bg-hover-fill ${STATE_TRANSITION} ${PRESS_CARD} ${isOpen ? "h-30 border-2 border-accent-fill light:border-accent-text" : "h-[118px] border border-border-strong hover:border-input-border-hovered"}`}
             >
               <span className="flex h-9 items-center justify-between">
-                <PlusArt name={name} size="size-9" />
+                <PlusArt name={name} size="size-9" plus={isPlus} />
                 <span className="flex text-text-primary">
                   <Icon name={isOpen ? "chevron-up" : "chevron-down"} size={20} />
                 </span>
               </span>
-              <span className="type-label text-text-primary">{`${name}+`}</span>
+              <span className="type-label text-text-primary">{plusName(name, isPlus)}</span>
               <span className={`type-caption ${src?.specialization ? "text-text-secondary" : "text-text-muted"}`}>{src?.source ?? ""}</span>
             </button>
           );
@@ -171,6 +180,7 @@ export function StepPlayStyles({
                 key={name}
                 name={name}
                 plus={draft.plus.includes(name)}
+                plusOn={draft.plus.indexOf(name) > -1 && draft.plus.indexOf(name) < plusCount}
                 on={regular.includes(name)}
                 locked={full && !regular.includes(name)}
                 onPress={() => toggle(name)}
@@ -204,13 +214,13 @@ function Count({ value, label, tone }: { value: string; label: string; tone: str
 }
 
 // A tap on a chip picks it (D-122 (5): the chips carry no info button; their category's "What these do" explains them).
-function ChipItem({ name, plus, on, locked, onPress }: { name: string; plus: boolean; on: boolean; locked: boolean; onPress: () => void }) {
+function ChipItem({ name, plus, plusOn, on, locked, onPress }: { name: string; plus: boolean; plusOn: boolean; on: boolean; locked: boolean; onPress: () => void }) {
   return (
     <li className="flex">
       {plus ? (
         <span data-testid="playstyle-chip" data-state="plus" className="flex h-11 items-center pill pill-icon-start bg-bg-surface [--pill-h:44px] [--pill-x:12px] [--pill-icon:26px]">
-          <PlusArt name={name} size="size-6.5" />
-          <span className="type-caption text-text-primary">{`${name}+`}</span>
+          <PlusArt name={name} size="size-6.5" plus={plusOn} />
+          <span className="type-caption text-text-primary">{plusName(name, plusOn)}</span>
         </span>
       ) : (
         <Chip name={name} on={on} locked={locked} onPress={onPress} />
@@ -228,10 +238,11 @@ function Chip({ name, on, locked, onPress }: { name: string; on: boolean; locked
       data-testid="playstyle-chip"
       data-state={on ? "on" : "off"}
       aria-pressed={on}
-      // Every slot the level gives is used: the rest can't be added (the line above the chips says why).
+      // Every slot the level gives is used: the rest can't be added (the line above the chips says why). Dimmed to 60%,
+      // not 40%, so the names stay readable for a swap (combined audit, 4 Dec).
       disabled={locked}
       onClick={onPress}
-      className={`flex h-11 items-center pill pill-icon-start [--pill-h:44px] [--pill-x:12px] [--pill-icon:26px] ${STATE_TRANSITION} ${PRESS} ${on ? "pill-icon-end [--pill-icon-end:18px] [--pill-b:1.5px] border-[1.5px] border-text-primary bg-bg-raised text-text-primary" : "[--pill-b:1px] border border-border-strong text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary"} disabled:pointer-events-none disabled:opacity-40`}
+      className={`flex h-11 items-center pill pill-icon-start [--pill-h:44px] [--pill-x:12px] [--pill-icon:26px] ${STATE_TRANSITION} ${PRESS} ${on ? "pill-icon-end [--pill-icon-end:18px] [--pill-b:1.5px] border-[1.5px] border-text-primary bg-bg-raised text-text-primary" : "[--pill-b:1px] border border-border-strong text-text-secondary hover:border-input-border-hovered hover:bg-hover-fill-page hover:text-text-primary"} disabled:pointer-events-none disabled:opacity-60`}
     >
       {badge ? <PlayStyleArt src={badge} className={`size-6.5 ${on ? "" : "opacity-60 light:opacity-100"}`} /> : <span aria-hidden="true" className="size-6.5" />}
       <span className="type-caption">{name}</span>

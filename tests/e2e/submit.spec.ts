@@ -15,9 +15,10 @@ test("start: Figma's sample, the level fills in its AP, and the actions bar sits
   await expect(page.getByTestId("archetype-tile")).toHaveText([/Spark/, /Magician/, /Finisher/, /Target/]);
   await expect(page.getByTestId("archetype-tile").and(page.locator("[aria-pressed=true]"))).toContainText("FinisherLow Driven ShotFirst Touch");
   await expect(page.getByTestId("submit-position")).toHaveText(["ST", "CF", "LW", "RW", "CAM", "LM", "RM"]);
-  await expect(page.getByTestId("submit-ap")).toHaveText("1,062 AP to spendLevel 45 adds 44 more");
-  await page.getByRole("button", { name: "Level up" }).click();
-  await expect(page.getByTestId("submit-ap")).toHaveText("1,106 AP to spendLevel 46 adds 25 more");
+  // It opens at the top level, 70 since Season 3, with nothing more to come; a level down says what the next adds.
+  await expect(page.getByTestId("submit-ap")).toHaveText("1,869 AP to spend");
+  await page.getByRole("button", { name: "Level down" }).click();
+  await expect(page.getByTestId("submit-ap")).toHaveText("1,819 AP to spendLevel 70 adds 50 AP");
   const body = page.getByTestId("submit-body");
   // Height reads feet first, cm small (D-121 (6)); weight stays kg first.
   await expect(page.getByTestId("height-value")).toHaveText("6'1\"");
@@ -61,8 +62,9 @@ test("start: another group and archetype bring their own positions and body rang
 test("attributes: the AP counter, typing that jumps on after two digits, and the 99 limit (399:3121, 428:5513)", async ({ page }) => {
   await page.goto("/create");
   await next(page).click();
-  await expect(page.getByText("Finisher · Level 44 · Attributes")).toBeVisible();
-  await expect(page.getByTestId("ap-counter")).toHaveText("51AP left1,011 spent1,062 at level 44");
+  await expect(page.getByText("Finisher · Level 70 · Attributes")).toBeVisible();
+  // The counter spends at the Finisher's prices (prices-fc27.json): the sample costs 1,354 of level 70's 1,869.
+  await expect(page.getByTestId("ap-counter")).toHaveText("515AP left1,354 spent1,869 at level 70");
   const finishing = page.getByRole("textbox", { name: "Finishing", exact: true });
   await finishing.click();
   await expect(page.getByText("Typing · next: Shot Power")).toBeVisible();
@@ -81,6 +83,21 @@ test("attributes: the AP counter, typing that jumps on after two digits, and the
   await page.getByRole("button", { name: "Acceleration up" }).click();
   await page.getByRole("button", { name: "Acceleration up" }).click();
   await expect(page.getByRole("region", { name: "Pace" })).toContainText("Pace88");
+  // Each point costs AP: the counter follows what is typed (combined audit, 4 Dec: it stayed at a fixed figure).
+  await expect(page.getByTestId("ap-counter")).not.toContainText("1,354 spent");
+  // The Finisher's Acceleration stops at its cap, 95; a value under the start is raised to it when the box is left.
+  await page.getByRole("textbox", { name: "Acceleration", exact: true }).fill("96");
+  await expect(page.getByText("Up to 95 for a Finisher")).toBeVisible();
+  await expect(next(page)).toBeDisabled();
+  await page.getByRole("button", { name: "Acceleration down" }).click();
+  await expect(next(page)).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Acceleration up" })).toBeDisabled();
+  const fk = page.getByRole("textbox", { name: "FK Accuracy", exact: true });
+  await fk.fill("3");
+  await expect(page.getByText("Starts at 65 for a Finisher")).toBeVisible();
+  await fk.blur();
+  await expect(fk).toHaveValue("65");
+  await expect(page.getByRole("button", { name: "FK Accuracy down" })).toBeDisabled();
   await page.getByRole("radio", { name: "5 stars" }).first().click();
   await expect(page.getByRole("radiogroup", { name: "Skill Moves" }).getByRole("radio", { checked: true })).toHaveAccessibleName("5 stars");
 });
@@ -92,15 +109,15 @@ test("PlayStyles: PlayStyle+ only from the archetype, picked per slot, and chips
   await menu.getByRole("button", { name: /Gamechanger\+/ }).click();
   await expect(page.getByTestId("plus-slot").nth(1)).toContainText("Gamechanger+Hunter");
   await expect(page.getByTestId("playstyle-chip").and(page.locator("[data-state=plus]"))).toHaveText(["Low Driven Shot+", "Gamechanger+"]);
-  // Level 44 has 3 PlayStyle slots (5, 15, 40; the 4th at 55): the sample's five are cut to three, the rest locked.
-  await expect(page.getByText("3 of 3PlayStyles")).toBeVisible();
-  await expect(page.getByTestId("playstyle-slots")).toHaveText(/All 3 slots used at level 44\. Level 55 opens one more\./);
+  // Level 70 has all 4 PlayStyle slots (5, 15, 40, 55): the sample's five are cut to four, the rest locked.
+  await expect(page.getByText("4 of 4PlayStyles")).toBeVisible();
+  await expect(page.getByTestId("playstyle-slots")).toHaveText(/All 4 slots used at level 70\. (Tap|Click) one to remove it\./);
   const deadBall = page.getByTestId("playstyle-chip").filter({ hasText: "Dead Ball" });
   await expect(deadBall).toBeDisabled();
   await page.getByTestId("playstyle-chip").filter({ hasText: "Finesse Shot" }).click();
-  await expect(page.getByText("2 of 3PlayStyles")).toBeVisible();
+  await expect(page.getByText("3 of 4PlayStyles")).toBeVisible();
   await deadBall.click();
-  await expect(page.getByText("3 of 3PlayStyles")).toBeVisible();
+  await expect(page.getByText("4 of 4PlayStyles")).toBeVisible();
   await expect(next(page)).toHaveText("Review");
 });
 
@@ -119,7 +136,25 @@ test("name and share: the card follows the editor, Share card makes the short li
   await page.getByTestId("share-card").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("figure", { name: "Share card 1 of 2" })).toContainText("probuilds.club/b/k7x2m9");
-  await expect(dialog.getByRole("figure", { name: "Share card 2 of 2" })).toContainText("Kola's Finisher · Level 44 · Controlled");
+  await expect(dialog.getByRole("figure", { name: "Share card 2 of 2" })).toContainText("Kola's Finisher · Level 70 · Controlled");
+});
+
+test("PlayStyles: under level 55 the second slot is a Signature PlayStyle, never shown with a + (combined audit, 4 Dec)", async ({ page }) => {
+  await page.goto("/create");
+  for (let i = 0; i < 16; i++) await page.getByRole("button", { name: "Level down" }).click();
+  await next(page).click();
+  await next(page).click();
+  const second = page.getByTestId("plus-slot").nth(1);
+  await expect(second).toHaveAttribute("data-plus", "false");
+  await expect(second).toHaveAccessibleName("Signature PlayStyle slot 2: Chip Shot");
+  await expect(second).not.toContainText("+");
+  await expect(page.getByTestId("plus-slot").nth(0)).toHaveAccessibleName("PlayStyle+ slot 1: Low Driven Shot+");
+});
+
+test("name and share: Back returns to the PlayStyles to change something (combined audit, 4 Dec)", async ({ page }) => {
+  await page.goto("/create?state=name");
+  await page.getByTestId("submit-back").click();
+  await expect(page.getByText("3 of 4")).toBeVisible();
 });
 
 test("name and share: a picture stays with the build and its card, and can be removed (412:2989, D-150)", async ({ page }) => {

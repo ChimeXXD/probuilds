@@ -11,7 +11,7 @@ import { type OwnedClub, removeOwned } from "@/lib/create/owned";
 import { readOwned, readSaved, writeOwned, writeSaved } from "@/lib/create/local";
 import { newSavedId, saveDraft } from "@/lib/create/saved";
 import { draftDocument, today } from "@/lib/create/views";
-import { SAMPLE_DRAFT, type SubmitDraft } from "@/lib/submit/editor";
+import { type EditorPrices, SAMPLE_DRAFT, type SubmitDraft } from "@/lib/submit/editor";
 import { ClubAddPanel } from "./ClubAddPanel";
 import { ClubGuard } from "./ClubGuard";
 import { keepClubBuild, SaveToMine } from "./ClubSave";
@@ -31,7 +31,21 @@ import { useToast } from "./useToast";
 // a new members' link, Delete. Every change saves at once; the database checks the page's id and edit key.
 const FAILED = "That didn't go through. Check your connection and try again.";
 
-export function ClubOwner({ initial, club: firstClub, file, options, preview }: { initial: ClubPage; club: OwnedClub; file: ArchetypeFile; options: ClubOptions; preview: boolean }) {
+export function ClubOwner({
+  initial,
+  club: firstClub,
+  file,
+  prices,
+  options,
+  preview,
+}: {
+  initial: ClubPage;
+  club: OwnedClub;
+  file: ArchetypeFile;
+  prices?: EditorPrices;
+  options: ClubOptions;
+  preview: boolean;
+}) {
   const router = useRouter();
   const saved = useSavedBuilds() ?? [];
   const { say, toast } = useToast();
@@ -224,7 +238,7 @@ export function ClubOwner({ initial, club: firstClub, file, options, preview }: 
                 Cancel
               </button>
             </div>
-            <SubmitEditor file={file} initial={SAMPLE_DRAFT} preview={preview} club={{ name: page.name, onAdd: addNew }} />
+            <SubmitEditor file={file} prices={prices} initial={SAMPLE_DRAFT} preview={preview} club={{ name: page.name, onAdd: addNew }} />
           </section>
         ) : (
           <>

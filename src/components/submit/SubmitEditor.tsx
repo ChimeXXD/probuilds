@@ -7,7 +7,7 @@ import { Toast } from "@/components/ui/Toast";
 import type { ArchetypeFile, PositionGroup } from "@/lib/content/types";
 import { SITE_DOMAIN } from "@/lib/site";
 import { submitShareCards, toSubmission } from "@/lib/submit/document";
-import { type SubmitDraft, titleOf } from "@/lib/submit/editor";
+import { type EditorPrices, pricesFor, type SubmitDraft, titleOf } from "@/lib/submit/editor";
 import { makeShareLink, sendForListing, type StandIn, standInFrom } from "@/lib/submit/send";
 import { reducedMotion } from "@/lib/motion";
 import { SUPABASE } from "@/lib/supabase/client";
@@ -37,7 +37,20 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 // `preview`: the build shows drafts (SHOW_DRAFTS is read on the server; the browser bundle doesn't have it).
 // `club`: the builder inside a club page (D-148), whose last step adds the build to it.
-export function SubmitEditor({ file, initial, preview, club }: { file: ArchetypeFile; initial: SubmitDraft; preview: boolean; club?: EmbeddedClub }) {
+export function SubmitEditor({
+  file,
+  prices,
+  initial,
+  preview,
+  club,
+}: {
+  file: ArchetypeFile;
+  /** Each archetype's attribute prices, starts and caps (prices-fc27.json), for the AP counter and the value limits. */
+  prices?: EditorPrices;
+  initial: SubmitDraft;
+  preview: boolean;
+  club?: EmbeddedClub;
+}) {
   const [step, setStep] = useState<Step>(1);
   // The step left by the last move, for the step line's roll (#9); a move from the keyboard doesn't roll.
   const [from, setFrom] = useState<{ step: number; still: boolean } | null>(null);
@@ -57,6 +70,7 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
   const sentHold = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const archetype = file.archetypes.find((a) => a.id === draft.archetype) ?? file.archetypes[0]!;
+  const own = useMemo(() => pricesFor(prices, archetype.id), [prices, archetype.id]);
   const submission = useMemo(() => toSubmission(draft, file, today()), [draft, file]);
   const key = useMemo(() => JSON.stringify(submission.document), [submission]);
   const shareId = link?.key === key ? link.id : null;
@@ -244,8 +258,8 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
       <div className={`flex flex-col ${stepFrame(step, Boolean(club))}`}>
         <FlowName.Provider value={target.club && !club ? `For ${target.club.name}` : editing ? "Edit build" : "New build"}>
           <StepFrom.Provider value={from}>
-            {step === 1 && <StepStart file={file} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
-            {step === 2 && <StepAttributes draft={draft} archetype={archetype} active={active} onActive={setActive} onChange={change} />}
+            {step === 1 && <StepStart file={file} prices={prices} draft={draft} group={group} onGroup={setGroup} onChange={change} />}
+            {step === 2 && <StepAttributes draft={draft} archetype={archetype} prices={own} active={active} onActive={setActive} onChange={change} />}
             {step === 3 && <StepPlayStyles draft={draft} archetype={archetype} open={open} onOpen={setOpen} onChange={change} />}
             {step === 4 && (
               <StepNameShare
@@ -274,8 +288,14 @@ export function SubmitEditor({ file, initial, preview, club }: { file: Archetype
       {typeof step === "number" && step < 4 && (
         <div className={barFrame(Boolean(club))}>
           {step === 1 && <ActionsBar next={{ label: "Attributes", onPress: (e) => go(2, e) }} nextWidth="tablet:w-70 desktop:w-80" gap="tablet:pt-8 desktop:pt-10" />}
-          {step === 2 && <ActionsBar back={(e) => go(1, e)} next={{ label: "PlayStyles", onPress: (e) => go(3, e), disabled: hasAttributeError(draft) }} />}
+          {step === 2 && <ActionsBar back={(e) => go(1, e)} next={{ label: "PlayStyles", onPress: (e) => go(3, e), disabled: hasAttributeError(draft, own) }} />}
           {step === 3 && <ActionsBar back={(e) => go(2, e)} next={{ label: "Review", onPress: (e) => go(4, e) }} />}
+        </div>
+      )}
+      {/* Step 4 can go back to change a value (combined audit, 4 Dec); not pinned, so the card and its buttons keep the screen. */}
+      {step === 4 && (
+        <div className={barFrame(Boolean(club)).replace("sticky bottom-0 z-10 ", "")}>
+          <ActionsBar back={(e) => go(3, e)} gap="tablet:pt-8" />
         </div>
       )}
       <ShareSheet ref={sheet} title={titleOf(draft, archetype)} share={cards} linkUrl={stored ? makeLink : undefined} linkFailed={FAILED} noLink={!stored} />

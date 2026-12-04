@@ -96,31 +96,34 @@ export function ActionsBar({
   gap = "tablet:pt-10",
 }: {
   back?: (e: MouseEvent<HTMLButtonElement>) => void;
-  next: { label: string; onPress: (e: MouseEvent<HTMLButtonElement>) => void; disabled?: boolean };
+  /** None on the last step: Back alone (combined audit, 4 Dec: step 4 had no way back to change a value). */
+  next?: { label: string; onPress: (e: MouseEvent<HTMLButtonElement>) => void; disabled?: boolean };
   nextWidth?: string;
   gap?: string;
 }) {
   return (
     <div
       data-testid="submit-actions"
-      className={`flex gap-3 border-t border-system-divider bg-bg-page px-5 pt-3 pb-nav-clear max-tablet:[@media(max-height:700px)]:[:root[data-nav-aside]_&]:pb-[calc(12px+env(safe-area-inset-bottom))] tablet:justify-end tablet:border-0 tablet:bg-transparent tablet:px-0 tablet:pb-0 ${gap}`}
+      className={`flex gap-3 border-t border-system-divider bg-bg-page px-5 pt-3 pb-nav-clear max-tablet:[@media(max-height:700px)]:[:root[data-nav-aside]_&]:pb-[calc(12px+env(safe-area-inset-bottom))] ${next ? "tablet:justify-end" : "tablet:justify-start"} tablet:border-0 tablet:bg-transparent tablet:px-0 tablet:pb-0 ${gap}`}
     >
       {back && (
-        <button type="button" onClick={back} className={buttonClass("secondary", "w-29.25 shrink-0 tablet:w-35")}>
+        <button type="button" data-testid="submit-back" onClick={back} className={buttonClass("secondary", "w-29.25 shrink-0 tablet:w-35")}>
           <ButtonLabel icon="arrow-left" iconSide="left">
             Back
           </ButtonLabel>
         </button>
       )}
-      <button
-        type="button"
-        data-testid="submit-next"
-        disabled={next.disabled}
-        onClick={next.onPress}
-        className={buttonClass("primary", `min-w-0 flex-1 ${nextWidth} tablet:flex-none disabled:bg-action-disabled-bg disabled:text-action-disabled`)}
-      >
-        <ButtonLabel icon="arrow-right">{next.label}</ButtonLabel>
-      </button>
+      {next && (
+        <button
+          type="button"
+          data-testid="submit-next"
+          disabled={next.disabled}
+          onClick={next.onPress}
+          className={buttonClass("primary", `min-w-0 flex-1 ${nextWidth} tablet:flex-none disabled:bg-action-disabled-bg disabled:text-action-disabled`)}
+        >
+          <ButtonLabel icon="arrow-right">{next.label}</ButtonLabel>
+        </button>
+      )}
     </div>
   );
 }

@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import { loadContent } from "@/lib/content/load";
 import { asSharedBuild } from "@/lib/shared-build";
 import { submitShareCards, toSubmission } from "@/lib/submit/document";
-import { SAMPLE_DRAFT } from "@/lib/submit/editor";
+import { SAMPLE_DRAFT as OPENING } from "@/lib/submit/editor";
 
 // What Submit a build sends (D-86, D-99 (1), (2), (3)) and the player's card (D-89 (3), D-90 (3); Figma 401:3616,
 // 413:3113). The document is a build as docs/FORMAT.md describes it, checked by the content validator (rule 6).
 const { archetypeFile } = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+// Figma's sample at its own level, 44 (the editor now opens at 70): these check how a draft is written, level by level.
+const SAMPLE_DRAFT = { ...OPENING, level: 44 };
 
 describe("toSubmission", () => {
   it("makes a draft build document from the editor that passes the content validator", () => {

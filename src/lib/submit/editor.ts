@@ -1,11 +1,13 @@
 // Submit a build, the editor's rules (D-85 to D-90) and Figma's sample (start 400:3219, attributes 399:3121,
 // PlayStyles 406:3024, name and share 401:3616; D-107). Game numbers come from RESEARCH §10 with their status:
-// AP by level (§10.1) and height and weight ranges (§10.3, read in game by Chime) are real. What isn't known yet is
-// Figma's sample, shown only for the sample's own values and never worked out for anything else: each archetype's
-// attribute prices (O-14, so "AP left" uses the sample's spend, D-85 (3)), what height and weight change, and the
-// AcceleRATE rule (sources disagree, §10.3; D-90 says check in game first).
+// AP by level (§10.1), height and weight ranges (§10.3, read in game by Chime) and each archetype's attribute prices,
+// starting values and caps (prices-fc27.json, Pro Clubs HQ, D-136 (1)) are real. What isn't known yet is what height
+// and weight change, shown only for the sample's own values, and the AcceleRATE rule (sources disagree, §10.3; D-90
+// says check in game first).
 import { ATTRIBUTE_GROUPS } from "../content/attributes.ts";
+import type { PricesFile } from "../content/prices.ts";
 import type { Archetype, ArchetypeFile, Position, PositionGroup } from "../content/types.ts";
+import { type ArchetypePrices, costBetween, pointCost, type StarPrice } from "../level-guide.ts";
 
 export interface SubmitDraft {
   archetype: string;
@@ -30,12 +32,15 @@ export interface SubmitDraft {
 export const EDITOR_GROUPS = ATTRIBUTE_GROUPS.slice(0, 6);
 const ORDER: string[] = EDITOR_GROUPS.flatMap((g) => [...g.attributes]);
 
-// Figma's sample build, copied from the frames (D-107). Drafts only: the editor opens on it on the preview.
-const SAMPLE_VALUES = [88, 86, 90, 92, 84, 78, 80, 75, 72, 65, 60, 78, 62, 70, 82, 80, 88, 86, 84, 87, 40, 72, 38, 42, 36, 74, 80, 78, 65];
+// Figma's sample build, copied from the frames (D-107). The editor opens on it. It starts at the top level, 70 since
+// Season 3 (combined audit, 4 Dec: Figma's 44 was a Season 2 midpoint, and most Pros now build at the cap).
+// Values under the Finisher's starting values are raised to them (FK Accuracy 65, Interceptions 60, Heading Accuracy 75,
+// Def. Awareness 55, Standing Tackle 50, Sliding Tackle 40; prices-fc27.json): the game never goes below the start.
+const SAMPLE_VALUES = [88, 86, 90, 92, 84, 78, 80, 75, 72, 65, 65, 78, 62, 70, 82, 80, 88, 86, 84, 87, 60, 75, 55, 50, 40, 74, 80, 78, 65];
 export const SAMPLE_DRAFT: SubmitDraft = {
   archetype: "finisher",
   positions: ["ST"],
-  level: 44,
+  level: 70,
   heightCm: 185,
   weightKg: 80,
   attributes: ORDER.map((name, i) => ({ name, value: SAMPLE_VALUES[i] ?? 0 })),
@@ -46,8 +51,6 @@ export const SAMPLE_DRAFT: SubmitDraft = {
   title: "",
   credit: "",
 };
-/** The sample's AP spent (Figma "AP counter" 436:8511): a figure, since no prices are known (O-14). */
-const SAMPLE_SPENT = 1011;
 
 // RESEARCH §10.1: AP each level adds, level 1 to 70 (the grants add up to every total in the table). Season 3 raised the
 // cap from 55 to 70 on 3 Dec 2026 (D-152): 25 a level, 50 at 60, 65 and 70, 1,869 AP in all.
@@ -60,17 +63,97 @@ const count = (n: number) => n.toLocaleString("en-US");
 /** The AP a Pro has at a level, 1 to 70. */
 export const apAtLevel = (level: number) => GRANTS.slice(0, Math.min(Math.max(level, 1), LEVEL_MAX)).reduce((a, b) => a + b, 0);
 
-/** "1,062 AP to spend" and "Level 45 adds 44 more" (400:3372); no next line at the top level. */
+/** "1,062 AP to spend" and "Level 45 adds 44 AP" (400:3372, "more" said AP of what; combined audit, 4 Dec); no next line at the top level. */
 export function levelLine(level: number): { spend: string; next: string | null } {
   const next = GRANTS[level];
-  return { spend: `${count(apAtLevel(level))} AP to spend`, next: next === undefined ? null : `Level ${level + 1} adds ${next} more` };
+  return { spend: `${count(apAtLevel(level))} AP to spend`, next: next === undefined ? null : `Level ${level + 1} adds ${next} AP` };
 }
 
-/** The "AP left" counter (D-85 (3)). Spent is the sample's until prices are recorded, never more than the level gives. */
-export function apCounter(draft: SubmitDraft) {
+/**
+ * Each archetype's prices as a page carries them (content/archetypes/prices-fc27.json cut to numbers, about a third of
+ * its size): per attribute [start, cap, then each band's last value and AP per point], per star rating [start, cap,
+ * then each star and its AP]. `pricesFor` turns one archetype's back into the level guide's shape.
+ */
+export type EditorPrices = Record<string, { a: Record<string, number[]>; sm?: number[]; wf?: number[] }>;
+
+export function editorPrices(file: PricesFile | null): EditorPrices {
+  if (!file) return {};
+  const stars = (p: StarPrice | undefined) => (p ? [p.start, p.max, ...p.cost.flatMap((c) => [c.star, c.ap])] : undefined);
+  return Object.fromEntries(
+    Object.entries(file.archetypes).map(([id, p]) => [
+      id,
+      {
+        a: Object.fromEntries(Object.entries(p.attributes).map(([name, a]) => [name, [a.start, a.max, ...a.cost.flatMap((b) => [b.to, b.ap])]])),
+        ...(p.skillMoves ? { sm: stars(p.skillMoves) } : {}),
+        ...(p.weakFoot ? { wf: stars(p.weakFoot) } : {}),
+      },
+    ]),
+  );
+}
+
+/** One archetype's prices from the page's numbers, or undefined when the archetype has none. */
+export function pricesFor(prices: EditorPrices | undefined, archetype: string): ArchetypePrices | undefined {
+  const p = prices?.[archetype];
+  if (!p) return undefined;
+  const pairs = (n: number[]) => Array.from({ length: (n.length - 2) / 2 }, (_, i) => [n[2 + i * 2]!, n[3 + i * 2]!] as const);
+  const stars = (n: number[] | undefined): StarPrice | undefined => (n ? { start: n[0]!, max: n[1]!, cost: pairs(n).map(([star, ap]) => ({ star, ap })) } : undefined);
+  const attributes: ArchetypePrices["attributes"] = {};
+  for (const [name, n] of Object.entries(p.a)) {
+    let from = n[0]! + 1;
+    attributes[name] = {
+      start: n[0]!,
+      max: n[1]!,
+      cost: pairs(n).map(([to, ap]) => {
+        const band = { from, to, ap };
+        from = to + 1;
+        return band;
+      }),
+    };
+  }
+  const sm = stars(p.sm);
+  const wf = stars(p.wf);
+  return { attributes, ...(sm ? { skillMoves: sm } : {}), ...(wf ? { weakFoot: wf } : {}) };
+}
+
+/** Where an attribute can go for an archetype: from its starting value to its cap; 0 to 99 where no price is known. */
+export function attributeRange(prices: ArchetypePrices | undefined, name: string): { min: number; max: number } {
+  const p = prices?.attributes[name];
+  return p ? { min: p.start, max: p.max } : { min: 0, max: 99 };
+}
+
+/** Where a star rating can go for an archetype (it starts at the archetype's rating); 1 to 5 where none is known. */
+export function starRange(prices: ArchetypePrices | undefined, key: "skillMoves" | "weakFoot"): { min: number; max: number } {
+  const p = prices?.[key];
+  return p ? { min: p.start, max: p.max } : { min: 1, max: 5 };
+}
+
+/** What the draft's values cost from the archetype's starting values, at its prices; null when none are known. */
+export function apSpent(draft: Pick<SubmitDraft, "attributes" | "skillMoves" | "weakFoot">, prices: ArchetypePrices | undefined): number | null {
+  if (!prices) return null;
+  let spent = 0;
+  for (const { name, value } of draft.attributes) {
+    const p = prices.attributes[name];
+    if (p) spent += costBetween((v) => pointCost(p, v), p.start, Math.min(Math.max(value, p.start), p.max));
+  }
+  for (const key of ["skillMoves", "weakFoot"] as const) {
+    const p = prices[key];
+    if (p) spent += p.cost.filter((c) => c.star > p.start && c.star <= draft[key]).reduce((sum, c) => sum + c.ap, 0);
+  }
+  return spent;
+}
+
+/**
+ * The "AP left" counter (D-85 (3)): the level's AP less what the values cost at the archetype's prices (combined
+ * audit, 4 Dec: it showed a fixed 1,011 from Figma whatever was typed). Over the level's AP it says "AP over" and the
+ * meter turns red. With no prices for the archetype it shows only the level's AP.
+ */
+export function apCounter(draft: SubmitDraft, prices?: ArchetypePrices) {
   const total = apAtLevel(draft.level);
-  const spent = Math.min(SAMPLE_SPENT, total);
-  return { left: count(total - spent), spent: `${count(spent)} spent`, total: `${count(total)} at level ${draft.level}`, percent: (spent / total) * 100 };
+  const spent = apSpent(draft, prices);
+  const at = `${count(total)} at level ${draft.level}`;
+  if (spent === null) return { left: count(total), label: "AP at this level", spent: "Prices not known", total: at, percent: 0, over: false };
+  const over = spent > total;
+  return { left: count(Math.abs(total - spent)), label: over ? "AP over" : "AP left", spent: `${count(spent)} spent`, total: at, percent: (spent / total) * 100, over };
 }
 
 // RESEARCH §10.3, read in game by Chime (25 Nov), converted to cm and kg.
@@ -122,7 +205,8 @@ export function groupAverage(attributes: SubmitDraft["attributes"], code: string
 }
 
 /** The value's error (Figma 428:5513), or null. */
-export const attributeError = (value: number) => (value > 99 ? "Attributes go up to 99" : null);
+export const attributeError = (value: number, max = 99, archetype = "") =>
+  value > 99 ? "Attributes go up to 99" : value > max ? `Up to ${max} for ${archetype ? `a ${archetype}` : "this archetype"}` : null;
 
 /** The attribute after this one, for "Typing · next: Shot Power"; null after the last. */
 export function nextAttribute(name: string): string | null {
@@ -249,9 +333,11 @@ export function chosenSpecialization(plus: SubmitDraft["plus"], archetype: Arche
 }
 
 /** A new archetype resets what belongs to it: its positions, PlayStyle+ and body range (middle of the range). */
-export function withArchetype(draft: SubmitDraft, archetype: Archetype): SubmitDraft {
+export function withArchetype(draft: SubmitDraft, archetype: Archetype, prices?: ArchetypePrices): SubmitDraft {
   const range = bodyRange(archetype.id);
   const middle = (r: { min: number; max: number }) => Math.round((r.min + r.max) / 2);
+  // Each value is kept inside the new archetype's start and cap (a value the game can't have isn't carried over).
+  const within = (value: number, r: { min: number; max: number }) => Math.min(Math.max(value, r.min), r.max);
   return {
     ...draft,
     archetype: archetype.id,
@@ -259,6 +345,9 @@ export function withArchetype(draft: SubmitDraft, archetype: Archetype): SubmitD
     plus: defaultPlus(archetype),
     heightCm: middle(range.height),
     weightKg: middle(range.weight),
+    attributes: draft.attributes.map((a) => ({ ...a, value: within(a.value, attributeRange(prices, a.name)) })),
+    skillMoves: within(draft.skillMoves, starRange(prices, "skillMoves")),
+    weakFoot: within(draft.weakFoot, starRange(prices, "weakFoot")),
   };
 }
 

@@ -18,17 +18,19 @@ test("storage meter: the AP counter's bar is the share spent, drawn by scaleX, n
       return { scale: new DOMMatrixReadOnly(s.transform).a, width: el.getBoundingClientRect().width / el.parentElement!.clientWidth, origin: s.transformOrigin.split(" ")[0], transition: s.transitionProperty };
     });
   const m = await read();
-  // 1,011 spent of 1,062 at level 44 (Figma's sample).
-  expect(m.scale).toBeCloseTo(1011 / 1062, 3);
-  expect(m.width).toBeCloseTo(1011 / 1062, 2);
+  // 1,354 spent of 1,869 at level 70 (Figma's sample at the Finisher's prices).
+  expect(m.scale).toBeCloseTo(1354 / 1869, 3);
+  expect(m.width).toBeCloseTo(1354 / 1869, 2);
   expect(m.origin).toBe("0px");
   expect(m.transition).toBe("transform, translate, scale, rotate");
   await expect(bar).toHaveClass(/bg-accent-fill/);
-  // The level is set on step 1: back there, a lower level fills the bar (the spend is capped at what the level gives).
+  // The level is set on step 1: back there, a level that gives less than the build costs fills the bar, in red.
   await page.getByRole("button", { name: "Back" }).click();
-  for (let i = 0; i < 6; i++) await page.getByRole("button", { name: "Level down" }).click();
+  for (let i = 0; i < 26; i++) await page.getByRole("button", { name: "Level down" }).click();
   await page.getByTestId("submit-next").click();
   await expect.poll(async () => (await read()).scale).toBeCloseTo(1, 3);
+  await expect(bar).toHaveClass(/bg-status-danger/);
+  await expect(page.getByTestId("ap-counter")).toContainText("292AP over");
 });
 
 // Star rating (#17).

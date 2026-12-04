@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { Icon } from "@/components/shell/Icon";
 import { PRESS, STATE_TRANSITION } from "@/components/ui/interaction";
 import type { Archetype } from "@/lib/content/types";
-import { apCounter, attributeError, bodyChanges, EDITOR_GROUPS, groupAverage, nextAttribute, stepLine, type SubmitDraft } from "@/lib/submit/editor";
+import type { ArchetypePrices } from "@/lib/level-guide";
+import { apCounter, attributeError, attributeRange, bodyChanges, EDITOR_GROUPS, groupAverage, nextAttribute, starRange, stepLine, type SubmitDraft } from "@/lib/submit/editor";
 import { reducedMotion } from "@/lib/motion";
 import { AttributeRow } from "./AttributeRow";
 import { StepLine } from "./controls";
@@ -14,29 +15,31 @@ import { Stars } from "./Stars";
 // Phone: a sticky header (the step line, the AP counter and a jump to each group), the tip, the six groups in one
 // column, the stars. Tablet: the header and tip over two columns of groups (Pace, Passing, Defending; Shooting,
 // Dribbling, Physical), then the stars. Desktop: a 360 px side column (header, tip, stars) beside the two columns.
-// The AP counter is Figma's "AP counter" (431:1035); its spend is the sample's until prices exist (D-85 (3), O-14).
+// The AP counter is Figma's "AP counter" (431:1035): the level's AP less what the values cost at the archetype's prices.
 // Storage meter (motion-bookmarks.pdf #14): the counter's bar is the share of the level's AP spent, drawn by scaleX
 // from the left (never width), moving over --dur-base with --ease-out and no bounce (it is data), status/danger if a
-// build ever spends more than the level gives. Until prices are recorded the spend only changes with the level, set
-// on step 1, so on this step the bar holds still; it has no entrance (the step is opened often).
+// build spends more than the level gives ("AP over"). It has no entrance (the step is opened often).
 const ORDER: Record<string, string> = { PAC: "order-1", SHO: "order-2", PAS: "order-3", DRI: "order-4", DEF: "order-5", PHY: "order-6" };
 const COLUMNS = [["PAC", "PAS", "DEF"], ["SHO", "DRI", "PHY"]];
 
 export function StepAttributes({
   draft,
   archetype,
+  prices,
   active,
   onActive,
   onChange,
 }: {
   draft: SubmitDraft;
   archetype: Archetype;
+  /** The archetype's prices (start, cap and AP per point); none leaves the counter on the level's AP alone. */
+  prices?: ArchetypePrices;
   active: string;
   onActive: (code: string) => void;
   onChange: (next: Partial<SubmitDraft> | ((d: SubmitDraft) => SubmitDraft)) => void;
 }) {
   const inputs = useRef(new Map<string, HTMLInputElement>());
-  const ap = apCounter(draft);
+  const ap = apCounter(draft, prices);
   const body = bodyChanges(draft);
   const setValue = (name: string, value: number) =>
     onChange((d) => ({ ...d, attributes: d.attributes.map((a) => (a.name === name ? { ...a, value } : a)) }));
@@ -52,8 +55,8 @@ export function StepAttributes({
       <StepLine label={stepLine(draft, archetype, "Attributes")} step={2} />
       <div data-testid="ap-counter" className="flex items-center gap-3.5 rounded-[14px] bg-bg-surface px-4 py-3">
         <div className="flex flex-col">
-          <p className="type-number-lg text-accent-text">{ap.left}</p>
-          <p className="type-caption text-text-muted">AP left</p>
+          <p className={`type-number-lg ${ap.over ? "text-status-danger" : "text-accent-text"}`}>{ap.left}</p>
+          <p className="type-caption text-text-muted">{ap.label}</p>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex">
@@ -63,7 +66,7 @@ export function StepAttributes({
           <span aria-hidden="true" className="h-2 overflow-hidden rounded-xs bg-border-strong">
             <span
               data-testid="ap-meter-spent"
-              className={`block h-full origin-left transition-transform duration-(--dur-base) ease-(--ease-out) motion-reduce:transition-none ${ap.percent > 100 ? "bg-status-danger" : "bg-accent-fill light:bg-accent-text"}`}
+              className={`block h-full origin-left transition-transform duration-(--dur-base) ease-(--ease-out) motion-reduce:transition-none ${ap.over ? "bg-status-danger" : "bg-accent-fill light:bg-accent-text"}`}
               style={{ transform: `scaleX(${Math.min(ap.percent, 100) / 100})` }}
             />
           </span>
@@ -99,7 +102,8 @@ export function StepAttributes({
         return (
           <div key={label} className="flex flex-col gap-2.5 rounded-[14px] bg-bg-surface p-3.5">
             <p className="type-label text-text-primary">{label}</p>
-            <Stars label={label} value={draft[key]} onChange={(v) => onChange({ [key]: v })} />
+            {/* A star under the archetype's own rating keeps that rating: the game starts it there. */}
+            <Stars label={label} value={draft[key]} onChange={(v) => onChange({ [key]: Math.min(Math.max(v, starRange(prices, key).min), starRange(prices, key).max) })} />
           </div>
         );
       })}
@@ -137,6 +141,8 @@ export function StepAttributes({
                       name={name}
                       value={draft.attributes.find((a) => a.name === name)?.value ?? 0}
                       body={body?.changes.find((c) => c.attribute === name)?.delta}
+                      {...attributeRange(prices, name)}
+                      archetype={archetype.name}
                       onChange={(v) => setValue(name, v)}
                       onFocus={() => onActive(code)}
                       onAdvance={() => {
@@ -157,4 +163,5 @@ export function StepAttributes({
 }
 
 /** True when a value would stop the step (Figma's error state: Next disabled). */
-export const hasAttributeError = (draft: SubmitDraft) => draft.attributes.some((a) => attributeError(a.value) !== null);
+export const hasAttributeError = (draft: SubmitDraft, prices?: ArchetypePrices) =>
+  draft.attributes.some((a) => attributeError(a.value, attributeRange(prices, a.name).max) !== null);

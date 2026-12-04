@@ -8,6 +8,7 @@ import {
   attributeError,
   bodyChanges,
   bodyRange,
+  editorPrices,
   groupAverage,
   heightImperial,
   LEVEL_MAX,
@@ -17,6 +18,7 @@ import {
   pickPlus,
   POSITIONS_BY_ARCHETYPE,
   POSITIONS_BY_GROUP,
+  pricesFor,
   SAMPLE_DRAFT,
   stepLine,
   weightImperial,
@@ -24,7 +26,9 @@ import {
 } from "@/lib/submit/editor";
 
 // Submit a build, the editor's rules (D-85 to D-90) and Figma's sample (400:3219, 399:3121, 406:3024; D-107).
-const { archetypeFile } = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const { archetypeFile, prices } = loadContent(join(process.cwd(), "content"), { includeDrafts: true });
+const pagePrices = editorPrices(prices);
+const finisherPrices = pricesFor(pagePrices, "finisher")!;
 const finisher = archetypeFile.archetypes.find((a) => a.id === "finisher")!;
 
 describe("AP by level (RESEARCH §10.1)", () => {
@@ -44,8 +48,8 @@ describe("AP by level (RESEARCH §10.1)", () => {
   });
 
   it("words the level card as Figma 400:3372 does", () => {
-    expect(levelLine(44)).toEqual({ spend: "1,062 AP to spend", next: "Level 45 adds 44 more" });
-    expect(levelLine(55).next).toBe("Level 56 adds 25 more");
+    expect(levelLine(44)).toEqual({ spend: "1,062 AP to spend", next: "Level 45 adds 44 AP" });
+    expect(levelLine(55).next).toBe("Level 56 adds 25 AP");
     expect(levelLine(70).next).toBeNull();
   });
 });
@@ -96,12 +100,36 @@ describe("archetypes and positions", () => {
     const marauder = archetypeFile.archetypes.find((a) => a.id === "marauder")!;
     expect(withArchetype(SAMPLE_DRAFT, marauder).positions).toEqual(["LB"]);
   });
+
+  it("keeps each value inside the new archetype's start and cap", () => {
+    const target = archetypeFile.archetypes.find((x) => x.id === "target")!;
+    const tp = pricesFor(pagePrices, "target")!;
+    const moved = withArchetype({ ...SAMPLE_DRAFT, skillMoves: 1, weakFoot: 5 }, target, tp);
+    for (const { name, value } of moved.attributes) {
+      const p = tp.attributes[name];
+      if (!p) continue;
+      expect(value, name).toBeGreaterThanOrEqual(p.start);
+      expect(value, name).toBeLessThanOrEqual(p.max);
+    }
+    expect(moved.skillMoves).toBe(tp.skillMoves!.start);
+    expect(moved.weakFoot).toBeLessThanOrEqual(tp.weakFoot!.max);
+    // With no prices the values are left as they were.
+    expect(withArchetype(SAMPLE_DRAFT, target).attributes).toEqual(SAMPLE_DRAFT.attributes);
+  });
 });
 
 describe("attributes (D-85)", () => {
-  it("averages each group as Figma's sample shows (87, 83, 68, 85, 46, 74)", () => {
+  it("averages each group (Figma's sample, its values under the Finisher's start raised to it)", () => {
     const av = (code: string) => groupAverage(SAMPLE_DRAFT.attributes, code);
-    expect(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"].map(av)).toEqual([87, 83, 68, 85, 46, 74]);
+    expect(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"].map(av)).toEqual([87, 83, 69, 85, 56, 74]);
+  });
+
+  it("opens on a sample the game allows: every value within the Finisher's start and cap", () => {
+    for (const { name, value } of SAMPLE_DRAFT.attributes) {
+      const p = finisherPrices.attributes[name]!;
+      expect(value, name).toBeGreaterThanOrEqual(p.start);
+      expect(value, name).toBeLessThanOrEqual(p.max);
+    }
   });
 
   it("stops values over 99 (428:5513)", () => {
@@ -110,20 +138,51 @@ describe("attributes (D-85)", () => {
     expect(attributeError(0)).toBeNull();
   });
 
+  it("stops values over the archetype's cap", () => {
+    expect(attributeError(95, 94, "Finisher")).toBe("Up to 94 for a Finisher");
+    expect(attributeError(94, 94, "Finisher")).toBeNull();
+    expect(attributeError(100, 94, "Finisher")).toBe("Attributes go up to 99");
+  });
+
   it("names the next attribute, across groups", () => {
     expect(nextAttribute("Finishing")).toBe("Shot Power");
     expect(nextAttribute("Sprint Speed")).toBe("Att. Position");
     expect(nextAttribute("Aggression")).toBeNull();
   });
 
-  it("counts AP with the sample's spend until prices exist (D-85 (3), O-14)", () => {
-    expect(apCounter(SAMPLE_DRAFT)).toEqual({ left: "51", spent: "1,011 spent", total: "1,062 at level 44", percent: (1011 / 1062) * 100 });
-    // Never below zero: at level 30 the sample's spend is more than the level gives.
-    expect(apCounter({ ...SAMPLE_DRAFT, level: 30 }).left).toBe("0");
+  it("counts AP at the archetype's prices (combined audit, 4 Dec: it was a fixed 1,011)", () => {
+    expect(apCounter(SAMPLE_DRAFT, finisherPrices)).toEqual({
+      left: "515",
+      label: "AP left",
+      spent: "1,354 spent",
+      total: "1,869 at level 70",
+      percent: (1354 / 1869) * 100,
+      over: false,
+    });
+    // One more Finishing point costs what its band says, and a star above the start costs its star's AP.
+    const finishing = (v: number) => SAMPLE_DRAFT.attributes.map((a) => (a.name === "Finishing" ? { ...a, value: v } : a));
+    const one = finisherPrices.attributes.Finishing!.cost.find((b) => 93 >= b.from && 93 <= b.to)!.ap;
+    expect(apCounter({ ...SAMPLE_DRAFT, attributes: finishing(93) }, finisherPrices).spent).toBe(`${(1354 + one).toLocaleString("en-US")} spent`);
+    expect(apCounter({ ...SAMPLE_DRAFT, skillMoves: 5 }, finisherPrices).spent).toBe("1,379 spent");
+    // Over the level's AP it says by how much, and the meter turns red.
+    expect(apCounter({ ...SAMPLE_DRAFT, level: 44 }, finisherPrices)).toMatchObject({ left: "292", label: "AP over", over: true });
+    // With no prices it shows the level's AP alone.
+    expect(apCounter(SAMPLE_DRAFT)).toMatchObject({ left: "1,869", label: "AP at this level", over: false });
+  });
+
+  it("carries every archetype's prices to the page and back unchanged", () => {
+    expect(JSON.stringify(pagePrices).length).toBeLessThan(30_000);
+    for (const [id, p] of Object.entries(prices!.archetypes)) {
+      const back = pricesFor(pagePrices, id)!;
+      for (const [name, a] of Object.entries(p.attributes))
+        expect(back.attributes[name], `${id} ${name}`).toEqual({ start: a.start, max: a.max, cost: a.cost.map(({ from, to, ap }) => ({ from, to, ap })) });
+      expect(back.skillMoves).toEqual(p.skillMoves);
+      expect(back.weakFoot).toEqual(p.weakFoot);
+    }
   });
 
   it("titles each step as Figma does", () => {
-    expect(stepLine(SAMPLE_DRAFT, finisher, "Attributes")).toBe("Finisher · Level 44 · Attributes");
+    expect(stepLine(SAMPLE_DRAFT, finisher, "Attributes")).toBe("Finisher · Level 70 · Attributes");
   });
 });
 

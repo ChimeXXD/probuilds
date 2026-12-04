@@ -3,7 +3,7 @@
 import { type CSSProperties, useContext, useState } from "react";
 import { Emblem } from "@/components/builds/Emblem";
 import type { Archetype, ArchetypeFile, Position, PositionGroup } from "@/lib/content/types";
-import { apAtLevel, archetypesIn, LEVEL_MAX, levelLine, POSITIONS_BY_GROUP, type SubmitDraft, withArchetype } from "@/lib/submit/editor";
+import { apAtLevel, archetypesIn, type EditorPrices, LEVEL_MAX, levelLine, POSITIONS_BY_GROUP, pricesFor, type SubmitDraft, withArchetype } from "@/lib/submit/editor";
 import { BodyCard } from "./BodyCard";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { PRESS_CARD } from "@/components/ui/interaction";
@@ -27,12 +27,15 @@ const TILE_ENTER =
 // apart). The level fills in its AP from RESEARCH §10.1 (D-85 (1)).
 export function StepStart({
   file,
+  prices,
   draft,
   group,
   onGroup,
   onChange,
 }: {
   file: ArchetypeFile;
+  /** Each archetype's start and cap, so a new archetype keeps only values it can have. */
+  prices?: EditorPrices;
   draft: SubmitDraft;
   group: PositionGroup;
   onGroup: (group: PositionGroup) => void;
@@ -79,7 +82,7 @@ export function StepStart({
                   // Another line picks its first archetype, so the positions, PlayStyle+ and body below are that
                   // line's, never the last line's (D-147: Keeper showed ST and CF).
                   const first = archetypesIn(file, g)[0];
-                  if (first && archetype?.positionGroup !== g) onChange((d) => withArchetype(d, first));
+                  if (first && archetype?.positionGroup !== g) onChange((d) => withArchetype(d, first, pricesFor(prices, first.id)));
                 }}
               />
               <div className="grid grid-cols-2 gap-3 tablet:grid-cols-4 desktop:grid-cols-2">
@@ -89,7 +92,7 @@ export function StepStart({
                     archetype={a}
                     selected={a.id === draft.archetype}
                     enter={entering ? (TILE_DELAYS[i] ?? TILE_DELAYS.at(-1)!) : null}
-                    onPick={() => onChange((d) => (d.archetype === a.id ? d : withArchetype(d, a)))}
+                    onPick={() => onChange((d) => (d.archetype === a.id ? d : withArchetype(d, a, pricesFor(prices, a.id))))}
                   />
                 ))}
               </div>

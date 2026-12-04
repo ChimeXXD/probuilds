@@ -13,6 +13,7 @@ import { readOwned } from "@/lib/create/local";
 import { clubPath, type OwnedClub } from "@/lib/create/owned";
 import { asSharedBuild, sharedBuildPageView } from "@/lib/shared-build";
 import { SITE_DOMAIN } from "@/lib/site";
+import type { EditorPrices } from "@/lib/submit/editor";
 import { ClubGuard } from "./ClubGuard";
 import { keepClubBuild, SaveToMine } from "./ClubSave";
 import { ClubMissing } from "./ClubMissing";
@@ -34,7 +35,7 @@ type State =
   | { kind: "owner"; page: ClubPage; club: OwnedClub }
   | { kind: "build"; page: ClubPage; view: View };
 
-export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile; preview: boolean; demo?: Demo | null }) {
+export function ClubRoute({ file, prices, preview, demo = null }: { file: ArchetypeFile; prices?: EditorPrices; preview: boolean; demo?: Demo | null }) {
   const options = useClubOptions(preview);
   const [state, setState] = useState<State>({ kind: "loading" });
 
@@ -76,7 +77,7 @@ export function ClubRoute({ file, preview, demo = null }: { file: ArchetypeFile;
         <BuildPageView view={state.view} slots={{ share: null, back: { href: `/c/${state.page.slug}`, label: state.page.name } }} />
       </ClubGuard>
     );
-  if (state.kind === "owner" && options) return <ClubOwner initial={state.page} club={state.club} file={file} options={options} preview={preview} />;
+  if (state.kind === "owner" && options) return <ClubOwner initial={state.page} club={state.club} file={file} prices={prices} options={options} preview={preview} />;
   return <ClubMembers page={state.kind === "owner" || state.kind === "list" ? state.page : null} file={file} />;
 }
 
