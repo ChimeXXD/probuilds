@@ -79,9 +79,10 @@ export function tones(cue: Cue, pitch = 0.5): Tone[] {
 
 export const FEEDBACK_KEY = "probuilds.feedback";
 
-/** Every cue's loudness: 25 % below the first pass (Chime, 4 Dec, on the Goated Striker's level slider: "it's nice,
- * but reduce it … by 25%"). One master level, so the cues keep their balance with each other. */
-export const VOLUME = 0.75;
+/** Every cue's loudness: 37.5 % of the first pass. Chime, 4 Dec, on the Goated Striker's level slider: "reduce it …
+ * by 25%" (to 0.75), then "It's still too loud. Make it 50% quieter" (half of that). One master level, so the cues keep
+ * their balance with each other. */
+export const VOLUME = 0.375;
 
 /** What the cues reach: the browser's parts, or stand-ins in tests. */
 export interface Device {
