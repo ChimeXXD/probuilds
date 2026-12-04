@@ -23,7 +23,7 @@ const empty = render([]);
 describe("FacesView", () => {
   it("has the header from the design; the credit note, or Figma's demo note while sample faces are listed (D-108, D-143)", () => {
     expect(html).toMatch(/<h1[^>]*>Faces<\/h1>/);
-    expect(html).toContain("Lookalike and era faces, each a step-by-step recipe with a build to match.");
+    expect(html).toContain("Lookalike and era faces, each a step-by-step recipe. Every footballer comes with a build to match.");
     expect(html).toContain(`>${CREDIT_NOTE}<`);
     expect(html).not.toContain("Demo:");
     expect(render([{ ...(cards[0] as FaceCardView), sample: true }])).toContain(`>${DEMO_NOTE}<`);

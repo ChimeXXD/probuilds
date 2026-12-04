@@ -82,7 +82,7 @@ describe("the sample build's page (D-107)", () => {
       { attribute: "Reactions", value: 92, target: 92 },
     ]);
     expect(spec?.reachedAt).toBe(55);
-    expect(spec?.reachedFrom).toBe("Reached from level 50 with the sample prices. Counts raw values only.");
+    expect(spec?.reachedFrom).toBe("With the sample prices, it unlocks from level 50. Counts raw values only.");
   });
 
   it("ends with the draft-art footnote", () => {

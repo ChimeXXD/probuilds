@@ -64,7 +64,7 @@ export interface SpecializationView {
   reachedAt: number | null;
   /** The sample's note on how it counts the targets (D-107), or null. */
   note: string | null;
-  /** "Reached from level 50 with the sample prices. Counts raw values only.", or null. */
+  /** "With the sample prices, it unlocks from level 50. Counts raw values only.", or null. */
   reachedFrom: string | null;
 }
 
@@ -87,7 +87,8 @@ export interface BuildPageView extends Omit<BuildCardView, "credit" | "playStyle
   shared: { tag: string; line: string; makeYourOwn: { label: string; href: string } } | null;
   specialization: SpecializationView | null;
   facts: { term: string; value: string; label?: string; stars?: number }[];
-  playStylesPlus: { name: string; icon: string | null; signature: boolean }[];
+  /** `from` names the specialization a PlayStyle+ comes with ("Invader"), shown under it as "Signature" is. */
+  playStylesPlus: { name: string; icon: string | null; signature: boolean; from: string | null }[];
   playStyles: { name: string; icon: string | null }[];
   mastery: { note: string; source: { label: string; url: string } | null } | null;
   attributeGroups: AttributeGroupView[];
@@ -181,7 +182,7 @@ export function specializationView(build: LoadedBuild): SpecializationView | nul
   const sample = build.sample?.specialization ?? null;
   const notes = {
     note: sample?.note ?? null,
-    reachedFrom: sample ? `Reached from level ${sample.reachedFrom} with the sample prices. Counts raw values only.` : null,
+    reachedFrom: sample ? `With the sample prices, it unlocks from level ${sample.reachedFrom}. Counts raw values only.` : null,
   };
   if (!known) return { name: String(build.specialization), plus: null, icon: null, targets: [], reachedAt: null, ...notes };
   const byName = new Map(build.attributes.map((a) => [a.name, a.value]));
@@ -243,7 +244,7 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
       ? {
           ...shownSpecialization,
           reachedFrom:
-            guide.specializationAt === null ? null : `Reached from level ${guide.specializationAt} on the level guide. Counts raw values only.`,
+            guide.specializationAt === null ? null : `Following the level guide, it unlocks from level ${guide.specializationAt}. Counts raw values only.`,
         }
       : shownSpecialization;
   const card = buildCardView(build, currentSeason);
@@ -276,7 +277,12 @@ export function buildPageView(build: LoadedBuild, sources: ArchetypeFile["source
     allOfIt: guide ? guideAllOfIt(guide) : allOfItView(build),
     specialization,
     facts: facts(build),
-    playStylesPlus: card.playStylesPlus.map((p) => ({ ...p, signature: signature.has(p.name) })),
+    // The specialization's PlayStyle+ says where it comes from, as a signature one does (combined audit, 4 Dec: one
+    // PlayStyle+ said "Signature" and the other nothing).
+    playStylesPlus: card.playStylesPlus.map((p) => {
+      const sig = signature.has(p.name);
+      return { ...p, signature: sig, from: !sig && specialization?.plus === `${p.name}+` ? specialization.name : null };
+    }),
     playStyles,
     mastery: masteryNote(build.archetype, sources),
     attributeGroups: groups,

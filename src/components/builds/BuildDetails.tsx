@@ -55,8 +55,8 @@ export function BuildDetails({ view }: { view: BuildPageView }) {
               <Badge icon={p.icon} />
               <span className="flex min-w-0 flex-col">
                 {/* Figma's name line is 16.8 px tall, so "Signature" sits 3.2 px into it (298:3811). */}
-                <span className={`type-label break-words text-text-primary ${p.signature ? "-mb-[3.2px]" : ""}`}>{p.name}</span>
-                {p.signature && <span className="type-label text-text-secondary">Signature</span>}
+                <span className={`type-label break-words text-text-primary ${p.signature || p.from ? "-mb-[3.2px]" : ""}`}>{p.name}</span>
+                {(p.signature || p.from) && <span className="type-label text-text-secondary">{p.signature ? "Signature" : p.from}</span>}
               </span>
             </PlayStyleButton>
           </li>
@@ -126,8 +126,10 @@ function Specialization({ spec }: { spec: SpecializationView }) {
             ))}
           </ul>
         )}
-        {/* TODO(Chime): no design says when a build's values fall short of a target; the line is left out then. */}
-        {spec.reachedAt !== null && <p className="type-label h-7.5 pt-2 text-text-primary">{`Reached at level ${spec.reachedAt}`}</p>}
+        {/* TODO(Chime): no design says when a build's values fall short of a target; the line is left out then.
+            Figma's "Reached at" over "Reached from" read as two answers to one question (combined audit, 4 Dec): the
+            first is this build at its level, the second the level guide's first level, and the lines now say so. */}
+        {spec.reachedAt !== null && <p className="type-label h-7.5 pt-2 text-text-primary">{`Unlocked by this build at level ${spec.reachedAt}`}</p>}
         {spec.reachedFrom && <p className="type-caption max-w-[305px] pt-2 text-text-secondary tablet:max-w-none">{spec.reachedFrom}</p>}
       </div>
     </section>

@@ -187,9 +187,9 @@ describe("build page data", () => {
       { term: "Weak foot", value: "PLACEHOLDER", label: "PLACEHOLDER" },
     ]);
     expect(view.playStylesPlus).toEqual([
-      { name: "Trickster", icon: "/art/playstyles-plus/trickster.webp", signature: true },
-      { name: "Rapid", icon: "/art/playstyles-plus/rapid.webp", signature: true },
-      { name: "PLACEHOLDER", icon: null, signature: false },
+      { name: "Trickster", icon: "/art/playstyles-plus/trickster.webp", signature: true, from: null },
+      { name: "Rapid", icon: "/art/playstyles-plus/rapid.webp", signature: true, from: null },
+      { name: "PLACEHOLDER", icon: null, signature: false, from: null },
     ]);
     expect(view.playStyles).toEqual([{ name: "PLACEHOLDER", icon: null }]);
     expect(view.keyStats.map((s) => s.code)).toEqual(["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]);
@@ -246,5 +246,22 @@ describe("build page data", () => {
     const view = buildPageView(recorded({ versionTag: { ...draft.versionTag, season: 2, verifiedOn: "2026-11-19" } }), sources, 3);
     expect(view.versionTag).toBe("FC 27 · Season 2 · verified 19 Nov 2026");
     expect(view.olderSeason).toBe("Made for Season 2. Values may have changed since.");
+  });
+});
+
+// The specialization's PlayStyle+ names it, as a signature one says "Signature" (combined audit, 4 Dec).
+describe("build page: where a PlayStyle+ comes from", () => {
+  it("names the specialization under its PlayStyle+", async () => {
+    const { join } = await import("node:path");
+    const { loadContent } = await import("@/lib/content/load");
+    const { buildPageView } = await import("@/lib/build-page");
+    const content = loadContent(join(process.cwd(), "content"), { includeDrafts: false, demoValues: false });
+    const build = content.builds.find((b) => b.slug === "magician-samtaptap-level-70");
+    expect(build).toBeDefined();
+    const view = buildPageView(build!, content.archetypeFile.sources, 3, content.prices);
+    const spec = view.specialization;
+    expect(spec?.plus).toBe("Incisive Pass+");
+    expect(view.playStylesPlus.find((p) => p.name === "Incisive Pass")?.from).toBe(spec?.name);
+    expect(view.playStylesPlus.filter((p) => p.signature).every((p) => p.from === null)).toBe(true);
   });
 });

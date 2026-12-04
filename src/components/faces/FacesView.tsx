@@ -66,7 +66,7 @@ export function FacesView({ cards, requests = true }: { cards: FaceCardView[]; r
       <header className="flex flex-col gap-2">
         <h1 className="type-h1 text-text-primary">Faces</h1>
         <p className="type-body text-text-secondary tablet:max-w-[600px]">
-          Lookalike and era faces, each a step-by-step recipe with a build to match.
+          Lookalike and era faces, each a step-by-step recipe. Every footballer comes with a build to match.
         </p>
         {cards.length > 0 && (
           <p className="type-caption text-text-muted tablet:max-w-[600px]">{cards.some((c) => c.sample) ? DEMO_NOTE : CREDIT_NOTE}</p>

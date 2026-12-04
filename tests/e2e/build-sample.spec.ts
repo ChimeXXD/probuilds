@@ -29,9 +29,9 @@ test("sample build: every drawn section shows its values, none as a dash", async
   }
   await expect(page.getByTestId("all-of-it")).toHaveText("All of it at level 55Every step of the build fits, with 126 AP to spare.");
   await expect(main.getByText(/^Targets Ball Control, Composure, Reactions: one at 92, two at 90\./)).toBeVisible();
-  await expect(main.getByText("Reached at level 55")).toBeVisible();
+  await expect(main.getByText("Unlocked by this build at level 55")).toBeVisible();
   // The guide reaches the specialization's targets first (D-137 (1)).
-  await expect(main.getByText("Reached from level 20 on the level guide. Counts raw values only.")).toBeVisible();
+  await expect(main.getByText("Following the level guide, it unlocks from level 20. Counts raw values only.")).toBeVisible();
   await expect(main.getByText("Controlled Explosive")).toBeVisible();
   await expect(main.getByRole("listitem").filter({ hasText: "Finishing" })).toContainText("94");
   await expect(main.getByText(/^Draft only: PlayStyle icons are EA's art/)).toBeVisible();

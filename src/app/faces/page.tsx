@@ -7,7 +7,7 @@ import { REQUESTS_ON } from "@/lib/drafts";
 import { faceCards } from "@/lib/faces";
 import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = pageMeta("Faces", "Lookalike and era faces for FC 27 Pro Clubs, each a step-by-step recipe with a build to match.");
+export const metadata: Metadata = pageMeta("Faces", "Lookalike and era faces for FC 27 Pro Clubs, each a step-by-step recipe. Every footballer comes with a build to match.", undefined, "/faces");
 
 // The Faces library (Figma 333:1139 / 345:1310 / 345:1391; D-70), on probuilds.club since the faces were published
 // (D-143, D-144). A face's picture shows only when its file is in public/.

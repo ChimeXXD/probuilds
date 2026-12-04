@@ -96,7 +96,7 @@ describe("BuildPageView", () => {
     expect(meta).toContain(">Chip Shot+<");
     expect(meta).toContain("/art/playstyles-plus/chip-shot.webp");
     expect(meta).toMatch(/Ball Control<\/span><span[^>]*><span[^>]*>92<\/span><span[^>]*> \/ 90<\/span>/);
-    expect(meta).toContain(">Reached at level 55<");
+    expect(meta).toContain(">Unlocked by this build at level 55<");
     expect(page).toContain(">PLACEHOLDER<");
   });
 
