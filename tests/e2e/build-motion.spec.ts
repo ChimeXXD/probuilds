@@ -140,7 +140,7 @@ test("exposure slider: arrow keys move the knob at once; reduced motion never an
   expect(await knob.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe("none");
 });
 
-test("exposure slider: dragging across a detent gives a light haptic tick where the device can", async ({ page }) => {
+test("exposure slider: dragging across levels gives a light tick where the device can (D-156)", async ({ page }) => {
   await page.addInitScript(() => {
     const calls: unknown[] = [];
     Object.assign(window, { vibrations: calls });
@@ -151,13 +151,14 @@ test("exposure slider: dragging across a detent gives a light haptic tick where 
   const box = (await slider.boundingBox())!;
   await page.mouse.move(box.x + box.width - 16, box.y + box.height / 2);
   await page.mouse.down();
-  // Across most of the track: a light tick (5 ms) at the detents passed on the way, ending near level 1.
+  // Across most of the track: a light tick (6 ms) at the levels passed on the way, a firmer one (14 ms) at the build's
+  // own level and the ends, ending near level 1.
   await page.mouse.move(box.x + 16, box.y + box.height / 2, { steps: 6 });
   await page.mouse.up();
   expect(Number(await page.getByTestId("level-switch").getByLabel("Level", { exact: true }).textContent())).toBeLessThan(5);
   const ticks = await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations);
   expect(ticks.length).toBeGreaterThan(0);
-  expect(ticks.every((t) => t === 5)).toBe(true);
+  expect(ticks.every((t) => t === 6 || t === 14)).toBe(true);
 });
 
 // Stat card (#13) and Storage meter (#14): the AP numbers roll with the level, numbers that didn't change stay still,

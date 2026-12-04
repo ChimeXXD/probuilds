@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ButtonLabel, buttonClass } from "@/components/ui/Button";
 import { useFor } from "@/components/ui/ActionIcon";
+import { cue } from "@/lib/feedback";
 import { NAME_MAX, NOTE_MAX } from "@/lib/create/clubs";
 import { ClubCrest } from "./ClubCrest";
 import { AREA, FIELD } from "./fields";
@@ -117,7 +118,7 @@ export function ClubForm({
   );
 }
 
-/** A button that asks once more before it acts: the second tap within 3 s does it. */
+/** A button that asks once more before it acts: the second tap within 3 s does it. The ask plays the "ask" cue (D-156). */
 export function AskButton({ label, ask, onConfirm, disabled, testId, className = "" }: { label: string; ask: string; onConfirm: () => void; disabled?: boolean; testId: string; className?: string }) {
   const [askAt, setAskAt] = useState(0);
   const asking = useFor(askAt, 3000);
@@ -128,7 +129,10 @@ export function AskButton({ label, ask, onConfirm, disabled, testId, className =
       disabled={disabled}
       className={buttonClass("secondary", `${className} ${asking ? "border-status-danger text-status-danger" : ""}`, "small", "surface")}
       onClick={() => {
-        if (!asking) return setAskAt(Date.now());
+        if (!asking) {
+          cue("ask");
+          return setAskAt(Date.now());
+        }
         setAskAt(0);
         onConfirm();
       }}

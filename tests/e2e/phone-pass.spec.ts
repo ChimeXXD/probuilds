@@ -46,7 +46,7 @@ test.describe("preview pages", () => {
   test("every text field is 16 px or more, so iOS doesn't zoom into it", async ({ page }) => {
     for (const path of ["/search", "/faces", "/faces/request"]) {
       await page.goto(path);
-      const sizes = await page.$$eval("input:not([type=range]):not([type=file]), textarea, select", (els) =>
+      const sizes = await page.$$eval("input:not([type=range]):not([type=file]):not([type=checkbox]), textarea, select", (els) =>
         els.filter((el) => (el as HTMLElement).checkVisibility()).map((el) => parseFloat(getComputedStyle(el).fontSize)),
       );
       expect(sizes.length, path).toBeGreaterThan(0);

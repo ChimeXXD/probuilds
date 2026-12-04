@@ -219,7 +219,8 @@ test("exposure slider: dragging across levels gives a light haptic tick per leve
   expect(level).toBeLessThan(44);
   const calls = await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations);
   expect(calls.length).toBeGreaterThan(0);
-  expect(calls.every((c) => c === 5)).toBe(true);
+  // A light tick (6 ms) per level; the slider's ends would give the firmer detent (14 ms, D-156).
+  expect(calls.every((c) => c === 6)).toBe(true);
 });
 
 // Range slider (#15): held, the knob grows 1.1× and a bubble with the value rides on it (follow spring); a key press

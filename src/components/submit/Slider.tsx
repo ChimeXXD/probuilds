@@ -1,6 +1,7 @@
 "use client";
 
 import { type ChangeEvent, memo, useEffect, useRef, useState } from "react";
+import { cue } from "@/lib/feedback";
 
 // Submit a build's slider (Figma: a 4 px track, the value in lime and a 20 px cream knob): a real range input,
 // invisible, over the drawing. The knob's centre sits at the value's share of the track, as Figma draws it (44 of 55 →
@@ -9,12 +10,13 @@ import { type ChangeEvent, memo, useEffect, useRef, useState } from "react";
 // Two kinds of motion (motion-bookmarks.pdf), both skipped when the parent marks a change `still` (a key press, or a
 // change faster than the one before it could play) and under reduced motion:
 // - "settle", the Exposure slider (#16), the level: a 1 px tick under the track for every level, and the knob and fill
-//   settle on the new level with the settle spring's one small overshoot, as the Build page's level slider does. While
-//   a finger drags across a level, a light haptic tick (`navigator.vibrate(5)`, where the phone has it).
+//   settle on the new level with the settle spring's one small overshoot, as the Build page's level slider does.
 // - "follow", the Range slider (#15), height and weight: while held, the knob grows 1.1× and a bubble with the value
 //   rides on it, both on the follow spring (no overshoot: the finger leads, the knob keeps up); the knob follows its
 //   steps on the same spring. A key press moves it at once and shows no bubble.
 // The knob shows the input's focus ring; the bubble is hidden from screen readers (the value is read from the input).
+// Sound and vibration (D-156), every kind: a tick for each value the knob moves to, higher towards the top of the
+// range; a firmer detent at either end and at the middle mark.
 // Hover (a mouse or trackpad, D-121 (1)): the track steps to the hovered border colour and the knob grows to 1.1×, the
 // size it is held at, saying "grab me".
 export type SlideInfo = { held: boolean; at: number };
@@ -71,7 +73,7 @@ export function Slider({
   };
   const change = (e: ChangeEvent<HTMLInputElement>) => {
     const next = Number(e.target.value);
-    if (motion === "settle" && heldNow.current && next !== value) haptic();
+    if (next !== value) cue(next === min || next === max || (mark && next === Math.round((min + max) / 2)) ? "detent" : "tick", (next - min) / (max - min));
     onChange(next, { held: heldNow.current, at: e.timeStamp });
   };
   const follow = motion === "follow" && held;
@@ -128,15 +130,6 @@ export function Slider({
       </span>
     </div>
   );
-}
-
-/** A light tick on each detent where the device can (Android; iOS Safari has no vibration). */
-function haptic() {
-  try {
-    navigator.vibrate?.(5);
-  } catch {
-    // Refused (no user gesture yet, or blocked): the knob's settle is the feedback.
-  }
 }
 
 /**

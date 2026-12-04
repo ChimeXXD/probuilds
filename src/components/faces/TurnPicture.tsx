@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cue } from "@/lib/feedback";
 import { reducedMotion, VelocityTracker } from "@/lib/motion";
 import { flingAt, flingTarget, pxPerFrame, SETTLE_MS, turnAt } from "@/lib/turn";
 
@@ -22,6 +23,9 @@ import { flingAt, flingTarget, pxPerFrame, SETTLE_MS, turnAt } from "@/lib/turn"
 // stays on screen. Touching it again catches a turn mid-flight. Frames are written straight to the canvas, never
 // through React state, so a fast drag re-renders nothing. Reduced motion keeps the drag (the player makes that motion),
 // drops the flick and lands on the nearest frame at once.
+// Sound and vibration (D-156): while a finger or a flick turns the head, a tick every eighth of a turn and a firmer
+// detent each time it faces front again, like a dial's clicks; a turn nobody is making (loading, resizing) is quiet.
+const NOTCHES = 8;
 const DECODE_BATCH = 4;
 const SAFARI_WAIT_MS = 1500;
 
@@ -35,11 +39,15 @@ export function TurnPicture({ turn, alt, poster }: { turn: { folder: string; fra
   const at = useRef(0);
   const drag = useRef<{ id: number; x: number; from: number; speed: VelocityTracker } | null>(null);
   const flight = useRef(0);
+  const notch = useRef<number | null>(null);
   const src = (k: number) => `/${turn.folder}/${String(k + 1).padStart(2, "0")}.webp`;
 
   // The picture as it stands at `p` frames: two frames blended on the canvas once decoded, else the nearest frame.
   const draw = (p: number) => {
     at.current = p;
+    const k = Math.floor((((p % n) + n) % n) / (n / NOTCHES));
+    if ((drag.current || flight.current) && notch.current !== null && k !== notch.current) cue(k === 0 ? "detent" : "tick", k / NOTCHES);
+    notch.current = k;
     const frames = decoded.current;
     const c = canvas.current;
     if (!frames || !c) return rest(Math.round(p) % n);

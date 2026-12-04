@@ -2,6 +2,7 @@ import Link from "next/link";
 import { QUIET_LINK } from "@/components/ui/interaction";
 import { footerLinks } from "@/lib/nav";
 import { NOTICE } from "@/lib/site";
+import { FeedbackSwitch } from "./FeedbackSwitch";
 import { Logo } from "./Logo";
 
 // Figma Footer notice (205:434): the small logo, four links and the notice, which is on every page (CLAUDE.md
@@ -24,6 +25,8 @@ export function SiteFooter({ drafts }: { drafts: boolean }) {
               </Link>
             ))}
           </nav>
+          {/* Sound and vibration on taps and drags, on by default (D-156). */}
+          <FeedbackSwitch />
           <p data-testid="site-notice" className="type-caption text-text-muted">
             {NOTICE}
           </p>
