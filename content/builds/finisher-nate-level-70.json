@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-nate-level-70",
+  "slug": "finisher-nate-level-70",
+  "status": "published",
+  "title": "Tall Hunter Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'3\" Finisher with the Hunter specialization, built to level 70.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-04.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 191,
+    "weightKg": 70,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 70
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 92
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 84
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 88
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 88
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot"
+    ],
+    "plus": [
+      "Gamechanger"
+    ],
+    "regular": [
+      "Precision Header",
+      "Rapid",
+      "Enforcer",
+      "Quick Step"
+    ]
+  },
+  "specialization": "Hunter",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=-zLxI6nvJWw&t=90s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=-zLxI6nvJWw&t=90s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, 99 PACE OP LEVEL 70 FINISHER!!",
+      "url": "https://www.youtube.com/watch?v=-zLxI6nvJWw",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-07",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 6'3\" = 191 cm and weight 154 lbs = 70 kg (conversions); AcceleRATE Controlled as he says (9:55)."
+    }
+  ],
+  "createdAt": "2026-12-07",
+  "updatedAt": "2026-12-07"
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-addictzant-winger-level-70",
+  "slug": "magician-addictzant-winger-level-70",
+  "status": "published",
+  "title": "Winger Magician build",
+  "archetype": "magician",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A 5'7\" Magician for either wing, built to level 70 with 5-star skill moves and weak foot and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-02.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 170,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 88
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 86
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot",
+      "Technical"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Low Driven Shot",
+      "Incisive Pass"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=Gmd0h4YCbyw&t=317s",
+      "creatorId": "addictzant"
+    },
+    {
+      "role": "reference",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=Gmd0h4YCbyw&t=317s",
+      "creatorId": "addictzant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AddictzAnt, *LVL 70* BEST WINGER (LW/RW) BUILD | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=Gmd0h4YCbyw",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-07",
+      "note": "Read from AddictzAnt's level 70 video (D-155 (3)). Height 170 cm and weight 60 kg from his on-screen note (5'7\", 132 lbs); AcceleRATE Explosive worked out with FC 27's rule from the body and attributes, as for the other builds."
+    }
+  ],
+  "createdAt": "2026-12-07",
+  "updatedAt": "2026-12-07"
+}
