@@ -304,3 +304,27 @@ A second, independent read of three builds against their videos (Claude in Chrom
 | `finisher-proclubsweekly-zion` | https://www.youtube.com/watch?v=ejE8T0QuZ3A: attributes 0:26-0:30, body 0:17, PlayStyles 0:44, Specializations 0:50 | No mismatch. All 29 attributes (Tags: Key Attributes view), SM 5, WF 5; 5'5", 154 lbs, with the channel's caption '164cm 70kg'; all three specializations locked; Signature Low Driven Shot+ and First Touch+, regular Tiki Taka, Technical, Quick Step, Acrobatic. Note: at 0:33 the same screen with Tags: Facilities shows higher numbers on the facility-boosted attributes (Acceleration 94, Sprint Speed 91, Finishing 87, Reactions 93, Jumping 73, Strength 75, Stamina 82), from a different take (10/11 vs 7/11 Ready); the file keeps the 0:26-0:30 values |
 
 No values were changed.
+
+## Level 70 builds, Season 3 (7 Dec)
+
+Season 3 raised the level cap to 70 (D-152). On 7 Dec 2026 Claude searched YouTube for level 70 build videos uploaded since 3 Dec (Leski and WhiteGamer7 first, then the other channels above, then smaller channels found by search). Each video was downloaded and read offline: frames at full size and a local transcript, both deleted afterwards. Every build's raw values add up to level 70's 1,869 AP at Pro Clubs HQ's prices (with any AP the creator left unspent). Published unchecked under D-66 and D-143; readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| SamTapTap | https://www.youtube.com/watch?v=wRJg5lDRrPI | 2026-12-04 | Used: `magician-samtaptap-level-70` (added 4 Dec) |
+| Nate (@naterod_05, 42 subscribers) | https://www.youtube.com/watch?v=-zLxI6nvJWw | 2026-12-04 | Used: `finisher-nate-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=MlC7Q8CNtOo | 2026-12-05 | Used: `maestro-samtaptap-level-70` |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=9NEwV8bMC7E | 2026-12-05 | Used: `maestro-jeskaa-rush-level-70` |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=uas4XF_GYcw | 2026-12-05 | Used: `maestro-jeskaa-clubs-level-70` (body from his Rush video) |
+| Leski | https://www.youtube.com/watch?v=7uYFjbkeQUg | 2026-12-06 | Used: `maestro-leski-cdm-level-70` |
+| AddictzAnt | https://www.youtube.com/watch?v=Gmd0h4YCbyw | 2026-12-06 | Used: `magician-addictzant-winger-level-70` |
+| ImBones | https://www.youtube.com/watch?v=BfDOBPJIjxA | 2026-12-06 | Used: `finisher-imbones-striker-level-70` |
+| gbrfx69 (Portuguese) | https://www.youtube.com/watch?v=iiSZIklB95s | 2026-12-07 | Used: `creator-gbrfx69-cam-level-70` |
+| Leski | https://www.youtube.com/watch?v=nFNeyz6-7Ok | 2026-12-03 | Skipped: news about the level 70 update, no build |
+| Leski | https://www.youtube.com/watch?v=glayXgkQTrk | 2026-12-03 | Skipped: masteries, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=_bUJ1Fo4bEQ | 2026-12-03 | Skipped: reaches level 70 with 450 AP unspent, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=Fousz49grzg | 2026-12-06 | Skipped: bug report (archetypes locked, club coins missing), no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=aKJVQjGCtvY | 2026-12-04 | Skipped: Season 3 objectives and store, no build |
+| Sumo Gang FC | https://www.youtube.com/watch?v=a50CFWqCFCw | 2026-12-04 | Skipped: a level 55 build (card reads LVL 55, 1,419 AP) |
+
+Not found by 7 Dec: a level 70 build video from WhiteGamer7, Bonfire5th, JCrowe98, AstuteExxy, StarVision or Pro Clubs Weekly. Videos uploaded before 3 Dec are level 55 or lower and were not used for level 70.
