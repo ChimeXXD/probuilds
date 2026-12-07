@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-samtaptap-level-70",
+  "slug": "maestro-samtaptap-level-70",
+  "status": "published",
+  "title": "Quick Attacking Midfielder Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A quick, agile 5'7\" Maestro played as an attacking midfielder, built to level 70 with no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 170,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 80
+    },
+    {
+      "name": "Shot Power",
+      "value": 84
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 88
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 84
+    },
+    {
+      "name": "Long Passing",
+      "value": 88
+    },
+    {
+      "name": "Curve",
+      "value": 88
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 67
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Tiki Taka",
+      "Incisive Pass",
+      "First Touch",
+      "Quick Step"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=MlC7Q8CNtOo&t=178s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=MlC7Q8CNtOo&t=178s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 70* Maestro Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=MlC7Q8CNtOo",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-07",
+      "note": "Read from SamTapTap's level 70 video (D-155 (3)). Height 5'7\" = 170 cm and weight 143 lbs = 65 kg, as the game prints them in Leski's videos; AcceleRATE Explosive worked out with FC 27's rule from the body and attributes, as for the other builds."
+    }
+  ],
+  "createdAt": "2026-12-07",
+  "updatedAt": "2026-12-07"
+}

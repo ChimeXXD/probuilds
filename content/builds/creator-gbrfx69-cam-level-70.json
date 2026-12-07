@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-gbrfx69-cam-level-70",
+  "slug": "creator-gbrfx69-cam-level-70",
+  "status": "published",
+  "title": "Whipped Pass CM/CAM Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CM",
+    "CAM"
+  ],
+  "summary": "A Creator with the Creator+ specialization and 94 Vision, built to level 70 for CM or CAM.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-01.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 180,
+    "weightKg": 67,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 80
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 72
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 94
+    },
+    {
+      "name": "Crossing",
+      "value": 92
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 90
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 93
+    },
+    {
+      "name": "Curve",
+      "value": 92
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 78
+    },
+    {
+      "name": "Reactions",
+      "value": 81
+    },
+    {
+      "name": "Ball Control",
+      "value": 81
+    },
+    {
+      "name": "Dribbling",
+      "value": 83
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 73
+    },
+    {
+      "name": "Stamina",
+      "value": 70
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass"
+    ],
+    "plus": [
+      "Whipped Pass"
+    ],
+    "regular": [
+      "Pinged Pass",
+      "Long Ball Pass",
+      "Dead Ball",
+      "Press Proven"
+    ]
+  },
+  "specialization": "Creator+",
+  "skillMoves": 5,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "gbrfx69",
+      "url": "https://www.youtube.com/watch?v=iiSZIklB95s&t=474s",
+      "creatorId": "gbrfx69"
+    },
+    {
+      "role": "reference",
+      "name": "gbrfx69",
+      "url": "https://www.youtube.com/watch?v=iiSZIklB95s&t=474s",
+      "creatorId": "gbrfx69"
+    }
+  ],
+  "sources": [
+    {
+      "title": "gbrfx69, A MELHOR BUILD PARA MEIA/CAM DO CLUBS FC 27!",
+      "url": "https://www.youtube.com/watch?v=iiSZIklB95s",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-07",
+      "note": "Read from gbrfx69's level 70 video, Portuguese game (D-155 (3)). Height 180 cm and weight 67 kg as the game shows them; AcceleRATE Explosive worked out with FC 27's rule from the body and attributes, as for the other builds. 2 AP are left unspent."
+    }
+  ],
+  "createdAt": "2026-12-07",
+  "updatedAt": "2026-12-07"
+}

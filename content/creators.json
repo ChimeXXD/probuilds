@@ -117,6 +117,33 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Small FC 27 Clubs channel (186 subscribers, checked 29 Nov 2026) with an in-depth series of level 55 builds each based on a named footballer (\"Level 55 <Archetype> Build (<Footballer>)\"), with chapters for height and weight, PlayStyles and a raw attribute screen captioned \"without H&W effect/boosts\". Eight builds read from his videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "jeskaa-gaming",
+      "name": "Jeskaa_Gaming",
+      "url": "https://www.youtube.com/@jeskaa_gaming",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Grounds and Clubs channel (about 780 subscribers, checked 7 Dec 2026) with a Season 3 level 70 build series (a Rush and a Clubs Maestro, 5 Dec 2026). Builds read from the channel's videos by hand under D-66 and D-123."
+    },
+    {
+      "id": "naterod-05",
+      "name": "Nate",
+      "url": "https://www.youtube.com/@naterod_05",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (42 subscribers, checked 7 Dec 2026); handle @naterod_05, channel name Nate. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "gbrfx69",
+      "name": "gbrfx69",
+      "url": "https://www.youtube.com/@gbr_fx",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Brazilian FC 27 Pro Clubs streamer (Portuguese; about 35K subscribers, checked 7 Dec 2026); handle @gbr_fx. One level 70 Creator (Cérebro in the Portuguese game) read from the channel's video by hand under D-66 and D-123."
     }
   ]
 }
