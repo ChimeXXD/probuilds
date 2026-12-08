@@ -30,26 +30,36 @@ const recorded = (over: Partial<LoadedBuild> = {}): LoadedBuild => ({
 });
 
 describe("archetype page data", () => {
-  it("keeps an archetype's builds only, Meta pick first, then Recommended, then the rest", () => {
+  it("keeps an archetype's builds only, the most recently updated first; on one day Meta pick, Recommended, then the rest (D-158)", () => {
     const samples = sampleOnly(content).builds;
     expect(archetypeBuilds(samples, "spark").map((b) => b.id)).toEqual(["spark-2008-winger"]);
-    // Figma's three sample builds, in the order the Archetype frames draw them (288:1031): Meta pick, Recommended, none;
-    // Leski's draft (D-123 (2)), with no badge, sits among the rest in content order.
-    // Leski's Finisher is Recommended (D-135); Tall Finisher isn't since D-139 (two per archetype), so it sits with the rest.
-    expect(archetypeBuilds(samples, "finisher").map((b) => b.id)).toEqual(["meta-finisher", "finisher-leski", "quick-finisher", "tall-finisher"]);
+    // Leski's Finisher (updated 1 Dec) before Figma's samples: Quick and Tall Finisher (27 Nov, by id), then the Meta pick (26 Nov).
+    expect(archetypeBuilds(samples, "finisher").map((b) => b.id)).toEqual(["finisher-leski", "quick-finisher", "tall-finisher", "meta-finisher"]);
     expect(archetypeBuilds(samples, "maestro").map((b) => b.id)).toEqual(["maestro-leski"]);
     expect(archetypeBuilds(samples, "target")).toEqual([]);
-    // Over all the content: every archetype lists only its own builds, Meta picks, then Recommended, then the rest.
+    // Over all the content: every archetype lists only its own builds, newest update first; on one day, Meta picks, then
+    // Recommended, then the rest.
     const rank = (b: LoadedBuild) => (b.badge === "meta" ? 0 : b.badge === "recommended" ? 1 : 2);
     for (const { id } of content.archetypeFile.archetypes) {
       const list = archetypeBuilds(content.builds, id);
       expect(list.every((b) => b.archetype.id === id)).toBe(true);
-      expect(list.map(rank)).toEqual([...list.map(rank)].sort((x, y) => x - y));
+      list.slice(1).forEach((b, i) => {
+        const before = list[i]!;
+        expect(before.updatedAt >= b.updatedAt, `${before.id} before ${b.id}`).toBe(true);
+        if (before.updatedAt === b.updatedAt) expect(rank(before) <= rank(b), `${before.id} before ${b.id}`).toBe(true);
+      });
     }
-    const a = recorded({ id: "a", badge: null });
-    const b = recorded({ id: "b", badge: "recommended" });
-    const c = recorded({ id: "c", badge: "meta" });
-    expect(archetypeBuilds([a, b, c], "spark").map((x) => x.id)).toEqual(["c", "b", "a"]);
+    // Test data: the newest update leads whatever its badge; on one day the badge decides, then the newer createdAt, then the id.
+    const day = (id: string, badge: LoadedBuild["badge"], updatedAt: string, createdAt: string) => recorded({ id, badge, updatedAt, createdAt });
+    const list = [
+      day("old-meta", "meta", "2026-11-26", "2026-11-26"),
+      day("rest-older", null, "2026-12-01", "2026-11-25"),
+      day("recommended", "recommended", "2026-12-01", "2026-11-25"),
+      day("newest", null, "2026-12-08", "2026-12-08"),
+      day("rest-newer", null, "2026-12-01", "2026-11-29"),
+      day("rest-newer-b", null, "2026-12-01", "2026-11-29"),
+    ];
+    expect(archetypeBuilds(list, "spark").map((x) => x.id)).toEqual(["newest", "recommended", "rest-newer", "rest-newer-b", "rest-older", "old-meta"]);
   });
 
   it("counts builds under the group, as the header does", () => {
