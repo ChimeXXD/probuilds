@@ -71,7 +71,10 @@ export function faceCardView(face: LoadedFace, pictureExists: (file: string) => 
   };
 }
 
-/** The library's cards: Figma's sample faces first, in the places it draws them, then the others in content order. */
+/**
+ * The face cards by their `place` (D-143), then the others in content order: Home's faces row and search's results.
+ * The Faces library lists them A to Z instead (`aToZ`, D-159).
+ */
 export function faceCards(faces: LoadedFace[], pictureExists: (file: string) => boolean): FaceCardView[] {
   const place = (f: LoadedFace) => f.place ?? f.sample?.place ?? Infinity;
   // Array sort is stable, so faces of equal place (all the non-samples) keep the content's order.
@@ -81,6 +84,20 @@ export function faceCards(faces: LoadedFace[], pictureExists: (file: string) => 
 
 /** Lower case, accents dropped ("Mbappé" finds "mbappe"). */
 export const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+/** A title that starts with a number or "#" ("2008 Ronaldo"). */
+const leadsWithNumber = (title: string) => /^[\d#]/.test(title.trim());
+// Numbers read as numbers ("2008" before "2012"); case and accents don't count ("Özil" files under O).
+const byTitle = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+/**
+ * The Faces library's order (Chime, 8 Dec, D-159): A to Z by the title the card shows, with titles that start with a
+ * number or "#" first, so "2008 Ronaldo" leads. Equal titles keep the order they came in (the sort is stable).
+ */
+export function aToZ(cards: FaceCardView[]): FaceCardView[] {
+  const group = (c: FaceCardView) => (leadsWithNumber(c.title) ? 0 : 1);
+  return [...cards].sort((a, b) => group(a) - group(b) || byTitle.compare(fold(a.title.trim()), fold(b.title.trim())));
+}
 
 /** The words typed, folded; blank words dropped. */
 export const searchWords = (query: string) => fold(query).split(/\s+/).filter(Boolean);
@@ -131,7 +148,7 @@ export function filterCounts(cards: FaceCardView[], query: string): Record<FaceF
   return counts;
 }
 
-/** The cards to show: the chosen kind (or all) that match the search, in the content's order. */
+/** The cards to show: the chosen kind (or all) that match the search, in the order they came in. */
 export function visibleFaces(cards: FaceCardView[], filter: FaceFilter, query: string): FaceCardView[] {
   return cards.filter((c) => (filter === "all" || c.kind === filter) && matchesSearch(c, query));
 }

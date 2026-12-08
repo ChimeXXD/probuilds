@@ -139,7 +139,8 @@ test("the tutorial loads only on tap, from youtube-nocookie.com (rule 5)", async
 
 test("the library's cards open their face pages", async ({ page }) => {
   await page.goto("/faces");
-  await page.getByTestId("face-card-4").click();
+  // Found by its title: the library lists faces A to Z (D-159), so a card's number moves as faces are added.
+  await page.locator('[data-testid^="face-card-"]', { hasText: "Lamine Yamal" }).click();
   await expect(page).toHaveURL(/\/faces\/lamine-yamal\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lamine Yamal");
   await expect(page.getByTestId("embed-facade")).toContainText("How to Make LAMINE YAMAL (New Look) in EA FC 27");
