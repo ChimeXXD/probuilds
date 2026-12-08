@@ -41,9 +41,21 @@ export interface BuildCardView {
   credit: string | null;
 }
 
-/** An archetype's builds: Meta pick first, then Recommended, then the rest (each by id, as the loader sorts). */
+/** Newer ISO date first ("2026-12-08" before "2026-12-01"). */
+const newerFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+
+/**
+ * An archetype's builds, the most recently updated first (D-158, Chime 8 Dec: "the most updated build from the first to
+ * the last"): by `updatedAt`, newest first. Builds updated the same day keep the old order among themselves (D-62, D-139):
+ * Meta pick, then Recommended, then the rest; then the newer `createdAt`; then by id, as the loader sorts.
+ */
 export function archetypeBuilds(builds: LoadedBuild[], archetypeId: string): LoadedBuild[] {
-  return builds.filter((b) => b.archetype.id === archetypeId).sort((a, b) => BADGE_RANK(a.badge) - BADGE_RANK(b.badge));
+  return builds
+    .filter((b) => b.archetype.id === archetypeId)
+    .sort(
+      (a, b) =>
+        newerFirst(a.updatedAt, b.updatedAt) || BADGE_RANK(a.badge) - BADGE_RANK(b.badge) || newerFirst(a.createdAt, b.createdAt),
+    );
 }
 
 /** "Forward · 3 builds" under the archetype's name. */

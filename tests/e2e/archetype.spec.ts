@@ -25,11 +25,12 @@ test("archetype: See Finisher builds opens the Finisher page, and the breadcrumb
 test("archetype: Finisher shows Figma's three sample cards in its order, marked once as samples (288:1031)", async ({ page }) => {
   await page.goto("/builds/finisher");
   await expect(page.getByText("Sample values: not real builds yet", { exact: true })).toBeVisible();
-  // The Meta pick first, then the Recommended builds (Leski's and WhiteGamer7's, two at most since D-139), then the rest,
-  // where Quick Finisher comes before Tall Finisher in content order.
+  // The most recently updated first (D-158): Leski's Finisher (1 Dec) before the samples, Quick and Tall Finisher (27 Nov,
+  // Quick first by id), then the Meta pick (26 Nov).
   const ids = await page.locator("[data-testid^=build-card-]").evaluateAll((els) => els.map((el) => el.getAttribute("data-testid")!.slice(11)));
-  expect(ids[0]).toBe("meta-finisher");
+  expect(ids.indexOf("finisher-leski")).toBeLessThan(ids.indexOf("quick-finisher"));
   expect(ids.indexOf("quick-finisher")).toBeLessThan(ids.indexOf("tall-finisher"));
+  expect(ids.indexOf("tall-finisher")).toBeLessThan(ids.indexOf("meta-finisher"));
   const tall = page.getByTestId("build-card-tall-finisher");
   await expect(tall.locator("a").first()).toHaveAttribute("href", "/builds/finisher/tall-finisher");
   await expect(tall.getByText("Recommended", { exact: true })).toHaveCount(0);
@@ -53,8 +54,8 @@ test("archetype: Finisher shows Figma's three sample cards in its order, marked 
   await page.setViewportSize({ width: 393, height: 852 });
   const meta = await page.getByTestId("build-card-meta-finisher").boundingBox();
   const tallBox = await tall.boundingBox();
-  const second = await page.locator("[data-testid^=build-card-]").nth(1).boundingBox();
-  expect(meta && second && Math.round(second.y - (meta.y + meta.height))).toBe(12);
+  const [first, second] = await Promise.all([0, 1].map((i) => page.locator("[data-testid^=build-card-]").nth(i).boundingBox()));
+  expect(first && second && Math.round(second.y - (first.y + first.height))).toBe(12);
   // Alone in its row, each card is as tall as its own header: no tag is 12 px shorter than the Meta pick tag (24 px), as
   // 288:1174 draws it. Tall Finisher has no tag since D-139. Leski's card has a footer, so every card keeps a footer row.
   const quickBox = await quick.boundingBox();
