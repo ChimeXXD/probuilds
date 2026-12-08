@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "sweeper-keeper-madduro-level-70",
+  "slug": "sweeper-keeper-madduro-level-70",
+  "status": "published",
+  "title": "Tall Shot-Stopping Sweeper Keeper build",
+  "archetype": "sweeper-keeper",
+  "positions": [
+    "GK"
+  ],
+  "summary": "A 192 cm Sweeper Keeper built to level 70 for shot-stopping, with 97 GK Positioning, 93 Diving and Reflexes, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/keeper-03.webp",
+    "alt": "ProBuilds face for a goalkeeper build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 192,
+    "weightKg": 80,
+    "accelerate": null
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 75
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 66
+    },
+    {
+      "name": "Att. Position",
+      "value": 50
+    },
+    {
+      "name": "Finishing",
+      "value": 40
+    },
+    {
+      "name": "Shot Power",
+      "value": 50
+    },
+    {
+      "name": "Long Shots",
+      "value": 45
+    },
+    {
+      "name": "Volleys",
+      "value": 40
+    },
+    {
+      "name": "Penalties",
+      "value": 55
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 40
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 40
+    },
+    {
+      "name": "Short Passing",
+      "value": 50
+    },
+    {
+      "name": "Long Passing",
+      "value": 75
+    },
+    {
+      "name": "Curve",
+      "value": 40
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 91
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 65
+    },
+    {
+      "name": "Composure",
+      "value": 75
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 40
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 65
+    },
+    {
+      "name": "Jumping",
+      "value": 94
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 96
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    },
+    {
+      "name": "GK Diving",
+      "value": 93
+    },
+    {
+      "name": "GK Handling",
+      "value": 90
+    },
+    {
+      "name": "GK Kicking",
+      "value": 80
+    },
+    {
+      "name": "GK Positioning",
+      "value": 97
+    },
+    {
+      "name": "GK Reflexes",
+      "value": 93
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Cross Claimer",
+      "Footwork"
+    ],
+    "plus": [],
+    "regular": [
+      "Far Throw",
+      "Deflector"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 1,
+  "weakFoot": 1,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "MaDDuro GK",
+      "url": "https://www.youtube.com/watch?v=wBP2MHQdOyg&t=22s",
+      "creatorId": "madduro-gk"
+    },
+    {
+      "role": "reference",
+      "name": "MaDDuro GK",
+      "url": "https://www.youtube.com/watch?v=wBP2MHQdOyg&t=22s",
+      "creatorId": "madduro-gk"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MaDDuro GK, MEILLEUR BUILD GARDIEN EA FC 27 CLUBS PRO (LVL MAX 70) Sweeper Keeper VPG L1",
+      "url": "https://www.youtube.com/watch?v=wBP2MHQdOyg",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-08",
+      "note": "Read from MaDDuro GK's level 70 video (D-155 (3)), French-language game text. Height 192 cm and weight 80 kg as the game shows them on the Body tab; AcceleRATE left empty, as for the other keeper builds."
+    }
+  ],
+  "createdAt": "2026-12-08",
+  "updatedAt": "2026-12-08"
+}
