@@ -5,15 +5,15 @@ import { expect, type Page, test } from "@playwright/test";
 // (D-143). Request a face is on the preview only until its database exists (REQUESTS_ON).
 const PREVIEW = process.env.PROBUILDS_DRAFTS === "1";
 const NOTE = "Recipes are read from creators' FC 27 tutorials and credited on each face.";
-/** The first seven faces, in the order the library draws them: slug, kind, title. */
+/** The first seven faces, A to Z with the titles that start with a number first (D-159): slug, kind, title. */
 const DRAWN = [
   ["cristiano-ronaldo-2008", "Footballer", "2008 Ronaldo"],
-  ["cristiano-ronaldo", "Footballer", "Cristiano Ronaldo"],
-  ["neymar-jr-mohawk", "Footballer", "Neymar Jr (Mohawk)"],
-  ["lamine-yamal", "Footballer", "Lamine Yamal"],
-  ["lebron-james", "Athlete", "LeBron James"],
-  ["michael-jackson", "Musician", "Michael Jackson"],
-  ["zinedine-zidane", "Footballer", "Zinedine Zidane"],
+  ["lionel-messi-2012", "Footballer", "2012 Lionel Messi"],
+  ["neymar-jr-2012", "Footballer", "2012 Neymar Jr"],
+  ["neymar-jr-2014", "Footballer", "2014 Neymar Jr"],
+  ["lionel-messi-2015", "Footballer", "2015 Lionel Messi"],
+  ["neymar-jr-2015", "Footballer", "2015 Neymar Jr"],
+  ["neymar-jr-2017", "Footballer", "2017 Neymar Jr"],
 ] as const;
 
 const chip = (page: Page, n: number) => page.getByTestId(`filter-chip-${n}`);
@@ -21,7 +21,7 @@ const counts = async (page: Page) => Promise.all([1, 2, 3, 4].map((n) => chip(pa
 const columns = (page: Page) =>
   page.getByTestId("face-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
 
-test("faces: the first seven faces, each with its kind, name, page and picture; Faces is the current section", async ({ page }) => {
+test("faces: the first seven faces A to Z, each with its kind, name, page and picture; Faces is the current section", async ({ page }) => {
   await page.goto("/faces");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Faces");
   await expect(page.getByText(NOTE)).toBeVisible();
@@ -32,8 +32,8 @@ test("faces: the first seven faces, each with its kind, name, page and picture; 
     await expect(card).toHaveAttribute("href", `/faces/${slug}`);
     await expect(card.getByText(kind, { exact: true })).toBeVisible();
     await expect(card.getByText(title, { exact: true })).toBeVisible();
-    // The picture loads and fills the square slot (Magnific's tile, 30 Nov): Chime's own capture for the two faces Chime
-    // turned (D-131), CodeName Max's front frame for the rest (D-143). All published, so no Draft tag.
+    // The picture loads and fills the square slot (Magnific's tile, 30 Nov): Chime's own capture for 2008 Ronaldo
+    // (D-131), the tutorial's front frame for the rest (D-143). All published, so no Draft tag.
     const img = card.locator("img");
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveAttribute("src", `/faces/${slug}-1.webp`);
@@ -42,6 +42,8 @@ test("faces: the first seven faces, each with its kind, name, page and picture; 
     expect(slot && Math.abs(slot.height - slot.width)).toBeLessThan(1);
     await expect(card.getByText("Draft", { exact: true })).toHaveCount(0);
   }
+  // Z last: the whole list runs A to Z.
+  await expect(page.getByTestId("face-card-86")).toHaveAttribute("href", "/faces/zinedine-zidane");
   expect(await columns(page)).toBe(2);
   await expect(page.getByText("Not endorsed by or affiliated with EA or its licensors. Not endorsed by the people named.")).toBeVisible();
 });
@@ -89,7 +91,7 @@ test("faces: chips show the counts and filter by kind", async ({ page }) => {
   await chip(page, 3).click();
   await expect(chip(page, 3)).toHaveAttribute("aria-pressed", "true");
   await expect(chip(page, 1)).toHaveAttribute("aria-pressed", "false");
-  await expect.poll(() => shownTitles(page)).toEqual(["LeBron James", "John Cena"]);
+  await expect.poll(() => shownTitles(page)).toEqual(["John Cena", "LeBron James"]);
   await chip(page, 4).click();
   await expect.poll(() => shownTitles(page)).toEqual(["Michael Jackson"]);
   await chip(page, 2).click();
@@ -103,7 +105,9 @@ test("faces: search filters by name, the chips count what it leaves, and Clear b
   const search = page.getByTestId("search-input");
   await expect(search).toHaveAttribute("placeholder", "Search faces by name");
   await search.fill("ronaldo");
-  expect(await shownCards(page)).toEqual(["face-card-1", "face-card-2"]);
+  // A card keeps its number in the full A to Z list (D-159): 2008 Ronaldo is first, Cristiano Ronaldo further down.
+  await expect.poll(() => shownTitles(page)).toEqual(["2008 Ronaldo", "Cristiano Ronaldo"]);
+  expect((await shownCards(page))[0]).toBe("face-card-1");
   expect(await counts(page)).toEqual(["2", "2", "0", "0"]);
   await search.fill("Mbappe");
   await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(0);

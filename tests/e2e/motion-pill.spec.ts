@@ -99,7 +99,7 @@ test.describe("tab pill", () => {
     expect(moving.some((a) => a.layer && a.props.includes("opacity"))).toBe(true);
     await settle(page);
     expect(near(await pillBox(fill), await chip(3).boundingBox())).toBe(true);
-    await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(2); // LeBron James and John Cena
+    await expect(page.locator('[data-testid^="face-card-"]')).toHaveCount(2); // John Cena and LeBron James
 
     // Back to the left: the grid comes in from the left.
     await chip(2).click();

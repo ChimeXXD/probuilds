@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadContent, type LoadedFace } from "@/lib/content/load";
 import {
+  aToZ,
   FACE_FILTERS,
   faceCards,
   faceCardView,
@@ -78,8 +79,9 @@ describe("faces library data", () => {
     expect(faceCardView({ ...draft, status: "draft" }, inPublic).draft).toBe(true);
   });
 
-  it("lists the first seven faces in the places the library drew them: titles, kinds, order, each with its picture (D-107, D-143)", () => {
-    // The first seven are Figma's and the first creator turns; the D-141 faces follow them (places 8 on).
+  it("orders the first seven faces by their place, as Home and search list them: titles, kinds, each with its picture (D-107, D-143)", () => {
+    // The first seven are Figma's and the first creator turns; the D-141 faces follow them (places 8 on). The library
+    // lists the same cards A to Z instead (D-159, below).
     const list = faceCards(content.faces, inPublic).slice(0, 7);
     expect(list.map((c) => [c.title, c.kindLabel])).toEqual([
       ["2008 Ronaldo", "Footballer"],
@@ -101,6 +103,44 @@ describe("faces library data", () => {
     const at = (id: string, place?: number): LoadedFace => ({ ...withoutSample(draft), place: undefined, id, slug: id, ...(place ? { sample: { place } } : {}) });
     const list = faceCards([at("a"), at("b", 2), at("c"), at("d", 1)], none);
     expect(ids(list)).toEqual(["d", "b", "a", "c"]);
+  });
+
+  it("lists the library A to Z by the shown title, titles that start with a number first: 2008 Ronaldo leads (D-159)", () => {
+    const titles = aToZ(faceCards(content.faces, inPublic)).map((c) => c.title);
+    expect(titles).toHaveLength(content.faces.length);
+    expect(titles.slice(0, 12)).toEqual([
+      "2008 Ronaldo",
+      "2012 Lionel Messi",
+      "2012 Neymar Jr",
+      "2014 Neymar Jr",
+      "2015 Lionel Messi",
+      "2015 Neymar Jr",
+      "2017 Neymar Jr",
+      "2018 Neymar Jr",
+      "2020 Neymar Jr",
+      "2026 Ronaldinho",
+      "Adriano",
+      "Ana de Armas",
+    ]);
+    expect(titles.at(-1)).toBe("Zinedine Zidane");
+    // Accents don't move a face: Mesut Özil files under M, between Max Dowman and Michael Jackson.
+    expect(titles.indexOf("Mesut Özil")).toBe(titles.indexOf("Max Dowman") + 1);
+    expect(titles.indexOf("Michael Jackson")).toBe(titles.indexOf("Mesut Özil") + 1);
+  });
+
+  it("puts titles that start with a number or # first, numbers as numbers, then A to Z without case or accents (D-159)", () => {
+    const list = aToZ([
+      card({ id: "zidane", title: "Zinedine Zidane" }),
+      card({ id: "ozil", title: "Mesut Özil" }),
+      card({ id: "y2012", title: "2012 Neymar Jr" }),
+      card({ id: "adriano", title: "adriano" }),
+      card({ id: "hash", title: "#10 Legend" }),
+      card({ id: "y998", title: "998 Test" }),
+      card({ id: "ozil-plain", title: "Mesut Ozil" }),
+      card({ id: "y2008", title: "2008 Ronaldo" }),
+    ]);
+    // "#" before digits, 998 before 2008 (a number, not text); "Mesut Özil" and "Mesut Ozil" tie and keep their order.
+    expect(ids(list)).toEqual(["hash", "y998", "y2008", "y2012", "adriano", "ozil", "ozil-plain", "zidane"]);
   });
 
   it("shows the first screenshot only when its file is in the repo; otherwise the empty slot (D-10)", () => {
