@@ -144,6 +144,24 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Brazilian FC 27 Pro Clubs streamer (Portuguese; about 35K subscribers, checked 7 Dec 2026); handle @gbr_fx. One level 70 Creator (Cérebro in the Portuguese game) read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "madduro-gk",
+      "name": "MaDDuro GK",
+      "url": "https://www.youtube.com/@ProClubGKSaves",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small French FC 27 Pro Clubs goalkeeper channel (176 subscribers, checked 8 Dec 2026); handle @ProClubGKSaves, channel name MaDDuro GK. One level 70 Sweeper Keeper read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "avithdgamer",
+      "name": "AVITHDGAMER",
+      "url": "https://www.youtube.com/@AvitHDGamer",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 channel (about 29K subscribers, checked 8 Dec 2026); handle @AvitHDGamer. One level 70 Spark read from the channel's Short by hand under D-66 and D-123."
     }
   ]
 }

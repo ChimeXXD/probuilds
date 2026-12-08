@@ -328,3 +328,12 @@ Season 3 raised the level cap to 70 (D-152). On 7 Dec 2026 Claude searched YouTu
 | Sumo Gang FC | https://www.youtube.com/watch?v=a50CFWqCFCw | 2026-12-04 | Skipped: a level 55 build (card reads LVL 55, 1,419 AP) |
 
 Not found by 7 Dec: a level 70 build video from WhiteGamer7, Bonfire5th, JCrowe98, AstuteExxy, StarVision or Pro Clubs Weekly. Videos uploaded before 3 Dec are level 55 or lower and were not used for level 70.
+
+## Level 70 builds, Season 3 (8 Dec)
+
+Ban found two more level 70 build videos on 8 Dec 2026 and Chime asked for them to be added. Claude downloaded each one and read it offline (frames at full size and, for the Short, a local transcript), then deleted the downloads. Both builds' raw values add up to exactly 1,869 AP at Pro Clubs HQ's prices. Published unchecked under D-66 and D-143; readers' notes, with what Claude corrected in Ban's first read, are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| MaDDuro GK (French, 176 subscribers) | https://www.youtube.com/watch?v=wBP2MHQdOyg | 2026-12-07 | Used: `sweeper-keeper-madduro-level-70`, the first level 70 keeper |
+| AVITHDGAMER | https://www.youtube.com/shorts/Hb3JCkArTAE | 2026-12-06 | Used: `spark-avithdgamer-wide-level-70`, the first level 70 Spark |
