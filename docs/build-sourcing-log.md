@@ -337,3 +337,12 @@ Ban found two more level 70 build videos on 8 Dec 2026 and Chime asked for them 
 | --- | --- | --- | --- |
 | MaDDuro GK (French, 176 subscribers) | https://www.youtube.com/watch?v=wBP2MHQdOyg | 2026-12-07 | Used: `sweeper-keeper-madduro-level-70`, the first level 70 keeper |
 | AVITHDGAMER | https://www.youtube.com/shorts/Hb3JCkArTAE | 2026-12-06 | Used: `spark-avithdgamer-wide-level-70`, the first level 70 Spark |
+
+## Level 70 builds, Season 3 (10 Dec)
+
+Ban searched YouTube for new level 70 build videos on 10 Dec 2026, left out the 11 already added, and passed on two; Chime asked for them to be added. Claude downloaded each one and read it offline (frames at full size and a local transcript), then deleted the downloads. Leski's build spends all 1,869 AP; SamTapTap's spends 1,868 and leaves 1, as his screen shows. Published unchecked under D-66 and D-143; readers' notes, with what Claude corrected in Ban's first read, are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| Leski | https://www.youtube.com/watch?v=9hKHxgg0MIs | 2026-12-08 | Used: `finisher-leski-striker-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=UI21DvFQPqo | 2026-12-08 | Used: `spark-samtaptap-winger-level-70` |
