@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-samtaptap-striker-level-70",
+  "slug": "finisher-samtaptap-striker-level-70",
+  "status": "published",
+  "title": "Quick Five-Star Striker Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 5'8\" Finisher up front, built to level 70 with 92 Agility, Dribbling and Shot Power, five-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-01.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 173,
+    "weightKg": 70,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 88
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 72
+    },
+    {
+      "name": "Volleys",
+      "value": 88
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 92
+    },
+    {
+      "name": "Composure",
+      "value": 88
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 65
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot",
+      "First Touch"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Tiki Taka",
+      "Gamechanger"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=3skN3OFO4YM&t=166s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=3skN3OFO4YM&t=166s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 70* Finisher Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=3skN3OFO4YM",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from SamTapTap's level 70 video (D-155 (3)). Height 5'8\" = 173 cm and weight 154 lbs = 70 kg (conversions); AcceleRATE Explosive worked out with FC 27's rule from the body and attributes. No specialization."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}

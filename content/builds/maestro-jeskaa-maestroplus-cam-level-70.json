@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-jeskaa-maestroplus-cam-level-70",
+  "slug": "maestro-jeskaa-maestroplus-cam-level-70",
+  "status": "published",
+  "title": "Rush Technical+ CAM Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 5'9\" Maestro for CAM, built to level 70 for Rush with 92 Vision and the Maestro+ specialization for Technical+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-06.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 84
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 84
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 86
+    },
+    {
+      "name": "Shot Power",
+      "value": 84
+    },
+    {
+      "name": "Long Shots",
+      "value": 75
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 92
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 86
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 83
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 70
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 70
+    },
+    {
+      "name": "Stamina",
+      "value": 84
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 75
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass"
+    ],
+    "plus": [
+      "Technical"
+    ],
+    "regular": [
+      "First Touch",
+      "Quick Step",
+      "Tiki Taka",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "Maestro+",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Jeskaa_Gaming",
+      "url": "https://www.youtube.com/watch?v=b90YnlNpaqg&t=41s",
+      "creatorId": "jeskaa-gaming"
+    },
+    {
+      "role": "reference",
+      "name": "Jeskaa_Gaming",
+      "url": "https://www.youtube.com/watch?v=b90YnlNpaqg&t=41s",
+      "creatorId": "jeskaa-gaming"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jeskaa_Gaming, EA FC27 GROUNDS - BEST MAESTRO BUILD LEVEL 70 - RUSH CLUBS CAM",
+      "url": "https://www.youtube.com/watch?v=b90YnlNpaqg",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from Jeskaa_Gaming's level 70 video (D-155 (3)). Height 5'9\" = 175 cm and weight 143 lbs = 65 kg, as in his other level 70 builds; AcceleRATE Explosive worked out with FC 27's rule. Maestro+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}

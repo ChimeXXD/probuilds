@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-leski-winger-level-70",
+  "slug": "spark-leski-winger-level-70",
+  "status": "published",
+  "title": "Explosive Spark+ Winger build",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A 5'9\" Spark for either wing, built to level 70 with 92 Agility, Acceleration and Sprint Speed and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-06.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 84
+    },
+    {
+      "name": "Shot Power",
+      "value": 89
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 80
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 81
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 81
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 89
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 88
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 82
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Incisive Pass",
+      "Pinged Pass",
+      "Tiki Taka",
+      "Technical"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=EceTc57_qks&t=690s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=EceTc57_qks&t=690s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, My Favorite Level 70 Winger Build in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=EceTc57_qks",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 5'9\" = 175 cm and weight 132 lbs = 60 kg, AcceleRATE Explosive, as the Body tab shows them. Spark+ equipped. He played First Touch in some games before switching to Technical."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}
