@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "target-dkzinhtv-striker-level-70",
+  "slug": "target-dkzinhtv-striker-level-70",
+  "status": "published",
+  "title": "Tall, Strong Target Striker build",
+  "archetype": "target",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 195 cm Target built to level 70 with 96 Strength, 94 Jumping and 92 Agility and Reactions, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-02.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 195,
+    "weightKg": 93,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 92
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 80
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 45
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 94
+    },
+    {
+      "name": "Stamina",
+      "value": 60
+    },
+    {
+      "name": "Strength",
+      "value": 96
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Precision Header",
+      "Enforcer"
+    ],
+    "plus": [],
+    "regular": [
+      "Low Driven Shot",
+      "Aerial Fortress",
+      "Gamechanger",
+      "First Touch"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=Mmt8vxZ6GJo&t=74s",
+      "creatorId": "dkzinhtv"
+    },
+    {
+      "role": "reference",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=Mmt8vxZ6GJo&t=74s",
+      "creatorId": "dkzinhtv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DKzinhTV, FC27 | MELHOR BUILD ALVO LEVEL 70 FC27 PROCLUBS",
+      "url": "https://www.youtube.com/watch?v=Mmt8vxZ6GJo",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from DKzinhTV's level 70 video (D-155 (3)); the game is in Portuguese. Height 195 cm and weight 93 kg as the Body tab shows them; AcceleRATE Lengthy worked out with FC 27's rule. No specialization: all three are locked. Position ST is our reading."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}

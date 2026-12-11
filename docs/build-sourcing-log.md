@@ -346,3 +346,27 @@ Ban searched YouTube for new level 70 build videos on 10 Dec 2026, left out the 
 | --- | --- | --- | --- |
 | Leski | https://www.youtube.com/watch?v=9hKHxgg0MIs | 2026-12-08 | Used: `finisher-leski-striker-level-70` |
 | SamTapTap | https://www.youtube.com/watch?v=UI21DvFQPqo | 2026-12-08 | Used: `spark-samtaptap-winger-level-70` |
+
+## Level 70 builds, Season 3 (11 Dec)
+
+Chime asked on 11 Dec 2026 for new level 70 builds to be found and added. Claude searched YouTube for level 70 build videos uploaded since 8 Dec (the regular channels first, then smaller channels found by search), left out the 13 level 70 builds already added, downloaded each new one and read it offline (frames at full size and a local transcript), then deleted the downloads. Eight builds spend all 1,869 AP; Inform Kevin's spends 1,865 and leaves 4, as his screen shows. They are the first level 70 Target and Recycler builds. Published unchecked under D-66 and D-143; readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| Leski | https://www.youtube.com/watch?v=EceTc57_qks | 2026-12-10 | Used: `spark-leski-winger-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=3skN3OFO4YM | 2026-12-10 | Used: `finisher-samtaptap-striker-level-70` |
+| AddictzAnt | https://www.youtube.com/watch?v=AsCGu3ezkwM | 2026-12-10 | Used: `finisher-addictzant-striker-level-70` |
+| Inform Kevin (@InformKevin, 2,290 subscribers) | https://www.youtube.com/watch?v=erfYJDASP9w | 2026-12-10 | Used: `target-informkevin-striker-level-70` |
+| AstuteExxy | https://www.youtube.com/watch?v=ZPoJtfgGM2w | 2026-12-08 | Used: `target-astuteexxy-striker-level-70` |
+| DKzinhTV (Portuguese, 2,780 subscribers) | https://www.youtube.com/watch?v=Mmt8vxZ6GJo | 2026-12-10 | Used: `target-dkzinhtv-striker-level-70` (no narration, read from the screen) |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=b90YnlNpaqg | 2026-12-08 | Used: `maestro-jeskaa-maestroplus-cam-level-70` |
+| Jahz (@WRLDofJahz, 4,810 subscribers) | https://www.youtube.com/watch?v=XuShIt-Aing | 2026-12-09 | Used: `maestro-jahz-level-70` |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=P_U2uxfQeX4 | 2026-12-10 | Used: `recycler-nate-cdm-level-70` |
+| AddictzAnt | https://www.youtube.com/shorts/NAy0a3rTGnc | 2026-12-08 | Skipped: a 17-second Short of the winger build already added from Gmd0h4YCbyw |
+| ImBones | https://www.youtube.com/watch?v=qbpii3y8QFQ | 2026-12-03 | Skipped: how to reach max level, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=TYas0FAHVVM | 2026-12-10 | Skipped: news, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=Qv1Wyuy4hWw | 2026-12-09 | Skipped: news (new archetypes, win streaks), no build |
+| Bashi TV | https://www.youtube.com/watch?v=Fc_r8gjHcxM | 2026-10-03 | Skipped: "max level" from the level 55 era |
+| DropYourMap | https://www.youtube.com/watch?v=n6y08fqLofQ | 2026-03-14 | Skipped: FC 26 |
+
+Not found by 11 Dec: a new level 70 build video from WhiteGamer7, JCrowe98, KBDL, Pro Clubs Weekly or AVITHDGAMER. SamTapTap's September and October "max level" videos are level 55.

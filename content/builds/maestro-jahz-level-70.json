@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-jahz-level-70",
+  "slug": "maestro-jahz-level-70",
+  "status": "published",
+  "title": "Simple Passing Maestro CDM build",
+  "archetype": "maestro",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 5'9\" Maestro for CDM, built to level 70 with 90 Vision and Short Passing, 85 Def. Awareness and Strength, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-08.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 75,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 67
+    },
+    {
+      "name": "Shot Power",
+      "value": 75
+    },
+    {
+      "name": "Long Shots",
+      "value": 79
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 90
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 90
+    },
+    {
+      "name": "Long Passing",
+      "value": 87
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 82
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 80
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 54
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 82
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 68
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Tiki Taka",
+      "Incisive Pass",
+      "Press Proven",
+      "Bruiser"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Jahz",
+      "url": "https://www.youtube.com/watch?v=XuShIt-Aing&t=61s",
+      "creatorId": "jahz"
+    },
+    {
+      "role": "reference",
+      "name": "Jahz",
+      "url": "https://www.youtube.com/watch?v=XuShIt-Aing&t=61s",
+      "creatorId": "jahz"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jahz, PLAY SIMPLE FOOTBALL WITH THIS MAX LEVEL MAESTRO BUILD IN PRO CLUBS!",
+      "url": "https://www.youtube.com/watch?v=XuShIt-Aing",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from Jahz's level 70 video (D-155 (3)). Height 5'9\" = 175 cm and weight 165 lbs = 75 kg (conversions); AcceleRATE Controlled worked out with FC 27's rule. No specialization: all three are locked."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}

@@ -125,7 +125,7 @@
       "platform": "youtube",
       "permission": "not-asked",
       "featured": false,
-      "notes": "Small FC 27 Grounds and Clubs channel (about 780 subscribers, checked 7 Dec 2026) with a Season 3 level 70 build series (a Rush and a Clubs Maestro, 5 Dec 2026). Builds read from the channel's videos by hand under D-66 and D-123."
+      "notes": "Small FC 27 Grounds and Clubs channel (about 780 subscribers, checked 7 Dec 2026) with a Season 3 level 70 build series (a Rush and a Clubs Maestro, 5 Dec 2026; a Rush Maestro+ CAM, 8 Dec 2026). Builds read from the channel's videos by hand under D-66 and D-123."
     },
     {
       "id": "naterod-05",
@@ -134,7 +134,7 @@
       "platform": "youtube",
       "permission": "not-asked",
       "featured": false,
-      "notes": "Small FC 27 Pro Clubs channel (42 subscribers, checked 7 Dec 2026); handle @naterod_05, channel name Nate. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
+      "notes": "Small FC 27 Pro Clubs channel (42 subscribers, checked 7 Dec 2026); handle @naterod_05, channel name Nate. A level 70 Finisher and a level 70 Recycler (added 11 Dec 2026) read from the channel's videos by hand under D-66 and D-123."
     },
     {
       "id": "gbrfx69",
@@ -162,6 +162,33 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "FC 27 channel (about 29K subscribers, checked 8 Dec 2026); handle @AvitHDGamer. One level 70 Spark read from the channel's Short by hand under D-66 and D-123."
+    },
+    {
+      "id": "informkevin",
+      "name": "Inform Kevin",
+      "url": "https://www.youtube.com/@InformKevin",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (2,290 subscribers, checked 11 Dec 2026); handle @InformKevin. One level 70 Target read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "dkzinhtv",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/@DkzinhTV",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small Brazilian FC 27 Pro Clubs channel (Portuguese; 2,780 subscribers, checked 11 Dec 2026); handle @DkzinhTV. One level 70 Target (Alvo in the Portuguese game) read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "jahz",
+      "name": "Jahz",
+      "url": "https://www.youtube.com/@WRLDofJahz",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (4,810 subscribers, checked 11 Dec 2026); handle @WRLDofJahz, channel name Jahz. One level 70 Maestro read from the channel's video by hand under D-66 and D-123."
     }
   ]
 }

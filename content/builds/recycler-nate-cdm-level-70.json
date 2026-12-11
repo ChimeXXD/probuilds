@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-nate-cdm-level-70",
+  "slug": "recycler-nate-cdm-level-70",
+  "status": "published",
+  "title": "Tall Recycler+ CDM build",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'4\" Recycler for CDM, built to level 70 with 92 Short Passing, 90 Long Passing and Strength, and the Recycler+ specialization for Pinged Pass+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-01.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 193,
+    "weightKg": 65,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 86
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 92
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 87
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 84
+    },
+    {
+      "name": "Ball Control",
+      "value": 76
+    },
+    {
+      "name": "Dribbling",
+      "value": 81
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 87
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 83
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 89
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 86
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept"
+    ],
+    "plus": [
+      "Pinged Pass"
+    ],
+    "regular": [
+      "Aerial Fortress",
+      "Anticipate",
+      "Quick Step",
+      "Bruiser"
+    ]
+  },
+  "specialization": "Recycler+",
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=P_U2uxfQeX4&t=45s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=P_U2uxfQeX4&t=45s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, BEST RECYCLER PLUS CDM BUILD EAFC 27",
+      "url": "https://www.youtube.com/watch?v=P_U2uxfQeX4",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-11",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 6'4\" = 193 cm and weight 143 lbs = 65 kg (conversions); AcceleRATE Lengthy worked out with FC 27's rule. Recycler+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11"
+}
