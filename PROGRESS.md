@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, what was checked, what wasn't verified, what's next.
 
+## Supabase keep-alive (Sat 19 Dec 2026, D-160)
+
+- **Chime:** Supabase paused the probuilds project for inactivity; resume it if we use it, and add the keep-alive Merlin proposed ("Yes").
+- **Done:** Chime signed in, Merlin pressed Resume project; the database answered again in about 3 minutes. New workflow `supabase-keepalive.yml` reads the face request list twice a week with the key the live site already serves.
+- **Checks:** the job's script run locally (HTTP 200 from the live project; a wrong address fails with the "press Resume project" error); YAML parsed. **Not verified:** that Supabase counts this read as activity over a full week (watch for a pause email).
+- **Next:** nothing unless a run fails.
+
 ## Create, round 3: build inside the club page, Protégé FC demo (Thu 3 Dec 2026, D-148)
 
 - **Chime:** Make a new build should stay on the club page; Protégé FC (Chime's club) as the demo with its real logo, ten builds, and builds in My builds to present with.
