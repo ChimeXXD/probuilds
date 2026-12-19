@@ -1,0 +1,51 @@
+# Keeps probuilds.club's Supabase project awake (D-160). Free Supabase projects pause after a week with no activity
+# (it paused in Dec 2026), and a paused project turns off Request a face, Club pages, short share links and Send for
+# listing on the live site. Twice a week this job makes the same read the live site makes: the public face request
+# list, with the site's publishable key.
+# No key is stored here (the repo is public, CLAUDE.md): the job reads the Supabase address and publishable key from
+# probuilds.club's own code, as every visitor's browser does. The key is public by design (src/lib/supabase/client.ts).
+# A failed run (GitHub emails the repo owner) means the database didn't answer: open the probuilds project in the
+# Supabase dashboard and press Resume project.
+# GitHub turns off scheduled jobs in a public repo after 60 days without a commit; turn it back on under Actions.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 7 * * 1,4" # Mondays and Thursdays, 07:17 UTC (08:17 in Lagos)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the face request list
+        run: |
+          set -uo pipefail
+          site=https://probuilds.club
+          url=""
+          key=""
+          # The address and key sit in a shared script loaded by the pages that use the database.
+          for page in /faces/request /create/clubs /b; do
+            scripts=$(curl -fsSL --retry 3 --retry-all-errors --max-time 20 "$site$page" | grep -oE '/_next/static/[^"]+\.js' | sort -u || true)
+            for js in $scripts; do
+              body=$(curl -fsSL --retry 3 --retry-all-errors --max-time 20 "$site$js" || true)
+              [ -z "$url" ] && url=$(grep -oE 'https://[a-z0-9]{20}\.supabase\.co' <<<"$body" | head -n 1 || true)
+              [ -z "$key" ] && key=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' <<<"$body" | head -n 1 || true)
+              if [ -n "$url" ] && [ -n "$key" ]; then break 2; fi
+            done
+          done
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "::error::Couldn't find the Supabase address and publishable key in probuilds.club's code. Check that the live build still sets NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
+            exit 1
+          fi
+          echo "::add-mask::$key"
+          if curl -fsS -o /dev/null -w 'Supabase answered HTTP %{http_code}\n' --retry 3 --retry-delay 30 --retry-all-errors --max-time 20 \
+              -H "apikey: $key" -H "Authorization: Bearer $key" "$url/rest/v1/rpc/face_requests"; then
+            echo "The probuilds database is awake."
+          else
+            echo "::error::The probuilds database didn't answer. It may be paused: open the probuilds project in the Supabase dashboard and press Resume project."
+            exit 1
+          fi
