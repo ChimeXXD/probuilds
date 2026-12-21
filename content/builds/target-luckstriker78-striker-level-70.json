@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "target-luckstriker78-striker-level-70",
+  "slug": "target-luckstriker78-striker-level-70",
+  "status": "published",
+  "title": "Six-Foot-Five Target Striker build",
+  "archetype": "target",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'5\" Target for striker, built to level 70 with 92 Agility, Balance and Dribbling, 90 Finishing, five-star weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-02.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 83
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 85
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 58
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 92
+    },
+    {
+      "name": "Reactions",
+      "value": 91
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 92
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 89
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 45
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 85
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 88
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Precision Header",
+      "Enforcer"
+    ],
+    "plus": [],
+    "regular": [
+      "Press Proven",
+      "Tiki Taka",
+      "Technical",
+      "Quick Step"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "luckstriker78",
+      "url": "https://www.youtube.com/watch?v=h3FnkFZy_uY&t=52s",
+      "creatorId": "luckstriker78"
+    },
+    {
+      "role": "reference",
+      "name": "luckstriker78",
+      "url": "https://www.youtube.com/watch?v=h3FnkFZy_uY&t=52s",
+      "creatorId": "luckstriker78"
+    }
+  ],
+  "sources": [
+    {
+      "title": "luckstriker78, 6'5\" Level 70 Target Striker Build & Gameplay in The Grounds | EAFC 27 Pro Clubs Pt. 3",
+      "url": "https://www.youtube.com/watch?v=h3FnkFZy_uY",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from luckstriker78's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 176 lbs = 80 kg (conversions); AcceleRATE Controlled worked out with FC 27's rule. No specialization."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

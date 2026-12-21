@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-samtaptap-cdm-level-70",
+  "slug": "recycler-samtaptap-cdm-level-70",
+  "status": "published",
+  "title": "Six-Foot CDM Recycler+ build",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'0\" Recycler for CDM with no body effects, built to level 70 with 92 Short Passing, 90 Long Passing and Strength, and the Recycler+ specialization for Pinged Pass+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-07.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 182,
+    "weightKg": 75,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 87
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 92
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 74
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 82
+    },
+    {
+      "name": "Interceptions",
+      "value": 85
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 86
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 84
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept"
+    ],
+    "plus": [
+      "Pinged Pass"
+    ],
+    "regular": [
+      "Block",
+      "Anticipate",
+      "Bruiser",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "Recycler+",
+  "skillMoves": 3,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=v5EV1vmuFxg&t=200s",
+      "creatorId": "samtaptap"
+    },
+    {
+      "role": "reference",
+      "name": "SamTapTap",
+      "url": "https://www.youtube.com/watch?v=v5EV1vmuFxg&t=200s",
+      "creatorId": "samtaptap"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SamTapTap, *LEVEL 70* Recycler Archetype Build Video!! FC 27 Pro Clubs",
+      "url": "https://www.youtube.com/watch?v=v5EV1vmuFxg",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from SamTapTap's level 70 video (D-155 (3)). Height 6'0\" = 182 cm, as the game prints it in Leski's videos, and weight 165 lbs = 75 kg (conversion); AcceleRATE Controlled worked out with FC 27's rule. Recycler+ equipped. CDM from his words."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

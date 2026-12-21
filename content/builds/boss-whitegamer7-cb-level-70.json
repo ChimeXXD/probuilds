@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-whitegamer7-cb-level-70",
+  "slug": "boss-whitegamer7-cb-level-70",
+  "status": "published",
+  "title": "Lengthy Capitano CB Boss build",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A 6'5\" Boss for centre-back, built to level 70 with 95 Def. Awareness, 94 Strength, 93 Reactions, four-star weak foot, and the Capitano specialization for Block+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-04.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 83
+    },
+    {
+      "name": "Reactions",
+      "value": 93
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 60
+    },
+    {
+      "name": "Composure",
+      "value": 82
+    },
+    {
+      "name": "Interceptions",
+      "value": 78
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 95
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 94
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress"
+    ],
+    "plus": [
+      "Block"
+    ],
+    "regular": [
+      "Precision Header",
+      "Pinged Pass",
+      "Quick Step",
+      "Bruiser"
+    ]
+  },
+  "specialization": "Capitano",
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=4kaaalRZsUc&t=470s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=4kaaalRZsUc&t=470s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST CB BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=4kaaalRZsUc",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from WhiteGamer7's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 176 lbs = 80 kg (conversions; his caption says 195 cm, 79 kg); AcceleRATE Lengthy worked out with FC 27's rule, as he says. Capitano equipped. 1 AP left unspent."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

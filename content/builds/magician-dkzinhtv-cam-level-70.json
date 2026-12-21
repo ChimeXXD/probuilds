@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-dkzinhtv-cam-level-70",
+  "slug": "magician-dkzinhtv-cam-level-70",
+  "status": "published",
+  "title": "Midfielder or Striker Magician build",
+  "archetype": "magician",
+  "positions": [
+    "CAM",
+    "ST"
+  ],
+  "summary": "A 180 cm Magician for CAM or striker, built to level 70 with 90 Curve, Agility and Ball Control, 85 Vision and Long Passing, five-star skills, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-07.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 180,
+    "weightKg": 69,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 88
+    },
+    {
+      "name": "Shot Power",
+      "value": 88
+    },
+    {
+      "name": "Long Shots",
+      "value": 80
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 85
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 90
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 46
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 58
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot",
+      "Technical"
+    ],
+    "plus": [],
+    "regular": [
+      "Dead Ball",
+      "Low Driven Shot",
+      "Incisive Pass",
+      "Rapid"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=4cEKf97FL7M&t=113s",
+      "creatorId": "dkzinhtv"
+    },
+    {
+      "role": "reference",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=4cEKf97FL7M&t=113s",
+      "creatorId": "dkzinhtv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DKzinhTV, FC 27 | BEST MIDFIELDER/STRIKER WIZARD BUILD LEVEL 70 PROCLUBS",
+      "url": "https://www.youtube.com/watch?v=4cEKf97FL7M",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from DKzinhTV's level 70 video (D-155 (3)). Height 180 cm and weight 69 kg as the Body tab shows them; AcceleRATE Explosive worked out with FC 27's rule. No specialization: all three are locked. CAM and ST from the title."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

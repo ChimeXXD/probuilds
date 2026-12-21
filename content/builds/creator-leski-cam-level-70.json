@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-leski-cam-level-70",
+  "slug": "creator-leski-cam-level-70",
+  "status": "published",
+  "title": "Versatile Sniper Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CAM",
+    "ST"
+  ],
+  "summary": "A 5'9\" Creator for CAM or striker, built to level 70 with 92 Shot Power, 90 Finishing and Long Shots, five-star skills and weak foot, and the Sniper specialization for Power Shot+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-07.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 86
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 90
+    },
+    {
+      "name": "Volleys",
+      "value": 80
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 84
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 85
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 87
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass"
+    ],
+    "plus": [
+      "Power Shot"
+    ],
+    "regular": [
+      "Quick Step",
+      "First Touch",
+      "Pinged Pass",
+      "Tiki Taka"
+    ]
+  },
+  "specialization": "Sniper",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=ZvwkM2FJiyU&t=602s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=ZvwkM2FJiyU&t=602s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, The CRAZIEST Level 70 Creator Build in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=ZvwkM2FJiyU",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 5'9\" = 175 cm and weight 143 lbs = 65 kg, AcceleRATE Explosive, as the Body tab shows them. Sniper equipped. CAM and ST from his words."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

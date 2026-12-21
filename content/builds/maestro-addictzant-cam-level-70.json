@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-addictzant-cam-level-70",
+  "slug": "maestro-addictzant-cam-level-70",
+  "status": "published",
+  "title": "CAM Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 5'7\" Maestro for CAM, built to level 70 with 92 Long Passing and Curve, 90 Vision and Dribbling, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-02.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 170,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 83
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 85
+    },
+    {
+      "name": "Shot Power",
+      "value": 85
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 90
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 92
+    },
+    {
+      "name": "Curve",
+      "value": 92
+    },
+    {
+      "name": "Agility",
+      "value": 86
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Tiki Taka",
+      "Inventive",
+      "First Touch"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=97sm6vjXc44&t=216s",
+      "creatorId": "addictzant"
+    },
+    {
+      "role": "reference",
+      "name": "AddictzAnt",
+      "url": "https://www.youtube.com/watch?v=97sm6vjXc44&t=216s",
+      "creatorId": "addictzant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AddictzAnt, *LEVEL 70* BEST CAM BUILD | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=97sm6vjXc44",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from AddictzAnt's level 70 video (D-155 (3)). Height 170 cm and weight 65 kg from his on-screen note (5'7\", 143 lbs); AcceleRATE Explosive worked out with FC 27's rule. No specialization. 2 AP left unspent."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

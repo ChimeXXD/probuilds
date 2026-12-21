@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-nate-cb-level-70",
+  "slug": "boss-nate-cb-level-70",
+  "status": "published",
+  "title": "Monster CB Boss build",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A 6'5\" Boss for centre-back, built to level 70 with 95 Aggression, 93 Jumping and Strength, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-01.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 86
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 83
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 83
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 65
+    },
+    {
+      "name": "Dribbling",
+      "value": 60
+    },
+    {
+      "name": "Composure",
+      "value": 82
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 88
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 81
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 93
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 93
+    },
+    {
+      "name": "Aggression",
+      "value": 95
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Block",
+      "Anticipate",
+      "Quick Step",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=DmgUyX3oaws&t=24s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=DmgUyX3oaws&t=24s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, BEST LEVEL 70 BOSS BUILD MONSTER CB",
+      "url": "https://www.youtube.com/watch?v=DmgUyX3oaws",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 176 lbs = 80 kg (conversions); AcceleRATE Controlled worked out with FC 27's rule. No specialization: all three are locked."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}
