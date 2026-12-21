@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-astuteexxy-cm-level-70",
+  "slug": "creator-astuteexxy-cm-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)); his other level 70 build is target-astuteexxy-striker-level-70, and this is the level 70 version of his level 55 Sniper Creator, creator-astuteexxy-valverde (different values). Raw values read by Claude on 21 Dec 2026 from AstuteExxy's video of 2026-12-19, from the attribute screen captioned 'Attributes without H&W effect/boosts' (4:08-4:13) and the same screen again at 7:41-7:46; both read the same. The screens are cropped edits, so the Attribute Totals switch and the AP header are not shown; the values are raw because of his caption and because Acceleration 89, Agility 87, Balance 65, Jumping 79, Sprint Speed 87 and Strength 79 are exactly the Base Attribute Values on his Height and Weight panel (2:43-3:10). The screen captioned 'Attributes with H&W effect/boosts' (4:14-4:20 and 7:47-7:51, for example Acceleration 96, Sprint Speed 99, Finishing 96) includes the body effects, masteries and his club's level 3 facility boosts (4:20) and is not used. HELD: at Pro Clubs HQ's prices the 29 attributes, Skill Moves 2 and Weak Foot 5 cost 1,867 AP, 2 short of the 1,869 that level 70 gives, and the video never shows how much AP is left, so the read does not add up on screen; both raw screens are sharp and agree, so the gap is either 2 unspent AP or a value we cannot see. Level 70 from the archetype card captioned 'Level 70 Creator build based on Federico Valverde' (2:30-2:42) and the title. Skill Moves 2 and Weak Foot 5 (attribute screens and the close-up at 7:32-7:40). Height and Weight panel (2:43-3:10): 6'2\", 143 lbs (188 cm, 65 kg converted); effects Acceleration -2, Agility -2, Balance -6, Jumping +2, Sprint Speed +6, Strength +2; his caption says height and weight isn't as important for this build. AcceleRATE is not shown or said: Controlled is worked out with FC 27's rule (188 cm; Acceleration 87, Agility 85, Strength 81 after the body effects, so Strength is not 4 above Agility). Specialization Sniper from his caption (3:11-3:38, 'Sniper specialization required'); its targets are met (Finishing 90, Shot Power 92, Long Shots 90). His caption gives the Long Shots requirement as 92, the game data we hold says 90; his Long Shots is 90. PlayStyles (3:11-4:07, shown as icons): Signature Incisive Pass+ and Power Shot+ (Power Shot+ from Sniper, in place of Inventive); regular Quick Step, Rapid, Tiki Taka, Low Driven Shot (his caption names First Touch, Press Proven and Relentless as other choices). Position CM from his words: 'an all around good box to box' (2:27) and 'a box-to-box midfield role' (6:04); the title and screens name none. A local transcript of the whole video never mentions AP left over. Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66) and whether 2 AP were left unspent.",
+  "title": "Box-to-Box Sniper Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CM"
+  ],
+  "summary": "A 6'2\" Creator for box-to-box midfield, read at level 70 with 92 Shot Power, 90 Finishing and Long Shots, five-star weak foot, and the Sniper specialization for Power Shot+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 188,
+    "weightKg": 65,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 90
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 84
+    },
+    {
+      "name": "Crossing",
+      "value": 78
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 82
+    },
+    {
+      "name": "Long Passing",
+      "value": 79
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 87
+    },
+    {
+      "name": "Balance",
+      "value": 65
+    },
+    {
+      "name": "Reactions",
+      "value": 82
+    },
+    {
+      "name": "Ball Control",
+      "value": 81
+    },
+    {
+      "name": "Dribbling",
+      "value": 84
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 79
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 82
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 79
+    },
+    {
+      "name": "Stamina",
+      "value": 84
+    },
+    {
+      "name": "Strength",
+      "value": 79
+    },
+    {
+      "name": "Aggression",
+      "value": 81
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass"
+    ],
+    "plus": [
+      "Power Shot"
+    ],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Tiki Taka",
+      "Low Driven Shot"
+    ]
+  },
+  "specialization": "Sniper",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=Yi7jUn-TZmg&t=248s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=Yi7jUn-TZmg&t=248s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 70 Creator Build (Federico Valverde) in FC 27 Pro Clubs (The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=Yi7jUn-TZmg",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Draft read from AstuteExxy's level 70 video; held because the values cost 1,867 AP, 2 short of 1,869, and no AP left is shown or said."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

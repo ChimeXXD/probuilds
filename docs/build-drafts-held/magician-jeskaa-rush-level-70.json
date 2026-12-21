@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-jeskaa-rush-level-70",
+  "slug": "magician-jeskaa-rush-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)), the creator's first level 70 Magician (his other level 70 builds are Maestros: maestro-jeskaa-clubs-level-70, maestro-jeskaa-rush-level-70, maestro-jeskaa-maestroplus-cam-level-70). Raw values (Attribute Totals: OFF, 8:32 and 10:00, 1 AP available) read by Claude on 21 Dec 2026 from Jeskaa_Gaming's video of 2026-12-16; level 70 (archetype card, 0:09-0:58 and 10:07-10:50, \"Maximum level reached\"). He changes the build on screen: the grid at 1:00-1:30 has Jumping 75 and Curve 87 with 3 AP available, then at 7:26-7:32 he moves Jumping to 74 and Curve to 88, leaving 1 AP; that final version is stored (his other upgrade-screen tries, Shot Power 88, Long Shots 81 and Sprint Speed 87, were not confirmed). At Pro Clubs HQ's prices the 29 attributes, Skill Moves 5 and Weak Foot 4 cost 1,868 AP, which with the 1 left is all 1,869 that level 70 gives, so the read adds up (the 1:00 version also adds up: 1,866 with 3 left). Body tab (3:40-3:56, 8:34) shows 5'9\", 132 lbs (175 cm, 60 kg), effects Acceleration +3, Agility +3, Balance -1, Jumping -3, Sprint Speed +1, Strength -3; the tab first showed 5'7\" at 3:26 and he tried 5'5\" to 5'7\" without saving, so 5'9\" is what he kept. AcceleRATE is not shown: Explosive is worked out with FC 27's rule (175 cm; Acceleration 93, Agility 93, Strength 72 after the body effects). Specialization Magician+ (Specializations tab 3:25); its targets (Acceleration 90, Composure 90, Ball Control 92) are all met. PlayStyles (PlayStyles tab 1:36-2:00 and 9:38-9:58, card 10:07-10:50): Signature Technical+ and First Touch+ (Magician+ puts First Touch+ in place of Finesse Shot+, so First Touch is under plus); regular Quick Step, Tiki Taka, Gamechanger, Low Driven Shot; no Club Facilities PlayStyle. Mastery and club facility boosts in the side panels are not stored. Position not stored: the title only says Elite Division Rush (the 5-a-side mode) and a local transcript of the whole video names none; he calls it 'a rush build' that also works in clubs 'in a spot where you are in a narrow formation' (10:08-10:23), so the draft is held under D-137 (5). He calls the version at 1:00 his recommended build (1:02) and makes the Jumping and Curve change at 7:19-7:32 while saying 'you can tinker around'; the stored values are the ones he shows 'one last time' for a screenshot (9:30-10:00). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66).",
+  "title": "Rush Magician+ build",
+  "archetype": "magician",
+  "positions": [],
+  "summary": "A 5'9\" Magician for Rush, read at level 70 with 92 Ball Control, 90 Acceleration, Agility, Reactions and Composure, five-star skills, and the Magician+ specialization for First Touch+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 84
+    },
+    {
+      "name": "Shot Power",
+      "value": 86
+    },
+    {
+      "name": "Long Shots",
+      "value": 84
+    },
+    {
+      "name": "Volleys",
+      "value": 80
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 84
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 86
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 88
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 92
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 74
+    },
+    {
+      "name": "Stamina",
+      "value": 84
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 75
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Technical"
+    ],
+    "plus": [
+      "First Touch"
+    ],
+    "regular": [
+      "Quick Step",
+      "Tiki Taka",
+      "Gamechanger",
+      "Low Driven Shot"
+    ]
+  },
+  "specialization": "Magician+",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Jeskaa_Gaming",
+      "url": "https://www.youtube.com/watch?v=RSjkdSyb4Uo&t=512s",
+      "creatorId": "jeskaa-gaming"
+    },
+    {
+      "role": "reference",
+      "name": "Jeskaa_Gaming",
+      "url": "https://www.youtube.com/watch?v=RSjkdSyb4Uo&t=512s",
+      "creatorId": "jeskaa-gaming"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jeskaa_Gaming, EA FC27 GROUNDS - BEST MAGICIAN+ BUILD LEVEL 70 - ELITE DIVISION RUSH | GOALS & FULL MATCH",
+      "url": "https://www.youtube.com/watch?v=RSjkdSyb4Uo",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Draft read from Jeskaa_Gaming's level 70 video; held because the video never says or shows the position (D-137 (5))."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}
