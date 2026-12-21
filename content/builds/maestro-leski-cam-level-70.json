@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-leski-cam-level-70",
+  "slug": "maestro-leski-cam-level-70",
+  "status": "published",
+  "title": "Explosive CAM Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 5'7\" Maestro for CAM, built to level 70 with 90 Agility, 89 Vision, Long Passing and Curve, five-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 170,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 89
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 80
+    },
+    {
+      "name": "Shot Power",
+      "value": 84
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 89
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 86
+    },
+    {
+      "name": "Long Passing",
+      "value": 89
+    },
+    {
+      "name": "Curve",
+      "value": 89
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 86
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Tiki Taka",
+      "First Touch",
+      "Press Proven"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=csvls1S6vvE&t=290s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=csvls1S6vvE&t=290s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, I Made the Most Meta Level 70 CAM Build in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=csvls1S6vvE",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 5'7\" = 170 cm and weight 143 lbs = 65 kg, AcceleRATE Explosive, as the Body tab shows them. No specialization. PlayStyles as he says he has them (3:25); Quick Step is his suggested swap."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

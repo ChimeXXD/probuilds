@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-nate-cam-level-70",
+  "slug": "creator-nate-cam-level-70",
+  "status": "published",
+  "title": "CAM Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 5'6\" Creator for CAM, built to level 70 with 92 Sprint Speed and Long Passing, five-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 168,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 76
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 72
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 88
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 89
+    },
+    {
+      "name": "Long Passing",
+      "value": 92
+    },
+    {
+      "name": "Curve",
+      "value": 89
+    },
+    {
+      "name": "Agility",
+      "value": 89
+    },
+    {
+      "name": "Balance",
+      "value": 86
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 83
+    },
+    {
+      "name": "Dribbling",
+      "value": 87
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 83
+    },
+    {
+      "name": "Aggression",
+      "value": 76
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass",
+      "Inventive"
+    ],
+    "plus": [],
+    "regular": [
+      "Pinged Pass",
+      "Long Ball Pass",
+      "First Touch",
+      "Quick Step"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=_4C1LX_1FYY&t=75s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=_4C1LX_1FYY&t=75s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, BEST LEVEL 70 CREATOR CAM BUILD",
+      "url": "https://www.youtube.com/watch?v=_4C1LX_1FYY",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 5'6\" = 168 cm and weight 143 lbs = 65 kg (conversions); AcceleRATE Explosive worked out with FC 27's rule. No specialization: all three are locked."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

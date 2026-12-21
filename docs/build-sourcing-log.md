@@ -370,3 +370,66 @@ Chime asked on 11 Dec 2026 for new level 70 builds to be found and added. Claude
 | DropYourMap | https://www.youtube.com/watch?v=n6y08fqLofQ | 2026-03-14 | Skipped: FC 26 |
 
 Not found by 11 Dec: a new level 70 build video from WhiteGamer7, JCrowe98, KBDL, Pro Clubs Weekly or AVITHDGAMER. SamTapTap's September and October "max level" videos are level 55.
+
+## Level 70 builds, Season 3 (21 Dec)
+
+Chime asked on 20 Dec 2026 for this check to run every two days and merge on its own once checks pass. Claude searched YouTube on 21 Dec for level 70 build videos uploaded since 11 Dec (the regular channels first, then smaller channels found by search), left out the 22 level 70 builds already added, downloaded each new one and read it offline (frames at full size and a local transcript where YouTube's captions were blocked), then deleted the downloads. Level 70 is still the cap: WhiteGamer7 (14 Dec) and Nate (18 Dec) say it stays until Season 4 in January. Nineteen builds were added; 14 spend all 1,869 AP and five leave 1 to 3 AP, as their screens show. They are the first level 70 Boss, Progressor and Disruptor builds. Five more were read but held in `docs/build-drafts-held/` (see its README). Published unchecked under D-66 and D-143; readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| Leski | https://www.youtube.com/watch?v=csvls1S6vvE | 2026-12-11 | Used: `creator-leski-cam-level-70` |
+| Leski | https://www.youtube.com/watch?v=tUS3dV6w5es | 2026-12-13 | Used: `spark-leski-striker-level-70` |
+| Leski | https://www.youtube.com/watch?v=ZvwkM2FJiyU | 2026-12-17 | Used: `maestro-leski-cam-level-70` |
+| Leski | https://www.youtube.com/watch?v=xrBmYiS2Gyg | 2026-12-20 | Used: `recycler-leski-cdm-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=v5EV1vmuFxg | 2026-12-13 | Used: `recycler-samtaptap-cdm-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=ka_6RITeQkE | 2026-12-17 | Used: `disruptor-samtaptap-fullback-level-70` |
+| SamTapTap | https://www.youtube.com/watch?v=4KCG1oBjL-k | 2026-12-20 | Used: `progressor-samtaptap-cdm-level-70` |
+| AddictzAnt | https://www.youtube.com/watch?v=97sm6vjXc44 | 2026-12-13 | Used: `maestro-addictzant-cam-level-70` |
+| AddictzAnt | https://www.youtube.com/watch?v=4oVKJy_9co4 | 2026-12-18 | Used: `spark-addictzant-winger-level-70` |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=_4C1LX_1FYY | 2026-12-15 | Used: `creator-nate-cam-level-70` |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=ChTgRJe6dU0 | 2026-12-17 | Used: `magician-nate-cam-level-70` |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=DmgUyX3oaws | 2026-12-19 | Used: `boss-nate-cb-level-70` |
+| WhiteGamer7 | https://www.youtube.com/watch?v=0Tixj-1XgC0 | 2026-12-16 | Used: `finisher-whitegamer7-striker-level-70` and `magician-whitegamer7-striker-level-70` (the level 70 parts only) |
+| WhiteGamer7 | https://www.youtube.com/watch?v=4kaaalRZsUc | 2026-12-19 | Used: `boss-whitegamer7-cb-level-70` (the level 70 part only) |
+| DKzinhTV | https://www.youtube.com/watch?v=4cEKf97FL7M | 2026-12-13 | Used: `magician-dkzinhtv-cam-level-70` |
+| DKzinhTV | https://www.youtube.com/watch?v=Ag_ax1i99EE | 2026-12-18 | Used: `magician-dkzinhtv-winger-level-70` |
+| DKzinhTV | https://www.youtube.com/watch?v=2LrbCE-Rw_Q | 2026-12-20 | Used: `finisher-dkzinhtv-striker-level-70` (no narration, read from the screen) |
+| luckstriker78 (@luckstriker78, 188 subscribers) | https://www.youtube.com/watch?v=h3FnkFZy_uY | 2026-12-13 | Used: `target-luckstriker78-striker-level-70` |
+| AstuteExxy | https://www.youtube.com/watch?v=dRv-VXVLcJY | 2026-12-14 | Held: `spark-astuteexxy-forward-level-70`, the values cost 1,867 AP and no AP left is shown or said |
+| AstuteExxy | https://www.youtube.com/watch?v=Yi7jUn-TZmg | 2026-12-19 | Held: `creator-astuteexxy-cm-level-70`, the values cost 1,867 AP and no AP left is shown or said |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=RSjkdSyb4Uo | 2026-12-16 | Held: `magician-jeskaa-rush-level-70`, a Rush build with no position named |
+| Melikinho (@Melikinho, 1,620 subscribers, German) | https://www.youtube.com/watch?v=oicMcwrHf-Y | 2026-12-14 | Held: `finisher-melikinho-level-70`, no position said or shown |
+| Blessupjalen (@Blessupjalen-, 13 subscribers) | https://www.youtube.com/watch?v=cr5roTsc-XY | 2026-12-15 | Held: `disruptor-blessupjalen-level-70`, no position named |
+| AddictzAnt | https://www.youtube.com/shorts/NMMVj2hmwco | 2026-12-13 | Skipped: a 17-second Short of `finisher-addictzant-striker-level-70`, same values |
+| BALKAN PROCLUBS (@Balkanproclubs, 617 subscribers) | https://www.youtube.com/watch?v=Em0HyG7pd8g | 2026-12-14 | Skipped: the same values as `spark-leski-striker-level-70`, shown as graphics with no game screen |
+| BALKAN PROCLUBS | https://www.youtube.com/watch?v=-mEKQMJ6vd8 | 2026-12-17 | Skipped: the same values as `maestro-leski-cam-level-70`, shown as graphics with no game screen |
+| Jay Beast (@JasonBeast7, 5,360 subscribers) | https://www.youtube.com/watch?v=fY9chihlymg | 2026-12-18 | Skipped: a level 66 build |
+| Jay Beast | https://www.youtube.com/watch?v=9xuSHE-11KU | 2026-09-21 | Skipped: "level 70 max stats" from September, before level 70 was in the game |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=m4KTaFQu7oE | 2026-12-18 | Skipped: a level 60 build |
+| Railton - O LEBRON DO PRO (Portuguese, 689 subscribers) | https://www.youtube.com/watch?v=x1DUQYWSfns | 2026-12-08 | Skipped: uploaded before the 11 Dec check, outside this window; not read |
+| Leski | https://www.youtube.com/watch?v=GUDPxyDSCbE | 2026-12-11 | Skipped: developer Q&A, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=f9r4_KRyQOo | 2026-12-14 | Skipped: news on levels and masteries, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=hVrumv_c5LA | 2026-12-15 | Skipped: news, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=pSNqmLyqHu4 | 2026-12-17 | Skipped: gameplay clip, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=-QqTSJERPMI | 2026-12-18 | Skipped: news on Seasons 4 and 5, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=6EwTCEObtkk | 2026-12-18 | Skipped: event news, no build |
+| WhiteGamer7 | https://www.youtube.com/watch?v=zLTYFC3GkDc | 2026-12-20 | Skipped: tournament match, no build |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=8P9fNBtq9vw | 2026-12-11 | Skipped: news, no build |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=w9ajoWFGXDA | 2026-12-14 | Skipped: developer Q&A, no build |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=Lxk_PqlTjFA | 2026-12-17 | Skipped: news, no build |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=YTHzQqBvOsQ | 2026-12-18 | Skipped: promo news, no build |
+| Nate (@naterod_05) | https://www.youtube.com/watch?v=GJnTfQkKFU4 | 2026-12-18 | Skipped: news and season roadmap, no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=1ZltAp1JxCY | 2026-12-14 | Skipped: news, no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=TneX3l-4VSk | 2026-12-15 | Skipped: glitch video, no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=tvJimWSjJ6o | 2026-12-15 | Skipped: match video, no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=MBwtcqeL9B4 | 2026-12-17 | Skipped: no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=rKo4VsHXIfg | 2026-12-19 | Skipped: match video, no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=MdjTvAmfuHs | 2026-12-20 | Skipped: no build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=cP9MSc6gjHs | 2026-12-20 | Skipped: match video, no build |
+| JCrowe98 | https://www.youtube.com/watch?v=fQxhsmiu238 | 2026-12-11 | Skipped: PlayStyle+ tips, no build |
+| JCrowe98 | https://www.youtube.com/watch?v=sAPv0XqZukw | 2026-12-17 | Skipped: AMP tips, no build |
+| gbrfx69 | https://www.youtube.com/watch?v=MNdqzGn6UBo | 2026-12-11 | Skipped: stream highlights, no build |
+| gbrfx69 | https://www.youtube.com/watch?v=p9LN-thfudA | 2026-12-20 | Skipped: stream highlights, no build |
+| StarVision | https://www.youtube.com/watch?v=sbbDJ7RCub8 | 2026-12-15 | Skipped: goalkeeping tips, no build |
+
+Not found by 21 Dec: a new build video from ImBones, Inform Kevin, Jahz, MaDDuro GK, AVITHDGAMER, Pro Clubs Weekly, Bonfire5th or KBDL.

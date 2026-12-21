@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "disruptor-blessupjalen-level-70",
+  "slug": "disruptor-blessupjalen-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)). Raw values (Attribute Totals: OFF, 3:51) read by Claude on 21 Dec 2026 from Blessupjalen's video of 2026-12-15; he builds the player live from reset values and confirms the upgrade at 3:53. The Archetypes screen (0:17-0:20) shows the Disruptor at level 70, maximum level reached, with 1,869 AP to spend, and the header shows 0 AP after the upgrade. At Pro Clubs HQ's prices the 29 attributes, Skill Moves 2 and Weak Foot 5 cost exactly 1,869 AP, all that level 70 gives, so the read adds up. Body tab (5:21-5:36) shows 6'2\" and 143 lbs (188 cm, 65 kg), as he says at 5:17-5:21; effects Acceleration -1, Agility -1, Balance -5, Jumping +1, Sprint Speed +5, Strength +1. AcceleRATE is not shown or said: Controlled is worked out with FC 27's rule (188 cm rules out Explosive; Strength 87 and Agility 89 after the body effects, so not Lengthy). Specialization Disruptor+, unlocked on screen at 3:54-3:57 (Balance 90, Reactions 90 and Interceptions 92 exactly meet its targets) and equipped on the Specializations tab (5:19); its Intercept+ replaces Relentless+ (4:06-4:22). PlayStyles tab (5:13-5:18): Signature Intercept+ and Jockey+; regular Slide Tackle, Block, Anticipate and Aerial Fortress, as he says at 4:38-5:06; the Club Facilities PlayStyle Tiki Taka is not stored. He sets Ball Control 76, Dribbling 77 and Composure 79 expecting club boosts to lift them to 80 (1:12-1:20); the stored values are the raw ones. Position not stored: the title and his words name none; he only says 'I'm your defender' (4:54), so the draft is held under D-137 (5). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66), and the position.",
+  "title": "Tall Disruptor+ build",
+  "archetype": "disruptor",
+  "positions": [],
+  "summary": "A 6'2\" Disruptor, read at level 70 with 92 Interceptions, 91 Acceleration, 90 Agility, Balance, Reactions, Def. Awareness and Standing Tackle, and the Disruptor+ specialization for Intercept+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 188,
+    "weightKg": 65,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 91
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 85
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 76
+    },
+    {
+      "name": "Dribbling",
+      "value": 77
+    },
+    {
+      "name": "Composure",
+      "value": 79
+    },
+    {
+      "name": "Interceptions",
+      "value": 92
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 90
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 90
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 86
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Jockey"
+    ],
+    "plus": [
+      "Intercept"
+    ],
+    "regular": [
+      "Slide Tackle",
+      "Block",
+      "Anticipate",
+      "Aerial Fortress"
+    ]
+  },
+  "specialization": "Disruptor+",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Blessupjalen",
+      "url": "https://www.youtube.com/watch?v=cr5roTsc-XY&t=231s",
+      "creatorId": "blessupjalen"
+    },
+    {
+      "role": "reference",
+      "name": "Blessupjalen",
+      "url": "https://www.youtube.com/watch?v=cr5roTsc-XY&t=231s",
+      "creatorId": "blessupjalen"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Blessupjalen, The Best Disrupter Build In The Game Lvl 70  Build for FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=cr5roTsc-XY",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Draft read from Blessupjalen's level 70 video; held because the video never says or shows the position (D-137 (5))."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

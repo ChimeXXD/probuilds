@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-dkzinhtv-striker-level-70",
+  "slug": "finisher-dkzinhtv-striker-level-70",
+  "status": "published",
+  "title": "Striker Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 185 cm Finisher for striker, built to level 70 with 92 Strength, 90 Finishing, Balance, Reactions and Jumping, five-star weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-05.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 185,
+    "weightKg": 80,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 88
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 52
+    },
+    {
+      "name": "Curve",
+      "value": 82
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 81
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 85
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 42
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 67
+    },
+    {
+      "name": "Strength",
+      "value": 92
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot",
+      "First Touch"
+    ],
+    "plus": [],
+    "regular": [
+      "Aerial Fortress",
+      "Gamechanger",
+      "Precision Header",
+      "Enforcer"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=2LrbCE-Rw_Q&t=66s",
+      "creatorId": "dkzinhtv"
+    },
+    {
+      "role": "reference",
+      "name": "DKzinhTV",
+      "url": "https://www.youtube.com/watch?v=2LrbCE-Rw_Q&t=66s",
+      "creatorId": "dkzinhtv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DKzinhTV, FC27 | MELHOR BUILD de ATACANTE IMPIPOC4VEL (CAPITÃ) LEVEL 70 FC27 PROCLUBS",
+      "url": "https://www.youtube.com/watch?v=2LrbCE-Rw_Q",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from DKzinhTV's level 70 video (D-155 (3)). Height 185 cm and weight 80 kg as the Body tab shows them; AcceleRATE Lengthy worked out with FC 27's rule. No specialization: all three are locked. ST from the title."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

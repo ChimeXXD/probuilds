@@ -134,7 +134,7 @@
       "platform": "youtube",
       "permission": "not-asked",
       "featured": false,
-      "notes": "Small FC 27 Pro Clubs channel (42 subscribers, checked 7 Dec 2026); handle @naterod_05, channel name Nate. A level 70 Finisher and a level 70 Recycler (added 11 Dec 2026) read from the channel's videos by hand under D-66 and D-123."
+      "notes": "Small FC 27 Pro Clubs channel (42 subscribers, checked 7 Dec 2026); handle @naterod_05, channel name Nate. A level 70 Finisher and a level 70 Recycler (added 11 Dec 2026), and a level 70 Creator, Magician and Boss (added 21 Dec 2026) read from the channel's videos by hand under D-66 and D-123."
     },
     {
       "id": "gbrfx69",
@@ -179,7 +179,7 @@
       "platform": "youtube",
       "permission": "not-asked",
       "featured": false,
-      "notes": "Small Brazilian FC 27 Pro Clubs channel (Portuguese; 2,780 subscribers, checked 11 Dec 2026); handle @DkzinhTV. One level 70 Target (Alvo in the Portuguese game) read from the channel's video by hand under D-66 and D-123."
+      "notes": "Small Brazilian FC 27 Pro Clubs channel (Portuguese; 2,780 subscribers, checked 11 Dec 2026); handle @DkzinhTV. A level 70 Target (Alvo in the Portuguese game, added 11 Dec 2026), and a level 70 Finisher and two level 70 Magicians (added 21 Dec 2026) read from the channel's videos by hand under D-66 and D-123."
     },
     {
       "id": "jahz",
@@ -189,6 +189,15 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Small FC 27 Pro Clubs channel (4,810 subscribers, checked 11 Dec 2026); handle @WRLDofJahz, channel name Jahz. One level 70 Maestro read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "luckstriker78",
+      "name": "luckstriker78",
+      "url": "https://www.youtube.com/@luckstriker78",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (188 subscribers, checked 21 Dec 2026); handle @luckstriker78. One level 70 Target read from the channel's video by hand under D-66 and D-123."
     }
   ]
 }

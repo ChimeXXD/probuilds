@@ -14,3 +14,14 @@ Moved back on 29 Nov: `disruptor-jcrowe98-cdm.json`. A second look at its video 
 were replaced with `PLACEHOLDER`.
 - `target-astuteexxy-haaland.json`: the video never says or shows the position; ST was filled in from the archetype.
 - `magician-astuteexxy-szoboszlai.json`: the video never says or shows the position; CAM was filled in as a stand-in.
+
+Held on 21 Dec 2026, from the level 70 search of that day (docs/build-sourcing-log.md). Each file keeps the values read
+from the video and, in its note, what is missing. Melikinho and Blessupjalen are not in `content/creators.json` yet; add
+them before publishing their builds.
+
+- `creator-astuteexxy-cm-level-70.json`: the values cost 1,867 AP, 2 short of level 70's 1,869, and the video never
+  shows or says any AP left over.
+- `spark-astuteexxy-forward-level-70.json`: the same, 1,867 AP with no AP left shown or said.
+- `finisher-melikinho-level-70.json`: the video never says or shows the position (D-137 (5)).
+- `disruptor-blessupjalen-level-70.json`: the video never names the position, only "I'm your defender" (4:54) (D-137 (5)).
+- `magician-jeskaa-rush-level-70.json`: a Rush (5-a-side) build, and the video never names a position (D-137 (5)).

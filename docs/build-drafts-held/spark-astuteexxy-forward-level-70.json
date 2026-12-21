@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-astuteexxy-forward-level-70",
+  "slug": "spark-astuteexxy-forward-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)); his level 55 Mbappe Spark is spark-astuteexxy-mbappe. Raw values read by Claude on 21 Dec 2026 from AstuteExxy's video of 2026-12-14, from the screen he captions 'Attributes without H&W effect/boosts' (5:40), the same grid again at 8:28; they match the Base Attribute Values on the Body tab (4:16-4:43). The values he shows 'with H&W effect/boosts' (5:44, 8:33), which add the body effects, his club's level 3 facility boosts (5:52) and masteries, are not stored. Level 70 from his caption over the player card (3:53-4:15, card reads 'LEVEL 70'). At Pro Clubs HQ's prices the 29 attributes, Skill Moves 3 and Weak Foot 5 (8:19-8:26) cost 1,867 AP, 2 short of the 1,869 that level 70 gives; his edited screens crop out the AP header and his words never mention AP left over (a local transcript of the whole video was read), so whether 2 AP were left unspent can't be seen, and the build is held until a person confirms it. Body tab (4:16-4:43) shows 6'0\", 132 lbs with no cm or kg, and he says 'six foot and minimum weight' (4:26-4:28); 182 cm is stored, what the game prints for 6'0\" in Leski's videos, and 60 kg is the conversion (his level 55 Spark stores 183 cm); effects Balance -4, Sprint Speed +4. AcceleRATE is not shown or said: Controlled is worked out with FC 27's rule (182 cm; Acceleration 90, Agility 95, Strength 89 after the body effects: Agility is not 10 above Strength, so not Explosive, and Strength is not 4 above Agility, so not Lengthy). Specialization Spark+ from his caption (4:44-5:11, 'unlocked via specialization, 92 Agility, 90 Sprint Speed and 90 Acceleration required'); its targets are all met (Agility 95, Sprint Speed 90, Acceleration 90). PlayStyles (4:44-5:38, the same six on the match HUD at 5:24): Signature Rapid+ and Quick Step+ (Spark+ puts Quick Step+ in place of Trickster+, so Quick Step is under plus); regular First Touch, Enforcer, Low Driven Shot, Tiki Taka (he names Technical, Chip Shot and Press Proven as other choices); no Club Facilities PlayStyle seen. Positions ST, LW and RW from his words: the build is 'very good at getting down the wing or down the middle' (4:08-4:11), and its PlayStyles+ let you 'play striker, winger, midfield, really anywhere' (5:00-5:03). The build is not named after Mbappe. Some values he says aloud differ from the raw screen (Finishing 95, Dribbling 95 and Balance 90, against 89, 91 and 92 on screen); the raw screen is stored. Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66) and the 2 AP.",
+  "title": "Pacey Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "ST",
+    "LW",
+    "RW"
+  ],
+  "summary": "A 6'0\" Spark for striker or either wing, read at level 70 with 95 Agility, 92 Balance, 91 Dribbling, 90 Acceleration and Sprint Speed, five-star weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-02.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 182,
+    "weightKg": 60,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 89
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 81
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 77
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 95
+    },
+    {
+      "name": "Balance",
+      "value": 92
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 81
+    },
+    {
+      "name": "Dribbling",
+      "value": 91
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 83
+    },
+    {
+      "name": "Strength",
+      "value": 89
+    },
+    {
+      "name": "Aggression",
+      "value": 89
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "First Touch",
+      "Enforcer",
+      "Low Driven Shot",
+      "Tiki Taka"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 3,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=dRv-VXVLcJY&t=340s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=dRv-VXVLcJY&t=340s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 70 Spark Build (Kylian Mbappe) in FC 27 Pro Clubs (The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=dRv-VXVLcJY",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Draft read from AstuteExxy's level 70 video; held because the values cost 1,867 AP, 2 short of 1,869, and no AP left is shown or said."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

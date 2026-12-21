@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-leski-striker-level-70",
+  "slug": "spark-leski-striker-level-70",
+  "status": "published",
+  "title": "Striker Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'0\" Spark up front, built to level 70 with 92 Acceleration, Agility and Shot Power, five-star skills and weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 182,
+    "weightKg": 60,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 86
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 80
+    },
+    {
+      "name": "Volleys",
+      "value": 82
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 80
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 89
+    },
+    {
+      "name": "Reactions",
+      "value": 89
+    },
+    {
+      "name": "Ball Control",
+      "value": 89
+    },
+    {
+      "name": "Dribbling",
+      "value": 89
+    },
+    {
+      "name": "Composure",
+      "value": 89
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 74
+    },
+    {
+      "name": "Strength",
+      "value": 89
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Technical",
+      "First Touch",
+      "Press Proven",
+      "Low Driven Shot"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=tUS3dV6w5es&t=262s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=tUS3dV6w5es&t=262s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, This Level 70 Striker Build is BROKEN in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=tUS3dV6w5es",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 6'0\" = 182 cm, as the game prints it in his other videos, and weight 132 lbs = 60 kg; AcceleRATE Controlled as the Body tab shows it. Spark+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

@@ -24,15 +24,15 @@ export interface Demo {
 }
 
 // [archetype, the card's name, its position when the build's own would be the wrong side] for the club page, front to
-// back: a whole XI, so the back four has a left back and a right back (Chime, 3 Dec: "there's no right back"); then
-// My builds'.
+// back: a whole XI, so the back four has a left back and a right back (Chime, 3 Dec: "there's no right back"), and the
+// midfield keeps a CM whichever Maestro build comes first as builds are added; then My builds'.
 type Pick = [archetype: string, title: string, position?: Position];
 const CLUB: Pick[] = [
   ["finisher", "Box Finisher"],
   ["spark", "Left Wing Spark"],
   ["magician", "Free Role Magician"],
   ["creator", "No. 10 Creator"],
-  ["maestro", "Deep Maestro"],
+  ["maestro", "Deep Maestro", "CM"],
   ["disruptor", "Midfield Destroyer"],
   ["marauder", "Overlap Left-Back", "LB"],
   ["boss", "Back-Line Boss"],
