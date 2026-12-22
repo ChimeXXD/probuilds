@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-whitegamer7-winger-level-70",
+  "slug": "spark-whitegamer7-winger-level-70",
+  "status": "published",
+  "title": "Fast Winger Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A 5'10\" Spark for either wing, built to level 70 with 94 Acceleration, 92 Sprint Speed and Agility, five-star weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 177,
+    "weightKg": 62,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 94
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 88
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 85
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 79
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Technical",
+      "Low Driven Shot",
+      "Gamechanger",
+      "Press Proven"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=EiR_WXzbUQw&t=560s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=EiR_WXzbUQw&t=560s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST WINGER (LW/RW) BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=EiR_WXzbUQw",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from WhiteGamer7's level 70 video (D-155 (3)). Height 5'10\" = 177 cm and weight 136 lbs = 62 kg, as the on-screen caption shows them; AcceleRATE Explosive worked out with FC 27's rule. Spark+ equipped. 2 AP left unspent."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

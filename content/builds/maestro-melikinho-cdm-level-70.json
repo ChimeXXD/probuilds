@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-melikinho-cdm-level-70",
+  "slug": "maestro-melikinho-cdm-level-70",
+  "status": "published",
+  "title": "CDM, CAM or Striker Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CDM",
+    "CAM",
+    "ST"
+  ],
+  "summary": "A 172 cm Maestro for CDM, CAM or striker, built to level 70 with 90 Def. Awareness and Sprint Speed, 89 Standing Tackle, 88 Interceptions and Long Passing, five-star weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 172,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 85
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 65
+    },
+    {
+      "name": "Shot Power",
+      "value": 71
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 81
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 84
+    },
+    {
+      "name": "Long Passing",
+      "value": 88
+    },
+    {
+      "name": "Curve",
+      "value": 79
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 88
+    },
+    {
+      "name": "Reactions",
+      "value": 86
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 88
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 90
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 89
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 52
+    },
+    {
+      "name": "Jumping",
+      "value": 64
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Technical",
+      "Relentless",
+      "Tiki Taka",
+      "Intercept"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Melikinho",
+      "url": "https://www.youtube.com/watch?v=cIL9wvVUrMI&t=37s",
+      "creatorId": "melikinho"
+    },
+    {
+      "role": "reference",
+      "name": "Melikinho",
+      "url": "https://www.youtube.com/watch?v=cIL9wvVUrMI&t=37s",
+      "creatorId": "melikinho"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Melikinho, 🔥FC 27 – MAESTRO BUILD LEVEL 70 MAX!",
+      "url": "https://www.youtube.com/watch?v=cIL9wvVUrMI",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from Melikinho's level 70 video (D-155 (3)), German-language game text. Height 172 cm and weight 65 kg as the Body tab shows them; AcceleRATE Explosive worked out with FC 27's rule. No specialization. CDM, CAM and ST as the video's own screen lists them."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

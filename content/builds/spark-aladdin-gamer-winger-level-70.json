@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-aladdin-gamer-winger-level-70",
+  "slug": "spark-aladdin-gamer-winger-level-70",
+  "status": "published",
+  "title": "3-5-2 Winger Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A 175 cm Spark for either wing, built to level 70 with 93 Acceleration and Sprint Speed, 92 Agility, five-star skills, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-02.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 175,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 93
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 93
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 86
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 66
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 82
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 90
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 90
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 85
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Trickster"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Incisive Pass",
+      "Low Driven Shot",
+      "Rapid",
+      "Relentless"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Aladdin Gamer",
+      "url": "https://www.youtube.com/watch?v=Ay7ZPYGoQoM&t=405s",
+      "creatorId": "aladdin-gamer"
+    },
+    {
+      "role": "reference",
+      "name": "Aladdin Gamer",
+      "url": "https://www.youtube.com/watch?v=Ay7ZPYGoQoM&t=405s",
+      "creatorId": "aladdin-gamer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Aladdin Gamer, La Build de Extremo más ROTA tras el último parche FC 27",
+      "url": "https://www.youtube.com/watch?v=Ay7ZPYGoQoM",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from Aladdin Gamer's level 70 video (D-155 (3)), Spanish-language game text. Height 175 cm and weight 60 kg as the Body tab shows them; AcceleRATE Explosive worked out with FC 27's rule. Spark+ equipped. 1 AP left unspent. Wings from the title and the creator's words."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

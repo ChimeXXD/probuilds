@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-railton-cb-level-70",
+  "slug": "boss-railton-cb-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)), from a Portuguese-language channel (Railton - O LEBRON DO PRO); the archetype shows as 'Chefia'. Raw values (Attribute Totals OFF, 5:21) read by Claude on 22 Dec 2026 from Railton's video of 2026-12-08, which the 21 Dec search had left out by date. At Pro Clubs HQ's prices the 29 attributes, Skill Moves 2 and Weak Foot 4 cost exactly 1,869 AP, all that level 70 gives, so the read adds up. Held because the video never shows or says the height and weight (its captions were read in full); the archetype page (8:25) gives only the archetype's own ranges (180-196 cm, 80-100 kg, 'Prolongada'). heightCm, weightKg and AcceleRATE are PLACEHOLDER. No specialization: none has all its targets met (Boss+ Strength 90/90, Aggression 93/90, Sliding Tackle 75/92; Enforcer Composure 86/92, Vision 72/90, Ball Control 80/90; Capitano Def. Awareness 92/92, Reactions 84/90, Agility 84/90). PlayStyles (6:42-7:00): Signature Aerial Fortress+ ('Força Aérea+') and Bruiser+ ('Intimidador+'), the archetype's own pair; regular Precision Header ('Cabeceio Preciso'), Tiki Taka, Anticipate ('Antecipação'), Intercept ('Interceptação'). Position CB from the creator's words ('nível 70 pra zagueiro', level 70 for a centre-back, 0:08). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66), and the height, weight and AcceleRATE.",
+  "title": "Centre-Back Boss build",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A Boss for centre-back, read at level 70 with 93 Aggression, 92 Def. Awareness, 91 Standing Tackle, 90 Sprint Speed and Strength, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-01.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": "PLACEHOLDER",
+    "weightKg": "PLACEHOLDER",
+    "accelerate": "PLACEHOLDER"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 84
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 47
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 72
+    },
+    {
+      "name": "Crossing",
+      "value": 46
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 74
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 84
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 84
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 77
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 89
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 90
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 92
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 91
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 87
+    },
+    {
+      "name": "Stamina",
+      "value": 70
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 93
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Precision Header",
+      "Tiki Taka",
+      "Anticipate",
+      "Intercept"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Railton",
+      "url": "https://www.youtube.com/watch?v=x1DUQYWSfns&t=321s",
+      "creatorId": "railton"
+    },
+    {
+      "role": "reference",
+      "name": "Railton",
+      "url": "https://www.youtube.com/watch?v=x1DUQYWSfns&t=321s",
+      "creatorId": "railton"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Railton, BUILD NIVEL 70 BOSS - A MELHOR BUILD DE TODAS ! ! !",
+      "url": "https://www.youtube.com/watch?v=x1DUQYWSfns",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Draft read from Railton's level 70 video; held because the video never shows or says the height and weight."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

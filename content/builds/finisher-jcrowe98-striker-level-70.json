@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-jcrowe98-striker-level-70",
+  "slug": "finisher-jcrowe98-striker-level-70",
+  "status": "published",
+  "title": "Low Driven and Gamechanger Striker Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 5'5\" Finisher for striker, built to level 70 with 93 Shot Power and Curve, 90 Finishing and Long Shots, five-star skills and weak foot, and the Hunter specialization for Gamechanger+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 165,
+    "weightKg": 70,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 84
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 90
+    },
+    {
+      "name": "Shot Power",
+      "value": 93
+    },
+    {
+      "name": "Long Shots",
+      "value": 90
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 82
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 81
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 93
+    },
+    {
+      "name": "Agility",
+      "value": 86
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 86
+    },
+    {
+      "name": "Composure",
+      "value": 88
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 41
+    },
+    {
+      "name": "Jumping",
+      "value": 65
+    },
+    {
+      "name": "Stamina",
+      "value": 83
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot"
+    ],
+    "plus": [
+      "Gamechanger"
+    ],
+    "regular": [
+      "Quick Step",
+      "Tiki Taka",
+      "Finesse Shot",
+      "Rapid"
+    ]
+  },
+  "specialization": "Hunter",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk&t=579s",
+      "creatorId": "jcrowe98"
+    },
+    {
+      "role": "reference",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk&t=579s",
+      "creatorId": "jcrowe98"
+    }
+  ],
+  "sources": [
+    {
+      "title": "JCrowe98, The Best Level 70 Attacker Builds in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from JCrowe98's level 70 video (D-155 (3)). Height 5'5\" = 165 cm and weight 154 lbs = 70 kg; AcceleRATE Explosive worked out with FC 27's rule. Hunter equipped."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

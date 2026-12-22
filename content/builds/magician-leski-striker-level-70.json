@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "magician-leski-striker-level-70",
+  "slug": "magician-leski-striker-level-70",
+  "status": "published",
+  "title": "Six-Foot Striker Magician+ build",
+  "archetype": "magician",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'0\" Magician for striker, built to level 70 with 92 Acceleration, Ball Control and Shot Power, five-star skills and weak foot, and the Magician+ specialization for First Touch+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-05.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 182,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 86
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 81
+    },
+    {
+      "name": "Volleys",
+      "value": 84
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 84
+    },
+    {
+      "name": "Agility",
+      "value": 89
+    },
+    {
+      "name": "Balance",
+      "value": 89
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 92
+    },
+    {
+      "name": "Dribbling",
+      "value": 89
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 45
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 40
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Finesse Shot"
+    ],
+    "plus": [
+      "First Touch"
+    ],
+    "regular": [
+      "Quick Step",
+      "Rapid",
+      "Technical",
+      "Tiki Taka"
+    ]
+  },
+  "specialization": "Magician+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=G6xyz-_hrhI&t=627s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=G6xyz-_hrhI&t=627s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, I LOVE THIS STRIKER BUILD in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=G6xyz-_hrhI",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 6'0\" = 182 cm, as the game prints it, and weight 132 lbs = 60 kg, AcceleRATE Explosive, as the Body tab shows them. Magician+ equipped. ST from the creator's words."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

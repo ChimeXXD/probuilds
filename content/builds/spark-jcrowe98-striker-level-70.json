@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-jcrowe98-striker-level-70",
+  "slug": "spark-jcrowe98-striker-level-70",
+  "status": "published",
+  "title": "Small Striker Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 5'4\" Spark for striker, built to level 70 with 94 Sprint Speed, 92 Agility, 90 Acceleration and Composure, five-star skills and weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-01.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 163,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 94
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 82
+    },
+    {
+      "name": "Shot Power",
+      "value": 89
+    },
+    {
+      "name": "Long Shots",
+      "value": 85
+    },
+    {
+      "name": "Volleys",
+      "value": 83
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 84
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 66
+    },
+    {
+      "name": "Short Passing",
+      "value": 81
+    },
+    {
+      "name": "Long Passing",
+      "value": 83
+    },
+    {
+      "name": "Curve",
+      "value": 83
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 89
+    },
+    {
+      "name": "Reactions",
+      "value": 87
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 78
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Tiki Taka",
+      "Incisive Pass",
+      "Finesse Shot",
+      "Press Proven"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk&t=1185s",
+      "creatorId": "jcrowe98"
+    },
+    {
+      "role": "reference",
+      "name": "JCrowe98",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk&t=1185s",
+      "creatorId": "jcrowe98"
+    }
+  ],
+  "sources": [
+    {
+      "title": "JCrowe98, The Best Level 70 Attacker Builds in FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=RtyVQf9_uqk",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Read from JCrowe98's level 70 video (D-155 (3)). Height 5'4\" = 163 cm and weight 132 lbs = 60 kg; AcceleRATE Explosive worked out with FC 27's rule. Spark+ taken from the Quick Step+ slot, which only that specialization gives."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}
