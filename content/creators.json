@@ -198,6 +198,51 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Small FC 27 Pro Clubs channel (188 subscribers, checked 21 Dec 2026); handle @luckstriker78. One level 70 Target read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "isac-gameplays",
+      "name": "ISAC Gameplays",
+      "url": "https://www.youtube.com/@ISACGameplays",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel in Portuguese (8,170 subscribers, checked 22 Dec 2026); handle @ISACGameplays. One level 70 Shot Stopper read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "melikinho",
+      "name": "Melikinho",
+      "url": "https://www.youtube.com/@Melikinho",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel in German (1,620 subscribers, checked 22 Dec 2026); handle @Melikinho. One level 70 Maestro read from the channel's video by hand under D-66 and D-123; a level 70 Finisher is held in docs/build-drafts-held."
+    },
+    {
+      "id": "ciege-tv",
+      "name": "Ciege TV",
+      "url": "https://www.youtube.com/@Ciege_TV",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (2,260 subscribers, checked 22 Dec 2026); handle @Ciege_TV. One level 70 Maestro read from the channel's Short by hand under D-66 and D-123."
+    },
+    {
+      "id": "aladdin-gamer",
+      "name": "Aladdin Gamer",
+      "url": "https://www.youtube.com/@aladdingamer11",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel in Spanish (10,700 subscribers, checked 22 Dec 2026); handle @aladdingamer11. One level 70 Spark read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "lil-brown",
+      "name": "Lil-brown",
+      "url": "https://www.youtube.com/@Lil-brown111",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (27 subscribers, checked 22 Dec 2026); handle @Lil-brown111. One level 70 Finisher read from the channel's Short by hand under D-66 and D-123."
     }
   ]
 }
