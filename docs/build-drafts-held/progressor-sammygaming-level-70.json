@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-sammygaming-level-70",
+  "slug": "progressor-sammygaming-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)). Raw values (Attribute Totals: OFF, 0:05-0:11) read by Claude on 22 Dec 2026 from SammyGaming's 20-second Short of 2026-12-17. The card (0:01-0:03) shows level 70 and the header 0 AP. At Pro Clubs HQ's prices the 29 attributes, Skill Moves 2 and Weak Foot 3 cost exactly 1,869 AP, all that level 70 gives, so the read adds up. Body tab (0:18) shows 6'1\", 171 lbs (185 cm, 78 kg converted), effects Acceleration +1, Agility +1, Balance -1, Jumping -1, Sprint Speed +1, Strength -1. AcceleRATE is not shown: Controlled is worked out with FC 27's rule (185 cm; Agility 88, Strength 90 after the body effects: Strength is not 4 above Agility, so not Lengthy, and at 185 cm it cannot be Explosive). No specialization: all are locked (0:15). PlayStyles (0:12): Signature Anticipate+ and Long Ball Pass+, the archetype's own pair; regular Aerial Fortress, Bruiser, Intercept, Press Proven. Position not stored: the title names only the archetype, the sound is music, and the only words on screen are the game's own text about the archetype, so the draft is held under D-137 (5). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66), and the position.",
+  "title": "Fast Progressor build",
+  "archetype": "progressor",
+  "positions": [],
+  "summary": "A 6'1\" Progressor, read at level 70 with 92 Acceleration and Sprint Speed, 91 Strength, 90 Jumping, 89 Composure, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-02.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 185,
+    "weightKg": 78,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 76
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 79
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 58
+    },
+    {
+      "name": "Agility",
+      "value": 87
+    },
+    {
+      "name": "Balance",
+      "value": 87
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 83
+    },
+    {
+      "name": "Composure",
+      "value": 89
+    },
+    {
+      "name": "Interceptions",
+      "value": 85
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 84
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 80
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 91
+    },
+    {
+      "name": "Aggression",
+      "value": 88
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Anticipate",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Aerial Fortress",
+      "Bruiser",
+      "Intercept",
+      "Press Proven"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "SammyGaming",
+      "url": "https://www.youtube.com/watch?v=kTkIhQ0NV70&t=5s",
+      "creatorId": "sammygaming"
+    },
+    {
+      "role": "reference",
+      "name": "SammyGaming",
+      "url": "https://www.youtube.com/watch?v=kTkIhQ0NV70&t=5s",
+      "creatorId": "sammygaming"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SammyGaming, FC27 Pro Clubs Best Level 70 Progressor Archetype build #fc27 #fifa #proclubs #premierleague #fpl",
+      "url": "https://www.youtube.com/watch?v=kTkIhQ0NV70",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Draft read from SammyGaming's level 70 Short; held because the video never says or shows the position (D-137 (5))."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}

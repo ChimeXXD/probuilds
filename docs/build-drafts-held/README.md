@@ -16,8 +16,8 @@ were replaced with `PLACEHOLDER`.
 - `magician-astuteexxy-szoboszlai.json`: the video never says or shows the position; CAM was filled in as a stand-in.
 
 Held on 21 Dec 2026, from the level 70 search of that day (docs/build-sourcing-log.md). Each file keeps the values read
-from the video and, in its note, what is missing. Melikinho and Blessupjalen are not in `content/creators.json` yet; add
-them before publishing their builds.
+from the video and, in its note, what is missing. Blessupjalen is not in `content/creators.json` yet; add them before
+publishing their build (Melikinho was added on 22 Dec).
 
 - `creator-astuteexxy-cm-level-70.json`: the values cost 1,867 AP, 2 short of level 70's 1,869, and the video never
   shows or says any AP left over.
@@ -25,3 +25,13 @@ them before publishing their builds.
 - `finisher-melikinho-level-70.json`: the video never says or shows the position (D-137 (5)).
 - `disruptor-blessupjalen-level-70.json`: the video never names the position, only "I'm your defender" (4:54) (D-137 (5)).
 - `magician-jeskaa-rush-level-70.json`: a Rush (5-a-side) build, and the video never names a position (D-137 (5)).
+
+Held on 22 Dec 2026, from the search Chime asked for that day (docs/build-sourcing-log.md). Railton, SammyGaming and
+DACIAN BALLER are not in `content/creators.json` yet; add them before publishing their builds.
+
+- `finisher-astuteexxy-striker-level-70.json`: the values cost 1,868 AP, 1 short of level 70's 1,869, and the video never
+  shows or says any AP left over.
+- `boss-railton-cb-level-70.json`: the video never shows or says the height and weight, so those and AcceleRATE are
+  `PLACEHOLDER`.
+- `progressor-sammygaming-level-70.json`: the video never says or shows the position (D-137 (5)).
+- `finisher-dacian-baller-level-70.json`: the same, no position named (D-137 (5)).

@@ -433,3 +433,66 @@ Chime asked on 20 Dec 2026 for this check to run every two days and merge on its
 | StarVision | https://www.youtube.com/watch?v=sbbDJ7RCub8 | 2026-12-15 | Skipped: goalkeeping tips, no build |
 
 Not found by 21 Dec: a new build video from ImBones, Inform Kevin, Jahz, MaDDuro GK, AVITHDGAMER, Pro Clubs Weekly, Bonfire5th or KBDL.
+
+## Level 70 builds, Season 3 (22 Dec)
+
+Chime asked on 22 Dec 2026 for different current builds, a day after the last search, so this one went wider: the regular channels again, then new ones found with about 180 searches in about a dozen languages, hashtag pages and Shorts. Claude downloaded each candidate, read it offline from full-size frames and YouTube's own captions, and deleted the downloads. Level 70 is still the cap: videos of 22 Dec show MAX and 1,869 AP. Sixteen builds were added; nine spend all 1,869 AP and seven leave 1 to 4 AP, as their screens show. They include the first level 70 Shot Stopper and five creators new to the site. Four more were read but held in `docs/build-drafts-held/` (see its README). Published unchecked under D-66 and D-143; readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| ISAC Gameplays (@ISACGameplays, 8,170 subscribers, Portuguese) | https://www.youtube.com/watch?v=pNDsdba2nzY | 2026-12-10 | Used: `shot-stopper-isac-gameplays-gk-level-70` |
+| WhiteGamer7 | https://www.youtube.com/watch?v=EiR_WXzbUQw | 2026-12-22 | Used: `spark-whitegamer7-winger-level-70` and `magician-whitegamer7-winger-level-70` (the level 70 parts only) |
+| WhiteGamer7 | https://www.youtube.com/watch?v=YGIXWbRuT-8 | 2026-12-21 | Used: `creator-whitegamer7-cam-level-70` and `maestro-whitegamer7-cam-level-70` (the level 70 parts only) |
+| JCrowe98 | https://www.youtube.com/watch?v=RtyVQf9_uqk | 2026-12-22 | Used: `target-jcrowe98-striker-level-70`, `finisher-jcrowe98-striker-level-70`, `magician-jcrowe98-striker-level-70` and `spark-jcrowe98-striker-level-70` |
+| Leski | https://www.youtube.com/watch?v=VmihL8beiEo | 2026-12-22 | Used: `maestro-leski-cm-level-70` |
+| Leski | https://www.youtube.com/watch?v=G6xyz-_hrhI | 2026-12-21 | Used: `magician-leski-striker-level-70` |
+| Bonfire5th | https://www.youtube.com/watch?v=GKf9RU-jzlI | 2026-12-22 | Used: `magician-bonfire5th-winger-level-70` |
+| Melikinho (@Melikinho, 1,620 subscribers, German) | https://www.youtube.com/watch?v=cIL9wvVUrMI | 2026-12-12 | Used: `maestro-melikinho-cdm-level-70` |
+| Ciege TV (@Ciege_TV, 2,260 subscribers) | https://www.youtube.com/watch?v=BBr9TfGyHN4 | 2026-12-08 | Used: `maestro-ciege-tv-cm-level-70` (a Short) |
+| Aladdin Gamer (@aladdingamer11, 10,700 subscribers, Spanish) | https://www.youtube.com/watch?v=Ay7ZPYGoQoM | 2026-12-19 | Used: `spark-aladdin-gamer-winger-level-70` |
+| Lil-brown (@Lil-brown111, 27 subscribers) | https://www.youtube.com/watch?v=jfLN9gOppng | 2026-12-11 | Used: `finisher-lil-brown-striker-level-70` (a Short) |
+| AstuteExxy | https://www.youtube.com/watch?v=vgby24KbZow | 2026-12-22 | Held: `finisher-astuteexxy-striker-level-70`, the values cost 1,868 AP and no AP left is shown or said |
+| Railton - O LEBRON DO PRO (@railtonazaga, Portuguese) | https://www.youtube.com/watch?v=x1DUQYWSfns | 2026-12-08 | Held: `boss-railton-cb-level-70`, height and weight never shown or said (listed as not read on 21 Dec) |
+| SammyGaming (@Sammygaming1185, 3 subscribers) | https://www.youtube.com/watch?v=kTkIhQ0NV70 | 2026-12-17 | Held: `progressor-sammygaming-level-70`, no position said or shown |
+| DACIAN BALLER (@dacianballer, 152 subscribers) | https://www.youtube.com/watch?v=QWkE_vnZZww | 2026-12-15 | Held: `finisher-dacian-baller-level-70`, no position said or shown |
+| Bonfire5th | https://www.youtube.com/watch?v=JJIB1rWxN0U | 2026-12-22 | Skipped: a 17-second Short of `magician-bonfire5th-winger-level-70` |
+| Tarotez (@Tarotez, 904 subscribers) | https://www.youtube.com/watch?v=cG9vz5rqMHk | 2026-12-22 | Skipped: the values are a graphic, no game screen |
+| TuSaLGK (@tusalgk, 166 subscribers) | https://www.youtube.com/watch?v=hsPxTxfQ7fU | 2026-12-08 | Skipped: a level 70 Sweeper Keeper Short that shows the card and saves, never the values |
+| TuSaLGK | https://www.youtube.com/watch?v=uxrjkOE5mdM | 2026-12-15 | Skipped: a level 70 Shot Stopper Short that shows the card and saves, never the values |
+| TuSaLGK | https://www.youtube.com/watch?v=G-3BIjq_Fy0 | 2026-10-20 | Skipped: a level 40 build |
+| Soy Cheko (@soyCheko-Lives, 22 subscribers, Spanish) | https://www.youtube.com/watch?v=_cMd42iEvEA | 2026-12-12 | Skipped: midfield advice over gameplay, no build screen |
+| SammyGaming | https://www.youtube.com/watch?v=5C5YNHzbJhY | 2026-12-14 | Skipped: gameplay only |
+| SammyGaming | https://www.youtube.com/watch?v=gfBsIIvc_HE https://www.youtube.com/watch?v=F_ckTQOQYeQ | not read | Skipped: level 60 builds |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=g-5ukYfmfuI | 2026-12-13 | Skipped: level 55 and level 63 builds |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=AMzW5mEBR7o | 2026-12-13 | Skipped: a level 60 build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=qcWPj0TKULA | 2026-12-08 | Skipped: a level 56 build |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=6LDS_dm_kZI https://www.youtube.com/watch?v=d_1O8oK3XRc | 2026-12-22 | Skipped: match videos, no build |
+| iizzyy (@iizzyyTV) | https://www.youtube.com/watch?v=1owZS6PuQNI | 2026-12-17 | Skipped: gameplay, no build screen |
+| brudda (@brudda_) | https://www.youtube.com/watch?v=rC2UkRo1kK0 | 2026-12-06 | Skipped: gameplay clip, no build screen |
+| brudda (@brudda_) | https://www.youtube.com/watch?v=6EG6NdnEY-s | 2026-12-22 | Skipped: PlayStyle clip, no build |
+| luckstriker78 | https://www.youtube.com/watch?v=ng6hMWeEU-c | 2026-12-20 | Skipped: a Disruptor teaser; the full level 70 build is announced, not out yet |
+| luckstriker78 | https://www.youtube.com/watch?v=SCkh5ieZpmU | 2026-12-14 | Skipped: a Short of `target-luckstriker78-striker-level-70` |
+| luckstriker78 | https://www.youtube.com/watch?v=8sUzSHfhqto | 2026-12-08 | Skipped: a level 55 Creator, going by the channel's other uploads |
+| Bombermazz9 (Italian) | https://www.youtube.com/watch?v=9DKXun6g5fQ | 2026-12-19 | Skipped: settings for an AI teammate, by its title; not opened |
+| Bombermazz9 (Italian) | https://www.youtube.com/watch?v=HIMMZqdjgYk | 2026-12-12 | Skipped: settings for an AI teammate, by its title; not opened |
+| Blessupjalen | https://www.youtube.com/watch?v=JR9pHXA0SCI | 2026-12-16 | Skipped: a level 55 build |
+| TheTeeleE | https://www.youtube.com/watch?v=DKuLBhBNVbg | 2026-12-07 | Skipped: a level 45 build |
+| JUNIOR7 3789 | https://www.youtube.com/watch?v=Zn1RPXBDpCs | 2026-12-22 | Skipped: a level 55 build |
+| Lil-brown | https://www.youtube.com/watch?v=2VC8qEDhzuE | not read | Skipped: a level 55 build |
+| Sumo Gang FC | https://www.youtube.com/watch?v=I-bZlD7aTk8 | 2026-12-16 | Skipped: a level 59 build |
+| Sumo Gang FC | https://www.youtube.com/watch?v=6DctwYE2wxs https://www.youtube.com/watch?v=4EX6ohq1YFY https://www.youtube.com/watch?v=pNZbUj9ZriU | 2026-12-07 to 2026-12-18 | Skipped: gameplay clips by their titles; not opened |
+| Virtual Pro Gaming (@VirtualProGaming) | https://www.youtube.com/watch?v=eNOYVEU_aq4 | 2026-12-02 | Skipped: a level 55 build |
+| Virtual Pro Gaming (@VirtualProGaming) | https://www.youtube.com/watch?v=vjw3YYTkbFI https://www.youtube.com/watch?v=9Xs9FgxhB3I https://www.youtube.com/watch?v=36ca0QYo2hw | 2026-11-29 to 2026-12-01 | Skipped: from before level 70 |
+| MaDDuro GK (second channel, @ProClubGKSaves) | https://www.youtube.com/watch?v=PiCK85gTxME | 2026-11-30 | Skipped: from before level 70 |
+| Jahz | https://www.youtube.com/watch?v=GvLcjaJSf7g | 2026-11-28 | Skipped: from before level 70 |
+| Leski | https://www.youtube.com/watch?v=qia87OWJb7c | 2026-12-01 | Skipped: from before level 70 |
+| KevinGrillzHD | https://www.youtube.com/watch?v=wuzIwg9lkeo | 2026-11-25 | Skipped: from before level 70 |
+| Sumo Gang FC | https://www.youtube.com/watch?v=WsW0Yq_l83s | 2026-11-30 | Skipped: from before level 70 |
+| Leski | https://www.youtube.com/watch?v=J5dZjjrOjNk | about 2026-12-10 | Skipped: news on coming archetypes, no build; not opened |
+| Taekkyon (Korean) | https://www.youtube.com/watch?v=qH5m7MKEg9g | 2026-12-17 | Skipped: a stream, by its title; not opened |
+| CAPI | https://www.youtube.com/watch?v=h1vL4ewmnWs | 2026-12-22 | Skipped: a clip, by its title; not opened |
+| Pro-mateur Gaming | https://www.youtube.com/watch?v=U9VVeA_TmHk | 2026-12-21 | Skipped: a clip, by its title; not opened |
+| ClubsDNA (@clubsdna) | https://www.youtube.com/watch?v=SeqVbeG07c4 https://www.youtube.com/watch?v=sXPLBgwgT9M https://www.youtube.com/watch?v=zsFS2WcBWqo https://www.youtube.com/watch?v=M0KM7HqbNRc https://www.youtube.com/watch?v=fYv1Xy6m3po https://www.youtube.com/watch?v=deK32WOFvlg https://www.youtube.com/watch?v=3thicVrnZIA https://www.youtube.com/watch?v=hEtPCFprPSI https://www.youtube.com/watch?v=G3J9zlX5mWk https://www.youtube.com/watch?v=CS_srYYXILk https://www.youtube.com/watch?v=UHVMRojJfJI https://www.youtube.com/watch?v=mFesPsiC3Yg | 2026-12-16 to 2026-12-21, where read | Skipped: another build site's own channel (CLAUDE.md rule 9) |
+| Pro Clubs HQ Meta (@proclubs_hq) | https://www.youtube.com/watch?v=dSFXASTPmaI https://www.youtube.com/watch?v=vrbVuRyLgRE https://www.youtube.com/watch?v=-OvptP59Pj8 https://www.youtube.com/watch?v=uBgc24Cy484 https://www.youtube.com/watch?v=ASDOqt--G7o https://www.youtube.com/watch?v=A7QV5jvG1Kw https://www.youtube.com/watch?v=bTk0Cn9gUwM https://www.youtube.com/watch?v=6-VzEGfNh-Y https://www.youtube.com/watch?v=F1afFj-MHNA https://www.youtube.com/watch?v=_FWBSyU7y6I https://www.youtube.com/watch?v=kJBZDbYNw44 https://www.youtube.com/watch?v=dXoTrTkOgyA https://www.youtube.com/watch?v=nxP-iU0iDJg https://www.youtube.com/watch?v=K4iEh0NJzaY https://www.youtube.com/watch?v=ztx8GTCwbkI https://www.youtube.com/watch?v=SR4DoveUvwc https://www.youtube.com/watch?v=ZBLD9HpGWNA https://www.youtube.com/watch?v=ij6y5zG4KC8 | 2026-12-03 to 2026-12-19, where read | Skipped: another build site's own channel (CLAUDE.md rule 9) |
+
+Not found by 22 Dec: a new build video since the 21 Dec search from SamTapTap, AddictzAnt, Nate, gbrfx69, MaDDuro GK, ImBones, Inform Kevin, Jahz, DKzinhTV, AVITHDGAMER, StarVision, Pro Clubs Weekly, KBDL, Jay Beast or BALKAN PROCLUBS. The only level 70 Marauder builds found were on other build sites' own channels, so the site still has none.

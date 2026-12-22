@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-astuteexxy-striker-level-70",
+  "slug": "finisher-astuteexxy-striker-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)). Raw values (5:57 and 8:49, the attribute screens without body effects or boosts) read by Claude on 22 Dec 2026 from AstuteExxy's video of 2026-12-22. At Pro Clubs HQ's prices the 29 attributes, Skill Moves 3 and Weak Foot 5 cost 1,868 AP, 1 short of the 1,869 that level 70 gives; the edited screens crop out the AP header and the video's captions never mention AP or points left over, so whether 1 AP was left unspent can't be seen, and the draft is held. Both screens agree, and the moments around each were checked frame by frame. Body tab (4:38) shows 6'3\", 154 lbs (191 cm, 70 kg converted), effects Acceleration -2, Agility -2, Balance -6, Jumping +2, Sprint Speed +6, Strength +2; that tab still shows Jumping 89 and Strength 85, from an earlier version of the build. AcceleRATE is not shown or said: Controlled is worked out with FC 27's rule (191 cm; Agility 90, Strength 86 after the body effects: Strength is not 4 above Agility, so not Lengthy, and at 191 cm it cannot be Explosive). No specialization, as the screen says ('NO SPECIALIZATION REQUIRED', 5:11). PlayStyles (5:45): Signature Low Driven Shot+ and First Touch+, the archetype's own pair; regular Rapid, Quick Step, Acrobatic, Precision Header, which has a small pink badge the video does not explain. Position ST: the creator describes a tall striker (about 4:05-4:19). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66) and whether 1 AP was left unspent.",
+  "title": "Tall Striker Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'3\" Finisher for striker, read at level 70 with 92 Acceleration, Agility and Balance, 91 Jumping, 90 Shot Power, five-star weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 191,
+    "weightKg": 70,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 92
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 89
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 88
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 77
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 70
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 92
+    },
+    {
+      "name": "Reactions",
+      "value": 83
+    },
+    {
+      "name": "Ball Control",
+      "value": 84
+    },
+    {
+      "name": "Dribbling",
+      "value": 84
+    },
+    {
+      "name": "Composure",
+      "value": 86
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 83
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 91
+    },
+    {
+      "name": "Stamina",
+      "value": 84
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 86
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot",
+      "First Touch"
+    ],
+    "plus": [],
+    "regular": [
+      "Rapid",
+      "Quick Step",
+      "Acrobatic",
+      "Precision Header"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 3,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=vgby24KbZow&t=357s",
+      "creatorId": "astuteexxy"
+    },
+    {
+      "role": "reference",
+      "name": "AstuteExxy",
+      "url": "https://www.youtube.com/watch?v=vgby24KbZow&t=357s",
+      "creatorId": "astuteexxy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AstuteExxy, Level 70 Finisher Build (Cristiano Ronaldo) in FC 27 Pro Clubs (The Grounds)! In Depth!",
+      "url": "https://www.youtube.com/watch?v=vgby24KbZow",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "note": "Draft read from AstuteExxy's level 70 video; held because the values cost 1,868 AP, 1 short of 1,869, and no AP left is shown or said."
+    }
+  ],
+  "createdAt": "2026-12-22",
+  "updatedAt": "2026-12-22"
+}
