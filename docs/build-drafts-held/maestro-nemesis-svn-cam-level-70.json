@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "maestro-nemesis-svn-cam-level-70",
+  "slug": "maestro-nemesis-svn-cam-level-70",
+  "status": "draft",
+  "_example": "READ FROM VIDEO, NOT CHECKED BY A PERSON. Season 3 level 70 build (D-152, D-155 (3)), from a French-language channel. The values were read by Claude on 23 Dec 2026 from Nemesis_Svn's video of 2026-12-23, which resets the archetype and raises one attribute at a time. Each of the 16 raised attributes, Skill Moves 5 and Weak Foot 5 was read with its cost on the game's own upgrade panel (Total Cost) and matches the creator's own table, complete at 8:26: Acceleration 88, Sprint Speed 84, Strength 80, Stamina 82, Vision 92, Short Passing 80, Long Passing 94, Curve 85, Finishing 76, Shot Power 85, Agility 92, Balance 90, Reactions 90, Ball Control 91, Dribbling 87, Composure 83. Strength is moved to 78 for a moment at about 7:03 while the creator explains what viewers could change; they say 80 for their own build (6:51) and the table says 80. The other 13 attributes stay at the archetype's starting values, as the grid behind the panel shows. At Pro Clubs HQ's prices, which match the costs on screen, all this costs 1,868 AP, 1 short of the 1,869 that level 70 gives. The channel's join banner covers the corner with the AP count all the way through, and the creator never mentions AP left over, so whether 1 AP was left unspent can't be seen, and the draft is held. Body tab (2:40-3:00, and said at 2:41): 174 cm, 65 kg; effects Acceleration +3, Agility +3, Balance -1, Jumping -3, Sprint Speed +1, Strength -3. AcceleRATE Explosive, as the creator says ('un pro explosif', 6:40), which fits FC 27's rule (174 cm; Acceleration 91, Agility 95, Strength 77 after the body effects). No specialization: none is mentioned, and none has all its targets met (Maestro+ Balance 90/90, Vision 92/92, Dribbling 87/90; Crasher Finishing 76/90, Ball Control 91/90, Composure 83/92; Heartbeat Agility 92/92, Stamina 82/90, Aggression 65/90). PlayStyles: Signature Pinged Pass+ ('Passe fusante') and Long Ball Pass+ ('Passe longue'), the archetype's own pair (0:46-0:58); regular Incisive Pass ('Passe incisive', 3:07), Technical ('Technique', 3:37), First Touch ('Contrôle', 3:57), Press Proven ('Résiste au pressing', 4:18); Quick Step is only named as another choice in place of Technical (4:42). Positions CAM and CM from the creator's words ('jouer soit MOC ou soit MC', 0:21); the title says MOC (CAM). Title and summary are ours, from the build's own facts. Before publishing: Chime or Sharon checks every value (D-66) and whether 1 AP was left unspent.",
+  "title": "Explosive CAM Maestro build",
+  "archetype": "maestro",
+  "positions": [
+    "CAM",
+    "CM"
+  ],
+  "summary": "A 174 cm Maestro for CAM or CM, read at level 70 with 94 Long Passing, 92 Vision and Agility, 91 Ball Control, 90 Balance and Reactions, five-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 174,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 84
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 76
+    },
+    {
+      "name": "Shot Power",
+      "value": 85
+    },
+    {
+      "name": "Long Shots",
+      "value": 70
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 70
+    },
+    {
+      "name": "Vision",
+      "value": 92
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 94
+    },
+    {
+      "name": "Curve",
+      "value": 85
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 91
+    },
+    {
+      "name": "Dribbling",
+      "value": 87
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 65
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 72
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 82
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Pinged Pass",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Technical",
+      "First Touch",
+      "Press Proven"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nemesis_Svn",
+      "url": "https://www.youtube.com/watch?v=GgoazcCXVW0&t=506s",
+      "creatorId": "nemesis-svn"
+    },
+    {
+      "role": "reference",
+      "name": "Nemesis_Svn",
+      "url": "https://www.youtube.com/watch?v=GgoazcCXVW0&t=506s",
+      "creatorId": "nemesis-svn"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nemesis_Svn, CE BUILD MAESTRO LVL 70 EST ABUSÉ ! ⚡ MOC /  EAFC27 club pro",
+      "url": "https://www.youtube.com/watch?v=GgoazcCXVW0",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-23",
+      "note": "Draft read from Nemesis_Svn's level 70 video; held because the values cost 1,868 AP, 1 short of 1,869, and no AP left is shown or said."
+    }
+  ],
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23"
+}
