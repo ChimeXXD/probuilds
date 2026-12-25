@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "target-whitegamer7-striker-level-70",
+  "slug": "target-whitegamer7-striker-level-70",
+  "status": "published",
+  "title": "Tall Runner Striker Target build",
+  "archetype": "target",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'5\" Target for striker, built to level 70 with 92 Sprint Speed and Jumping, 90 Acceleration, Strength and Shot Power, five-star weak foot, and the Runner specialization for Rapid+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/powerful-04.webp",
+    "alt": "ProBuilds face for a powerful build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 86,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 92
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 85
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 65
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 50
+    },
+    {
+      "name": "Curve",
+      "value": 85
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 89
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 50
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 80
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 45
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 92
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Precision Header"
+    ],
+    "plus": [
+      "Rapid"
+    ],
+    "regular": [
+      "Low Driven Shot",
+      "Gamechanger",
+      "Quick Step",
+      "Press Proven"
+    ]
+  },
+  "specialization": "Runner",
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=pmd2rN6rNfM&t=380s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=pmd2rN6rNfM&t=380s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST *TALL* STRIKER BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=pmd2rN6rNfM",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-25",
+      "note": "Read from WhiteGamer7's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 189 lbs = 86 kg (conversions; the video's caption says 198 cm, 85 kg); AcceleRATE Lengthy worked out with FC 27's rule. Runner equipped. 4 AP left unspent."
+    }
+  ],
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-25"
+}

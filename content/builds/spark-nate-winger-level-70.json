@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-nate-winger-level-70",
+  "slug": "spark-nate-winger-level-70",
+  "status": "published",
+  "title": "Playmaking Winger Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW"
+  ],
+  "summary": "A 6'0\" Spark for either wing, built to level 70 with 92 Agility, 91 Sprint Speed, 90 Acceleration and Shot Power, five-star skills and weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 183,
+    "weightKg": 60,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 76
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 86
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 89
+    },
+    {
+      "name": "Long Passing",
+      "value": 88
+    },
+    {
+      "name": "Curve",
+      "value": 86
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 86
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 85
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 85
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 85
+    },
+    {
+      "name": "Aggression",
+      "value": 81
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "Gamechanger",
+      "Incisive Pass",
+      "Pinged Pass",
+      "Inventive"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=o4mHMVGfyPg&t=82s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=o4mHMVGfyPg&t=82s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, 99 PACE LEVEL 70 SPARK+ WINGER BUILD",
+      "url": "https://www.youtube.com/watch?v=o4mHMVGfyPg",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-25",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 6'0\" = 183 cm and weight 132 lbs = 60 kg (conversions); AcceleRATE Controlled, as the creator says. Spark+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-25"
+}

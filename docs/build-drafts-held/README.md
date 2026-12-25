@@ -41,3 +41,4 @@ yet; add them before publishing their build.
 
 - `maestro-nemesis-svn-cam-level-70.json`: the values cost 1,868 AP, 1 short of level 70's 1,869, and the video never
   shows or says any AP left over.
+  The creator's Short of 24 Dec 2026 repeats the same values and doesn't show the AP either.
