@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-nate-cdm-level-70",
+  "slug": "progressor-nate-cdm-level-70",
+  "status": "published",
+  "title": "Box-to-Box CDM Progressor build",
+  "archetype": "progressor",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'5\" Progressor for CDM, built to level 70 with 92 Jumping, 91 Acceleration and Aggression, 90 Sprint Speed and Long Passing, four-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-04.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 75,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 91
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 86
+    },
+    {
+      "name": "Reactions",
+      "value": 84
+    },
+    {
+      "name": "Ball Control",
+      "value": 82
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 75
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 88
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 81
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 92
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 88
+    },
+    {
+      "name": "Aggression",
+      "value": 91
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Anticipate",
+      "Long Ball Pass"
+    ],
+    "plus": [],
+    "regular": [
+      "Aerial Fortress",
+      "Bruiser",
+      "Quick Step",
+      "Pinged Pass"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=7uuSoXuW4us&t=98s",
+      "creatorId": "naterod-05"
+    },
+    {
+      "role": "reference",
+      "name": "Nate",
+      "url": "https://www.youtube.com/watch?v=7uuSoXuW4us&t=98s",
+      "creatorId": "naterod-05"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nate, BEST LEVEL 70 PROGRESSOR CDM BUILD (99 PACE)",
+      "url": "https://www.youtube.com/watch?v=7uuSoXuW4us",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-25",
+      "note": "Read from Nate's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 165 lbs = 75 kg (conversions); AcceleRATE Controlled worked out with FC 27's rule from the raw values, while the creator calls the boosted build lengthy. No specialization."
+    }
+  ],
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-25"
+}

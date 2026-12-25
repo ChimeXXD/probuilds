@@ -252,6 +252,24 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Small FC 27 Pro Clubs channel (385 subscribers, checked 23 Dec 2026); handle @iizzyyTV. One level 70 Magician read from the channel's Short by hand under D-66 and D-123."
+    },
+    {
+      "id": "rondo",
+      "name": "Rondo",
+      "url": "https://www.youtube.com/@rondo.clubs1",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "FC 27 Pro Clubs channel (51,300 subscribers, checked 25 Dec 2026); handle @rondo.clubs1. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "jeffrays",
+      "name": "Jeffrays",
+      "url": "https://www.youtube.com/@Jeffrays",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small French-language FC 27 Pro Clubs channel (2,080 subscribers, checked 25 Dec 2026); handle @Jeffrays. One level 70 Creator read from the channel's video by hand under D-66 and D-123."
     }
   ]
 }

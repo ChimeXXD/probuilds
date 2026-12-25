@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "creator-jeffrays-cam-level-70",
+  "slug": "creator-jeffrays-cam-level-70",
+  "status": "published",
+  "title": "Inventive CAM Creator build",
+  "archetype": "creator",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 5'6\" Creator for CAM, built to level 70 with 92 Long Passing, 91 Vision, Curve and Dribbling, 90 Shot Power, five-star skills and weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-03.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 167,
+    "weightKg": 65,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 82
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 86
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 84
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 72
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 91
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Short Passing",
+      "value": 86
+    },
+    {
+      "name": "Long Passing",
+      "value": 92
+    },
+    {
+      "name": "Curve",
+      "value": 91
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 86
+    },
+    {
+      "name": "Reactions",
+      "value": 87
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 91
+    },
+    {
+      "name": "Composure",
+      "value": 89
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 65
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 50
+    },
+    {
+      "name": "Jumping",
+      "value": 60
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 55
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Incisive Pass",
+      "Inventive"
+    ],
+    "plus": [],
+    "regular": [
+      "Technical",
+      "Quick Step",
+      "Pinged Pass",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Jeffrays",
+      "url": "https://www.youtube.com/watch?v=Qea4EdpHLfA&t=66s",
+      "creatorId": "jeffrays"
+    },
+    {
+      "role": "reference",
+      "name": "Jeffrays",
+      "url": "https://www.youtube.com/watch?v=Qea4EdpHLfA&t=66s",
+      "creatorId": "jeffrays"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jeffrays, CE BUILD MOC EST SPECTACULAIRE AU NIVEAU 70 EN CLUB PRO ! (FC27)",
+      "url": "https://www.youtube.com/watch?v=Qea4EdpHLfA",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-25",
+      "note": "Read from Jeffrays' level 70 video, in French (D-155 (3)). Height 167 cm (5'6\") and weight 65 kg, as the Body tab shows them; AcceleRATE Explosive worked out with FC 27's rule. No specialization."
+    }
+  ],
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-25"
+}
