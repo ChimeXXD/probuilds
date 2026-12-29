@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-whitegamer7-cdm-level-70",
+  "slug": "recycler-whitegamer7-cdm-level-70",
+  "status": "published",
+  "title": "Passing CDM Recycler+ build",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'1\" Recycler for CDM, built to level 70 with 92 Short Passing, 90 Long Passing, Strength and Reactions, five-star weak foot, and the Recycler+ specialization for Pinged Pass+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 185,
+    "weightKg": 69,
+    "accelerate": "lengthy"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 85
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 92
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 65
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 87
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 82
+    },
+    {
+      "name": "Dribbling",
+      "value": 88
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 85
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 84
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 82
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept"
+    ],
+    "plus": [
+      "Pinged Pass"
+    ],
+    "regular": [
+      "Anticipate",
+      "Press Proven",
+      "Quick Step",
+      "Bruiser"
+    ]
+  },
+  "specialization": "Recycler+",
+  "skillMoves": 2,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI&t=738s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI&t=738s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST CDM BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "note": "Read from the level 70 Recycler part of WhiteGamer7's CDM video (D-155 (3)). Height 6'1\" = 185 cm as the creator prints it and weight 152 lbs = 69 kg (conversion); AcceleRATE not shown, worked out as Lengthy. Recycler+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

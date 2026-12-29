@@ -36,8 +36,8 @@ DACIAN BALLER are not in `content/creators.json` yet; add them before publishing
 - `progressor-sammygaming-level-70.json`: the video never says or shows the position (D-137 (5)).
 - `finisher-dacian-baller-level-70.json`: the same, no position named (D-137 (5)).
 
-Held on 23 Dec 2026, from that day's search (docs/build-sourcing-log.md). Nemesis_Svn is not in `content/creators.json`
-yet; add them before publishing their build.
+Held on 23 Dec 2026, from that day's search (docs/build-sourcing-log.md). (Nemesis_Svn was added to
+`content/creators.json` on 29 Dec, with their first published build.)
 
 - `maestro-nemesis-svn-cam-level-70.json`: the values cost 1,868 AP, 1 short of level 70's 1,869, and the video never
   shows or says any AP left over.
