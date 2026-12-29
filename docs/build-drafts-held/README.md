@@ -42,3 +42,11 @@ Held on 23 Dec 2026, from that day's search (docs/build-sourcing-log.md). (Nemes
 - `maestro-nemesis-svn-cam-level-70.json`: the values cost 1,868 AP, 1 short of level 70's 1,869, and the video never
   shows or says any AP left over.
   The creator's Short of 24 Dec 2026 repeats the same values and doesn't show the AP either.
+
+Held on 29 Dec 2026, from that day's search (docs/build-sourcing-log.md). TuSaLGK is not in `content/creators.json` yet;
+add them before publishing their build.
+
+- `maestro-astuteexxy-de-bruyne-level-70.json`: the values cost 1,868 AP, 1 short of level 70's 1,869, and the video never
+  shows or says any AP left over.
+- `finisher-tusalgk-striker-level-70.json`: the video never shows the PlayStyles screen. The panel in the match shows five
+  besides the signature pair and a level 70 build has four, so at least one comes from the club's facilities or an AMP.

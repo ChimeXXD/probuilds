@@ -603,3 +603,45 @@ The check that runs every two days. The channels on its list came first, then 24
 | Thuganomics | https://www.youtube.com/watch?v=BKPcZG9kvAI | 2026-12-26 | Skipped: match gameplay, by its title; not opened |
 
 Not found by 27 Dec: a new build video since the 25 Dec search from SamTapTap, Jeskaa_Gaming, AddictzAnt, gbrfx69, MaDDuro GK, AstuteExxy, ImBones, Inform Kevin, Jahz, AVITHDGAMER, StarVision, Pro Clubs Weekly or JCrowe98. The Marauder is the site's first at level 70, so every archetype now has at least one.
+
+## Level 70 builds, Season 3 (29 Dec)
+
+The check that runs every two days. The channels on its list came first, then 24 other channels already in this log, and 46 searches in more than a dozen languages, limited to videos of the last week and then of today. Six searches came back empty both times they were tried (this week's for wingers, one in Arabic and one in Dutch; today's for Recycler, for Disruptor and one in Korean), so they say nothing about new videos. Claude downloaded the videos that could show a new level 70 build, read them offline from full-size frames and YouTube's own captions, and deleted the downloads. Level 70 is still the cap: videos of 28 Dec show level MAX with 1,869 AP to spend or 0 left. Five builds were added, all from creators already on the site, and all five cost exactly 1,869 AP. Two more are held. Dates of videos that were not opened are the ones YouTube's lists give and can be a day or two off. Published unchecked under D-66 and D-143; the readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| Leski | https://www.youtube.com/watch?v=co29P3DM5RI | 2026-12-28 | Used: `boss-leski-cdm-level-70` |
+| WhiteGamer7 | https://www.youtube.com/watch?v=bddsZwEje40 | 2026-12-28 | Used: `marauder-whitegamer7-fullback-level-70` (its level 25 and 55 builds are not read) |
+| Ciege TV (@Ciege_TV, 2,270 subscribers) | https://www.youtube.com/watch?v=gDulEx2OLOc | 2026-12-28 | Used: `recycler-ciege-tv-cdm-level-70` |
+| iizzyy (@iizzyyTV, 388 subscribers) | https://www.youtube.com/watch?v=aICiTmifdPQ | 2026-12-27 | Used: `spark-iizzyy-striker-level-70` |
+| Nemesis_Svn (@nemesis_svn, 9,550 subscribers, French) | https://www.youtube.com/watch?v=EsrXUaJgBSc | 2026-12-29 | Used: `spark-nemesis-svn-winger-level-70`, a public Short that goes through the whole build |
+| Nemesis_Svn | https://www.youtube.com/watch?v=2MJMhNC2Uhg | 2026-12-29 | Skipped: the full video of the Spark above, for channel members only; not opened |
+| AstuteExxy | https://www.youtube.com/watch?v=LgXZQLGiJ0w | 2026-12-27 | Held: `maestro-astuteexxy-de-bruyne-level-70`, the values cost 1,868 AP and no AP left is shown or said |
+| TuSaLGK (@tusalgk, 173 subscribers) | https://www.youtube.com/watch?v=9G-oV-Waafc | 2026-12-27 | Held: `finisher-tusalgk-striker-level-70`, the PlayStyles screen is never shown |
+| JCrowe98 | https://www.youtube.com/watch?v=GxQVOsQoUig | 2026-12-28 | Skipped: compares striker archetypes; its one build screen, a Boss, has the boosts on, with no raw values, Body tab or PlayStyles |
+| DACIAN BALLER (@dacianballer, 156 subscribers) | https://www.youtube.com/watch?v=hk-J_MRN8mI https://www.youtube.com/watch?v=3AfInZvotwo https://www.youtube.com/watch?v=TEUPgWLYjrE | 2026-12-27 to 2026-12-29 | Skipped: Shorts of match clips with no build screen; one calls its Magician level 55 |
+| SammyGaming (@Sammygaming1185, 3 subscribers) | https://www.youtube.com/watch?v=8kCY8m_0rEE | 2026-12-27 | Skipped: a Short of match clips with no build screen |
+| Big Bio Gaming (@bigbiogaming, 64 subscribers) | https://www.youtube.com/watch?v=6ve81d7JI1M | 2026-12-28 | Skipped: goalkeeping tips over match clips; no build shown or named |
+| Lucky G (@thegroundsfc; the channel was luckstriker78 until this week) | https://www.youtube.com/watch?v=09_pFkOGxzM | 2026-12-29 | Skipped: a 34-second Short of `disruptor-luckstriker78-cdm-level-70`, by its title and description; not opened |
+| TuSaLGK | https://www.youtube.com/watch?v=7OO0TtECucU | 2026-12-27 | Skipped: a level 55 Shot Stopper, by its title; not opened |
+| WhiteGamer7 | https://www.youtube.com/watch?v=F0yTluPVZ_0 | 2026-12-25 | Skipped: an 11v11 tournament stream, by its title; not opened |
+| DKzinhTV (Portuguese) | https://www.youtube.com/watch?v=3jiedFvwvNc | 2026-12-29 | Skipped: a match stream, by its title; not opened |
+| MaDDuro GK (French) | https://www.youtube.com/watch?v=nhLKHkycu6Q | 2026-12-29 | Skipped: a match stream, by its title; not opened |
+| Jahz | https://www.youtube.com/watch?v=fHXXD2ZWlro https://www.youtube.com/watch?v=tQAlX6rsUmo | not read | Skipped: match clips, by their titles; not opened |
+| Rondo (@rondo.clubs1) | https://www.youtube.com/watch?v=nQCYhQ12ATk https://www.youtube.com/watch?v=n8RDWfOLT4w | not read | Skipped: skill tips, by their titles; not opened |
+| Bonfire5th | https://www.youtube.com/watch?v=7FSIaevO9ws https://www.youtube.com/watch?v=yJ30XDQ-3oI https://www.youtube.com/watch?v=NIRFhrXIsOA https://www.youtube.com/watch?v=YMmxZPY3u8k https://www.youtube.com/watch?v=LgI_0R5JSQg https://www.youtube.com/watch?v=nXIiqUcod20 | not read | Skipped: Ultimate Team Shorts, by their titles; not opened |
+| Ciege TV | https://www.youtube.com/watch?v=9sg30WsA-xY https://www.youtube.com/watch?v=RTNsDWgCfmE | not read | Skipped: Ultimate Team Shorts, by their titles; not opened |
+| ProClubGKSaves | https://www.youtube.com/watch?v=614PeIOkAdk https://www.youtube.com/watch?v=fsTzrGksrKM https://www.youtube.com/watch?v=sTMUFG0oEXE https://www.youtube.com/watch?v=BKCJtpLFGpo https://www.youtube.com/watch?v=hWmLtPBVtTk https://www.youtube.com/watch?v=UhO5MOBT0FQ | not read | Skipped: reels of saves, by their titles; not opened |
+| GunchoZack (match streams, all titled 'CAM/WINGER BUILD') | https://www.youtube.com/watch?v=g0zi4RwfGAw https://www.youtube.com/watch?v=ClmDAM8SRH0 https://www.youtube.com/watch?v=hEbY0wohQ1I | 2026-12-28 to 2026-12-29 | Skipped: match streams; not opened |
+| ReFIFA | https://www.youtube.com/watch?v=tqQ5ZsShBns | 2026-12-27 | Skipped: news on the title update, by its title; not opened |
+| JaxStash | https://www.youtube.com/watch?v=P6GbpGTxqCs | 2026-12-29 | Skipped: a face tutorial, by its title; not opened |
+| BossGamingSK | https://www.youtube.com/watch?v=N8TN9K4ymxU | 2026-12-28 | Skipped: a viewers' match stream, by its title; not opened |
+| Scottish Mancave | https://www.youtube.com/watch?v=uaLfzIUyhaU | 2026-12-28 | Skipped: a match stream, by its title; not opened |
+| TheNobleSteeb | https://www.youtube.com/watch?v=0O3VbqU4E8Q | 2026-12-28 | Skipped: a match stream, by its title; not opened |
+| GAMING DADDY | https://www.youtube.com/watch?v=LvE9tIxVeYM | 2026-12-27 | Skipped: a match stream, by its title; not opened |
+| Jayster | https://www.youtube.com/watch?v=6suEg6buKYc | 2026-12-24 | Skipped: a match stream, by its title; not opened |
+| TheOfficialJJTV | https://www.youtube.com/watch?v=t5slNtgBXDo | 2026-12-24 | Skipped: a viewers' match stream, by its title; not opened |
+| Dulks | https://www.youtube.com/watch?v=aoiplNJXHnM | 2026-12-23 | Skipped: a match stream, by its title; not opened |
+| Gungnir FC | https://www.youtube.com/watch?v=f5L0ovOCLMM https://www.youtube.com/watch?v=jKDRBWGLo0E | 2026-12-24 to 2026-12-25 | Skipped: club training, by their titles; not opened |
+
+Not found by 29 Dec: a new build video since the 27 Dec search from SamTapTap, Jeskaa_Gaming, AddictzAnt, Nate, gbrfx69, MaDDuro GK, ImBones, Inform Kevin, Jahz, DKzinhTV, AVITHDGAMER, StarVision, Pro Clubs Weekly, JCrowe98 or Bonfire5th. The Boss is the site's first for midfield. luckstriker78's channel is now called Lucky G (@thegroundsfc, the same channel); the two builds here still credit luckstriker78, and their links go to the videos, so they keep working.

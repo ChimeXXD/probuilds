@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "recycler-ciege-tv-cdm-level-70",
+  "slug": "recycler-ciege-tv-cdm-level-70",
+  "status": "published",
+  "title": "Competitive CDM Recycler+ build",
+  "archetype": "recycler",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'0\" Recycler for CDM, kept within competitive clubs' height limits and built to level 70 with 92 Short Passing, 90 Long Passing and Strength, 88 Interceptions and Agility, and the Recycler+ specialization for Pinged Pass+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 183,
+    "weightKg": 65,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 85
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 65
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 92
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 83
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 88
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 88
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 82
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 90
+    },
+    {
+      "name": "Aggression",
+      "value": 80
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Intercept"
+    ],
+    "plus": [
+      "Pinged Pass"
+    ],
+    "regular": [
+      "Anticipate",
+      "Aerial Fortress",
+      "Bruiser",
+      "Long Ball Pass"
+    ]
+  },
+  "specialization": "Recycler+",
+  "skillMoves": 4,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Ciege TV",
+      "url": "https://www.youtube.com/watch?v=gDulEx2OLOc&t=20s",
+      "creatorId": "ciege-tv"
+    },
+    {
+      "role": "reference",
+      "name": "Ciege TV",
+      "url": "https://www.youtube.com/watch?v=gDulEx2OLOc&t=20s",
+      "creatorId": "ciege-tv"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ciege TV, 🚨THE BEST LEVEL 70 CDM BUILD ON PRO CLUBS (RECYCLER ♻️ ARCHETYPE)",
+      "url": "https://www.youtube.com/watch?v=gDulEx2OLOc",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "note": "Read from Ciege TV's level 70 Short (D-155 (3)). Height 6'0\" = 183 cm and weight 143 lbs = 65 kg (conversions); AcceleRATE Controlled worked out with FC 27's rule. Recycler+ equipped. CDM from the title."
+    }
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}
