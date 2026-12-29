@@ -270,6 +270,15 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "Small French-language FC 27 Pro Clubs channel (2,080 subscribers, checked 25 Dec 2026); handle @Jeffrays. One level 70 Creator read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "nemesis-svn",
+      "name": "Nemesis_Svn",
+      "url": "https://www.youtube.com/@nemesis_svn",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "French-language FC 27 Pro Clubs channel (9,530 subscribers, checked 27 Dec 2026); handle @nemesis_svn. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
     }
   ]
 }

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "progressor-whitegamer7-cdm-level-70",
+  "slug": "progressor-whitegamer7-cdm-level-70",
+  "status": "published",
+  "title": "Pioneer CDM Progressor build",
+  "archetype": "progressor",
+  "positions": [
+    "CDM"
+  ],
+  "summary": "A 6'1\" Progressor for CDM, built to level 70 with 92 Dribbling, 90 Short Passing and Long Passing, 88 Agility, Reactions and Jumping, and the Pioneer specialization for Pinged Pass+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 185,
+    "weightKg": 78,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 86
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 85
+    },
+    {
+      "name": "Att. Position",
+      "value": 70
+    },
+    {
+      "name": "Finishing",
+      "value": 50
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 50
+    },
+    {
+      "name": "Volleys",
+      "value": 50
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 50
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 45
+    },
+    {
+      "name": "Short Passing",
+      "value": 90
+    },
+    {
+      "name": "Long Passing",
+      "value": 90
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 87
+    },
+    {
+      "name": "Reactions",
+      "value": 88
+    },
+    {
+      "name": "Ball Control",
+      "value": 86
+    },
+    {
+      "name": "Dribbling",
+      "value": 92
+    },
+    {
+      "name": "Composure",
+      "value": 84
+    },
+    {
+      "name": "Interceptions",
+      "value": 85
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 85
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 84
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 88
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 84
+    },
+    {
+      "name": "Aggression",
+      "value": 85
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Long Ball Pass"
+    ],
+    "plus": [
+      "Pinged Pass"
+    ],
+    "regular": [
+      "Anticipate",
+      "Press Proven",
+      "Quick Step",
+      "Bruiser"
+    ]
+  },
+  "specialization": "Pioneer",
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI&t=1460s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI&t=1460s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST CDM BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=coR90_a7lTI",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "note": "Read from the level 70 Progressor part of WhiteGamer7's CDM video (D-155 (3)). Height 6'1\" = 185 cm as the creator prints it and weight 171 lbs = 78 kg (conversion); AcceleRATE not shown, worked out as Controlled. Pioneer equipped."
+    }
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}
