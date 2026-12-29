@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-nemesis-svn-winger-level-70",
+  "slug": "spark-nemesis-svn-winger-level-70",
+  "status": "published",
+  "title": "Winger and Striker Spark+ build",
+  "archetype": "spark",
+  "positions": [
+    "LW",
+    "RW",
+    "ST"
+  ],
+  "summary": "A 179 cm Spark for either wing or striker, built for speed to level 70 with 95 Dribbling, 92 Agility, Balance and Shot Power, 91 Sprint Speed, five-star skills and weak foot, and the Spark+ specialization for Quick Step+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-07.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 179,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 86
+    },
+    {
+      "name": "Shot Power",
+      "value": 92
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 80
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 79
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 75
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 89
+    },
+    {
+      "name": "Agility",
+      "value": 92
+    },
+    {
+      "name": "Balance",
+      "value": 92
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 89
+    },
+    {
+      "name": "Dribbling",
+      "value": 95
+    },
+    {
+      "name": "Composure",
+      "value": 83
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 82
+    },
+    {
+      "name": "Strength",
+      "value": 80
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Quick Step"
+    ],
+    "regular": [
+      "First Touch",
+      "Trickster",
+      "Press Proven",
+      "Low Driven Shot"
+    ]
+  },
+  "specialization": "Spark+",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Nemesis_Svn",
+      "url": "https://www.youtube.com/watch?v=EsrXUaJgBSc&t=54s",
+      "creatorId": "nemesis-svn"
+    },
+    {
+      "role": "reference",
+      "name": "Nemesis_Svn",
+      "url": "https://www.youtube.com/watch?v=EsrXUaJgBSc&t=54s",
+      "creatorId": "nemesis-svn"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nemesis_Svn, ⚡LE JOUEUR LE PLUS RAPIDE DU CLUB PRO ! 99 VITESSE /99 ACCÉLÉRATION /99 DRIBBLES | BUILD AILIER & BU",
+      "url": "https://www.youtube.com/watch?v=EsrXUaJgBSc",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "note": "Read from Nemesis_Svn's level 70 Short, in French (D-155 (3)); the full video is for channel members only. Height 179 cm and weight 60 kg as shown on the metric screen; AcceleRATE Explosive, as the creator says. Spark+ equipped."
+    }
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}

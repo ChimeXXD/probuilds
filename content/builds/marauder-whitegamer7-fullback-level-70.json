@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "marauder-whitegamer7-fullback-level-70",
+  "slug": "marauder-whitegamer7-fullback-level-70",
+  "status": "published",
+  "title": "Very Fast Fullback Marauder build",
+  "archetype": "marauder",
+  "positions": [
+    "LB",
+    "RB"
+  ],
+  "summary": "A 6'0\" Marauder for either full-back side, built to level 70 with 92 Strength, 91 Sprint Speed, 90 Acceleration, Jumping and Def. Awareness, and the Athlete specialization for Bruiser+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-05.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 183,
+    "weightKg": 73,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 91
+    },
+    {
+      "name": "Att. Position",
+      "value": 65
+    },
+    {
+      "name": "Finishing",
+      "value": 55
+    },
+    {
+      "name": "Shot Power",
+      "value": 65
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 65
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 85
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 60
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 80
+    },
+    {
+      "name": "Curve",
+      "value": 75
+    },
+    {
+      "name": "Agility",
+      "value": 85
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 85
+    },
+    {
+      "name": "Ball Control",
+      "value": 70
+    },
+    {
+      "name": "Dribbling",
+      "value": 80
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 80
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 90
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 90
+    },
+    {
+      "name": "Stamina",
+      "value": 75
+    },
+    {
+      "name": "Strength",
+      "value": 92
+    },
+    {
+      "name": "Aggression",
+      "value": 90
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Quick Step"
+    ],
+    "plus": [
+      "Bruiser"
+    ],
+    "regular": [
+      "Long Ball Pass",
+      "Jockey",
+      "Aerial Fortress",
+      "Anticipate"
+    ]
+  },
+  "specialization": "Athlete",
+  "skillMoves": 2,
+  "weakFoot": 4,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=bddsZwEje40&t=366s",
+      "creatorId": "whitegamer7"
+    },
+    {
+      "role": "reference",
+      "name": "WhiteGamer7",
+      "url": "https://www.youtube.com/watch?v=bddsZwEje40&t=366s",
+      "creatorId": "whitegamer7"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WhiteGamer7, BEST FULLBACK (LB/RB) BUILD FOR LVL 25,55 & 70 | EAFC 27 Clubs",
+      "url": "https://www.youtube.com/watch?v=bddsZwEje40",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-29",
+      "note": "Read from WhiteGamer7's level 70 video (D-155 (3)). Height 183 cm and weight 73 kg as the creator prints them (6'0\", 160 lbs on screen); AcceleRATE Controlled is worked out from these numbers and an almost identical Marauder. Athlete equipped."
+    }
+  ],
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29"
+}
