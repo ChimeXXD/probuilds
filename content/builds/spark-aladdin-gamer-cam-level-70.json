@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-aladdin-gamer-cam-level-70",
+  "slug": "spark-aladdin-gamer-cam-level-70",
+  "status": "published",
+  "title": "Quick All-Round CAM Spark build",
+  "archetype": "spark",
+  "positions": [
+    "CAM"
+  ],
+  "summary": "A 165 cm Spark for CAM, built to level 70 with 95 Curve, 92 Vision, Long Passing and Reactions, 91 Ball Control and Dribbling, a five-star weak foot, and no specialization.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-04.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 165,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 88
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 88
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 76
+    },
+    {
+      "name": "Shot Power",
+      "value": 80
+    },
+    {
+      "name": "Long Shots",
+      "value": 65
+    },
+    {
+      "name": "Volleys",
+      "value": 72
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 92
+    },
+    {
+      "name": "Crossing",
+      "value": 80
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 66
+    },
+    {
+      "name": "Short Passing",
+      "value": 85
+    },
+    {
+      "name": "Long Passing",
+      "value": 92
+    },
+    {
+      "name": "Curve",
+      "value": 95
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 80
+    },
+    {
+      "name": "Reactions",
+      "value": 92
+    },
+    {
+      "name": "Ball Control",
+      "value": 91
+    },
+    {
+      "name": "Dribbling",
+      "value": 91
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 55
+    },
+    {
+      "name": "Stamina",
+      "value": 88
+    },
+    {
+      "name": "Strength",
+      "value": 65
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid",
+      "Trickster"
+    ],
+    "plus": [],
+    "regular": [
+      "Incisive Pass",
+      "Long Ball Pass",
+      "Quick Step",
+      "First Touch"
+    ]
+  },
+  "specialization": null,
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Aladdin Gamer",
+      "url": "https://www.youtube.com/watch?v=3Uqag4eHtOs&t=460s",
+      "creatorId": "aladdin-gamer"
+    },
+    {
+      "role": "reference",
+      "name": "Aladdin Gamer",
+      "url": "https://www.youtube.com/watch?v=3Uqag4eHtOs&t=460s",
+      "creatorId": "aladdin-gamer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Aladdin Gamer, La Mejor Build Meta de MCO Chispa en FC 27 Clubes",
+      "url": "https://www.youtube.com/watch?v=3Uqag4eHtOs",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-31",
+      "note": "Read from Aladdin Gamer's level 70 video (D-155 (3)), Spanish-language game text. Height 165 cm and weight 60 kg as the Body tab shows them; AcceleRATE Explosive worked out with FC 27's rule. No specialization. CAM from the title and the creator's words."
+    }
+  ],
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31"
+}

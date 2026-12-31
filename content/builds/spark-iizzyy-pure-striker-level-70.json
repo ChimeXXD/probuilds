@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "spark-iizzyy-pure-striker-level-70",
+  "slug": "spark-iizzyy-pure-striker-level-70",
+  "status": "published",
+  "title": "Pure Striker Ace Spark build",
+  "archetype": "spark",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 6'0\" Spark for striker, built to level 70 with 94 Acceleration, 92 Finishing, 90 Agility, Shot Power, Curve and Composure, a five-star weak foot, and the Ace specialization for Chip Shot+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/lean-01.webp",
+    "alt": "ProBuilds face for a lean build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 182,
+    "weightKg": 60,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 94
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 87
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 92
+    },
+    {
+      "name": "Shot Power",
+      "value": 90
+    },
+    {
+      "name": "Long Shots",
+      "value": 80
+    },
+    {
+      "name": "Volleys",
+      "value": 74
+    },
+    {
+      "name": "Penalties",
+      "value": 75
+    },
+    {
+      "name": "Vision",
+      "value": 75
+    },
+    {
+      "name": "Crossing",
+      "value": 75
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 65
+    },
+    {
+      "name": "Curve",
+      "value": 90
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 85
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 90
+    },
+    {
+      "name": "Dribbling",
+      "value": 85
+    },
+    {
+      "name": "Composure",
+      "value": 90
+    },
+    {
+      "name": "Interceptions",
+      "value": 55
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 50
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 55
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 45
+    },
+    {
+      "name": "Jumping",
+      "value": 80
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 75
+    },
+    {
+      "name": "Aggression",
+      "value": 50
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Rapid"
+    ],
+    "plus": [
+      "Chip Shot"
+    ],
+    "regular": [
+      "Gamechanger",
+      "Low Driven Shot",
+      "First Touch",
+      "Quick Step"
+    ]
+  },
+  "specialization": "Ace",
+  "skillMoves": 4,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "iizzyy",
+      "url": "https://www.youtube.com/watch?v=R8BIE9_Iq94&t=41s",
+      "creatorId": "iizzyy"
+    },
+    {
+      "role": "reference",
+      "name": "iizzyy",
+      "url": "https://www.youtube.com/watch?v=R8BIE9_Iq94&t=41s",
+      "creatorId": "iizzyy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "iizzyy, PURE STRIKER SPARK BUILD! MBAPPE TEMPLATE! #fc27 #metabuilds #proclubs #mbappe #striker",
+      "url": "https://www.youtube.com/watch?v=R8BIE9_Iq94",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-31",
+      "note": "Read from iizzyy's level 70 Short (D-155 (3)). Height 6'0\" = 182 cm, as the game prints it in Leski's videos, and weight 132 lbs = 60 kg (conversion); AcceleRATE Explosive worked out with FC 27's rule. Ace equipped. 1 AP left unspent. ST from the title."
+    }
+  ],
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31"
+}

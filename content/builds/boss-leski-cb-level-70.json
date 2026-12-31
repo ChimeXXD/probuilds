@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "boss-leski-cb-level-70",
+  "slug": "boss-leski-cb-level-70",
+  "status": "published",
+  "title": "Controlled Capitano CB Boss build",
+  "archetype": "boss",
+  "positions": [
+    "CB"
+  ],
+  "summary": "A 6'5\" Boss for centre-back, built to level 70 with 94 Jumping, 92 Def. Awareness and Aggression, 90 Acceleration, Agility and Reactions, and the Capitano specialization, which also offers Block+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-06.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 196,
+    "weightKg": 80,
+    "accelerate": "controlled"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 89
+    },
+    {
+      "name": "Att. Position",
+      "value": 75
+    },
+    {
+      "name": "Finishing",
+      "value": 45
+    },
+    {
+      "name": "Shot Power",
+      "value": 70
+    },
+    {
+      "name": "Long Shots",
+      "value": 60
+    },
+    {
+      "name": "Volleys",
+      "value": 60
+    },
+    {
+      "name": "Penalties",
+      "value": 65
+    },
+    {
+      "name": "Vision",
+      "value": 55
+    },
+    {
+      "name": "Crossing",
+      "value": 45
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 50
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 85
+    },
+    {
+      "name": "Curve",
+      "value": 50
+    },
+    {
+      "name": "Agility",
+      "value": 90
+    },
+    {
+      "name": "Balance",
+      "value": 84
+    },
+    {
+      "name": "Reactions",
+      "value": 90
+    },
+    {
+      "name": "Ball Control",
+      "value": 80
+    },
+    {
+      "name": "Dribbling",
+      "value": 60
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 84
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 85
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 92
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 85
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 75
+    },
+    {
+      "name": "Jumping",
+      "value": 94
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 89
+    },
+    {
+      "name": "Aggression",
+      "value": 92
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Aerial Fortress",
+      "Bruiser"
+    ],
+    "plus": [],
+    "regular": [
+      "Quick Step",
+      "Jockey",
+      "Intercept",
+      "Anticipate"
+    ]
+  },
+  "specialization": "Capitano",
+  "skillMoves": 2,
+  "weakFoot": 3,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=6vv7ge1HBFc&t=372s",
+      "creatorId": "leski"
+    },
+    {
+      "role": "reference",
+      "name": "Leski",
+      "url": "https://www.youtube.com/watch?v=6vv7ge1HBFc&t=372s",
+      "creatorId": "leski"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leski, META LEVEL 70 BOSS CB Build for FC 27 Clubs!",
+      "url": "https://www.youtube.com/watch?v=6vv7ge1HBFc",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-31",
+      "note": "Read from Leski's level 70 video (D-155 (3)). Height 6'5\" = 196 cm and weight 176 lbs = 80 kg, both as the creator prints them; AcceleRATE Controlled, as the creator says and prints. Capitano equipped."
+    }
+  ],
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31"
+}

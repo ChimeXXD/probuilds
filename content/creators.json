@@ -279,6 +279,24 @@
       "permission": "not-asked",
       "featured": false,
       "notes": "French-language FC 27 Pro Clubs channel (9,530 subscribers, checked 27 Dec 2026); handle @nemesis_svn. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "jclopez",
+      "name": "JCLopez",
+      "url": "https://www.youtube.com/@jclopez22",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Small FC 27 Pro Clubs channel (13 subscribers, checked 31 Dec 2026); handle @jclopez22. One level 70 Finisher read from the channel's video by hand under D-66 and D-123."
+    },
+    {
+      "id": "heroldtaylor",
+      "name": "HeroldTaylor",
+      "url": "https://www.youtube.com/@Heroldtaylor",
+      "platform": "youtube",
+      "permission": "not-asked",
+      "featured": false,
+      "notes": "Streams FC 27 Pro Clubs and Ultimate Team (4,390 subscribers, checked 31 Dec 2026); handle @Heroldtaylor. One level 70 Finisher read from a stream by hand under D-66 and D-123."
     }
   ]
 }
