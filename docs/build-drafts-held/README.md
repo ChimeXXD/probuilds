@@ -50,3 +50,8 @@ add them before publishing their build.
   shows or says any AP left over.
 - `finisher-tusalgk-striker-level-70.json`: the video never shows the PlayStyles screen. The panel in the match shows five
   besides the signature pair and a level 70 build has four, so at least one comes from the club's facilities or an AMP.
+
+Held on 31 Dec 2026, from that day's search (docs/build-sourcing-log.md).
+
+- `spark-jeskaa-rush-level-70.json`: a Rush (5-a-side) build. The video never shows the height and weight, so those and
+  AcceleRATE are `PLACEHOLDER`, and it never names a position (D-137 (5)).

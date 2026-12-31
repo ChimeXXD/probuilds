@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "finisher-heroldtaylor-striker-level-70",
+  "slug": "finisher-heroldtaylor-striker-level-70",
+  "status": "published",
+  "title": "Michael Olise Finisher build",
+  "archetype": "finisher",
+  "positions": [
+    "ST"
+  ],
+  "summary": "A 5'8\" Finisher for striker, built to level 70 with 94 Finishing, 92 Curve, 90 Acceleration, Sprint Speed, Balance and Long Shots, five-star skills and weak foot, and the Hunter specialization for Gamechanger+.",
+  "badge": null,
+  "level": 70,
+  "picture": {
+    "file": "builds/faces/standard-02.webp",
+    "alt": "ProBuilds face for a standard build",
+    "by": "ProBuilds"
+  },
+  "body": {
+    "heightCm": 173,
+    "weightKg": 70,
+    "accelerate": "explosive"
+  },
+  "attributes": [
+    {
+      "name": "Acceleration",
+      "value": 90
+    },
+    {
+      "name": "Sprint Speed",
+      "value": 90
+    },
+    {
+      "name": "Att. Position",
+      "value": 80
+    },
+    {
+      "name": "Finishing",
+      "value": 94
+    },
+    {
+      "name": "Shot Power",
+      "value": 84
+    },
+    {
+      "name": "Long Shots",
+      "value": 90
+    },
+    {
+      "name": "Volleys",
+      "value": 75
+    },
+    {
+      "name": "Penalties",
+      "value": 83
+    },
+    {
+      "name": "Vision",
+      "value": 80
+    },
+    {
+      "name": "Crossing",
+      "value": 55
+    },
+    {
+      "name": "FK Accuracy",
+      "value": 65
+    },
+    {
+      "name": "Short Passing",
+      "value": 80
+    },
+    {
+      "name": "Long Passing",
+      "value": 58
+    },
+    {
+      "name": "Curve",
+      "value": 92
+    },
+    {
+      "name": "Agility",
+      "value": 88
+    },
+    {
+      "name": "Balance",
+      "value": 90
+    },
+    {
+      "name": "Reactions",
+      "value": 80
+    },
+    {
+      "name": "Ball Control",
+      "value": 89
+    },
+    {
+      "name": "Dribbling",
+      "value": 82
+    },
+    {
+      "name": "Composure",
+      "value": 80
+    },
+    {
+      "name": "Interceptions",
+      "value": 60
+    },
+    {
+      "name": "Heading Accuracy",
+      "value": 75
+    },
+    {
+      "name": "Def. Awareness",
+      "value": 55
+    },
+    {
+      "name": "Standing Tackle",
+      "value": 50
+    },
+    {
+      "name": "Sliding Tackle",
+      "value": 40
+    },
+    {
+      "name": "Jumping",
+      "value": 65
+    },
+    {
+      "name": "Stamina",
+      "value": 80
+    },
+    {
+      "name": "Strength",
+      "value": 70
+    },
+    {
+      "name": "Aggression",
+      "value": 65
+    }
+  ],
+  "playStyles": {
+    "signature": [
+      "Low Driven Shot"
+    ],
+    "plus": [
+      "Gamechanger"
+    ],
+    "regular": [
+      "Technical",
+      "Finesse Shot",
+      "Quick Step",
+      "First Touch"
+    ]
+  },
+  "specialization": "Hunter",
+  "skillMoves": 5,
+  "weakFoot": 5,
+  "spend": null,
+  "version": 1,
+  "versionTag": {
+    "game": "fc27",
+    "season": 3,
+    "verifiedOn": null,
+    "verifiedBy": null,
+    "platform": null
+  },
+  "credits": [
+    {
+      "role": "made-by",
+      "name": "HeroldTaylor",
+      "url": "https://www.youtube.com/watch?v=GuF5L6svbs8&t=11088s",
+      "creatorId": "heroldtaylor"
+    },
+    {
+      "role": "reference",
+      "name": "HeroldTaylor",
+      "url": "https://www.youtube.com/watch?v=GuF5L6svbs8&t=11088s",
+      "creatorId": "heroldtaylor"
+    }
+  ],
+  "sources": [
+    {
+      "title": "HeroldTaylor, Michael Olise Build Pro Clubs Runs W/ Chat + FUT Champs Fc 27 Stream",
+      "url": "https://www.youtube.com/watch?v=GuF5L6svbs8",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-31",
+      "note": "Read from HeroldTaylor's level 70 stream (D-155 (3)). Height 5'8\" = 173 cm and weight 154 lbs = 70 kg (conversion); AcceleRATE Explosive worked out with FC 27's rule. Hunter equipped. 21 AP left unspent. ST from the line-up in the stream."
+    }
+  ],
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31"
+}

@@ -645,3 +645,45 @@ The check that runs every two days. The channels on its list came first, then 24
 | Gungnir FC | https://www.youtube.com/watch?v=f5L0ovOCLMM https://www.youtube.com/watch?v=jKDRBWGLo0E | 2026-12-24 to 2026-12-25 | Skipped: club training, by their titles; not opened |
 
 Not found by 29 Dec: a new build video since the 27 Dec search from SamTapTap, Jeskaa_Gaming, AddictzAnt, Nate, gbrfx69, MaDDuro GK, ImBones, Inform Kevin, Jahz, DKzinhTV, AVITHDGAMER, StarVision, Pro Clubs Weekly, JCrowe98 or Bonfire5th. The Boss is the site's first for midfield. luckstriker78's channel is now called Lucky G (@thegroundsfc, the same channel); the two builds here still credit luckstriker78, and their links go to the videos, so they keep working.
+
+## Level 70 builds, Season 3 (31 Dec)
+
+The check that runs every two days. The channels on its list came first, then 25 other channels already in this log, and 46 searches in more than a dozen languages, limited to videos of the last week and then of today. Eighteen searches came back empty both times they were tried (this week's for wingers and one in Arabic; today's for strikers, holding midfielders, wingers, full-backs, the Finisher, Maestro, Recycler, Disruptor, Marauder and Sweeper Keeper, and in Portuguese, Arabic, Polish, Dutch and Japanese), so they say nothing about new videos. Claude downloaded the videos that could show a new level 70 build, read them offline from full-size frames and YouTube's own captions, and deleted the downloads. Match streams and the listed channels' other videos were looked through with YouTube's own preview pictures, one every 10 seconds or so, and only parts with a build screen were downloaded; two of the seven builds come from streams. Level 70 is still the cap: videos of 29 to 31 Dec show level MAX. Seven builds were added: five cost exactly 1,869 AP, iizzyy's costs 1,868 with the last AP shown unspent, and HeroldTaylor's costs 1,848 with 21 AP shown unspent. JCLopez and HeroldTaylor are new creators here. One more build is held. Dates of videos that were not opened are the ones YouTube's lists give and can be a day or two off. Published unchecked under D-66 and D-143; the readers' notes are in `docs/build-notes.md`.
+
+| Creator | Video | Date | Result |
+| --- | --- | --- | --- |
+| Leski | https://www.youtube.com/watch?v=Fh5NT0Y1MdI | 2026-12-29 | Used: `magician-leski-cam-level-70` |
+| Leski | https://www.youtube.com/watch?v=6vv7ge1HBFc | 2026-12-30 | Used: `boss-leski-cb-level-70` |
+| Aladdin Gamer (@aladdingamer11, 10,700 subscribers, Spanish) | https://www.youtube.com/watch?v=3Uqag4eHtOs | 2026-12-29 | Used: `spark-aladdin-gamer-cam-level-70` |
+| iizzyy (@iizzyyTV, 388 subscribers) | https://www.youtube.com/watch?v=R8BIE9_Iq94 | 2026-12-29 | Used: `spark-iizzyy-pure-striker-level-70`, a Short |
+| JCLopez (@jclopez22, 13 subscribers) | https://www.youtube.com/watch?v=7uflG3eR388 | 2026-12-29 | Used: `finisher-jclopez-striker-level-70` |
+| HeroldTaylor (@Heroldtaylor, 4,390 subscribers) | https://www.youtube.com/watch?v=GuF5L6svbs8 | 2026-12-31 | Used: `finisher-heroldtaylor-striker-level-70`, the last form of a build the creator changes through a stream of 3 hours 49 minutes (read at 0:51, 2:40 to 2:42 and 3:04 to 3:05, in hours and minutes) |
+| MaDDuro GK (@ProClubGKSaves, 216 subscribers, French) | https://www.youtube.com/watch?v=tlRrZ8QL_nE | 2026-12-30 | Used: `shot-stopper-madduro-gk-level-70`, shown before the first match of a stream of 2 hours 16 minutes (read at 7:20 to 8:20, 9:20 to 15:10 and 21:20 to 23:20) |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=h4mE2s6Dbag | 2026-12-29 | Held: `spark-jeskaa-rush-level-70`, a Rush build; the height and weight are never shown and no position is named |
+| Lucky G (@thegroundsfc) | https://www.youtube.com/watch?v=nfQFEomY9DQ | 2026-12-30 | Skipped: a 39-second Short of `target-luckstriker78-striker-level-70`, with the same 29 values |
+| Jeffrays (@Jeffrays, 2,090 subscribers, French) | https://www.youtube.com/watch?v=l-fsOgHn-Kw | 2026-12-08 | Skipped: a level 55 Magician |
+| Jeffrays | https://www.youtube.com/watch?v=79d3L4l5rWg | 2026-12-30 | Skipped: a mid-season review; its captions, read in full, give no build |
+| Nemesis_Svn (@nemesis_svn, French) | https://www.youtube.com/watch?v=iyvBRF3fvjQ | 2026-11-11 | Skipped: from before level 70 |
+| Zeuzz (@ZeuzzX, 6,120 subscribers, Spanish) | https://www.youtube.com/watch?v=hcXha_8NJo4 | 2026-12-30 | Skipped: a ranking of PlayStyles+; its captions, read in full, give no build |
+| ParallelRock (@PARALLELROCK, 19 subscribers, Portuguese) | https://www.youtube.com/watch?v=bPGo2YqzVHA | 2026-12-31 | Skipped: advice on PlayStyles and archetypes; its captions, read in full, give no build |
+| DKzinhTV (Portuguese) | https://www.youtube.com/watch?v=Y8HNa18nSGY | 2026-12-30 | Skipped: a match stream with no complete level 70 build: a Creator (the archetype) that reaches level 70 in it shows its attributes but not its height and weight, and the Maestro shown at the end is level 55 |
+| Melikinho (@Melikinho, 1,620 subscribers, German) | https://www.youtube.com/watch?v=CbcHe7VFHpM | 2026-12-25 | Skipped: a match stream with no complete level 70 build: a level 70 Maestro's attributes are on screen for under a minute without height or weight, and the build whose body is shown is a Target at level 59 to 62 |
+| GunchoZack (streams, all titled 'CAM/ WINGER BUILD') | https://www.youtube.com/watch?v=0hm6kttIlUY https://www.youtube.com/watch?v=itmVU_Vdst4 https://www.youtube.com/watch?v=DjYrEq_7j7E https://www.youtube.com/watch?v=23LoSJ4EsCc | 2026-12-24 to 2026-12-31 | Skipped: match streams; their preview pictures show no build screen |
+| gbrfx69 (Portuguese) | https://www.youtube.com/watch?v=ZBfRImheEO8 | 2026-12-30 | Skipped: 17 minutes of match highlights; the preview pictures show no build screen |
+| WhiteGamer7 | https://www.youtube.com/watch?v=KPdwBPvX7XA | 2026-12-30 | Skipped: an opinion on a game mode; the preview pictures show the creator's Finisher, Recycler and Boss at level MAX for some seconds each, never the height or weight, and level 70 builds of all three from this creator are here already |
+| WhiteGamer7 | https://www.youtube.com/watch?v=203ANeDVTMM | 2026-12-29 | Skipped: an opinion on a game mode; the preview pictures show no attribute screen |
+| Jeskaa_Gaming | https://www.youtube.com/watch?v=vrSOsGYGDms https://www.youtube.com/watch?v=y2UkV1xygp0 | 2026-12-29 to 2026-12-31 | Skipped: Grounds bugs and a Rush match; the preview pictures show no build screen |
+| Inform Kevin | https://www.youtube.com/watch?v=tORA9wmANAM | 2026-12-30 | Skipped: tournament matches; the preview pictures show no build screen |
+| Nemesis_Svn | https://www.youtube.com/watch?v=D36BpBzAv0o | 2026-12-31 | Skipped: a level 70 Boss centre-back, for channel members only, and no public Short of it found; not opened |
+| Nemesis_Svn | https://www.youtube.com/watch?v=nBrfPWN6_z4 | not read | Skipped: a level 55 CDM Short, by its title; not opened |
+| Jeffrays | https://www.youtube.com/watch?v=TCBU9TjrNFM | not read | Skipped: a level 55 Short, by its title; not opened |
+| GunchoZack | https://www.youtube.com/watch?v=1E4-QM_KF3Y https://www.youtube.com/watch?v=8GEy1ynMjwg | 2026-12-31 | Skipped: streams that had just ended, with no preview pictures yet; not opened |
+| Lil-brown | https://www.youtube.com/watch?v=RYYeiHe6YJc | 2026-12-31 | Skipped: Ultimate Team, by its title; not opened |
+| Soy Cheko (@soyCheko-Lives, Spanish) | https://www.youtube.com/watch?v=JgbCO1I2N9c | 2026-12-29 | Skipped: the week's best moments, by its title; not opened |
+| Blue Devil SCx | https://www.youtube.com/watch?v=C_5kvQExgtk | 2026-12-30 | Skipped: club highlights, by its title; not opened |
+| Flanes FC | https://www.youtube.com/watch?v=iaP2DSkcatM | 2026-12-31 | Skipped: a 13-second goal clip; not opened |
+| CodeName Max | https://www.youtube.com/watch?v=wRHXEV-3V-w https://www.youtube.com/watch?v=2rQ-yjjO8ck | 2026-12-30 to 2026-12-31 | Skipped: face tutorials, by their titles; not opened |
+| JaxStash | https://www.youtube.com/watch?v=ZiIsFALfl0Y https://www.youtube.com/watch?v=PV8dS3dFouE https://www.youtube.com/watch?v=fR-DUFtRXqU | 2026-12-29 to 2026-12-31 | Skipped: a face tutorial and face scans for 2K, by their titles; not opened |
+| ReFIFA | https://www.youtube.com/watch?v=Ep21-llRgb0 https://www.youtube.com/watch?v=Ej9vi9b8ycg | 2026-12-31 | Skipped: news and real faces, by their titles; not opened |
+
+Not found by 31 Dec: a new build video since the 29 Dec search from WhiteGamer7, SamTapTap, AddictzAnt, Nate, gbrfx69, AstuteExxy, ImBones, Inform Kevin, Jahz, DKzinhTV, AVITHDGAMER, StarVision, Pro Clubs Weekly, JCrowe98 or Bonfire5th.
